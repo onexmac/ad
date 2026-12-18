@@ -11,6 +11,8 @@
 //                  its neighbour down a row, one that lands where another is takes the nearest free row.
 //   press & hold   a number or a result: the menu
 //   double-tap     empty canvas: the menu (search, snap). The first tap acts at once; the second upgrades it.
+//   the keypad     Calcbot's: slide it left for more keys (₡, $, ⇄, √, x², %, π…); swipe it right for the tape, the
+//                  latest results and BC numbers, newest at the foot, a search bar under them.
 //   Deslizar       (the menu, on a number) Tydlig's slider: drag along it and the number and all that reads from
 //                  it move with the finger; one entry goes on the chain when it's let go.
 //
@@ -26,7 +28,7 @@
 import { memo, Profiler, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Vvt, useVvvCorner } from "@/components/vvv/Vvv";
 import { Flap, setQuiet } from "./Flap";
-import { depths, draftValue, fmt, inputsOf, results, uid, type Line, type Op, type Tok } from "@/lib/cal35/engine";
+import { currencies, depths, draftValue, fmt, fmtCur, inputsOf, results, TC, uid, wantsValue, type Cur, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
 import { haptic } from "@/lib/histok/haptic";
@@ -38,7 +40,9 @@ type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
 type Version = Space & { id: string; who: string; t: number; parent?: string };
 type Snap = { id: string; name: string; x: number; y: number; owner: string; versions: Version[]; chain: Chain };
-type Doc = Space & { snaps: Snap[] };
+/** The tape: what was closed with =, and what came from BC, newest last. `line`: where it lives, while it does. */
+type Tape = { id: string; t: number; expr: string; v: number; cur?: Cur; label?: string; src: "Cal35" | "BC"; line?: string };
+type Doc = Space & { snaps: Snap[]; tape: Tape[] };
 
 type Target =
   | { kind: "tok"; line: string; tok: string }
@@ -55,7 +59,7 @@ type Sheet =
 
 const STORE = "cal35.doc";
 const H = 68; // a line's pitch on the canvas
-const EMPTY: Doc = { lines: [], caps: {}, chains: {}, snaps: [] };
+const EMPTY: Doc = { lines: [], caps: {}, chains: {}, snaps: [], tape: [] };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
 export function Cal35({ bench = true }: { bench?: boolean }) {
@@ -83,6 +87,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
+  const [page, setPage] = useState(1); // Calcbot's keypad: 0 the tape, 1 the keys, 2 more keys
   const barH = useRef(300);
   const [clip, setClip] = useState<{ v: number; line?: string } | null>(null); // Copy, then Paste on empty canvas
   const [late, setLate] = useState(0);
@@ -99,6 +104,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const space: Space = version ?? doc;
 
   const res = useMemo(() => results(space.lines, (c) => space.caps[c]?.v ?? NaN), [space]);
+  const curs = useMemo(() => currencies(space.lines), [space]);
 
   const say = (t: string) => {
     setToast(t);
@@ -155,7 +161,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         if (!Number.isFinite(v)) continue;
         const h = head(chains[l.id]);
         if (h && h.v === v) continue;
-        const from = l.toks.filter((t) => t.k !== "op" && t.k !== "par").map((t) => ({ node: t.k === "ref" ? t.to : t.k === "cap" ? t.cap : t.id, seal: sealOf(t)?.seal || "?" }));
+        const from = l.toks.filter((t) => t.k !== "op" && t.k !== "par" && t.k !== "fn" && t.k !== "pct").map((t) => ({ node: t.k === "ref" ? t.to : t.k === "cap" ? t.cap : t.id, seal: sealOf(t)?.seal || "?" }));
         chains[l.id] = append(chains[l.id] || [], { t: Date.now(), who, v, why: h ? "recalculated" : "calculated", src: "Cal35", from });
       }
       return { ...s, chains };
@@ -283,38 +289,171 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     return { width, fixed };
   };
 
+  /** A value where the keypad is writing: on the line being written if it waits for one, else on a new line under it
+   *  (or under the picked result, or at the foot of the canvas). `draft`: the number is being typed. */
+  const placeValue = (t: Tok, draft?: string) => {
+    let line = active ? lineOf(active.line) : undefined;
+    if (!line || picked) {
+      const base = picked ? lineOf(picked) : undefined;
+      line = newLine(base ? base.x : 24, base ? base.y + H : nextY());
+      setPicked(null);
+    }
+    const at = draft === undefined ? undefined : t.id;
+    if (!wantsValue(line.toks[line.toks.length - 1])) {
+      // a value right after a value: start a new line under it
+      const nl = newLine(line.x, line.y + H, [t]);
+      setActive({ line: nl.id, tok: at, draft });
+      return;
+    }
+    const lid = line.id;
+    edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lid ? { ...l, toks: [...l.toks, t] } : l)) }));
+    setActive({ line: lid, tok: at, draft });
+  };
+
+  /** A new line under the picked result that reads it, then `rest` (Calcbot: x² on a result squares it). */
+  const fromPicked = (rest: Tok[]) => {
+    const base = lineOf(picked!)!;
+    const nl = newLine(base.x, base.y + H, [{ k: "ref", id: uid("r"), to: base.id }, ...rest]);
+    setPicked(null);
+    setActive({ line: nl.id });
+    window.setTimeout(settle);
+  };
+
+  const record = (es: Omit<Tape, "id" | "t">[]) =>
+    setDoc((d) => {
+      const tape = [...(d.tape ?? [])];
+      for (const e of es) {
+        const last = tape[tape.length - 1];
+        if (last && last.line === e.line && last.v === e.v && last.expr === e.expr) continue;
+        tape.push({ ...e, id: uid("h"), t: Date.now() });
+      }
+      return { ...d, tape: tape.slice(-200) };
+    });
+
+  /** A line as text, its links read as the values they show. */
+  const exprText = (l: Line) =>
+    l.toks
+      .map((t) =>
+        t.k === "num" ? (t.sym ?? fmtCur(t.v, t.cur)) : t.k === "ref" ? fmtCur(res.get(t.to) ?? NaN, curs.get(t.to), Math.abs(res.get(t.to) ?? 0) >= 10_000) : t.k === "cap" ? fmt(space.caps[t.cap]?.v ?? NaN, true) : t.k === "op" ? t.op : t.k === "par" ? t.p : t.k === "fn" ? t.fn : "%",
+      )
+      .join(" ")
+      .replace(/(√|1\/) /g, "$1")
+      .replace(/ %/g, "%")
+      .replace(/\( /g, "(")
+      .replace(/ \)/g, ")");
+
+  /** A number from the tape onto the canvas: a link while its line lives, else the value it had. */
+  const fromTape = (e: Tape) => {
+    const live = e.line && space.lines.some((l) => l.id === e.line);
+    commit();
+    placeValue(live ? { k: "ref", id: uid("r"), to: e.line! } : { k: "num", id: uid("n"), v: e.v, cur: e.cur });
+    haptic.complete();
+    setPage(1);
+    window.setTimeout(settle);
+  };
+
   const press = (k: string) => {
     setMenu(null);
-    if (/^[0-9,]$/.test(k)) {
+    const cur = active ? lineOf(active.line) : undefined;
+    const last = cur?.toks[cur.toks.length - 1];
+    const ended = !!cur && !wantsValue(last); // the line being written ends in a value
+    if (/^([0-9,]|000)$/.test(k)) {
       if (active?.tok) {
         const before = active.fresh ? "" : active.draft ?? "";
         if (k === "," && before.includes(",")) return;
-        const draft = before + (k === "," && !before ? "0," : k);
+        const draft = before + (k === "," && !before.replace("-", "") ? "0," : k === "000" && !before.replace("-", "") ? "0" : k);
         setActive({ ...active, draft, fresh: false });
         const v = draftValue(draft);
         edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === active.line ? { ...l, toks: l.toks.map((t) => (t.id === active.tok && t.k === "num" ? { ...t, v } : t)) } : l)) }));
         return;
       }
-      let line = active ? lineOf(active.line) : undefined;
-      if (!line || picked) {
-        const base = picked ? lineOf(picked) : undefined;
-        line = newLine(base ? base.x : 24, base ? base.y + H : nextY());
-        setPicked(null);
-      }
-      const last = line.toks[line.toks.length - 1];
-      const t: Tok = { k: "num", id: uid("n"), v: draftValue(k === "," ? "0," : k) };
-      if (last && last.k !== "op" && !(last.k === "par" && last.p === "(")) {
-        // a value right after a value: start a new line under it
-        const nl = newLine(line.x, line.y + H, [t]);
-        setActive({ line: nl.id, tok: t.id, draft: k === "," ? "0," : k });
-        return;
-      }
-      const lid = line.id;
-      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lid ? { ...l, toks: [...l.toks, t] } : l)) }));
-      setActive({ line: lid, tok: t.id, draft: k === "," ? "0," : k });
+      const d = k === "," ? "0," : k === "000" ? "0" : k;
+      placeValue({ k: "num", id: uid("n"), v: draftValue(d) }, d);
       return;
     }
-    if (["+", "−", "×", "÷"].includes(k)) {
+    if (k === "π") { commit(); placeValue({ k: "num", id: uid("n"), v: Math.PI, sym: "π" }); window.setTimeout(settle); return; }
+    if (k === "₡" || k === "$") {
+      const c: Cur = k === "₡" ? "CRC" : "USD";
+      const tok = active?.tok ?? (cur && last?.k === "num" && !picked ? last.id : undefined);
+      if (cur && tok) {
+        edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === cur.id ? { ...l, toks: l.toks.map((t) => (t.id === tok && t.k === "num" ? { ...t, cur: t.cur === c ? undefined : c } : t)) } : l)) }));
+        haptic.select();
+        window.setTimeout(settle);
+        return;
+      }
+      // nothing to mark yet: the mark first, then the digits go into it
+      placeValue({ k: "num", id: uid("n"), v: 0, cur: c }, "");
+      return;
+    }
+    if (k === "±") {
+      const t = cur?.toks.find((x) => x.id === active?.tok) ?? (last?.k === "num" ? last : undefined);
+      if (!cur || !t || t.k !== "num") { if (cur && wantsValue(last)) press("−"); return; }
+      const was = active?.tok === t.id && !active.fresh ? active.draft ?? "" : String(t.v).replace(".", ",");
+      const draft = was.startsWith("-") ? was.slice(1) : "-" + was;
+      setActive({ line: cur.id, tok: t.id, draft, fresh: false });
+      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === cur.id ? { ...l, toks: l.toks.map((x) => (x.id === t.id && x.k === "num" ? { ...x, v: draftValue(draft) } : x)) } : l)) }));
+      return;
+    }
+    if (k === "√" || k === "1/x") {
+      const fn: Tok = { k: "fn", id: uid("f"), fn: k === "√" ? "√" : "1/" };
+      if (picked) {
+        // the function goes in front of the link to the picked result
+        const base = lineOf(picked)!;
+        const nl = newLine(base.x, base.y + H, [fn, { k: "ref", id: uid("r"), to: base.id }]);
+        setPicked(null);
+        setActive({ line: nl.id });
+        window.setTimeout(settle);
+        return;
+      }
+      if (!cur) { const nl = newLine(24, nextY(), [fn]); setActive({ line: nl.id }); return; }
+      commit();
+      edit((s) => ({
+        ...s,
+        lines: s.lines.map((l) => {
+          if (l.id !== cur.id) return l;
+          if (wantsValue(l.toks[l.toks.length - 1])) return { ...l, toks: [...l.toks, fn] };
+          // after a value it takes that value (or the group it closes): √ on 9 reads √9
+          let i = l.toks.length - 1;
+          if (l.toks[i].k === "par") for (let depth = 0; i >= 0; i--) { const t = l.toks[i]; if (t.k === "par") depth += t.p === ")" ? 1 : -1; if (!depth) break; }
+          const toks = [...l.toks];
+          toks.splice(Math.max(0, i), 0, fn);
+          return { ...l, toks };
+        }),
+      }));
+      setActive({ line: cur.id });
+      window.setTimeout(settle);
+      return;
+    }
+    if (k === "x²" || k === "%") {
+      const rest: Tok[] = k === "%" ? [{ k: "pct", id: uid("p") }] : [{ k: "op", id: uid("o"), op: "^" }, { k: "num", id: uid("n"), v: 2 }];
+      if (picked) { fromPicked(rest); return; }
+      if (!ended) return;
+      commit();
+      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === cur!.id ? { ...l, toks: [...l.toks, ...rest] } : l)) }));
+      setActive({ line: cur!.id });
+      window.setTimeout(settle);
+      return;
+    }
+    if (k === "⇄") {
+      const l = cur ?? (picked ? lineOf(picked) : undefined);
+      if (!l) { say("Tocá una línea para pasarla de moneda"); return; }
+      const now = curs.get(l.id);
+      const as: Cur = now === "USD" ? "CRC" : "USD";
+      edit((s) => ({ ...s, lines: s.lines.map((x) => (x.id === l.id ? { ...x, as } : x)) }));
+      haptic.select();
+      window.setTimeout(settle);
+      return;
+    }
+    if (k === "AC") {
+      const id = cur?.id ?? picked;
+      if (!id) return;
+      removeLine(id);
+      setActive(null);
+      setPicked(null);
+      haptic.complete();
+      return;
+    }
+    if (["+", "−", "×", "÷", "^"].includes(k)) {
       const op = k as Op;
       if (picked) {
         const base = lineOf(picked)!;
@@ -348,7 +487,12 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     }
     if (k === "=") {
       settle();
-      if (active) { setPicked(active.line); setActive(null); }
+      if (active) {
+        const v = res.get(active.line);
+        if (cur && cur.toks.length && v !== undefined && Number.isFinite(v)) record([{ expr: exprText(cur), v, cur: curs.get(cur.id), label: cur.label, src: "Cal35", line: cur.id }]);
+        setPicked(active.line);
+        setActive(null);
+      }
       return;
     }
     if (k === "⌫") {
@@ -516,7 +660,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         lines: sp.lines.map((l) => {
           if (l.id !== target) return l;
           const last = l.toks[l.toks.length - 1];
-          const needOp = last && last.k !== "op" && !(last.k === "par" && last.p === "(");
+          const needOp = !wantsValue(last);
           return { ...l, toks: [...l.toks, ...(needOp ? [{ k: "op", id: uid("o"), op: "+" } as Tok] : []), ref] };
         }),
       }));
@@ -684,10 +828,10 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   };
 
   // ----- search -----
-  const openSearch = (cx?: number, cy?: number) => {
+  const openSearch = (cx?: number, cy?: number, text = "conciliación de costos de los Burgos de los últimos 3 meses en Castilla") => {
     setMenu(null);
     commit();
-    setSheet({ kind: "search", cx, cy, text: "conciliación de costos de los Burgos de los últimos 3 meses en Castilla" });
+    setSheet({ kind: "search", cx, cy, text });
   };
 
   const insertCaptures = (qs: sys.Query[], at?: { cx?: number; cy?: number }, withDiff = false) => {
@@ -709,6 +853,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
       y += H;
       made.push({ id: uid("l"), x, y, label: "Desvío %", toks: [{ k: "ref", id: uid("r"), to: made[2].id }, { k: "op", id: uid("o"), op: "÷" }, { k: "ref", id: uid("r"), to: made[0].id }, { k: "op", id: uid("o"), op: "×" }, { k: "num", id: uid("n"), v: 100 }] });
     }
+    record(made.filter((l) => l.toks[0].k === "cap").map((l) => { const c = caps[(l.toks[0] as Extract<Tok, { k: "cap" }>).cap]; return { expr: c.label, v: c.v, cur: "CRC" as const, label: c.label, src: "BC" as const, line: l.id }; }));
     const lowest = Math.max(...made.map((l) => l.y));
     edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, x, made[0].y, lowest + H - made[0].y), ...made] }));
     setSheet(null);
@@ -1032,6 +1177,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
                   caps={space.caps}
                   value={res.get(l.id) ?? NaN}
                   res={res}
+                  curs={curs}
                   active={active?.line === l.id ? active : null}
                   picked={picked === l.id}
                   dragging={drag?.line === l.id ? drag.kind : null}
@@ -1045,7 +1191,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
             {linking?.moved && <LinkArrow x0={linking.sx} y0={linking.sy} x={dragX} y={dragY} lift={0} />}
             {drag?.kind === "result" && (
               <motion.div className="cal-ghost" style={{ x: dragX, y: ghostY }}>
-                {fmt(res.get(drag.src) ?? NaN, Math.abs(res.get(drag.src) ?? 0) >= 10_000)}
+                {fmtCur(res.get(drag.src) ?? NaN, curs.get(drag.src), Math.abs(res.get(drag.src) ?? 0) >= 10_000)}
               </motion.div>
             )}
             {slider && lineOf(slider.line) && (
@@ -1082,7 +1228,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar sheet={sheet} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
+        <Bar sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
@@ -1102,7 +1248,11 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
               <button className="cal-key find" onClick={() => openSearch()} aria-label="Buscar en BC"><IcSearch /></button>
             </div>
           ) : (
-            <Keys press={press} active={!!active || !!picked} />
+            <Pad page={page} setPage={setPage}>
+              <TapeView tape={doc.tape ?? []} lives={(id) => space.lines.some((l) => l.id === id)} pick={fromTape} findBC={(q) => openSearch(undefined, undefined, q)} />
+              <Keys rows={MAIN} press={press} />
+              <Keys rows={MORE} press={press} />
+            </Pad>
           )}
         </Bar>
         </Profiler>
@@ -1113,13 +1263,13 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
 // ----- a line on the canvas -----
 
-type LineProps = { line: Line; caps: Caps; value: number; res: Map<string, number>; active: { tok?: string; draft?: string; fresh?: boolean } | null; picked: boolean; dragging: "result" | "move" | null; delays: Map<string, number>; marked: string | null; place: (id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => void };
+type LineProps = { line: Line; caps: Caps; value: number; res: Map<string, number>; curs: Map<string, Cur | undefined>; active: { tok?: string; draft?: string; fresh?: boolean } | null; picked: boolean; dragging: "result" | "move" | null; delays: Map<string, number>; marked: string | null; place: (id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => void };
 // A line re-renders only when something it shows changed: itself, its focus, or a value one of its links reads.
 const sameLine = (a: LineProps, b: LineProps) =>
-  a.line === b.line && a.caps === b.caps && a.value === b.value && a.active === b.active && a.picked === b.picked && a.dragging === b.dragging && a.delays === b.delays && a.marked === b.marked && a.place === b.place &&
-  a.line.toks.every((t) => t.k !== "ref" || a.res.get(t.to) === b.res.get(t.to));
+  a.line === b.line && a.caps === b.caps && a.value === b.value && a.curs.get(a.line.id) === b.curs.get(b.line.id) && a.active === b.active && a.picked === b.picked && a.dragging === b.dragging && a.delays === b.delays && a.marked === b.marked && a.place === b.place &&
+  a.line.toks.every((t) => t.k !== "ref" || (a.res.get(t.to) === b.res.get(t.to) && a.curs.get(t.to) === b.curs.get(t.to)));
 
-const LineView = memo(function LineView({ line, caps, value, res, active, picked, dragging, delays, marked, place }: LineProps) {
+const LineView = memo(function LineView({ line, caps, value, res, curs, active, picked, dragging, delays, marked, place }: LineProps) {
   const mk = (id: string) => (marked === id ? " marked" : "");
   // its place as motion values: a spring carries it to its row; a move drag writes them straight from the finger
   const x = useMotionValue(line.x), y = useMotionValue(line.y);
@@ -1130,7 +1280,8 @@ const LineView = memo(function LineView({ line, caps, value, res, active, picked
     const a = animate(x, line.x, springs.snappy), b = animate(y, line.y, springs.snappy);
     return () => { a.stop(); b.stop(); };
   }, [line.x, line.y, dragging, x, y]);
-  const single = line.toks.length === 1 && line.toks[0].k === "cap";
+  const single = line.toks.length === 1 && line.toks[0].k === "cap" && (!line.as || line.as === "CRC");
+  const lineCur = curs.get(line.id);
   const money = line.toks.some((t) => t.k === "cap") || line.toks.some((t) => t.k === "ref" && Math.abs(res.get((t as { to: string }).to) ?? 0) >= 10_000);
   const pct = line.label?.includes("%");
   return (
@@ -1144,12 +1295,14 @@ const LineView = memo(function LineView({ line, caps, value, res, active, picked
       <div className="cal-row">
         {line.toks.map((t) => {
           if (t.k === "op") return <span key={t.id} className="cal-op">{t.op}</span>;
+          if (t.k === "fn") return <span key={t.id} className="cal-op cal-fn">{t.fn}</span>;
+          if (t.k === "pct") return <span key={t.id} className="cal-op cal-pct">%</span>;
           if (t.k === "par") return <span key={t.id} className="cal-op">{t.p}</span>;
           if (t.k === "num") {
             const editing = active?.tok === t.id;
             return (
               <span key={t.id} className={`cal-num ${editing ? "editing" : ""}${editing && active!.fresh ? " fresh" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
-                {editing ? <span>{active!.draft || "0"}</span> : <Flap text={fmt(t.v)} delay={delays.get(t.id)} />}
+                {editing ? <span>{(t.cur === "USD" ? "$" : t.cur === "CRC" ? "₡" : "") + ((active!.draft || "0").replace("-", "−"))}</span> : <Flap text={t.sym ?? (t.cur ? fmtCur(t.v, t.cur) : fmt(t.v))} delay={delays.get(t.id)} />}
                 {editing && <i className="cal-caret" />}
               </span>
             );
@@ -1157,7 +1310,7 @@ const LineView = memo(function LineView({ line, caps, value, res, active, picked
           if (t.k === "ref")
             return (
               <span key={t.id} className={`cal-ref${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
-                <Flap text={fmt(res.get(t.to) ?? NaN, Math.abs(res.get(t.to) ?? 0) >= 10_000)} delay={delays.get(t.to)} />
+                <Flap text={fmtCur(res.get(t.to) ?? NaN, curs.get(t.to), Math.abs(res.get(t.to) ?? 0) >= 10_000)} delay={delays.get(t.to)} />
               </span>
             );
           const c = caps[t.cap];
@@ -1176,7 +1329,7 @@ const LineView = memo(function LineView({ line, caps, value, res, active, picked
           <>
             <span className="cal-eq" data-k="eq" data-line={line.id}>=</span>
             <span className={`cal-res ${picked ? "picked" : ""} ${dragging === "result" ? "lifted" : ""}${mk(line.id)}`} data-k="result" data-line={line.id}>
-              <Flap text={Number.isFinite(value) ? (pct ? fmt(Math.round(value * 100) / 100) + " %" : fmt(value, money)) : "…"} delay={delays.get(line.id)} />
+              <Flap text={Number.isFinite(value) ? (pct && !lineCur ? fmt(Math.round(value * 100) / 100) + " %" : fmtCur(value, lineCur, money)) : "…"} delay={delays.get(line.id)} />
             </span>
           </>
         )}
@@ -1188,7 +1341,7 @@ const LineView = memo(function LineView({ line, caps, value, res, active, picked
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
+function Bar({ children, sheet, page, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1254,7 +1407,11 @@ function Bar({ children, sheet, close, fold, onHeight }: { children: ReactNode; 
       onPointerCancel={() => release(true)}
     >
       <div ref={inner} className="cal-bar-in">
-        <div className="cal-grip" />
+        <div className="cal-grip">
+          {/* on the keypad the grip is also its page dots: the page you're on is the long one */}
+          {page !== undefined &&
+            [0, 1, 2].map((i) => <motion.i key={i} initial={false} animate={{ width: i === page ? 16 : 5 }} transition={springs.snappy} />)}
+        </div>
         <div key={sheet?.kind ?? "keys"} className="cal-swap">{children}</div>
         {sheet && (
           <button className="cal-close" onClick={close}>
@@ -1331,20 +1488,114 @@ function Slider({ x, y, v0, set, done }: { x: number; y: number; v0: number; set
   );
 }
 
-function Keys({ press, active }: { press: (k: string) => void; active: boolean }) {
-  const rows = [
-    ["(", ")", "search", "÷"],
-    ["7", "8", "9", "×"],
-    ["4", "5", "6", "−"],
-    ["1", "2", "3", "+"],
-    [",", "0", "⌫", "="],
-  ];
+// Calcbot's keypad: three pages on one strip. Left of the keys, the tape; right of them, more keys.
+const MAIN = [
+  ["(", ")", "search", "÷"],
+  ["7", "8", "9", "×"],
+  ["4", "5", "6", "−"],
+  ["1", "2", "3", "+"],
+  [",", "0", "⌫", "="],
+];
+const MORE = [
+  ["₡", "$", "⇄", "÷"],
+  ["√", "x²", "^", "×"],
+  ["1/x", "%", "±", "−"],
+  ["π", "000", "AC", "+"],
+  ["(", ")", "⌫", "="],
+];
+
+/** The strip under the finger: it follows a sideways drag (rubber-banding past either end) and lands on a page on a
+ *  spring, carrying the release velocity. A drag that turned sideways is not a tap: its click is swallowed. */
+function Pad({ page, setPage, children }: { page: number; setPage: (p: number) => void; children: ReactNode[] }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const w = useRef(0);
+  const x = useMotionValue(0);
+  const g = useRef<{ id: number; x: number; y: number; x0: number; lock?: "h" | "v"; trail: { x: number; t: number }[] } | null>(null);
+  const swallow = useRef(false);
+  const n = children.length;
+  useLayoutEffect(() => {
+    const el = wrap.current!;
+    const ro = new ResizeObserver(() => { w.current = el.offsetWidth; if (!g.current) x.set(-page * w.current); });
+    ro.observe(el);
+    w.current = el.offsetWidth;
+    x.set(-page * w.current);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- measured once; the page lands by the effect below
+  }, []);
+  // a flick that turns the page hands its speed to the spring, so the landing carries on from the finger
+  const fling = useRef(0);
+  useEffect(() => {
+    tm.busy("pad");
+    const c = animate(x, -page * w.current, { ...springs.snappy, velocity: fling.current * 1000 });
+    fling.current = 0;
+    return () => c.stop();
+  }, [page, x]);
+  const land = (v = 0) => {
+    const at = -x.get() / (w.current || 1);
+    let to = Math.round(at);
+    if (Math.abs(v) > 0.35) to = v < 0 ? Math.ceil(at) : Math.floor(at);
+    to = Math.max(0, Math.min(n - 1, to));
+    if (to !== page) { haptic.select(); fling.current = v; setPage(to); }
+    else animate(x, -to * w.current, { ...springs.snappy, velocity: v * 1000 });
+  };
   return (
-    <div className={`cal-keys ${active ? "" : "idle"}`}>
-      {rows.flat().map((k) => (
+    <div
+      ref={wrap}
+      className="cal-pad"
+      onPointerDown={(e) => {
+        if (g.current) { land(); g.current = null; return; } // a second finger: settle
+        g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: x.get(), trail: [{ x: e.clientX, t: e.timeStamp }] };
+      }}
+      onPointerMove={(e) => {
+        const s = g.current;
+        if (!s || s.id !== e.pointerId) return;
+        const dx = e.clientX - s.x, dy = e.clientY - s.y;
+        if (!s.lock && Math.hypot(dx, dy) > 8) {
+          s.lock = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
+          if (s.lock === "h") { wrap.current!.setPointerCapture(e.pointerId); swallow.current = true; tm.begin("pad"); }
+        }
+        if (s.lock !== "h") return;
+        const min = -(n - 1) * w.current;
+        let to = s.x0 + dx;
+        if (to > 0) to *= 0.32; // the ends give, with friction
+        else if (to < min) to = min + (to - min) * 0.32;
+        x.set(to);
+        s.trail.push({ x: e.clientX, t: e.timeStamp });
+        if (s.trail.length > 6) s.trail.shift();
+      }}
+      onPointerUp={(e) => {
+        const s = g.current;
+        if (!s || s.id !== e.pointerId) return;
+        g.current = null;
+        if (s.lock !== "h") return;
+        // velocity from the last 80 ms; a finger that rested has none
+        const recent = s.trail.filter((p) => e.timeStamp - p.t < 80);
+        const v = recent.length > 1 ? (recent[recent.length - 1].x - recent[0].x) / Math.max(1, recent[recent.length - 1].t - recent[0].t) : 0;
+        tm.end("pad", v.toFixed(2));
+        land(v);
+        window.setTimeout(() => (swallow.current = false), 60);
+      }}
+      onPointerCancel={() => { if (g.current) { g.current = null; tm.end("pad", "cancel"); land(); } swallow.current = false; }}
+      onClickCapture={(e) => { if (swallow.current) { e.stopPropagation(); e.preventDefault(); swallow.current = false; } }}
+    >
+      <motion.div className="cal-pages" style={{ x }}>
+        {children.map((c, i) => (
+          <div key={i} className="cal-page" inert={i !== page}>
+            {c}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+function Keys({ rows, press }: { rows: string[][]; press: (k: string) => void }) {
+  return (
+    <div className="cal-keys">
+      {rows.flat().map((k, i) => (
         <button
-          key={k}
-          className={`cal-key ${/[÷×−+]/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /[()⌫]/.test(k) ? "fn" : ""}`}
+          key={i}
+          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9,]$|^000$/.test(k) ? "" : "fn"}`}
           onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add("down"); haptic.select(); }}
           onPointerUp={(e) => e.currentTarget.classList.remove("down")}
           onPointerLeave={(e) => e.currentTarget.classList.remove("down")}
@@ -1355,11 +1606,61 @@ function Keys({ press, active }: { press: (k: string) => void; active: boolean }
             press(k);
             requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; if (ms > 40) tm.log("key", k, Math.round(ms)); }));
           }}
-          aria-label={k === "search" ? "Buscar en BC" : k}
+          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k}
         >
-          {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k}
+          {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k === "⇄" ? (
+            <span className="cal-key-tc"><IcSwap /><small>TC {fmt(TC)}</small></span>
+          ) : k === "x²" ? <span>x<sup>2</sup></span> : k === "^" ? <span>x<sup>y</sup></span> : k}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** The tape: the latest results and the numbers brought from BC, newest at the foot, by the search bar. A tap puts
+ *  one on the canvas (a link while its line still lives). What the search doesn't find, it can look for in BC. */
+function TapeView({ tape, lives, pick, findBC }: { tape: Tape[]; lives: (line: string) => boolean; pick: (e: Tape) => void; findBC: (q: string) => void }) {
+  const [q, setQ] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s\u00a0]/g, "");
+  const shown = q.trim() ? tape.filter((e) => norm(`${e.label ?? ""} ${e.expr} ${fmtCur(e.v, e.cur)} ${e.src}`).includes(norm(q))) : tape;
+  useLayoutEffect(() => { const el = list.current; if (el) el.scrollTop = el.scrollHeight; }, [shown.length]);
+  return (
+    <div className="cal-tape">
+      <div ref={list} className="cal-tape-list">
+        {!tape.length && <p className="cal-tape-empty">Lo que cerrás con = queda aquí, con lo que traés de BC. Tocá uno para usarlo.</p>}
+        {tape.length > 0 && !shown.length && <p className="cal-tape-empty">Nada en la cinta con «{q.trim()}».</p>}
+        {shown.map((e) => (
+          <button key={e.id} className="cal-tape-row" onClick={() => pick(e)}>
+            <span className="cal-tape-l">
+              <small>
+                {e.src === "BC" && <b className="cal-src">BC</b>}
+                {new Date(e.t).toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })}
+                {e.line && lives(e.line) ? " · en el canvas" : ""}
+              </small>
+              <span>{e.src === "BC" ? e.label : e.label ? `${e.label} · ${e.expr}` : e.expr}</span>
+            </span>
+            <em>{fmtCur(e.v, e.cur)}</em>
+          </button>
+        ))}
+      </div>
+      <div className="cal-tape-foot">
+        <label className="cal-tape-find">
+          <IcSearch />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && q.trim() && !shown.length) findBC(q.trim()); }}
+            placeholder="Buscar en la cinta"
+            enterKeyHint="search"
+          />
+        </label>
+        {q.trim() && !shown.length && (
+          <button className="cal-tape-bc" onClick={() => findBC(q.trim())}>
+            En BC
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -1639,6 +1940,7 @@ const IcRefresh = () => <svg {...S}><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" /><
 const IcSlider = () => <svg {...S}><path d="M3 12h18" /><rect x="9" y="8" width="6" height="8" rx="1.5" /></svg>;
 const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
 const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
+const IcSwap = () => <svg {...S}><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5" /></svg>;
 const IcBackspace = () => <svg {...S}><path d="M9 5h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" /><path d="m12 9.5 5 5M17 9.5l-5 5" /></svg>;
 
 /** The brick: Adelante green, from the AD Visual file's cover. */
