@@ -290,7 +290,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row{display:flex;align-items:center;gap:6px;min-height:54px}
 .tally{padding-left:8px}
 /* the next arrow lives only on the win card; back lives only in play (Marcos, 17 Dec) */
-#next{display:none}.bar.open #next{display:grid}.bar.open #undo{display:none}
 .tally{flex:1;display:flex;flex-direction:column;gap:5px}
 /* the win: the bar itself grows up into the result, a touch past its height and back (Marcos, 16 Dec: "a popup with
    efficiency, time, next, repeat, and 3 star rating"); the stars pop in one at a time; reset and next widen into
@@ -331,12 +330,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #reset .g-ok{opacity:0;scale:.6}
 .slide.done #reset .g-ok{opacity:1;scale:1}.slide.done #reset .g-rs{opacity:0;scale:.6}
 /* the win card: Repeat and Next fill the row, 9 in from the bar's corner like the well: 11 */
-.bar.open .slide{flex:1;width:auto}.bar.open .slide .track{display:none}
-.bar.open .slide #reset{position:relative;right:auto;top:auto;width:100%;box-shadow:none;background:var(--key);color:var(--ink)}
-.bar.open .tally{display:none}
-.bar.open #reset,.bar.open #next{flex:1;width:auto;height:54px;border-radius:11px;grid-auto-flow:column;gap:8px;place-content:center}
-.bar.open #reset{background:var(--key)}
-.bar.open .kl{display:inline;font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
 .tally b{font:400 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .tally small{font:600 11px/1 var(--ui);letter-spacing:.18em;color:var(--mute);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .won .tally b{color:var(--gold)}
@@ -474,3 +467,45 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .lang-key{margin-top:12px;height:54px;border-radius:11px;border:0;background:var(--key);color:var(--ink);font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
 .lang-key:active,.pref:active{filter:brightness(1.06)}
 @media(prefers-reduced-motion:reduce){.prefs,.bar.menu .prefs,.sw i,#menuKey path{transition:none}}
+
+/* the win card's row (Marcos, 18 Dec: "Once a puzzle is done the repeat transforms into the same on the complete screen
+   fade out shrink pushing (no overlap) the other elements on its left and spring fade in grow the next button (like a
+   pill form right to left)"). Nothing in the row is shown or hidden at once: what leaves (the tally, back) shrinks to
+   nothing as it fades, giving up its room, gap and all; reset is the same key growing into Repeat; Next grows in from
+   the row's right edge as a 54 pill on a spring, pushing the rest left, and squares into a key (11, as the well) as it
+   widens. Folding, the same in reverse (both ways). Its arrows spin in: Repeat's turn goes once round, the way it
+   points, and Next's swings in from behind, each a touch past and back. */
+.row>*{min-width:0}
+.row>.tally,.row>#undo,.row>.slide,.row>#next{transition:flex .5s cubic-bezier(.3,1.25,.5,1),opacity .22s,scale .45s cubic-bezier(.3,1.4,.5,1),
+ margin .5s cubic-bezier(.3,1.25,.5,1),border-radius .5s cubic-bezier(.3,1.25,.5,1),filter .16s ease,visibility 0s}
+.row>.tally{flex:1 1 0;overflow:hidden}
+.row>#undo{flex:0 0 48px;overflow:hidden}
+.row>.slide{flex:0 0 54px;width:auto}
+.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--key);overflow:hidden;opacity:0;scale:.6;
+ transform-origin:100% 50%;margin-left:-6px;visibility:hidden;grid-auto-flow:column;place-content:center;
+ transition-duration:.32s,.18s,.3s,.32s,.32s,.16s,0s;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-delay:0s,0s,0s,0s,0s,0s,.32s}
+.bar.open .row>.tally{flex:0 0 0;opacity:0;scale:.8;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.bar.open .row>#undo{flex:0 0 0;opacity:0;scale:.5;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.bar.open .row>.slide{flex:1 1 0}
+.bar.open .row>#next{flex:1 1 0;opacity:1;scale:1;margin-left:0;border-radius:11px;visibility:visible;
+ transition-duration:.6s,.25s,.55s,.6s,.7s,.16s,0s;transition-timing-function:cubic-bezier(.3,1.25,.5,1);transition-delay:.12s,.12s,.12s,.12s,.12s,0s,0s}
+.bar.open .slide .track{opacity:0}
+.slide #reset{transition:width .5s cubic-bezier(.3,1.25,.5,1),height .5s cubic-bezier(.3,1.25,.5,1),top .5s cubic-bezier(.3,1.25,.5,1),
+ right .5s cubic-bezier(.3,1.25,.5,1),border-radius .5s,background .2s,color .2s,box-shadow .2s}
+.bar.open .slide #reset{right:0;top:0;width:100%;height:54px;border-radius:11px;box-shadow:none;background:var(--key);color:var(--ink)}
+#reset,#next{grid-auto-flow:column;place-content:center}
+#reset .kl,#next .kl{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;margin-left:0;
+ font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;transition:max-width .4s cubic-bezier(.4,0,.2,1),margin .4s cubic-bezier(.4,0,.2,1),opacity .15s}
+.bar.open #reset .kl,.bar.open #next .kl{max-width:7em;opacity:1;margin-left:8px;transition:max-width .55s cubic-bezier(.3,1.2,.5,1) .15s,margin .55s cubic-bezier(.3,1.2,.5,1) .15s,opacity .3s .25s}
+#reset .g-rs{rotate:0deg;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .5s cubic-bezier(.4,0,.2,1)}
+.bar.open #reset .g-rs{rotate:-360deg;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .8s cubic-bezier(.3,1.35,.5,1) .2s}
+#next svg{rotate:-180deg;scale:.4;transition:rotate .3s cubic-bezier(.4,0,.2,1),scale .3s cubic-bezier(.4,0,.2,1)}
+.bar.open #next svg{rotate:0deg;scale:1;transition:rotate .75s cubic-bezier(.3,1.45,.5,1) .3s,scale .6s cubic-bezier(.3,1.6,.5,1) .3s}
+@media(prefers-reduced-motion:reduce){.row>*,.row>#next,.bar.open .row>#next,.slide #reset,#reset .kl,#next .kl,#reset .g-rs,#next svg{transition:none!important}}
+.slide #reset{overflow:hidden}
+.tally b,.tally small{white-space:nowrap}
+#reset .kl,#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity .08s}
+/* Closing: the labels go at once, Next fades before it shrinks, and the tally and back key come back only once the keys have made room. */
+.row>.tally,.row>#undo{transition-delay:.1s,.3s,.22s,.1s,0s,0s,0s}
+.row>#next{transition-duration:.32s,.1s,.3s,.32s,.32s,.16s,0s}
+#reset .kl,#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity 0s}
