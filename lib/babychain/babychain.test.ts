@@ -145,6 +145,17 @@ test("ledger: refuses what doesn't belong", async () => {
   assert.ok((await chain.verify()).ok);
 });
 
+test("ledger: a retry with the same idempotency key appends once", async () => {
+  const { chain, ana } = await world();
+  const draft = { stream: "order/0150", kind: "material.requested", moves: [{ from: "world/supplier", to: "transit/requested", amount: 50, unit: "kg" }], idempotencyKey: "req-7f3a" };
+  const first = await chain.append(ana, draft);
+  const again = await chain.append(ana, { ...draft, moves: draft.moves.map((m) => ({ ...m })) });
+  assert.equal(again.event, first.event);
+  assert.equal(chain.stream("order/0150").length, 1);
+  assert.equal(chain.balance("transit/requested", "kg"), 50);
+  await assert.rejects(chain.append(ana, { ...draft, moves: [{ ...draft.moves[0], amount: 51 }] }), /different event/);
+});
+
 test("ledger: an open pipe shows what's missing, with its age", async () => {
   const { chain, ana } = await world();
   await chain.append(ana, { stream: "order/0143", kind: "material.requested", moves: [{ from: "world/supplier", to: "transit/requested", amount: 300, unit: "kg" }] });

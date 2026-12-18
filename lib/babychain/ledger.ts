@@ -50,6 +50,12 @@ export interface Draft {
   expect?: number;
   /** The schema version of `kind`'s body. Defaults to 1. */
   v?: number;
+  /**
+   * Makes a retry safe: the same key with the same draft returns the first receipt instead of appending twice; the
+   * same key with a different draft is refused. Transport, not history: it isn't part of the event. (In production
+   * the keys live in Redis for 24 hours.)
+   */
+  idempotencyKey?: string;
 }
 
 export interface Event {
@@ -224,6 +230,7 @@ export class Babychain {
   private waiting: Array<(b: Block) => void> = [];
   private timer: ReturnType<typeof setTimeout> | null = null;
   private queue: Promise<unknown> = Promise.resolve();
+  private readonly retries = new Map<string, { draft: string; receipt: Receipt }>();
   private readonly clock: () => number;
   private readonly blockEvery: number;
 
@@ -268,6 +275,12 @@ export class Babychain {
   }
 
   private async writeNow(signer: Signer, d: Draft): Promise<Receipt> {
+    const asked = d.idempotencyKey ? hex(eventHash(new Writer().str(signer.id).str(d.stream).str(d.kind).value(d.body ?? {}).value((d.moves ?? []).map((m) => [m.from, m.to, m.amount, m.unit])).value(d.links ?? []).done(), FP)) : "";
+    if (d.idempotencyKey) {
+      const seen = this.retries.get(d.idempotencyKey);
+      if (seen && seen.draft === asked) return seen.receipt;
+      if (seen) throw new Error(`babychain: idempotency key ${d.idempotencyKey} was used for a different event`);
+    }
     const moves = d.moves ?? [];
     moves.forEach(checkMove);
     const links = d.links ?? [];
@@ -299,7 +312,9 @@ export class Babychain {
     this.open.push(event);
     const sealed = new Promise<Block>((res) => this.waiting.push(res));
     if (this.blockEvery > 0 && !this.timer) this.timer = setTimeout(() => void this.seal(), this.blockEvery);
-    return { event, sealed };
+    const receipt = { event, sealed };
+    if (d.idempotencyKey) this.retries.set(d.idempotencyKey, { draft: asked, receipt });
+    return receipt;
   }
 
   /** Closes the open block, if it has anything in it. */
