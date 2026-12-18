@@ -171,6 +171,7 @@ export function mountDemo(root: HTMLElement): () => void {
       if (g !== gen) return;
       await enroll(devices[k], names[k]);
     }
+    if (g !== gen) return; // started over, or the page left, while the last key was being enrolled
     play(true);
   }
 

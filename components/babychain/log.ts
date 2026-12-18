@@ -17,7 +17,9 @@ export function parseLog(text: string): Item[] {
   while ((m = re.exec(text))) {
     const body = m[3];
     const line = (/\*\*Claude:\*\*\s*([^\n]+)/.exec(body) || [])[1] || "";
-    const said = [...body.matchAll(/^(?:- \*\*(Bug fix)\.\*\* |Asked by )Marcos, ([^:]+): ("[^\n]+")/gm)].map((q) => ({ bug: !!q[1], when: q[2], words: q[3] }));
+    // "Marcos, 25 Nov 21:50: …": the date may carry a time, so it ends at the first colon followed by a quote; an
+    // entry in Spanish marks the same lines in its own words (docs/changelog.md)
+    const said = [...body.matchAll(/^(?:- \*\*(Bug fix|Bicho arreglado)\.\*\* |(?:Asked by|Lo pidió) )Marcos,? (.*?): ("[^\n]+")/gm)].map((q) => ({ bug: !!q[1], when: q[2], words: q[3] }));
     out.push({ v: m[1], date: m[2], line, said });
   }
   return out;
