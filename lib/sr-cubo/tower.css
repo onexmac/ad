@@ -189,10 +189,10 @@ html, body { margin: 0; background: #000; }
 .sc-back { position: absolute; inset: 0; background: var(--dim); }
 .sc-pop { position: absolute; left: 0; top: 0; --box-line: var(--hp-ink); --box-fill: var(--hp-paper); touch-action: none; }
 .sc-pop-in { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: var(--u); clip-path: var(--in); }
-.sc-pop-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 6);
+.sc-pop-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 4);
   background: var(--hp-hunny); border-bottom: var(--u) solid var(--hp-line); }
 .sc-pop-head .sc-keyw .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
-.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 6); }
+.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 4); padding: calc(var(--u) * 5); }
 /* a pop-up longer than the screen (the list of changes) scrolls inside its body */
 .sc-pop-body.sc-pop-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-sizing: border-box; }
 .sc-pop-scroll > * { flex: none; }
@@ -200,9 +200,11 @@ html, body { margin: 0; background: #000; }
 /* the version, quiet at the title's foot */
 .sc-ver { position: absolute; right: calc(var(--u) * 8); bottom: calc(var(--u) * 8 + env(safe-area-inset-bottom)); border: 0; padding: calc(var(--u) * 2);
   background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 6); }
-.sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 4); min-height: calc(var(--u) * 14); }
+.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 5); }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
-.sc-b .sc-tog .sc-key { padding: calc(var(--u) * 3) calc(var(--u) * 5) calc(var(--u) * 4); }
+.sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
 .sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
-.sc-b .sc-wide .sc-key { padding: calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * 6); }
+/* the menus' keys blown up (Marcos, 18 Dec: "the height bigger buttons … same design but a bit more margin, and blown up
+   the buttons"): tall, their words in the big letters */
+.sc-b .sc-wide .sc-key { padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 9); justify-content: center; }

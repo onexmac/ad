@@ -305,15 +305,15 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     head.append(pixText(label, { cls: "sc-t-head", face: "big", bold: true }), x.wrap);
     const fw = frame.clientWidth, fh = frame.clientHeight;
     // (almost the screen's width, a little of the black either side; Marcos, 18 Dec: "menus are too small. More
-    // padding for its elements and almost screen wide")
+    // padding for its elements and almost screen wide"; then the room went to the keys, blown up, tower.css)
     const W = Math.floor((fw - 10 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
-    fill(body, Math.round(W / u) - 2 * (1 + 6) - 2 * (1 + 6));
+    fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
     box(pop, all(2), u); box(x.wrap, all(1), u);
-    // the cards inside: a corner of their own, as harmonics has it for one 7 pixels in from a corner of 2
-    const ck = Math.max(1, Math.round(harmonics(2 * u, 7 * u, u) / u));
+    // the cards inside: a corner of their own, as harmonics has it for one 6 pixels in from a corner of 2
+    const ck = Math.max(1, Math.round(harmonics(2 * u, 6 * u, u) / u));
     for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
@@ -355,7 +355,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const card = (...kids: HTMLElement[]) => { const c = el("div", "sc-card sc-box"); c.append(...kids); return c; };
   const text = (t: string, maxW: number) => pixText(t, { cls: "sc-t-ink", maxW });
   const row = (...kids: HTMLElement[]) => { const r = el("div", "sc-row"); r.append(...kids); return r; };
-  const wide = (t: string, act: () => void) => { const k = honeyKey(t, t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
+  const wide = (t: string, act: () => void) => { const k = honeyKey(pixText(t, { cls: "sc-t-key", face: "big", bold: true, shadow: false }), t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
   // two keys, one lit: On and Off
   function toggle(get: () => boolean, set: (on: boolean) => void) {
     const keys = el("div", "sc-toggle");
