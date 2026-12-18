@@ -15,43 +15,34 @@
 //   odds with each other or they would block 3 rows in a row"); a row with two of them can't turn.
 //
 // One element per square, carried: the square that goes off the end shrinks out past it, and the same element grows
-// back in at the other end, a touch past full size and back. Every square rides springs (position, size, lean), so
-// a swipe hands its speed to them and a clack on top of a clack carries on from where things are.
+// back in at the other end, a touch past full size and back. Every square rides springs (position, size), so a swipe
+// hands its speed to them and a clack on top of a clack carries on from where things are.
 //
-// Three skins over one engine: A (modern, bright, no strokes), B (pastel, black strokes, cartoony), C (Cube OS, pixel
-// art). C moves in steps, as Cubo does: positions snap to its pixels and the picture changes every 33 ms.
+// Three pixel looks over one engine (./skins.ts; Marcos, 18 Dec: "Let's explore abc but with different pixel art
+// approaches"): A, an old desktop's window, fine pixels, moving smoothly; B, a dot-matrix device, every pixel an LED;
+// C, NERV's MAGI terminal in neon. B and C are screens: they move in steps, snapped to their pixels, the picture
+// changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { harmonics } from "../harmonics";
 import { haptic } from "../histok/haptic";
-import { vectorFace, pixelBlock, pixelCubo, PX, type Mood } from "./face";
-import { clack, wake } from "./sound";
+import { SKINS, GLOW, type Kind, type Mood, type SkinId } from "./skins";
+import { clack, mute, wake } from "./sound";
 
-export type Skin = "a" | "b" | "c";
+export type Skin = SkinId;
 const COLS = 4, ROWS = 5;
 // the bands, top to bottom, when the tower is made: the cubes' five colours (no white: that's Sr. Cubo's)
 const BANDS = ["red", "orange", "yellow", "green", "blue"] as const;
-type Kind = (typeof BANDS)[number] | "cubo";
 // where the three Sr. Cubos stand in a made tower (row, first column); each takes two squares' places
 const CUBOS: [number, number][] = [[0, 2], [2, 0], [3, 2]];
 
-// C's pixel colours: each square a pastel fill in a ring of its own hue, darker (Cubo's blocks are drawn that way)
-const PIX: Record<Kind, Record<string, string>> = {
-  red: { ring: "#b8354b", red: "#ff8194", shine: "#ffd9df" },
-  orange: { ring: "#c4602a", orange: "#ffb27d", shine: "#ffe6d3" },
-  yellow: { ring: "#8f9c19", yellow: "#eef78a", shine: "#fbffe0" },
-  green: { ring: "#1c8c55", green: "#62d49c", shine: "#d4f5e4" },
-  blue: { ring: "#2f72c4", blue: "#88c4ff", shine: "#e2f1ff" },
-  cubo: { ring: "#5b8fe6", face: "#ffffff", shine: "#ffffff", ink: "#141418", mouth: "#c0645a", tongue: "#ff9aa6", blush: "#ffb3c4", tear: "#8fdcff" },
-};
-
-// springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot, the lean
-const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], LEAN = [300, 14];
+// springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
+const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19];
 
 type Spring = { v: number; x: number };
 type Cell = {
   id: number; kind: Kind; el: HTMLElement; home: [number, number];
   w: 1 | 2; r: number; c: number;                       // (w: how many columns it covers; c: its first)
-  x: Spring; y: Spring; s: Spring; rot: Spring;
+  x: Spring; y: Spring; s: Spring;
   pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
   mood?: Mood; moodUntil?: number;
 };
@@ -82,53 +73,131 @@ function stairs(k: number | [number, number, number, number], u: number) {
 
 const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
-export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
-  const RADIUS = 28, GUTTER = 6;
-  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: GUTTER, className: `sc sc-${skin}` });
-  const pixel = skin === "c";
+// C's boxes: each corner cut at 45° (tl, tr, br, bl: how far, in px), as a clip path
+function chamfer([a, b, c, d]: [number, number, number, number]) {
+  const p = (v: number) => `${v}px`, r = (v: number) => `calc(100% - ${v}px)`;
+  return `polygon(${p(a)} 0,${r(b)} 0,100% ${p(b)},100% ${r(c)},${r(c)} 100%,${p(d)} 100%,0 ${r(d)},0 ${p(a)})`;
+}
 
-  // ---- the page: a head, the tower on its stage, the bar at the foot
-  const page = el("div", "sc-page");
-  const head = el("header", "sc-head");
-  if (skin === "a") {
-    head.append(el("h1", "sc-title", "Sr. Cubo"));
-    head.querySelector("h1")!.append(el("span", "sc-dot", "."));
-    head.append(el("p", "sc-sub", "Tap a column to clack it. Swipe a row or a column to slide it."));
-  } else if (skin === "b") {
-    const t = el("h1", "sc-title", "Sr. Cubo");
-    head.append(t, el("p", "sc-sub", "Tap to clack ↓ · swipe to slide"));
-  } else {
-    const bar = el("div", "sc-titlebar");
-    bar.append(el("span", "sc-title", "SR.CUBO"), el("span", "sc-tag", "TOWER 01"));
-    head.append(bar, el("p", "sc-sub", "TAP: CLACK   SWIPE: SLIDE"));
-  }
-  const stage = el("main", "sc-stage");
-  const panel = el("div", "sc-panel");
-  const tower = el("div", "sc-tower");
-  panel.append(tower);
-  stage.append(panel);
-  const foot = el("footer", "sc-bar");
-  const mix = el("button", "sc-key sc-key-l", pixel ? "MIX" : "Mix");
+type Chrome = {
+  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement;
+  mix: HTMLElement; reset: HTMLElement;
+  count(n: number): void;
+  say(ok: boolean, what: string): void;                  // (C reads out the deliberation; A and B keep quiet)
+  edge: { u: number; px: number };                        // what the panel adds round the tower on each side
+  fit(u: number, pad: number): void;                      // the panel's corners, once the pixel is known
+};
+
+const RADIUS = 28;
+const three = (n: number) => String(n).padStart(3, "0");
+
+// ---- A: Desktop. A cream window on a green desktop, ink outlines, hard shadows; the tower in a well.
+function desktop(frame: HTMLElement): Chrome {
+  const page = el("div", "sc-page"), win = el("div", "sc-win");
+  const bar = el("header", "sc-titlebar"), dots = el("span", "sc-dots");
+  dots.append(el("i"), el("i"), el("i"));
+  bar.append(dots, el("span", "sc-stripes"), el("span", "sc-title", "SR.CUBO"), el("span", "sc-stripes"), el("span", "sc-tag", "TOWER"));
+  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), tower = el("div", "sc-tower");
+  panel.append(tower); stage.append(panel);
+  const foot = el("footer", "sc-bar"), mix = el("button", "sc-key sc-key-l", "MIX"), reset = el("button", "sc-key sc-key-r", "RESET");
   const count = el("div", "sc-count");
-  const reset = el("button", "sc-key sc-key-r", pixel ? "RESET" : "Reset");
   foot.append(mix, count, reset);
-  page.append(head, stage, foot);
-  frame.append(page);
+  win.append(bar, stage, foot); page.append(win); frame.append(page);
+  // the window, 14 px in from the frame's sides and foot: its foot's corners are the frame's curve drawn in (28 − 14);
+  // its top keeps its own 12 (vvt: the frame has no top curve). The keys sit 10 px inside its 3 px ring
+  const WIN_IN = 14, LINE = 3, KEY_IN = 10, KEY_OWN = 6;
+  const wr = harmonics(RADIUS, WIN_IN, 12);
+  win.style.borderRadius = `12px 12px ${wr}px ${wr}px`;
+  const kr = `${harmonics(wr - LINE, KEY_IN, KEY_OWN)}px`, o = `${KEY_OWN}px`;
+  mix.style.borderRadius = `${o} ${o} ${o} ${kr}`; reset.style.borderRadius = `${o} ${o} ${kr} ${o}`;
+  return {
+    stage, panel, tower, mix, reset,
+    count: (n) => (count.innerHTML = `MOVES <b>${three(n)}</b>`),
+    say() {},
+    edge: { u: 0, px: LINE },
+    // the well's corner holds the squares' stepped corner (a pixel) out past the tower's padding and its own ring
+    fit: (u, pad) => { panel.style.borderRadius = `${Math.round(u + pad + LINE)}px`; },
+  };
+}
 
-  // the keys at the bar's ends sit in the frame's bottom corners: that corner is the frame's curve drawn in by their
-  // distance from its sides and foot (harmonics on each axis); their other corners keep their own
-  const KEY_IN = 12, KEY_OWN = skin === "a" ? 22 : skin === "b" ? 12 : 0;
-  if (pixel) {
-    // in pixels: the corner a key turns to the frame is the frame's curve drawn in by its distance (20 px from the
-    // side, 21 from the foot: 8 and 7 px), in 4 px stairs, two of them; the ring inside steps one less
-    const st = Math.round(Math.max(harmonics(RADIUS, 20, 4), harmonics(RADIUS, 21, 4)) / 4);
-    mix.style.setProperty("--out", stairs([1, 1, 1, st], 4)); mix.style.setProperty("--in", stairs([0, 0, 0, st - 1], 4));
-    reset.style.setProperty("--out", stairs([1, 1, st, 1], 4)); reset.style.setProperty("--in", stairs([0, 0, st - 1, 0], 4));
-  } else if (skin !== "a") {
-    const k = `${harmonics(RADIUS, KEY_IN, KEY_OWN)}px`;
-    mix.style.borderRadius = `${KEY_OWN}px ${KEY_OWN}px ${KEY_OWN}px ${k}`;
-    reset.style.borderRadius = `${KEY_OWN}px ${KEY_OWN}px ${k} ${KEY_OWN}px`;
-  }
+// ---- B: Device. A dot-matrix screen in a white pixel bezel with screws; the keys and the readout in Cube OS.
+function device(frame: HTMLElement): Chrome {
+  const page = el("div", "sc-page"), head = el("header", "sc-head");
+  const snd = el("button", "sc-snd");
+  snd.append(el("span", "", "ON"), el("span", "", "OFF"));
+  let off = false;
+  const showSnd = () => snd.querySelectorAll("span").forEach((s, i) => s.classList.toggle("on", (i === 1) === off));
+  snd.addEventListener("click", () => { off = !off; mute(off); showSnd(); haptic.select(); if (!off) { wake(); clack(1, true); } });
+  showSnd();
+  head.append(el("span", "sc-label", "SR.CUBO"), el("span", "sc-tag", "TOWER 01"), el("span", "sc-fill"), el("span", "sc-tag", "SND"), snd);
+  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), screen = el("div", "sc-screen"), tower = el("div", "sc-tower");
+  for (const k of ["tl", "tr", "br", "bl"]) screen.append(el("span", `sc-screw sc-${k}`));
+  screen.append(tower); panel.append(screen); stage.append(panel);
+  const foot = el("footer", "sc-bar"), mix = el("button", "sc-key sc-key-l", "MIX"), reset = el("button", "sc-key sc-key-r", "RESET");
+  const count = el("div", "sc-count");
+  foot.append(mix, count, reset);
+  page.append(head, stage, foot); frame.append(page);
+  pixelKeys(mix, reset);
+  return {
+    stage, panel, tower, mix, reset,
+    count: (n) => (count.innerHTML = `MOVES <b>${three(n)}</b>`),
+    say() {},
+    edge: { u: 4, px: 0 },                                // a pixel of bezel, three of dark round the dots
+    // concentric stairs: the bezel steps three pixels, the dark inside it two, the dots inside that one
+    fit: (u) => { panel.style.clipPath = stairs(3, u); screen.style.clipPath = stairs(2, u); tower.style.clipPath = stairs(1, u); },
+  };
+}
+// the keys at the bar's ends sit in the frame's bottom corners: the corner a key turns to the frame is its curve drawn in
+// by the key's distance (20 px from the side, 21 from the foot), in stairs of 4 px; the ring inside steps one less
+function pixelKeys(mix: HTMLElement, reset: HTMLElement) {
+  const st = Math.round(Math.max(harmonics(RADIUS, 20, 4), harmonics(RADIUS, 21, 4)) / 4);
+  mix.style.setProperty("--out", stairs([1, 1, 1, st], 4)); mix.style.setProperty("--in", stairs([0, 0, 0, st - 1], 4));
+  reset.style.setProperty("--out", stairs([1, 1, st, 1], 4)); reset.style.setProperty("--in", stairs([0, 0, st - 1, 0], 4));
+}
+
+// ---- C: MAGI. Neon on black under scanlines: the link box, the tower in a teal rim, the deliberation and its verdict.
+function magiOs(frame: HTMLElement): Chrome {
+  const page = el("div", "sc-page"), head = el("header", "sc-head"), link = el("div", "sc-box");
+  link.append(el("p", "sc-small", "DIRECT LINK CONNECTION :"), el("p", "sc-big", "SR.CUBO \u2014 TOWER 01"), el("p", "sc-small", "ACCESS MODE : PLAYER"));
+  head.append(link);
+  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), rim = el("div", "sc-rim"), tower = el("div", "sc-tower");
+  panel.append(rim, tower); stage.append(panel);
+  const row = el("section", "sc-delib"), box = el("div", "sc-box"), motion = el("p", "sc-motion", "MOTION : STANDBY");
+  box.append(el("p", "sc-small", "RESULT OF THE DELIBERATION"), motion);
+  const kanji = el("div", "sc-kanji", "\u5f85\u6a5f");     // 待機, standing by
+  row.append(box, kanji);
+  const foot = el("footer", "sc-bar"), mix = el("button", "sc-key sc-key-l", "MIX"), reset = el("button", "sc-key sc-key-r", "RESET");
+  const count = el("div", "sc-count");
+  foot.append(mix, count, reset);
+  page.append(head, stage, row, foot); frame.append(page);
+  // the keys' corners in the frame's: cut at 45° by the frame's curve drawn in, the rest by their own 6
+  const k = Math.round(Math.max(harmonics(RADIUS, 20, 6), harmonics(RADIUS, 21, 6))), o = 6, i = (v: number) => Math.max(0, v - 1);
+  mix.style.setProperty("--out", chamfer([o, o, o, k])); mix.style.setProperty("--in", chamfer([i(o), i(o), i(o), i(k)]));
+  reset.style.setProperty("--out", chamfer([o, o, k, o])); reset.style.setProperty("--in", chamfer([i(o), i(o), i(k), i(o)]));
+  return {
+    stage, panel, tower, mix, reset,
+    count: (n) => (count.innerHTML = `CODE : <b>${three(n)}</b>`),
+    say(ok, what) {
+      motion.textContent = `MOTION : ${what}`;
+      kanji.textContent = ok ? "\u627f\u8a8d" : "\u5426\u5b9a";        // 承認 approved, 否定 denied
+      kanji.className = `sc-kanji ${ok ? "sc-yes" : "sc-no"}`;
+    },
+    edge: { u: 0, px: 2 },
+    // the rim's corners cut by the squares' stepped corner (a pixel) and the padding round them
+    fit: (u, pad) => {
+      const c = u + pad;
+      rim.style.setProperty("--out", chamfer([c, c, c, c]));
+      rim.style.setProperty("--in", chamfer([c - 1, c - 1, c - 1, c - 1]));
+    },
+  };
+}
+
+export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
+  const look = SKINS[skin];
+  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: `sc sc-${skin}` });
+  const screen = skin !== "a";                            // B and C are screens: they step
+  const ui = skin === "a" ? desktop(frame) : skin === "b" ? device(frame) : magiOs(frame);
+  const { stage, tower, mix, reset } = ui;
 
   // ---- the squares, and the Sr. Cubos (two slots of the grid each)
   const cells: Cell[] = [];
@@ -137,13 +206,14 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   function paint(cell: Cell, m?: Mood) {
     if (cell.kind !== "cubo") return;
     if (m) cell.mood = m;
-    cell.el.innerHTML = pixel ? pixelCubo(PIX.cubo, cell.mood!) : vectorFace(cell.mood!);
+    cell.el.innerHTML = look.cubo(cell.mood!);
   }
   const make = (kind: Kind, r: number, c: number, w: 1 | 2) => {
     const e = el("div", `sc-cell sc-${kind}`);
-    const cell: Cell = { id: cells.length, kind, el: e, home: [r, c], w, r, c, x: spring(), y: spring(), s: spring(1), rot: spring(), pop: null };
+    e.style.color = GLOW[skin][kind];
+    const cell: Cell = { id: cells.length, kind, el: e, home: [r, c], w, r, c, x: spring(), y: spring(), s: spring(1), pop: null };
     if (kind === "cubo") paint(cell, "smile");
-    else if (pixel) e.innerHTML = pixelBlock(PIX[kind], kind);
+    else e.innerHTML = look.square(kind);
     cells.push(cell); tower.append(e);
   };
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
@@ -156,7 +226,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   }
   regrid();
 
-  // ---- sizes: the biggest square the stage holds, the tower's padding and gaps from it
+  // ---- sizes: everything on the skin's pixel grid (u px a pixel), as big as the stage holds, a square at most 84 px
   let size = 64, gap = 8, pad = 10, u = 3;
   const step = () => size + gap;
   const slotX = (c: number) => pad + c * step();
@@ -164,29 +234,19 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   function layout() {
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return;
-    // the panel's padding and the gaps scale with the square; the panel's corner is drawn from the squares' (harmonics)
-    const fit = (gp: number, pd: number, edge: number) => Math.floor(Math.min((w - 2 * pd - 2 * edge - (COLS - 1) * gp) / COLS, (h - 2 * pd - 2 * edge - (ROWS - 1) * gp) / ROWS));
-    if (pixel) {
-      // C: everything on Cubo's pixel grid; a square is 21 of them, the gap 2, the padding 3, the window's ring 2
-      u = Math.max(2, Math.floor(fit(0, 0, 0) / (PX + 2)));
-      while (u > 2 && (COLS * PX + (COLS - 1) * 2 + 6 + 4) * u > w) u--;
-      size = PX * u; gap = 2 * u; pad = 3 * u;
-      panel.style.setProperty("--u", `${u}px`);
-      panel.style.clipPath = stairs(3, u);
-      tower.style.clipPath = stairs(2, u);
-    } else {
-      // A: 16 px squares in 10 px of padding make a 26 px panel; B: 12 px squares, a 3 px line and 9 px of padding, 24
-      const own = skin === "a" ? 16 : 12, inner = skin === "a" ? 10 : 9, line = skin === "a" ? 0 : 3;
-      gap = skin === "a" ? 10 : 9; pad = inner;
-      size = Math.min(92, fit(gap, pad, line));
-      const R = own + inner + line;                       // concentric: the squares' corner + everything between
-      panel.style.borderRadius = `${R}px`;
-      tower.style.setProperty("--cell-r", `${harmonics(R, inner + line, own)}px`);
-    }
+    const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    const H = ROWS * look.px + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H);
+    const dpr = window.devicePixelRatio || 1;
+    // a screen's dots are whole pixels of the display; the desktop's can fall between them
+    u = screen ? Math.max(2, Math.floor(fit)) : Math.max(1, Math.floor(fit * dpr) / dpr);
+    size = look.px * u; gap = look.gap * u; pad = look.pad * u;
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
     tower.style.height = `${2 * pad + ROWS * size + (ROWS - 1) * gap}px`;
+    frame.style.setProperty("--u", `${u}px`);
     tower.style.setProperty("--cell", `${size}px`);
     tower.style.setProperty("--gap", `${gap}px`);
+    ui.fit(u, pad);
     for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.x.v = cell.y.v = 0; }
     draw(true);
   }
@@ -195,7 +255,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
 
   // ---- moves
   let moves = 0;
-  const showCount = () => (count.innerHTML = pixel ? `MOVES <b>${String(moves).padStart(3, "0")}</b>` : `<b>${String(moves).padStart(3, "0")}</b> moves`);
+  const showCount = () => ui.count(moves);
   showCount();
 
   type Plan = { ok: boolean; line: Cell[]; to: Map<Cell, [number, number]>; wraps: Cell[]; dx: number; dy: number };
@@ -230,20 +290,26 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     }
     return { ok, line, to, wraps, dx: d, dy: 0 };
   }
+  const named = (kind: "col" | "row", i: number, d: 1 | -1) => {
+    if (kind === "row") return `SLIDE ROW ${i + 1} ${d > 0 ? "\u2192" : "\u2190"}`;
+    const cols = colsOf(i);
+    return `CLACK COL ${cols.map((c) => c + 1).join("\u2013")} ${d > 0 ? "\u2193" : "\u2191"}`;
+  };
 
   function move(kind: "col" | "row", i: number, d: 1 | -1, quiet = false): boolean {
     const pl = plan(kind, i, d);
     if (!pl.ok) { if (!quiet) bonk(pl); return false; }
+    if (!quiet) ui.say(true, named(kind, i, d));
     const t = performance.now();
     for (const p of pl.line) {
       const [r, c] = pl.to.get(p)!;
       // the ones pushed off the end go on out that way, shrinking, and come back on at the other end
       if (pl.wraps.includes(p)) p.pop = { phase: "out", t0: t, dx: pl.dx, dy: pl.dy, ox: slotX(p.c), oy: slotY(p.r) };
       p.r = r; p.c = c;
-      if (p.kind === "cubo") { p.rot.v += (kind === "row" ? d : -d * 0.6) * 90; mood(p, "happy", 700); }   // he leans with it
+      if (p.kind === "cubo") mood(p, "happy", 700);
     }
     regrid();
-    if (!quiet) { moves++; showCount(); clack(1, pixel); haptic.select(); }
+    if (!quiet) { moves++; showCount(); clack(1, screen); haptic.select(); }
     kick();
     return true;
   }
@@ -251,9 +317,10 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   function bonk(pl: Plan) {
     for (const p of pl.line) {
       p.x.v += pl.dx * 260; p.y.v += pl.dy * 260;
-      if (p.kind === "cubo") { mood(p, "sad", 900); p.rot.v -= (pl.dx || pl.dy * 0.6) * 60; }
+      if (p.kind === "cubo") mood(p, "sad", 900);
     }
-    clack(0.55, pixel); haptic.error(); kick();
+    ui.say(false, "DENIED : SR.CUBO");
+    clack(0.55, screen); haptic.error(); kick();
   }
   function mood(cell: Cell, m: Mood, ms: number) { paint(cell, m); cell.moodUntil = performance.now() + ms; }
 
@@ -283,30 +350,30 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
             cell.x.x = slotX(cell.c) - p.dx * step() * 0.6; cell.y.x = slotY(cell.r) - p.dy * step() * 0.6;
             cell.x.v = cell.y.v = 0; cell.s.x = 0; cell.s.v = 0;
             p.phase = "in"; p.t0 = now;
-            clack(1.5, pixel);
+            clack(1.5, screen);
           }
         } else if (p && p.phase === "in") {
           sS = POP; sP = POP;
           if (now - p.t0 > 700) cell.pop = null;
         }
-        sp(cell.x, tx, sP, h); sp(cell.y, ty, sP, h); sp(cell.s, ts, sS, h); sp(cell.rot, 0, LEAN, h);
+        sp(cell.x, tx, sP, h); sp(cell.y, ty, sP, h); sp(cell.s, ts, sS, h);
         if (cell.kind === "cubo" && cell.moodUntil && now > cell.moodUntil) { cell.moodUntil = 0; paint(cell, "smile"); }
         if (cell.pop || Math.abs(cell.x.x - tx) > 0.3 || Math.abs(cell.y.x - ty) > 0.3 || Math.abs(cell.s.x - ts) > 0.003 ||
-          Math.abs(cell.x.v) + Math.abs(cell.y.v) > 2 || Math.abs(cell.s.v) > 0.02 || Math.abs(cell.rot.x) > 0.2 || Math.abs(cell.rot.v) > 2) busy = true;
+          Math.abs(cell.x.v) + Math.abs(cell.y.v) > 2 || Math.abs(cell.s.v) > 0.02) busy = true;
       }
     }
-    if (!busy) for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.s.x = 1; cell.rot.x = 0; cell.x.v = cell.y.v = cell.s.v = cell.rot.v = 0; }
+    if (!busy) for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.s.x = 1; cell.x.v = cell.y.v = cell.s.v = 0; }
     draw(!busy, now);
     if (busy || dragging || cells.some((c) => c.moodUntil)) raf = requestAnimationFrame(frameTick);
   }
   function draw(force = false, now = performance.now()) {
-    // C changes its picture in steps, every 33 ms, snapped to its pixels (and its size in quarters), as Cubo moves
-    if (pixel && !force && now - lastDraw < 33) return;
+    // a screen changes its picture in steps, every 33 ms, snapped to its dots (and its size in quarters), as Cubo moves
+    if (screen && !force && now - lastDraw < 33) return;
     lastDraw = now;
     for (const cell of cells) {
-      let x = cell.x.x, y = cell.y.x, s = Math.max(0, cell.s.x), r = cell.rot.x;
-      if (pixel) { x = Math.round(x / u) * u; y = Math.round(y / u) * u; s = Math.round(s * 4) / 4; r = 0; }
-      cell.el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s}) rotate(${r}deg)`;
+      let x = cell.x.x, y = cell.y.x, s = Math.max(0, cell.s.x);
+      if (screen) { x = Math.round(x / u) * u; y = Math.round(y / u) * u; s = Math.round(s * 4) / 4; }
+      cell.el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
       cell.el.style.visibility = s <= 0.03 ? "hidden" : "";
       cell.el.style.zIndex = cell.pop ? "2" : cell.kind === "cubo" ? "1" : "";
     }
@@ -353,7 +420,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       else { cell.x.x = slotX(cell.c) + off; cell.y.x = slotY(cell.r); cell.x.v = down.v; }
       cell.s.x = pl.ok && pl.wraps.includes(cell) ? 1 - 0.7 * Math.abs(off) / max : 1; cell.s.v = 0;
     }
-    draw(true);
+    draw(!screen);
   });
   function up(e: PointerEvent) {
     if (!down || e.pointerId !== down.id) return;
@@ -381,15 +448,15 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     wake(); haptic.select();
     clearTimeout(mixing);
     let left = 18;
-    const one = () => { randomMove(Math.random); clack(1, pixel); if (--left > 0) mixing = window.setTimeout(one, 70); };
+    const one = () => { randomMove(Math.random); clack(1, screen); if (--left > 0) mixing = window.setTimeout(one, 70); };
     one();
-    moves = 0; showCount();
+    moves = 0; showCount(); ui.say(true, "MIX");
   });
   reset.addEventListener("click", () => {
     wake(); haptic.select(); clearTimeout(mixing);
     for (const cell of cells) { [cell.r, cell.c] = cell.home; cell.pop = null; cell.s.v -= 4; if (cell.kind === "cubo") mood(cell, "happy", 800); }
     regrid();
-    moves = 0; showCount(); clack(0.8, pixel); kick();
+    moves = 0; showCount(); ui.say(true, "RESET"); clack(0.8, screen); kick();
   });
 
   // ---- he blinks now and then
@@ -403,7 +470,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
 
   // the tower starts mixed, the same mix every time (so A, B and C open on the same puzzle)
   for (let k = 0; k < 24; k++) randomMove();
-  for (const cell of cells) { cell.pop = null; cell.rot.v = 0; if (cell.kind === "cubo") { cell.moodUntil = 0; paint(cell, "smile"); } }
+  for (const cell of cells) { cell.pop = null; if (cell.kind === "cubo") { cell.moodUntil = 0; paint(cell, "smile"); } }
   layout();
 
   // taken down whole (the labs' A B C switch lays the tower again in the other look)
