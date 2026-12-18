@@ -93,7 +93,7 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   green: { D: "#0b7d59", M: "#2ad3a0", L: "#7de9c8", H: "#cff8ea" },
   blue: { D: "#1c5fc4", M: "#47a6ff", L: "#93caff", H: "#d6ebff" },
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
-  cubo: { D: "#56709f", M: "#d2dcee", L: "#e7edf8", H: "#ffffff" },
+  cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
 };
 function cube(w: number, k: Shades) {
   let out = "";
