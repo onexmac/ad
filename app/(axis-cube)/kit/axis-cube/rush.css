@@ -100,7 +100,10 @@
 
 /* While Rush is on, the app's own corners step aside: the clock and the stage take them. They keep their place in the
    layout (the scene measures the bee), they are only not seen and not touched. */
-.axis.rush .hud, .axis.rush .bee, .axis.rush .bee-dot { visibility: hidden; }
+.axis.rush .hud { visibility: hidden; }
+/* all but the bee (4.7.3; Marcos, 17 Dec: "below the stage box the bee should be visible"): its corner is the stage
+   box's, so it sits under it, its left on the box's (the HUD's 28 + 84, rush-ui.js, and a gap) */
+.axis.rush .bee { left: 8px; top: 114px; }
 
 /* The root: over the room, under nothing of Rush's. Nothing in it takes a touch but a key. */
 .rush-root { position: absolute; inset: 0; z-index: 5; display: none; border-radius: inherit; pointer-events: none; font-family: "Rush Jersey", monospace; }
