@@ -179,8 +179,10 @@ Any failure at height `h` means the copy is a different Babychain from block `h`
 ## 8. Proofs
 
 A proof is `(event fields, fp, sig, signer's public key, index, size, siblings, block header, blockFp, seal)`.
-It verifies when: §2.2 gives `fp`; the key's id is `actor` and `sig` verifies; the leaf climbs by the siblings to
-`root` (§3.1); §3.2 gives `blockFp`; and `seal` verifies under the door's key.
+It verifies when: §2.2 gives `fp`; the key's id is `actor` and `sig` verifies; `size` equals the header's `count`
+and `0 ≤ index < size`, then the leaf climbs by the siblings to `root` (§3.1); §3.2 gives `blockFp`; and `seal`
+verifies under the door's key. `size` MUST come from the header: a size the block didn't commit to can place a real
+leaf at another index and still reach the root.
 
 ## 9. Packed file
 
