@@ -147,7 +147,8 @@ html, body { margin: 0; background: #000; }
 .sc-titles { position: absolute; inset: 0; z-index: 5; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: calc(var(--u) * 10); background: var(--ground); }
 .sc-titles[hidden] { display: none; }
-.sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); }
+/* Sr. Cubo and his name stand well apart from the menu (Marcos, 18 Dec: "way more margin between him and the menu") */
+.sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); margin-bottom: calc(var(--u) * 24); }
 .sc-hero svg { display: block; width: 100%; height: 100%; }
 .sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 14); }
 .sc-item { display: flex; align-items: flex-start; gap: calc(var(--u) * 3); border: 0; padding: 0; background: none; cursor: pointer;
