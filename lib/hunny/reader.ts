@@ -18,6 +18,7 @@ import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap, FlapEdge } from "./flap";
 import { Ribbon } from "./ribbon";
+import { drape, drapeAway, drapeHold, drapeTo } from "./drape";
 import { shelfDrag } from "./shelf";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
@@ -4139,35 +4140,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- the ribbon in the margin (Scroll and Snap) ----------
   // Marcos, 18 Dec: "the app is not letting me slide left to see where I am or to put a bookmark, bookmark should fall
   // from the right side into the page". Read as a scroll there is no page for a ribbon to hang from the top of, so a
-  // mark is a ribbon laid in the right margin beside its paragraph, scrolling with the words. It is draped over the
-  // page's right edge and falls into the page from there, swinging about where it is held and settling; taken up, it
-  // swings back out over the edge. A finger sliding the words left draws it in at the paragraph the finger is on,
-  // hollow until letting go would lay it (as the ribbon at the top does); on a paragraph that has one, it draws it
-  // out.
-  const MRIB_SVG = `<svg viewBox="0 0 24 88" aria-hidden="true"><path d="M24 1.5H16Q5 1.5 5 12.5V86L12 79.5L19 86V14Q19 9.5 24 9.5"/></svg>`;
+  // mark is a ribbon laid in the right margin beside its paragraph, scrolling with the words. It is cloth (drape.ts):
+  // slid in flat from the right along the paragraph's first line, let go, and it falls and hangs; taken up, it is
+  // drawn back out over the edge and the cloth follows. A finger sliding the words left draws it in at the paragraph
+  // the finger is on, hollow until letting go would lay it (as the ribbon at the top does); on a paragraph that has
+  // one, it draws it out.
   const mribs = new Map<string, HTMLElement>(); // a mark's id: its ribbon
   let mribPull: { el: HTMLElement; b: HTMLElement; had: Mark | undefined } | null = null;
-  const mribAt = (el: HTMLElement, b: HTMLElement) => (el.style.top = `${Math.round(topOf(b) - 6)}px`);
-  /** The ribbon's swing, 0 laid in the page, 1 out over the edge. */
-  const mribOut = (el: HTMLElement, k: number) => el.style.setProperty("--mo", k.toFixed(3));
-  function mribNew(auto = false) {
+  const mribAt = (el: HTMLElement, b: HTMLElement) => (el.style.top = `${Math.round(topOf(b) - 2)}px`);
+  function mribNew(from: boolean, auto = false) {
     const el = h("i", "mrib");
-    el.innerHTML = MRIB_SVG;
     if (auto) el.classList.add("auto");
     // in the scroll itself, not in the column: the words slide aside under a finger and the ribbon stays at the edge
     scroller.appendChild(el);
-    return el;
+    return drape(el, from);
   }
-  /** One spring a ribbon, from where it hangs now to `to`; `done` once it rests. */
-  function mribSwing(el: HTMLElement, to: number, done?: () => void, velocity = 0) {
-    const from = parseFloat(el.style.getPropertyValue("--mo")) || 0;
-    if (stillPlease()) {
-      mribOut(el, to);
-      return done?.();
-    }
-    const sp = new Spring(from, (v) => mribOut(el, v));
-    sp.to(to, { ...(to ? SPRINGS.snappy : SPRINGS.lively), velocity }, done);
-  }
+  /** Laid (0) or drawn out (1); `done` once it is there. */
+  const mribSwing = (el: HTMLElement, to: 0 | 1, done?: () => void) => drapeTo(el, to, done, stillPlease());
   function placeMribs(instant = false) {
     const on = !!book && !!unit && S.mode !== "pages" && !shelf;
     const want = new Set<string>();
@@ -4185,11 +4174,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
             el = mribPull.el;
             el.classList.remove("hollow", "pull");
             mribPull = null;
-            mribSwing(el, 0, undefined, -4);
+            mribSwing(el, 0);
           } else {
-            el = mribNew(m.auto);
-            mribOut(el, instant ? 0 : 1);
-            if (!instant) requestAnimationFrame(() => mribSwing(el!, 0));
+            el = mribNew(!instant, m.auto);
+            if (!instant) mribSwing(el, 0);
           }
           mribs.set(m.id, el);
         }
@@ -4210,7 +4198,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!mribPull) {
       const i = +b.dataset.i!;
       const had = store.marks.find((x) => x.book === book!.id && x.u === unit!.id && x.i === i && !x.auto);
-      const el = had ? mribs.get(had.id) : mribNew();
+      const el = had ? mribs.get(had.id) : mribNew(true);
       if (!el) return;
       if (!had) {
         el.classList.add("hollow");
@@ -4220,7 +4208,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       mribPull = { el, b, had };
     }
     const { el, had } = mribPull;
-    mribOut(el, had ? r * 0.9 : 1 - r * 0.9);
+    drapeHold(el, had ? r * 0.9 : 1 - r * 0.9);
     el.classList.toggle("hollow", had ? armed : !armed);
   }
   /** The finger let go: `take`, and the mark is laid or taken up; otherwise the ribbon goes back to how it was. */
@@ -4278,7 +4266,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const m = book && store.marks.find((x) => x.book === book!.id && x.auto && x.u === unit?.id);
     const el = m && mribs.get(m.id);
     if (!el) return;
-    mribOut(el, 1);
+    drapeAway(el);
     window.setTimeout(() => mribSwing(el, 0), 250);
   };
   document.addEventListener("visibilitychange", onLeave);
