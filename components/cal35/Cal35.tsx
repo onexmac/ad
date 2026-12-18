@@ -510,6 +510,12 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       setActive({ line: active.line });
       return;
     }
+    // one key for both brackets: it closes one when the line has one open and ends in a value, otherwise it opens
+    if (k === "()") {
+      const open = (cur?.toks ?? []).reduce((n, t) => (t.k === "par" ? n + (t.p === "(" ? 1 : -1) : n), 0);
+      press(open > 0 && ended ? ")" : "(");
+      return;
+    }
     if (k === "(" || k === ")") {
       if (!active) return;
       settle();
@@ -1607,12 +1613,14 @@ function Slider({ x, y, v0, set, done }: { x: number; y: number; v0: number; set
 }
 
 // Calcbot's keypad: three pages on one strip. Left of the keys, the tape; right of them, more keys.
-// Tydlig's keypad, in Cal35's dress (Marcos, 18 Dec): a header row of shorter keys (delete, the brackets, search), the
-// digits under it, and the operations in their own column on the right, = the tallest of them, at the foot.
+// Tydlig's keypad, in Cal35's dress (Marcos, 18 Dec): a header row (the brackets in one key, search, delete, and ÷ at
+// its end, heading the operations), the digits under it, and the other operations in their own column on the right,
+// as tall as the digits' rows, = a tad taller, at the foot. Marcos: "operation buttons can't be this small".
 type Layout = { head: string[]; body: string[][]; ops: string[] };
-const OPS = ["÷", "×", "−", "+", "="];
-const MAIN: Layout = { head: ["⌫", "(", ")", "search"], body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ",", "±"]], ops: OPS };
-const MORE: Layout = { head: ["⌫", "(", ")", "AC"], body: [["₡", "$", "⇄"], ["√", "x²", "^"], ["1/x", "%", "±"], ["π", "000", "search"]], ops: OPS };
+const HEAD = ["()", "search", "⌫", "÷"];
+const OPS = ["×", "−", "+", "="];
+const MAIN: Layout = { head: HEAD, body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ",", "±"]], ops: OPS };
+const MORE: Layout = { head: HEAD, body: [["₡", "$", "⇄"], ["√", "x²", "^"], ["1/x", "%", "±"], ["π", "000", "AC"]], ops: OPS };
 
 /** The strip under the finger: it follows a sideways drag (rubber-banding past either end) and lands on a page on a
  *  spring, carrying the release velocity. A drag that turned sideways is not a tap: its click is swallowed. */
@@ -1713,7 +1721,7 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
             press(k);
             requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; if (ms > 40) tm.log("key", k, Math.round(ms)); }));
           }}
-          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k}
+          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k === "()" ? "Paréntesis" : k}
         >
           {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k === "⇄" ? (
             <span className="cal-key-tc"><IcSwap /><small>TC {fmt(TC)}</small></span>
@@ -1723,7 +1731,7 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
   const body = rows.body.flat();
   return (
     <div className="cal-keys">
-      <div className="cal-keys-head">{rows.head.map((k, i) => key(k, i, " head"))}</div>
+      <div className="cal-keys-head">{rows.head.map((k, i) => key(k, i, k === "÷" ? "" : " head"))}</div>
       {/* the keys at the frame's lower corners are marked: inverted, they take its curve */}
       <div className="cal-keys-body">{body.map((k, i) => key(k, i, i === body.length - 3 ? " bl" : ""))}</div>
       <div className="cal-keys-ops">{rows.ops.map((k, i) => key(k, i, k === "=" ? " br" : ""))}</div>
