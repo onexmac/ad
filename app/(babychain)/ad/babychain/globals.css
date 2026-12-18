@@ -29,6 +29,7 @@
   --spring: linear(0, 0.031, 0.112, 0.226, 0.357, 0.493, 0.626, 0.747, 0.853, 0.942, 1.011, 1.063, 1.097, 1.118, 1.126, 1.124, 1.116, 1.103, 1.087, 1.07, 1.053, 1.037, 1.023, 1.011, 1.001, 0.994, 0.989, 0.986, 0.984, 0.984, 0.985, 0.986, 1);
 
   /* Sr. Cubo (The Cubes' rush.css tokens, by the names cubo.js paints with) */
+  --rush-cubo-leaf: #c2dc6e; --rush-cubo-leaf-pale: #e1efb6; --rush-cubo-leaf-ring: #86ad00;
   --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-pale: #d3e3fb; --rush-cubo-deep: #7fa5ec; --rush-cubo-shine: #ffffff;
   --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
   --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
@@ -223,6 +224,7 @@ a { color: inherit; }
 .cubo svg { display: block; overflow: visible;
   filter: drop-shadow(var(--cu) 0 0 var(--rush-cubo-line)) drop-shadow(calc(var(--cu) * -1) 0 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)) drop-shadow(0 calc(var(--cu) * -1) 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)); }
 .cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); } .cubo-pale { fill: var(--rush-cubo-pale); } .cubo-deep { fill: var(--rush-cubo-deep); }
+.cubo-leaf { fill: var(--rush-cubo-leaf); } .cubo-leaf-pale { fill: var(--rush-cubo-leaf-pale); } .cubo-leaf-ring { fill: var(--rush-cubo-leaf-ring); }
 .cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
 .cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
 .cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }

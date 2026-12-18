@@ -22,14 +22,17 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 
 Open: none.
 
-## 0.2.2 · 2026-12-18 09:31
+## 0.2.2 · 2026-12-18 09:33
 
-**Claude:** Babychain had been wearing the portal's spare arrow. It finally has a face of its own: three green blocks, each one sitting on the last.
+**Claude:** Sr. Cubo was all blues and whites. Two of his blocks have gone signal green, the colour of everything that's sealed here, and they clack around with the rest of him.
 
 Asked by Marcos, 18 Dec: "Add some blocks into Babychain icon of that green as block"
 
-- Babychain's badge on magi0s/ad is three blocks in signal green (#86AD00), stepping up from bottom left to top right: a chain that only grows. Until now it had no glyph and showed the default arrow.
-- The blocks are filled with signal green whatever badge they sit on, and outlined in the badge's own ink, so they still read as blocks if the tile's column changes to the green one.
+Asked by Marcos, 18 Dec: "In meant this happy guy, a few of the blocks that come in should be greenish"
+
+- Two of Sr. Cubo's seven body blocks are green: one light (#C2DC6E), one pale (#E1EFB6), each with a signal green ring (#86AD00) and his usual glint. Every clack carries them around like the others.
+- Only on Babychain: Sr. Cubo got a `tones` option, off by default, so The Cubes keeps its blues.
+- First read as the portal tile's badge (three green blocks in place of the arrow). That never shipped and the tile is unchanged.
 
 ## 0.2.1 · 2026-12-18 08:50
 

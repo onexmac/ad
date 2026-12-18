@@ -138,7 +138,8 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
   const dia = page.querySelector(".bc-dia") as HTMLElement;
   const hint = page.querySelector(".bc-hint span") as HTMLElement;
   const ups = [...dia.querySelectorAll<HTMLElement>(".bc-up")];
-  const cubo = makeCubo(document, { u: 4 });
+  // a few of his blocks in signal green (Marcos, 18 Dec): the blocks that seal, among his blues
+  const cubo = makeCubo(document, { u: 4, tones: { "0,1": "leaf", "2,2": "leaf-pale" } });
   btn.appendChild(cubo.el);
   cubo.idle(true);
   let open = false;
