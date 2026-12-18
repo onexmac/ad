@@ -23,24 +23,29 @@ let index=Math.min(window.RQ_START??saved.at|0,puzzles.length-1),p,state,count=0
 const isBlack=t=>/^[nbrq]$/.test(t), movable=t=>t&&t!=='.'&&t!=='#'&&t!=='_'&&!isBlack(t);
 const rows=()=>p.rows||p.n;
 // efficiency leans on material the way the stars do: seven parts material, three parts moves
-const whiteCount=b=>[...b].filter(t=>/[RBNQ]/.test(t)).length;
-const score=m=>{const w=whiteCount(p.start),best=p.take-p.lose,mat=(w+took-gave)/Math.max(1,w+best),quick=p.par/Math.max(m,p.par);return Math.max(1,Math.round(100*(.7*Math.min(1,mat)+.3*quick)))};
+// material is in points, as a chess player counts it (Marcos, 18 Dec: "material is how much it could have how much it end
+// up having, those pieces aren't worth 2 points"): knight and bishop 3, rook 5, queen 9, a pawn 1, the pawn you are
+// crowning left out. What you end with is your pieces still standing and the black ones you took; what you could have,
+// the same at the end of the puzzle's best line (levels.js worth, or played out here with black's answers and the blocks).
+const VAL={P:1,N:3,B:3,R:5,Q:9};
+const haul=b=>{let v=0;for(const t of b)if(VAL[t])v+=VAL[t];for(const t of p.start)if(isBlack(t))v+=VAL[t.toUpperCase()];for(const t of b)if(isBlack(t))v-=VAL[t.toUpperCase()];return v};
+const could=()=>{if(p.worth!=null)return Math.max(p.worth,haul(state));let b=p.start;(p.line||[]).forEach(([f,t],k)=>{b=turn(b,f,t,p,k+1)});return Math.max(haul(b),haul(state))};
+const score=m=>{const mat=haul(state)/Math.max(1,could()),quick=p.par/Math.max(m,p.par);return Math.max(1,Math.round(100*(.7*Math.min(1,mat)+.3*quick)))};
 const pad=i=>String(i+1).padStart(2,'0');
 
 // Stars (Marcos, 17 Dec: "if I can eat all the blacks and don't suffer any losses the better for me"): one for the red
-// square; the second for material as good as the best win's (black taken less white lost); the third for that within
+// square; the second for material as good as the best win's, in points; the third for that within
 // its moves too. A quick win that loses pieces, or leaves black's standing, stays at one star.
 // material counts wherever a piece can be won or lost: black to take, or a rising block that crushes what stands on it
 // (Marcos, 18 Dec: "There was some material lost here due to the blocks": the stars and efficiency counted the loss, the
 // material line showed a dash)
 const stakes=()=>/[nbrq]/.test(p.start)||!!(p.rise||[]).length||took>0||gave>0;
-const starsFor=m=>took-gave<p.take-p.lose?1:m>p.par?2:3;
+const starsFor=m=>haul(state)<could()?1:m>p.par?2:3;
 let resultTimer;
 function showResult(){
  const st=starsFor(count);
  [...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<st));$('stars').setAttribute('aria-label',st+' of 3 stars');
- const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
- $('rEaten').innerHTML=stakes()?`${sign(took-gave)}<small> / ${sign(p.take-p.lose)}</small>`:'—';$('rMoves').innerHTML=`${count}<small> / ${p.par}</small>`;$('rEff').textContent=score(count)+'%';
+  $('rEaten').innerHTML=stakes()?`${haul(state)}<small> / ${could()}</small>`:'—';$('rMoves').innerHTML=`${count}<small> / ${p.par}</small>`;$('rEff').textContent=score(count)+'%';
  const H=$('result').firstElementChild.offsetHeight,shell=document.querySelector('.board-shell').getBoundingClientRect();
  // the card pushes the board up rather than cover it, as far as the room under the puzzle's label allows
  const room=shell.top-$('label').getBoundingClientRect().bottom-6,need=shell.bottom-($('bar').getBoundingClientRect().top-H)+10;
