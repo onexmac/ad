@@ -1,4 +1,4 @@
-// Babychain Mini: the public core of Babychain, small enough to read in one sitting.
+// Babychain Mini, small enough to read in one sitting.
 //
 // It keeps the three ideas: hash, chain and block. Each event is fingerprinted with BLAKE3 over canonical bytes
 // (./bytes.ts). Each stream chains its events, and links between streams make a mesh. Devices sign only key
@@ -6,11 +6,6 @@
 // the one before it, and so on back, so one signature locks its whole stream up to that point. Routine events in
 // between are vouched for by the next key moment, and until it comes, by the door's seal on their block. Every block seals what arrived under one Merkle root (./merkle.ts), the door signs it, and blocks chain to
 // each other. verify() replays all of it, and checks it against anchors kept outside.
-//
-// It writes the same bytes as the full Babychain, which lives in a private repository, so a Mini chain reads into
-// the full one and verifies there unchanged. What Mini leaves out, and the full one has: double entry with clearing
-// accounts, the state print, erasable personal data, compact packing, retries, and the production stores. Those
-// are why a Mini block header always carries EMPTY_STATE: the full one's state print of no balances at all.
 
 import { deriver } from "./blake3";
 import { Value, Writer, hex, equal, concat, encodeValue, decodeValue, unhex } from "./bytes";
@@ -58,7 +53,7 @@ export interface BlockHeader {
   prev: Fingerprint;
   root: Fingerprint;
   count: number;
-  /** Always EMPTY_STATE in Mini, which keeps no balances. */
+  /** Always EMPTY_STATE in Mini. */
   state: Fingerprint;
 }
 
@@ -114,12 +109,12 @@ export interface Report {
 export const isKeyMoment = (e: Pick<Event, "sig">) => e.sig.length > 0;
 
 const ZERO = new Uint8Array(FP);
-/** The full Babychain's state print when no account holds anything. */
+/** A reserved header field: Mini always writes this value. */
 export const EMPTY_STATE = unhex("95399863381b9a56a5f1329b1dc6721d");
 const eventHash = deriver("babychain 2026-12-18 event");
 const blockHash = deriver("babychain 2026-12-18 block");
 
-/** The canonical bytes an event's fingerprint is taken over (an empty list where the full format has moves). */
+/** The canonical bytes an event's fingerprint is taken over (with one reserved, empty list). */
 export function eventBytes(e: Pick<Event, "stream" | "seq" | "at" | "actor" | "kind" | "v" | "body" | "links" | "prev">): Uint8Array {
   const w = new Writer().str(e.stream).uvar(e.seq).uvar(e.at).str(e.actor).str(e.kind).uvar(e.v).value(e.body);
   w.uvar(0);

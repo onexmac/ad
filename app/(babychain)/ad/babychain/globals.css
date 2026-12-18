@@ -11,7 +11,7 @@
   --ink: #191c22;
   --ink-soft: #5d636c;
   --ink-faint: #959ca7;
-  --signal: #86ad00;         /* Adelante green, deepened: what is sealed, verified, cleared */
+  --signal: #86ad00;         /* signal green, deepened: what is sealed, verified, cleared */
   --signal-deep: #3d6600;    /* green words on a light panel */
   --fault: #c8432b;          /* what broke: a fork, an open pipe */
   --dim: rgba(0, 0, 0, 0.56);
@@ -55,7 +55,7 @@ a { color: inherit; }
 .bc-p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
 .bc-p + .bc-p { margin-top: 8px; }
 .bc-p b { color: var(--ink); font-weight: 600; }
-.bc-p code, .bc-code code { font: 12.5px/1 var(--font-label); color: var(--ink); background: var(--panel-2); padding: 1px 4px; border-radius: 4px; }
+.bc-p code { font: 12.5px/1 var(--font-label); color: var(--ink); background: var(--panel-2); padding: 1px 4px; border-radius: 4px; }
 
 /* ---------- the hero: Sr. Cubo, and the diagram he opens ---------- */
 .bc-hero { padding-bottom: 20px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -183,12 +183,6 @@ a { color: inherit; }
 .bc-row > :last-child { color: var(--ink); }
 .bc-row.head > * { color: var(--ink-faint) !important; }
 .bc-row .no { color: var(--fault); }
-.bc-code { display: grid; gap: 0; margin-top: 12px; border-top: 1px solid var(--hair); }
-.bc-file { display: grid; grid-template-columns: 116px 1fr; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--ink-soft); }
-.bc-file code { background: none !important; padding: 0 !important; font-size: 12px !important; }
-.bc-cmd { margin-top: 14px; background: var(--ink); color: var(--panel); border-radius: var(--inner); padding: 12px 14px; font: 400 11.5px/1.6 var(--font-label); overflow-x: auto; white-space: pre; scrollbar-width: none; }
-.bc-link { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 16px; margin-top: 10px; border-radius: 22px; background: var(--signal); color: var(--ink); text-decoration: none; font: 600 10px/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
-.bc-link svg { width: 12px; height: 12px; }
 .bc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
 .bc-ver { font: 500 10px/1 var(--font-label); color: var(--ink-faint); letter-spacing: .06em; padding: 8px 0 8px 12px; margin: -8px 0 -8px -12px; }
 .bc-ver:empty { display: none; }
@@ -237,5 +231,3 @@ a { color: inherit; }
 .bc-ev.sig, .bc-legend i.sig { background-image: linear-gradient(var(--panel), var(--panel)); background-size: 4px 4px; background-position: center; background-repeat: no-repeat; }
 
 /* features: where each one runs, under its name */
-.bc-tag { display: block; margin-top: 6px; font: 500 8.5px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--signal-deep); }
-.bc-tag.full { color: var(--ink-faint); }
