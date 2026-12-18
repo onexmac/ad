@@ -19,19 +19,15 @@
 // the other end, a touch past full size and back. Every piece rides springs (position, size), so a swipe hands its
 // speed to them and a clack on top of a clack carries on from where things are.
 //
-// Two looks over one engine (./skins.ts): A a desktop window in chunky pixels, the interface too, one pixel size for
-// all of it; B little pixel cubes on black. Both are pixel art: they move in steps, snapped to their
-// pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
+// Its look (./skins.ts) is little pixel cubes on black, and pixel art moves in steps, snapped to its pixels, the
+// picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
-import { harmonics } from "../harmonics";
 import { cubeDesk } from "./menu";
-import { box, el, RADIUS, three, type Chrome } from "./pix";
-import { pixLabel } from "./pixfont";
+import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
-import { SKINS, type Kind, type Mood, type SkinId } from "./skins";
+import { LOOK, type Kind, type Mood } from "./skins";
 import { clack, wake } from "./sound";
 
-export type Skin = SkinId;
 const COLS = 6, ROWS = 8;
 // the tower as it's made, top to bottom: the cubes' five colours and pink (Marcos, 18 Dec: "we could add a figure
 // color pink to see if we can have more"; no white: that's Sr. Cubo's), and the three Sr. Cubos (two squares'
@@ -68,51 +64,11 @@ function mulberry(seed: number) {
   };
 }
 
-const pixKey = (text: string, cls: string, fill: string) => {
-  const wrap = el("span", `sc-keyw ${cls}`), key = el("button", "sc-key sc-box");
-  key.append(pixLabel(text, fill)); key.setAttribute("aria-label", text); wrap.append(key);
-  return { wrap, key };
-};
-
-// ---- A: Pixel. Every bit of it on the tower's pixel: the window, its stripes and dots, the letters, the keys.
-function pixelDesk(frame: HTMLElement): Chrome {
-  const INK = "#1d1d1b";
-  const page = el("div", "sc-page"), win = el("div", "sc-win"), body = el("div", "sc-box sc-winbox");
-  const bar = el("header", "sc-titlebar"), dots = el("span", "sc-px");
-  dots.style.setProperty("--pw", "14"); dots.style.setProperty("--ph", "4");
-  const dot = (x: number, fill: string) => `<path d="M${x + 1} 0h2v1h1v2h-1v1h-2v-1h-1v-2h1z" fill="${INK}"/><rect x="${x + 1}" y="1" width="2" height="2" fill="${fill}"/>`;
-  dots.innerHTML = `<svg viewBox="0 0 14 4" shape-rendering="crispEdges" aria-hidden="true">${dot(0, "#ffa3da")}${dot(5, "#fbf5e4")}${dot(10, "#fbf5e4")}</svg>`;
-  bar.append(dots, el("span", "sc-stripes"), pixLabel("SR.CUBO", INK, "", "sc-title"), el("span", "sc-stripes"));
-  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-box"), tower = el("div", "sc-tower");
-  panel.append(tower); stage.append(panel);
-  const foot = el("footer", "sc-bar"), count = el("div", "sc-count sc-box");
-  const mix = pixKey("MIX", "sc-key-l", INK), reset = pixKey("RESET", "sc-key-r", INK);
-  foot.append(mix.wrap, count, reset.wrap);
-  body.append(bar, stage, foot); win.append(body); page.append(win); frame.append(page);
-  return {
-    stage, panel, tower, mix: mix.key, reset: reset.key,
-    count: (n) => count.replaceChildren(pixLabel(three(n), INK)),
-    edge: { u: 1, px: 0 },
-    uiW: 75,
-    fit(u, pad) {
-      // the window 3 pixels in from the frame: its foot's corners the frame's curve drawn in, in stairs; the keys in
-      // its corners the same from the window's; the well's corner holds the squares' stair out past the padding
-      const st = (r: number) => Math.max(1, Math.round(r / u));
-      const wb = st(harmonics(RADIUS, 3 * u, 2 * u));
-      box(win, [2, 2, wb, wb], u);
-      const kb = st(harmonics((wb - 1) * u, 2 * u, u));
-      box(mix.wrap, [1, 1, 1, kb], u); box(reset.wrap, [1, 1, kb, 1], u);
-      box(count, [1, 1, 1, 1], u);
-      box(panel, [1 + pad / u + 1, 1 + pad / u + 1, 1 + pad / u + 1, 1 + pad / u + 1].map(Math.round) as [number, number, number, number], u);
-    },
-  };
-}
-
-export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
-  const look = SKINS[skin];
-  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: `sc sc-${skin}` });
+export function mountTower(host: HTMLElement): { stop(): void } {
+  const look = LOOK;
+  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
-  const ui = skin === "a" ? pixelDesk(frame) : cubeDesk(frame);
+  const ui = cubeDesk(frame);
   const { stage, tower, mix, reset } = ui;
   // what stands behind the tower: an empty socket at every place
   const back = look.ground(COLS, ROWS), ground = el("div", "sc-ground");

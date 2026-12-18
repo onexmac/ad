@@ -1,8 +1,7 @@
-// Sr. Cubo's labs as one artifact, built from the repo's own code, the A B C switch on top: A a desktop window in
-// chunky pixels, B little pixel cubes on black (lib/sr-cubo/skins.ts).
+// Sr. Cubo's eva01 as one artifact, built from the repo's own code: little pixel cubes on black (lib/sr-cubo/skins.ts).
 //
 //   npm i --no-save esbuild@0.24.2
-//   node scripts/sr-cubo/artifact/build.mjs <outDir>   → <outDir>/sr-cubo.html (A B C switch on top)
+//   node scripts/sr-cubo/artifact/build.mjs <outDir>   → <outDir>/sr-cubo.html
 import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
@@ -16,8 +15,7 @@ const js = await esbuild.build({
   resolveExtensions: [".ts", ".js"], nodePaths: [path.join(ROOT, "node_modules")],
 });
 const css = fs.readFileSync(path.join(ROOT, "lib/sr-cubo/tower.css"), "utf8");
-const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap near an edge to slide that row or column a step, the piece pushed off one end popping back on at the other; drag to slide it several steps, like a flat Rubik's cube. A switch at the top flips between two pixel-art looks: a retro desktop window, and little 3D cubes on black.";
-// one artifact, the A B C switch on top (Marcos, 18 Dec): every look in the page, the one in the address first
+const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap near an edge to slide that row or column a step, the piece pushed off one end popping back on at the other; drag to slide it several steps, like a flat Rubik's cube. Pixel-art cubes on black, a title screen and pop-up menus.";
 {
   const page = `<!DOCTYPE html>
 <html lang="en">

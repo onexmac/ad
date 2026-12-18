@@ -14,7 +14,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS, three, type Chrome } from "./pix";
 import { buzz, feel } from "./prefs";
-import { SHADES, SKINS, type Mood } from "./skins";
+import { LOOK, SHADES, type Mood } from "./skins";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -60,14 +60,16 @@ export function cubeDesk(frame: HTMLElement): Chrome {
 
   // ---- the title screen, over the play
   const title = el("div", "sc-titles");
-  const name = logo("SR.CUBO", [SHADES.red, SHADES.orange, SHADES.cubo, SHADES.yellow, SHADES.green, SHADES.blue, SHADES.pink]);
+  // the title screen in one colour, Sr. Cubo's own white: the name, the menu and its pointer (Marcos, 18 Dec: "Title
+  // screen should be one color")
+  const name = logo("SR.CUBO", [SHADES.cubo]);
   const hero = el("div", "sc-hero");
-  const face = (m: Mood) => { hero.innerHTML = SKINS.b.cubo(m); };
+  const face = (m: Mood) => { hero.innerHTML = LOOK.cubo(m); };
   face("smile");
   const list = el("nav", "sc-list");
   const items: [string, (from: HTMLElement) => void][] = [["PLAY", () => play()], ["HOW TO PLAY", (f) => how(f)], ["OPTIONS", (f) => options(f)]];
   const rows = items.map(([label, act], i) => {
-    const b = el("button", "sc-item"), ptr = pixText("▶", { cls: "sc-t-honey", face: "big" });
+    const b = el("button", "sc-item"), ptr = pixText("▶", { cls: "sc-t-white", face: "big" });
     ptr.classList.add("sc-ptr");
     b.append(ptr, pixText(label, { cls: "sc-t-white", face: "big", bold: true }));
     b.setAttribute("aria-label", label);

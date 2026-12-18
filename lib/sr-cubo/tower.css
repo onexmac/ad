@@ -1,14 +1,9 @@
-/* Sr. Cubo's tower, its three looks (./skins.ts draws the squares and Sr. Cubo; this lays the rest). Each look keeps
-   its colours as tokens here, on .sc-a, .sc-b, .sc-b, and the rules below read only those. Beyond the vvt frame it is
-   always black (html, body); the frame's surface is the look's ground. --u is the look's unit (B and C: its pixel),
-   set by the tower once it knows its size. */
+/* Sr. Cubo's tower (./skins.ts draws the squares and Sr. Cubo; this lays the rest). Its colours are tokens here, on
+   .sc-b, and the rules below read only those. Beyond the vvt frame it is always black (html, body); the frame's
+   surface is the ground. --u is the pixel, set by the tower once it knows its size. */
 html, body { margin: 0; background: #000; }
 .sc { --held: #6ff3ff; }
 
-.sc-a {
-  --ground: #79c96c; --speck: rgba(20, 60, 20, 0.16); --win: #fbf5e4; --ink: #1d1d1b; --well: #efe3c4; --rule: rgba(29, 29, 27, 0.07);
-  --dot1: #ffa3da; --key: #eef68a; --key2: #8cc6ff; --mute: #7a7466; --paper: #ffffff;
-}
 /* B: black for play and the title; pop-ups in Hunny's light colours (its paper and hunny themes: paper, hunny, line,
    ink, accent) and keys in honey */
 .sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --white: #ffffff; --white-sh: #3a3d4e; --mute: #8a8ea0; --mute-sh: #22232b;
@@ -18,6 +13,8 @@ html, body { margin: 0; background: #000; }
 
 .sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+/* vvt: the frame runs to the screen's top, so the page and the title start below the status bar */
+.sc-page, .sc-titles { padding-top: env(safe-area-inset-top); }
 .sc-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .sc-panel { position: relative; }
 .sc-tower { position: relative; touch-action: none; }
@@ -36,7 +33,7 @@ html, body { margin: 0; background: #000; }
 .sc-held svg { filter: drop-shadow(var(--u) 0 0 var(--held)) drop-shadow(calc(var(--u) * -1) 0 0 var(--held))
   drop-shadow(0 var(--u) 0 var(--held)) drop-shadow(0 calc(var(--u) * -1) 0 var(--held)); }
 
-/* pixel letters (./pixfont.ts) and pixel boxes: an outline a pixel wide in stairs (--out), the fill inside (--in) */
+/* pixel letters (./font.ts) and pixel boxes: an outline a pixel wide in stairs (--out), the fill inside (--in) */
 .sc-px { display: inline-block; flex: none; width: calc(var(--u) * var(--pw)); height: calc(var(--u) * var(--ph)); }
 .sc-px svg { display: block; width: 100%; height: 100%; }
 .sc-box { position: relative; isolation: isolate; background: var(--box-line); clip-path: var(--out); }
@@ -47,25 +44,7 @@ html, body { margin: 0; background: #000; }
 .sc-keyw .sc-key { display: flex; padding: calc(var(--u) * 2) calc(var(--u) * 3); }
 .sc-keyw:active .sc-key { transform: translate(var(--u), var(--u)); }
 
-/* ---- A: Pixel. All of it on the tower's pixel: borders, stripes, specks, letters, keys, shadows. */
-.sc-a { --key-shadow: var(--ink);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='rgba(20,60,20,0.16)'/%3E%3C/svg%3E");
-  background-size: calc(var(--u) * 4) calc(var(--u) * 4); }
-.sc-a .sc-page { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
-.sc-a .sc-win { flex: 1; min-height: 0; position: relative; display: flex; }
-.sc-a .sc-win::before { content: ""; position: absolute; inset: 0; transform: translate(var(--u), var(--u)); background: var(--ink); clip-path: var(--out); }
-.sc-a .sc-winbox { --box-line: var(--ink); --box-fill: var(--win); flex: 1; min-width: 0; display: flex; flex-direction: column; padding: var(--u); }
-.sc-a .sc-titlebar { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 2); padding: var(--u) calc(var(--u) * 2); border-bottom: var(--u) solid var(--ink); }
-.sc-a .sc-stripes { flex: 1; height: calc(var(--u) * 5); background: repeating-linear-gradient(180deg, var(--ink) 0 var(--u), transparent var(--u) calc(var(--u) * 2)); }
-.sc-a .sc-stage { background: repeating-linear-gradient(0deg, transparent 0 calc(var(--u) * 3), var(--rule) calc(var(--u) * 3) calc(var(--u) * 4)); }
-.sc-a .sc-panel { --box-line: var(--ink); --box-fill: var(--well); padding: var(--u); }
-.sc-a .sc-bar { height: calc(var(--u) * 13); padding: 0 calc(var(--u) * 2); border-top: var(--u) solid var(--ink); }
-.sc-a .sc-key { --box-line: var(--ink); --box-fill: var(--key); }
-.sc-a .sc-key-r .sc-key { --box-fill: var(--key2); }
-.sc-a .sc-count { --box-line: var(--ink); --box-fill: var(--paper); padding: calc(var(--u) * 2); }
-.sc-a .sc-count .sc-px { display: block; }
-
-/* ---- B: the interface (./menu.ts). Text: a letter in .f, its shadow in .s, the colour from the span's class. */
+/* ---- the interface (./menu.ts). Text: a letter in .f, its shadow in .s, the colour from the span's class. */
 .sc-tx .f { fill: var(--tf); }
 .sc-tx .s { fill: var(--ts); }
 .sc-t-white { --tf: var(--white); --ts: var(--white-sh); }
@@ -98,7 +77,7 @@ html, body { margin: 0; background: #000; }
 .sc-b .sc-keyw .sc-key { padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 4); }
 
 /* the title screen: on black, over the play */
-.sc-titles { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center;
+.sc-titles { position: absolute; inset: 0; z-index: 5; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: calc(var(--u) * 10); background: var(--ground); }
 .sc-titles[hidden] { display: none; }
 .sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); }
@@ -125,13 +104,3 @@ html, body { margin: 0; background: #000; }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
 .sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
 .sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
-
-/* ---- the labs' A B C switch (a bench tool, lab only): over the frame's top, below the status bar; the page makes
-   room for it. A pill of 36 px with 3 px inside holds 30 px pills (harmonics: 18 − 3 = 15, each a full pill). */
-.sc-bench .sc-page, .sc-bench .sc-titles { padding-top: 48px; }
-.sc-abc { position: fixed; z-index: 10; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%);
-  display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: rgba(20, 20, 24, 0.86);
-  font: 600 13px/1 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
-.sc-abc button { width: 44px; height: 30px; border: 0; border-radius: 15px; background: none; color: #9a9ca2; font: inherit;
-  letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.sc-abc button[aria-pressed="true"] { background: #f1f0eb; color: #17191e; }
