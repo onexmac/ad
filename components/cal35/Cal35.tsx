@@ -86,9 +86,12 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   const place = useCallback((id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => { if (mv) places.current.set(id, mv); else places.current.delete(id); }, []);
   const [slider, setSlider] = useState<{ line: string; tok: string; v0: number } | null>(null); // Tydlig's slider on one number
   const widths = useRef(new Map<string, number>()); // each line's last measured width: lines off screen aren't mounted
-  // inverted: how far the canvas card's foot has come down over the keypad (the grip's pull)
+  // Inverted: the canvas card's foot is the handle. The keypad lies still under it; the finger moves the foot down
+  // over the keys (folded: the card fills the screen) or up off them. `lift`: how far it is down, 0 open.
   const lift = useMotionValue(0);
   const cardFoot = useTransform(lift, (v) => -v);
+  const footG = useRef<{ y0: number; l0: number; s: [number, number][]; moved: boolean } | null>(null);
+  const footSkip = useRef(false);
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
@@ -935,6 +938,50 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     location.reload();
   };
 
+  // ----- inverted: the card's foot over the keypad -----
+  const footMax = () => barH.current + 2; // down this far, the foot reaches the frame's foot: the keys are covered
+  // folded or not (a tap on the canvas opens the keys; a sheet needs them open) moves the foot on a spring; a
+  // release of the foot has already set its own spring going, carrying the finger's speed
+  useEffect(() => {
+    if (!inverted) return;
+    if (footSkip.current) { footSkip.current = false; return; }
+    tm.busy("card-foot");
+    const c = animate(lift, folded && !sheet ? footMax() : 0, springs.expanding);
+    return () => c.stop();
+  }, [folded, sheet, inverted, lift]);
+  const footDown = (e: React.PointerEvent) => {
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    lift.stop();
+    footG.current = { y0: e.clientY, l0: lift.get(), s: [[e.timeStamp, e.clientY]], moved: false };
+    tm.begin("card-foot");
+  };
+  const footMove = (e: React.PointerEvent) => {
+    const g = footG.current;
+    if (!g) return;
+    const dy = e.clientY - g.y0;
+    if (Math.abs(dy) > 4) g.moved = true;
+    const raw = g.l0 + dy, max = footMax();
+    // one to one between open and covered; past either end it gives, against friction
+    const give = (x: number) => 22 * (1 - Math.exp(-x / 60));
+    lift.set(raw < 0 ? -give(-raw) : raw > max ? max + give(raw - max) : raw);
+    g.s.push([e.timeStamp, e.clientY]);
+    if (g.s.length > 5) g.s.shift();
+  };
+  const footUp = (e: React.PointerEvent, cancel = false) => {
+    e.stopPropagation();
+    const g = footG.current;
+    footG.current = null;
+    if (!g) return;
+    const max = footMax(), a = g.s[0], z = g.s[g.s.length - 1];
+    const v = g.s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0;
+    // a tap on the handle toggles; a flick goes its way; otherwise the nearer end
+    const down = !g.moved ? !folded : cancel ? folded : Math.abs(v) > 0.4 ? v > 0 : lift.get() > max / 2;
+    tm.end("card-foot", down ? "covered" : "open");
+    if (down !== folded) { haptic.select(); footSkip.current = true; setFolded(down); }
+    animate(lift, down ? max : 0, { ...springs.snappy, velocity: g.moved ? v * 1000 : 0 });
+  };
+
   // ----- render -----
   const lines = space.lines;
   // Only lines near the screen are mounted (the canvas grows forever; the DOM doesn't). The window moves in bands,
@@ -1211,6 +1258,11 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             )}
           </div>
         </div>
+        {inverted && (
+          <div className="cal-foot" onPointerDown={footDown} onPointerMove={footMove} onPointerUp={(e) => footUp(e)} onPointerCancel={(e) => footUp(e, true)} onClick={(e) => e.stopPropagation()} aria-label="Teclado: arrastrá o tocá">
+            <i />
+          </div>
+        )}
         </motion.div>
 
         {snapping && (
@@ -1235,7 +1287,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar lift={inverted ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
+        <Bar sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
@@ -1248,7 +1300,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
                 setSheet(null);
               }}
             />
-          ) : folded ? (
+          ) : folded && !inverted ? (
             <div className="cal-folded">
               <button className="cal-key fn" onClick={() => setFolded(false)} aria-label="Teclado"><IcKeys /></button>
               <span>Tocá un número o el canvas para escribir</span>
@@ -1348,7 +1400,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; lift?: MotionValue<number> }) {
+function Bar({ children, sheet, page, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1374,10 +1426,7 @@ function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children:
   // Pull down to close a sheet, or to fold the keypad. One value, 0 at rest; the finger writes it, against tension
   // past the first pixels (Losa Flotante: travel = MAX·(1 − e^(−finger/MAX))); let go, it closes on distance or on
   // a flick, and springs home carrying the finger's speed. No CSS transition on it, no render per frame.
-  // Inverted (`lift`), the keypad stays put and the canvas card above comes down over it: the finger writes the
-  // card's foot, nearly one to one down to the bar's height; folding, the foot rides the bar's shrinking top home.
   const y = useMotionValue(0);
-  const tgt = () => (lift && !sheet ? lift : y);
   const pull = useRef<{ y0: number; s: [number, number][] } | null>(null);
   const MAX = 150;
   const cornerL = useVvvCorner(8, 8, 20);
@@ -1390,12 +1439,10 @@ function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children:
     if (!p) return;
     const s = p.s, a = s[0], z = s[s.length - 1];
     const v = s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0; // px/ms over the last moves
-    const m = tgt();
-    const go = !cancel && (m.get() > 56 || (v > 0.45 && m.get() > 10));
+    const go = !cancel && (y.get() > 56 || (v > 0.45 && y.get() > 10));
     tm.end("bar-pull", go ? "close" : "back");
     if (go) { haptic.select(); if (sheet) close(); else fold(); }
-    if (go && m === lift) animate(m, 0, springs.expanding); // with the bar's height spring, so the foot lands on the folded bar
-    else animate(m, 0, { ...springs.snappy, velocity: go ? 0 : -Math.abs(v) * 300 });
+    animate(y, 0, { ...springs.snappy, velocity: go ? 0 : -Math.abs(v) * 300 });
   };
   return (
     <motion.div
@@ -1403,20 +1450,17 @@ function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children:
       className={`cal-bar ${sheet ? "sheet" : ""}`}
       style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
       onPointerDown={(e) => {
-        // the handle, or (inverted) anywhere on the black band between the card and the keys, edge to edge
-        const t = e.target as HTMLElement;
-        if (!t.closest(".cal-grip") && !(lift && !sheet && (t === e.currentTarget || t.classList.contains("cal-bar-in")))) return;
+        if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        tgt().stop();
-        pull.current = { y0: e.clientY - tgt().get(), s: [[e.timeStamp, e.clientY]] };
+        y.stop();
+        pull.current = { y0: e.clientY - y.get(), s: [[e.timeStamp, e.clientY]] };
         tm.begin("bar-pull");
       }}
       onPointerMove={(e) => {
         const p = pull.current;
         if (!p) return;
         const raw = e.clientY - p.y0;
-        const m = tgt(), max = m === lift ? Math.max(MAX, (outer.current?.offsetHeight ?? 300) * 1.6) : MAX;
-        m.set(raw > 0 ? max * (1 - Math.exp(-raw / max)) : m === lift ? 0 : -6 * (1 - Math.exp(raw / 30)));
+        y.set(raw > 0 ? MAX * (1 - Math.exp(-raw / MAX)) : -6 * (1 - Math.exp(raw / 30)));
         p.s.push([e.timeStamp, e.clientY]);
         if (p.s.length > 5) p.s.shift();
       }}
