@@ -9,12 +9,12 @@ import { DRIVER, LOOK, type Square } from "./skins";
 
 type Piece = { el: HTMLElement; spot: Spot };
 
-export function mountTruck(panel: HTMLElement) {
-  // the cab on the bed's left, its driver standing in it on the bed's floor
+export function mountTruck(panel: HTMLElement, stand: HTMLElement) {
+  // the driver's cab, outside the truck on its stand (./menu.ts), by its left on its floor
   const cab = el("div", "sc-cab"), bed = el("div", "sc-bed"), gauge = el("div", "sc-gauge");
   const segs = Array.from({ length: 10 }, () => el("i", "sc-seg"));
   gauge.append(...segs.slice().reverse());
-  panel.append(cab, bed, gauge);
+  panel.append(bed, gauge); stand.append(cab);
   const driver = mountDriver(cab);
   const socks = Array.from({ length: TRUCK.rows * TRUCK.cols }, () => { const k = el("i", "sc-sock"); bed.append(k); return k; });
   let pieces: Piece[] = [];
@@ -37,7 +37,7 @@ export function mountTruck(panel: HTMLElement) {
       gauge.style.height = bed.style.height;
       // (his picture a pixel to the warehouse's: a place is 16 of its pixels, the gap 2)
       const k = (size + gap) / 18;
-      cab.style.width = `${DRIVER.w * k}px`; cab.style.height = `${DRIVER.h * k}px`; cab.style.marginBottom = `${pad}px`;
+      cab.style.width = `${DRIVER.w * k}px`; cab.style.height = `${DRIVER.h * k}px`;
       socks.forEach((k, i) => {
         const r = Math.floor(i / TRUCK.cols), c = i % TRUCK.cols;
         k.style.left = `${pad + c * (size + gap)}px`; k.style.top = `${pad + r * (sizeY + gap)}px`;

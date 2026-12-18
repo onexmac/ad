@@ -88,7 +88,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);
-  const view = mountTruck(ui.truck);
+  const view = mountTruck(ui.truck, ui.stand);
 
   // ---- the pieces
   let cells: Cell[] = [];
@@ -165,7 +165,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     if (w <= 0 || h <= 0) return 0;
     // (as wide as the warehouse or the truck in front, whichever is wider: the truck, with its gauge)
     const W = Math.max(COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u,
-      TRUCK.cols * look.px + (TRUCK.cols - 1) * look.gap + 2 * look.pad + 3 + 8 + 4 + 2 + DRIVER.w + 3);
+      TRUCK.cols * look.px + (TRUCK.cols - 1) * look.gap + 2 * look.pad + 3 + 8 + 4 + 2 + DRIVER.w);
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
     const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;

@@ -17,7 +17,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { glowKey, LOOK, SHADES, type Mood } from "./skins";
+import { DRIVER, glowKey, LOOK, SHADES, type Mood } from "./skins";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -29,7 +29,7 @@ export type Game = {
   refused(): void;                                        // Ship or Flip tried with nothing in the truck
 };
 export type Chrome = {
-  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement;
+  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; stand: HTMLElement;
   edge: { u: number; px: number };                        // what the panel adds round the tower on each side
   uiW: number;                                            // how many pixels across the interface needs
   fit(u: number, pad: number): void;                      // corners, once the pixel is known
@@ -95,7 +95,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
-  panel.append(tower); stage.append(panel, truck);
+  // the driver's stand: outside the truck, at its left on the same floor (Marcos, 18 Dec: "Trucker cubo outside the
+  // cargo"); a clear box the truck's size that goes where the truck goes, front or back, the driver hung off its left
+  const stand = el("div", "sc-stand");
+  panel.append(tower); stage.append(panel, truck, stand);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
@@ -123,8 +126,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
     if (which === "flip" && stage.classList.contains("sc-flipped") !== v) {
       // the one in front fades as it goes to the back, and comes back dim behind the other ("Do fade for front")
-      const back = v ? panel : truck;
-      back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede");
+      for (const back of v ? [panel] : [truck, stand]) { back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede"); }
       stage.classList.toggle("sc-flipped", v);
     }
   };
@@ -302,15 +304,16 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     const x = honeyKey(pixText("×", { cls: "sc-t-key", face: "big", shadow: false }), "Close", "sc-x");
     head.append(pixText(label, { cls: "sc-t-head", face: "big", bold: true }), x.wrap);
     const fw = frame.clientWidth, fh = frame.clientHeight;
-    // (wide as the screen allows, to 128 pixels: at a small pixel 92 left the cards a narrow column)
-    const W = Math.floor(Math.min(fw - 12 * u, 128 * u) / u) * u;
+    // (almost the screen's width, a little of the black either side; Marcos, 18 Dec: "menus are too small. More
+    // padding for its elements and almost screen wide")
+    const W = Math.floor((fw - 10 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
-    fill(body, Math.round(W / u) - 2 * (1 + 4) - 2 * (1 + 3));
+    fill(body, Math.round(W / u) - 2 * (1 + 6) - 2 * (1 + 6));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
     box(pop, all(2), u); box(x.wrap, all(1), u);
-    // the cards inside: a corner of their own, as harmonics has it for one 4 pixels in from a corner of 2
-    const ck = Math.max(1, Math.round(harmonics(2 * u, 4 * u, u) / u));
+    // the cards inside: a corner of their own, as harmonics has it for one 7 pixels in from a corner of 2
+    const ck = Math.max(1, Math.round(harmonics(2 * u, 7 * u, u) / u));
     for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
@@ -382,7 +385,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       body.append(label("Turning"));
       body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it.", w)));
       body.append(label("Cubos"));
-      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour. Bigger, more points.", w)));
+      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour, two by two or bigger. Bigger, more points.", w)));
       body.append(label("Cargo"));
       body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
@@ -438,7 +441,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
 
   return {
-    stage, panel, tower, truck,
+    stage, panel, tower, truck, stand,
     edge: { u: 1, px: 0 },
     uiW: 70,
     fit(nu, pad) {
@@ -464,6 +467,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
         e.style.setProperty("--by", `${snap(top(o, e))}px`);
         e.style.setProperty("--bs", String(bs));
       }
+      // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver
+      stand.style.width = `${truck.offsetWidth}px`; stand.style.height = `${truck.offsetHeight}px`;
+      for (const k of ["--fy", "--by", "--bs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
+      for (const e of [truck, stand]) e.style.setProperty("--gx", `${snap((DRIVER.w * u) / 2)}px`);
       // the lamps' light, drawn for their size
       light(cargo); light(flip); light(ship);
     },

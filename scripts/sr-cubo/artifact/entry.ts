@@ -28,4 +28,6 @@ font:700 13px ui-monospace,monospace;padding:0}.sc-abc button[aria-pressed=true]
   });
   bar.append(...keys);
   document.body.append(bar);
+  // (out of the way while a menu is up)
+  window.setInterval(() => { bar.style.visibility = document.querySelector(".sc-layer.sc-up") ? "hidden" : ""; }, 150);
 }
