@@ -97,23 +97,34 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
 };
 // a square's front is a cardboard box's end, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold
-// like a car board package"; then, drawing it: "No the crest stays clean is at the front"): a crease from each corner
-// of the front to the ends of a short seam across its middle, in the cube's dark. The top stays clean; Sr. Cubo has
-// no fold. As drawn for a front 16 across, rows 5 to 16.
-const CREASE: [number, number][] = [
-  [5, 10], [6, 10], [7, 10], [8, 10], [9, 10], [10, 10],               // the seam
-  [2, 6], [3, 7], [4, 8], [4, 9], [13, 6], [12, 7], [11, 8], [11, 9],  // to the top corners
-  [4, 11], [4, 12], [3, 13], [3, 14], [2, 15], [11, 11], [11, 12], [12, 13], [12, 14], [13, 15],   // to the foot's
+// like a car board package"; then, drawing it: "No the crest stays clean is at the front"; then: "upper fret wraps above
+// the lower, … a softer tone and a small highlight color and shadow (hints of both)"). The upper flap comes down from
+// the front's top corners and laps over the lower one: its lip catches a hint of light, and casts a hint of shadow on
+// the lower flap, whose creases run up from the foot's corners and go under it. The creases are a softer tone, between
+// the mid and the dark; the top stays clean; Sr. Cubo has no fold. As drawn for a front 16 across.
+// c crease, s shadow, h highlight
+const FOLD: [number, number, "c" | "s" | "h"][] = [
+  [3, 6, "c"], [4, 7, "c"], [4, 8, "c"], [5, 9, "c"], [5, 10, "c"],                 // the upper flap's edges
+  [12, 6, "c"], [11, 7, "c"], [11, 8, "c"], [10, 9, "c"], [10, 10, "c"],
+  [5, 11, "h"], [6, 11, "h"], [7, 11, "h"], [8, 11, "h"], [9, 11, "h"], [10, 11, "h"],   // its cut edge, in the light
+  [5, 12, "c"], [6, 12, "c"], [7, 12, "c"], [8, 12, "c"], [9, 12, "c"], [10, 12, "c"],   // its shadow on the lower
+  [6, 13, "s"], [7, 13, "s"], [8, 13, "s"], [9, 13, "s"],
+  [4, 13, "c"], [3, 14, "c"], [3, 15, "c"], [11, 13, "c"], [12, 14, "c"], [12, 15, "c"], // the lower flap's, going under
 ];
+const mix = (a: string, b: string, t: number) => "#" + [1, 3, 5].map((i) => {
+  const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
+  return Math.round(x + (y - x) * t).toString(16).padStart(2, "0");
+}).join("");
 function cube(w: number, k: Shades, fold = false) {
+  const tone = { ...k, c: mix(k.M, k.D, 0.45), s: mix(k.M, k.D, 0.16), h: mix(k.M, k.L, 0.45) };
   let out = "";
   ROWS_B.forEach(([l, m, r], y) => {
     let row = l + m.repeat(w - 6) + r;
-    if (fold) for (const [cx, cy] of CREASE) if (cy === y) row = row.slice(0, cx) + "D" + row.slice(cx + 1);
+    if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
     for (let x = 0; x < w;) {
-      const c = row[x]; let n = 1;
-      while (row[x + n] === c) n++;
-      if (c !== ".") out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${k[c as keyof Shades]}"/>`;
+      const ch = row[x]; let n = 1;
+      while (row[x + n] === ch) n++;
+      if (ch !== ".") out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${tone[ch as keyof typeof tone]}"/>`;
       x += n;
     }
   });
