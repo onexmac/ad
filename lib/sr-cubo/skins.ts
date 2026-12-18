@@ -62,27 +62,26 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
 };
-// a square's front is a cardboard box's end, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold
-// like a car board package"; then, drawing it: "No the crest stays clean is at the front"; then: "upper fret wraps above
-// the lower, … a softer tone and a small highlight color and shadow (hints of both)"). The upper flap comes down from
-// the front's top corners and laps over the lower one: its lip catches a hint of light, and casts a hint of shadow on
-// the lower flap, whose creases run up from the foot's corners and go under it. The creases are a softer tone, between
-// the mid and the dark; the top stays clean; Sr. Cubo has no fold. As drawn for a front 16 across.
-// c crease, s shadow, h highlight
+// a square's front is a little envelope, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold like a
+// car board package"; "No the crest stays clean is at the front"; then, drawing it on a square: "Like a cute envelop
+// subtle but the box crests has to cast some shadow and have Somme highlight soft"). The upper flap comes down from
+// the front's top corners to a point at its middle; its edge catches a soft light and casts a soft shadow on the side
+// flaps under it. The lower flap's creases rise from the foot's corners and go under the point, fainter. The top
+// stays clean; Sr. Cubo has no fold. As drawn for a front 16 across: h light, c shadow, s faint crease.
+const FLAP: [number, number][] = [[2, 6], [3, 7], [4, 8], [5, 9], [6, 10], [7, 11]];          // its left edge, top down
 const FOLD: [number, number, "c" | "s" | "h"][] = [
-  [3, 6, "c"], [4, 7, "c"], [4, 8, "c"], [5, 9, "c"], [5, 10, "c"],                 // the upper flap's edges
-  [12, 6, "c"], [11, 7, "c"], [11, 8, "c"], [10, 9, "c"], [10, 10, "c"],
-  [5, 11, "h"], [6, 11, "h"], [7, 11, "h"], [8, 11, "h"], [9, 11, "h"], [10, 11, "h"],   // its cut edge, in the light
-  [5, 12, "c"], [6, 12, "c"], [7, 12, "c"], [8, 12, "c"], [9, 12, "c"], [10, 12, "c"],   // its shadow on the lower
-  [6, 13, "s"], [7, 13, "s"], [8, 13, "s"], [9, 13, "s"],
-  [4, 13, "c"], [3, 14, "c"], [3, 15, "c"], [11, 13, "c"], [12, 14, "c"], [12, 15, "c"], // the lower flap's, going under
+  ...FLAP.flatMap(([x, y]) => [[x, y, "h"], [15 - x, y, "h"]] as [number, number, "h"][]),   // the flap's edge, lit
+  ...FLAP.map(([x, y]) => [x, y + 1, "c"] as [number, number, "c"]),                          // its shadow just under
+  ...FLAP.map(([x, y]) => [15 - x, y + 1, "c"] as [number, number, "c"]),
+  [2, 15, "s"], [3, 14, "s"], [4, 13, "s"], [5, 12, "s"],                                     // the lower flap's creases
+  [13, 15, "s"], [12, 14, "s"], [11, 13, "s"], [10, 12, "s"],
 ];
 const mix = (a: string, b: string, t: number) => "#" + [1, 3, 5].map((i) => {
   const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
   return Math.round(x + (y - x) * t).toString(16).padStart(2, "0");
 }).join("");
 function cube(w: number, k: Shades, fold = false) {
-  const tone = { ...k, c: mix(k.M, k.D, 0.45), s: mix(k.M, k.D, 0.16), h: mix(k.M, k.L, 0.45) };
+  const tone = { ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) };
   let out = "";
   ROWS_B.forEach(([l, m, r], y) => {
     let row = l + m.repeat(w - 6) + r;
