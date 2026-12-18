@@ -24,4 +24,4 @@ Asked by Marcos, 17 Dec: "Hasshin once done. Really do your homework here so I c
   - A live Babychain: three enrolled devices move material through orders, a block seals every 1.5 s, every fourth block is anchored. Height, events, head, state print, verification, open pipes and packed size update as it runs. Tap a square for the event, what it rests on, what would break, and its proof checked offline in five steps.
   - Try to fool it: "Edit a row" and "Rebuild the chain" attack a copy and show where it forks off and why.
   - Why not a blockchain, the threat model (with what it doesn't catch), measured numbers, the files and a link to the code.
-  - The version, bottom right of the last panel, opens this list.
+  - The version, bottom right of the last panel, opens this list. ([#545](https://github.com/onexmac/nerv/pull/545))
