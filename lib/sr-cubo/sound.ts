@@ -1,6 +1,8 @@
 // Sr. Cubo's clack: a short tick of plastic, made on the spot (no file to load). A slide is a clack; a square that
 // pops round the end comes back on with a higher tock. The pixel looks (B, C) play it as a square-wave blip, as an
 // old machine would. Quiet on purpose; the first touch wakes the audio (iOS won't before one).
+import { feel } from "./prefs";
+
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 
@@ -25,6 +27,7 @@ export function wake() {
 
 /** A clack. pitch 1 for a slide, about 1.5 for the pop back on; chip for the pixel skin. */
 export function clack(pitch = 1, chip = false) {
+  if (!feel.sound) return;
   const a = audio();
   if (!a || a.state !== "running") return;
   const t = a.currentTime;

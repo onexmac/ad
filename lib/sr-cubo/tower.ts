@@ -24,8 +24,10 @@
 // pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { harmonics } from "../harmonics";
-import { haptic } from "../histok/haptic";
+import { cubeDesk } from "./menu";
+import { box, el, RADIUS, three, type Chrome } from "./pix";
 import { pixLabel } from "./pixfont";
+import { buzz as haptic } from "./prefs";
 import { SKINS, type Kind, type Mood, type SkinId } from "./skins";
 import { clack, wake } from "./sound";
 
@@ -64,41 +66,6 @@ function mulberry(seed: number) {
   };
 }
 
-// a pixel box: each corner cut in stairs of u (tl, tr, br, bl: how many), as a clip path
-function stairs(k: number | [number, number, number, number], u: number) {
-  const [a, b, c, d] = typeof k === "number" ? [k, k, k, k] : k;
-  // a corner's steps, from the left edge up to the top edge, in the top-left corner's terms
-  const tl = (n: number) => { const p: [number, number][] = [[0, n * u]]; for (let i = 1; i <= n; i++) p.push([i * u, (n - i + 1) * u], [i * u, (n - i) * u]); return p; };
-  const px = (v: number) => `${v}px`, fromR = (v: number) => `calc(100% - ${v}px)`;
-  const pts = [
-    ...tl(a).map(([x, y]) => `${px(x)} ${px(y)}`),
-    ...tl(b).map(([x, y]) => `${fromR(y)} ${px(x)}`),
-    ...tl(c).map(([x, y]) => `${fromR(x)} ${fromR(y)}`),
-    ...tl(d).map(([x, y]) => `${px(y)} ${fromR(x)}`),
-  ];
-  return `polygon(${pts.join(",")})`;
-}
-
-const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-
-type Chrome = {
-  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement;
-  mix: HTMLElement; reset: HTMLElement;
-  count(n: number): void;
-  edge: { u: number; px: number };                        // what the panel adds round the tower on each side
-  uiW?: number;                                           // how many pixels across the interface needs (B, C)
-  fit(u: number, pad: number): void;                      // corners, once the pixel is known
-};
-
-const RADIUS = 28;
-const three = (n: number) => String(n).padStart(3, "0");
-
-// a box drawn in pixels: an outline a pixel wide in stairs, its fill inside (tower.css: .sc-box, --out, --in; set on a
-// wrapper, the box inside it and its shadow both read them)
-const box = (e: HTMLElement, out: [number, number, number, number], u: number) => {
-  e.style.setProperty("--out", stairs(out, u));
-  e.style.setProperty("--in", stairs(out.map((k) => Math.max(0, k - 1)) as [number, number, number, number], u));
-};
 const pixKey = (text: string, cls: string, fill: string) => {
   const wrap = el("span", `sc-keyw ${cls}`), key = el("button", "sc-key sc-box");
   key.append(pixLabel(text, fill)); key.setAttribute("aria-label", text); wrap.append(key);
@@ -135,33 +102,6 @@ function pixelDesk(frame: HTMLElement): Chrome {
       box(mix.wrap, [1, 1, 1, kb], u); box(reset.wrap, [1, 1, kb, 1], u);
       box(count, [1, 1, 1, 1], u);
       box(panel, [1 + pad / u + 1, 1 + pad / u + 1, 1 + pad / u + 1, 1 + pad / u + 1].map(Math.round) as [number, number, number, number], u);
-    },
-  };
-}
-
-// ---- B: Cubes. On black: the name in white pixel letters with Sr. Cubo's blue for a shadow, the tower in a dark well
-// with a socket at every place, light keys on blue shadows; all of it on the tower's pixel.
-function cubeDesk(frame: HTMLElement): Chrome {
-  const WHITE = "#ffffff", BLUE = "#5b8fe6", INK = "#2b2d3a";
-  const page = el("div", "sc-page"), head = el("header", "sc-head");
-  head.append(pixLabel("SR.CUBO", WHITE, BLUE));
-  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-box"), tower = el("div", "sc-tower");
-  panel.append(tower); stage.append(panel);
-  const foot = el("footer", "sc-bar"), count = el("div", "sc-count");
-  const mix = pixKey("MIX", "sc-key-l", INK), reset = pixKey("RESET", "sc-key-r", INK);
-  foot.append(mix.wrap, count, reset.wrap);
-  page.append(head, stage, foot); frame.append(page);
-  return {
-    stage, panel, tower, mix: mix.key, reset: reset.key,
-    count: (n) => count.replaceChildren(pixLabel(three(n), WHITE, BLUE)),
-    edge: { u: 1, px: 0 },
-    uiW: 70,
-    fit(u, pad) {
-      // the keys sit in the frame's bottom corners: that corner the frame's curve drawn in by their distance, in
-      // stairs; the well's corner holds the cubes' step out past the padding and its own pixel of rim
-      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
-      box(mix.wrap, [1, 1, 1, kb], u); box(reset.wrap, [1, 1, kb, 1], u);
-      box(panel, [w, w, w, w], u);
     },
   };
 }
@@ -506,6 +446,6 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
 
   // taken down whole (the labs' A B C switch lays the tower again in the other look)
   return {
-    stop() { sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(mixing); unframe(); },
+    stop() { ui.stop?.(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(mixing); unframe(); },
   };
 }

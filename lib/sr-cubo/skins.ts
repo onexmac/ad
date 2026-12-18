@@ -86,7 +86,7 @@ const ROWS_B = [
 ];
 export type Shades = { D: string; M: string; L: string; H: string };
 // mid is the hue's own colour; the others keep the readout's steps from it (dark ~0.64 of mid, light 1.15, hi 1.34)
-const SHADES: Record<Square | "cubo", Shades> = {
+export const SHADES: Record<Square | "cubo", Shades> = {
   red: { D: "#a3172b", M: "#ee3b4e", L: "#ff8c97", H: "#ffd3d8" },
   orange: { D: "#a84600", M: "#ff7a14", L: "#ffad66", H: "#ffe1c4" },
   yellow: { D: "#7f8400", M: "#d9e02a", L: "#f2f67a", H: "#fdfed2" },
@@ -132,5 +132,3 @@ const cubes: Skin = {
 };
 
 export const SKINS: Record<SkinId, Skin> = { a: pixel, b: cubes };
-// for the labs' bench: B's cube in any four shades, and Sr. Cubo as B draws him
-export const benchB = { cube: (k: Shades) => svg(16, 18, cube(16, k), true), cubo: (m: Mood) => cubes.cubo(m) };

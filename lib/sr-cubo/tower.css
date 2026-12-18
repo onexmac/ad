@@ -9,7 +9,11 @@ html, body { margin: 0; background: #000; }
   --ground: #79c96c; --speck: rgba(20, 60, 20, 0.16); --win: #fbf5e4; --ink: #1d1d1b; --well: #efe3c4; --rule: rgba(29, 29, 27, 0.07);
   --dot1: #ffa3da; --key: #eef68a; --key2: #8cc6ff; --mute: #7a7466; --paper: #ffffff;
 }
-.sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --ink: #2b2d3a; --paper: #eceef5; --blue: #5b8fe6; }
+/* B: black for play and the title; pop-ups in Hunny's light colours (its paper and hunny themes: paper, hunny, line,
+   ink, accent) and keys in honey */
+.sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --white: #ffffff; --white-sh: #3a3d4e; --mute: #8a8ea0; --mute-sh: #22232b;
+  --hp-paper: #fbf8f1; --hp-hunny: #f4e8ca; --hp-line: #e0cfa4; --hp-rule: #e7e0d3; --hp-ink: #2a2015; --hp-accent: #b9621d; --hp-card: #ffffff;
+  --honey: #f6c453; --honey-hi: #fde6a6; --honey-lo: #d08a1c; --honey-sh: #7a4b0c; --dim: rgba(0, 0, 0, 0.62); }
 
 .sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
@@ -60,23 +64,66 @@ html, body { margin: 0; background: #000; }
 .sc-a .sc-count { --box-line: var(--ink); --box-fill: var(--paper); padding: calc(var(--u) * 2); }
 .sc-a .sc-count .sc-px { display: block; }
 
-/* ---- B: Cubes. Black, white pixel letters on Sr. Cubo's blue, a dark well, light keys. */
-.sc-b { --key-shadow: var(--blue); }
-.sc-b .sc-head { display: flex; justify-content: center; padding: calc(var(--u) * 4) calc(var(--u) * 4) 0; }
+/* ---- B: the interface (./menu.ts). Text: a letter in .f, its shadow in .s, the colour from the span's class. */
+.sc-tx .f { fill: var(--tf); }
+.sc-tx .s { fill: var(--ts); }
+.sc-t-white { --tf: var(--white); --ts: var(--white-sh); }
+.sc-t-mute { --tf: var(--mute); --ts: var(--mute-sh); }
+.sc-t-honey { --tf: var(--honey); --ts: var(--honey-sh); }
+.sc-t-key { --tf: var(--hp-ink); --ts: transparent; }
+.sc-t-head { --tf: var(--hp-ink); --ts: var(--hp-line); }
+.sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
+.sc-t-ink { --tf: var(--hp-ink); --ts: var(--hp-rule); }
+
+/* play: the menu key and the moves on top, the well, Mix and Reset below */
+.sc-b { --key-shadow: var(--honey-sh); }
+.sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
+.sc-b .sc-moves { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { height: calc(var(--u) * 16); padding: 0 calc(var(--u) * 4); }
-.sc-b .sc-key { --box-line: var(--ink); --box-fill: var(--paper); }
-.sc-b .sc-count .sc-px { display: block; }
+
+/* honey keys: an ink line, lit a pixel along the top, shaded two along the foot */
+.sc-hk .sc-key { --box-line: var(--hp-ink); align-items: center; justify-content: center; }
+.sc-hk .sc-key::before { background: linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) var(--u) calc(100% - var(--u) * 2), var(--honey-lo) calc(100% - var(--u) * 2)); }
+.sc-hk.sc-dim .sc-key::before { background: linear-gradient(var(--hp-card) 0 var(--u), var(--hp-paper) var(--u) calc(100% - var(--u) * 2), var(--hp-line) calc(100% - var(--u) * 2)); }
+.sc-hk.sc-dim .sc-key .sc-tx { opacity: 0.45; }
+.sc-b .sc-keyw .sc-key { padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 4); }
+
+/* the title screen: on black, over the play */
+.sc-titles { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 10); background: var(--ground); }
+.sc-titles[hidden] { display: none; }
+.sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); }
+.sc-hero svg { display: block; width: 100%; height: 100%; }
+.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 5); }
+.sc-item { display: flex; align-items: flex-start; gap: calc(var(--u) * 3); border: 0; padding: 0; background: none; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sc-item .sc-ptr { visibility: hidden; }
+.sc-item.sc-on .sc-ptr { visibility: visible; }
+.sc-blink .sc-item.sc-on .sc-ptr { visibility: hidden; }
+
+/* pop-ups */
+.sc-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.sc-layer.sc-up { pointer-events: auto; }
+.sc-back { position: absolute; inset: 0; background: var(--dim); }
+.sc-pop { position: absolute; left: 0; top: 0; --box-line: var(--hp-ink); --box-fill: var(--hp-paper); touch-action: none; }
+.sc-pop-in { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: var(--u); clip-path: var(--in); }
+.sc-pop-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 4);
+  background: var(--hp-hunny); border-bottom: var(--u) solid var(--hp-line); }
+.sc-pop-head .sc-keyw .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
+.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
+.sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
+.sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
+.sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
 
 /* ---- the labs' A B C switch (a bench tool, lab only): over the frame's top, below the status bar; the page makes
    room for it. A pill of 36 px with 3 px inside holds 30 px pills (harmonics: 18 − 3 = 15, each a full pill). */
-.sc-bench .sc-page { padding-top: 48px; }
+.sc-bench .sc-page, .sc-bench .sc-titles { padding-top: 48px; }
 .sc-abc { position: fixed; z-index: 10; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%);
   display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: rgba(20, 20, 24, 0.86);
   font: 600 13px/1 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
 .sc-abc button { width: 44px; height: 30px; border: 0; border-radius: 15px; background: none; color: #9a9ca2; font: inherit;
   letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .sc-abc button[aria-pressed="true"] { background: #f1f0eb; color: #17191e; }
-/* the labs' comparison strip in look B (scripts/sr-cubo/artifact/compare.ts): the pieces on one line, feet level */
-.sc-cmp { display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--u) * 4); padding: calc(var(--u) * 4) 0 0; }
-.sc-cmp-piece svg { display: block; width: 100%; height: 100%; }
