@@ -1,0 +1,91 @@
+/* Sr. Cubo's tower, its three skins. Each keeps its colours as tokens here (on .sc-a, .sc-b, .sc-c) and the rules
+   below read only those. Beyond the vvt frame it is always black (html, body); the frame's surface is the skin's
+   ground. */
+html, body { margin: 0; background: #000; }
+
+.sc-a {
+  --ground: #f1f0eb; --panel: #e4e2db; --ink: #17191e; --mute: #7d7f85; --bar: #17191e; --bar-ink: #f1f0eb;
+  --key: #f1f0eb; --key-ink: #17191e; --key2: #2b2e35; --key2-ink: #f1f0eb; --dot: #1e96f0;
+  --red: #ef2b45; --orange: #ff7b3d; --yellow: #d9f531; --green: #2ac672; --blue: #1e96f0;
+  --cubo: #ffffff; --cubo-ink: #17191e; --blush: #ffb3c4; --tongue: #ff9aa6; --glint: #ffffff;
+}
+.sc-b {
+  --ground: #f6efe0; --rule: rgba(23, 25, 30, 0.06); --margin: rgba(239, 43, 69, 0.28); --panel: #fffaf0; --ink: #1b1b1b; --line: 3px;
+  --red: #ff8194; --orange: #ffb27d; --yellow: #eef78a; --green: #62d49c; --blue: #88c4ff;
+  --cubo: #ffffff; --cubo-ink: #1b1b1b; --blush: #ffb3c4; --tongue: #ff9aa6; --glint: #ffffff;
+  --key: #88c4ff; --key2: #ff8194; --lcd: #121412; --lcd-ink: #7dff6a;
+}
+.sc-c {
+  --ground: #111111; --paper: #f4f1ea; --ink: #111111; --win: #1c1c1c; --dim: #8a877f;
+}
+
+.sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+.sc-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.sc-tower { position: relative; touch-action: none; }
+.sc-cell { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); transform-origin: 50% 50%; will-change: transform; box-sizing: border-box; }
+.sc-cell svg { display: block; width: 100%; height: 100%; }
+.sc-glint { fill: var(--glint); } .sc-blush { fill: var(--blush); } .sc-tongue { fill: var(--tongue); }
+.sc-red { background: var(--red); } .sc-orange { background: var(--orange); } .sc-yellow { background: var(--yellow); }
+.sc-green { background: var(--green); } .sc-blue { background: var(--blue); } .sc-cubo { background: var(--cubo); color: var(--cubo-ink); }
+.sc-bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 12px; box-sizing: border-box; }
+.sc-key { height: 44px; min-width: 96px; padding: 0 18px; border: 0; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sc-count b { font-weight: inherit; }
+
+/* ---- A: modern, bright, roomy, no strokes. Depth from soft shadows only. */
+.sc-a { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif; }
+.sc-a .sc-head { padding: 22px 24px 0; }
+.sc-a .sc-title { margin: 0; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+.sc-a .sc-dot { color: var(--dot); }
+.sc-a .sc-sub { margin: 12px 0 0; max-width: 300px; font-size: 15px; line-height: 1.35; color: var(--mute); }
+.sc-a .sc-panel { background: var(--panel); }
+.sc-a .sc-cell { border-radius: var(--cell-r); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 14px -6px rgba(23, 25, 30, 0.35); }
+.sc-a .sc-cubo { box-shadow: 0 8px 18px -6px rgba(30, 150, 240, 0.45); }
+.sc-a .sc-bar { background: var(--bar); color: var(--bar-ink); }
+.sc-a .sc-key { border-radius: 22px; font-size: 16px; font-weight: 600; background: var(--key); color: var(--key-ink); transition: transform .12s; }
+.sc-a .sc-key-r { background: var(--key2); color: var(--key2-ink); }
+.sc-a .sc-key:active { transform: scale(0.95); }
+.sc-a .sc-count { font-size: 13px; color: #a3a5ab; letter-spacing: 0.02em; }
+.sc-a .sc-count b { font-size: 22px; font-weight: 700; color: var(--bar-ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+/* ---- B: pastel, clear black strokes, cartoony. Ruled paper, hard offset shadows, keys that press in. */
+.sc-b { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", -apple-system, sans-serif;
+  background-image: linear-gradient(90deg, transparent 27px, var(--margin) 27px, var(--margin) 29px, transparent 29px),
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--rule) 27px 28px); }
+.sc-b .sc-head { padding: 18px 24px 0 44px; }
+.sc-b .sc-title { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 900; letter-spacing: -0.01em; color: var(--blue);
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink); }
+.sc-b .sc-sub { margin: 8px 0 0; font-size: 15px; font-weight: 700; }
+.sc-b .sc-panel { background: var(--panel); border: var(--line) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.sc-b .sc-cell { border: var(--line) solid var(--ink); border-radius: var(--cell-r); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08), inset 4px 4px 0 rgba(255, 255, 255, 0.55); }
+.sc-b .sc-bar { height: 71px; border-top: var(--line) solid var(--ink); background: var(--ground); }
+.sc-b .sc-key { min-width: 92px; font-size: 17px; font-weight: 900; color: var(--ink); background: var(--key); border: var(--line) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; letter-spacing: 0.04em; }
+.sc-b .sc-key-r { background: var(--key2); }
+.sc-b .sc-key:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.sc-b .sc-count { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; color: var(--lcd-ink);
+  background: var(--lcd); padding: 8px 12px; border-radius: 6px; border: var(--line) solid var(--ink); letter-spacing: 0.08em; }
+.sc-b .sc-count b { font-size: 18px; margin-right: 6px; }
+
+/* ---- C: Cube OS. Ink on black, paper rings, everything on Cubo's pixel grid (--u), stepped corners, no smoothing. */
+.sc-c { font-family: "Cube OS", ui-monospace, monospace; color: var(--paper); -webkit-font-smoothing: none; }
+.sc-c .sc-head { padding: 16px 20px 0; }
+.sc-c .sc-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px;
+  background: var(--paper); color: var(--ink); clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); }
+.sc-c .sc-title { font-size: 32px; line-height: 32px; letter-spacing: 2px; }
+.sc-c .sc-tag { font-size: 16px; line-height: 16px; }
+.sc-c .sc-sub { margin: 12px 2px 0; font-size: 16px; line-height: 16px; color: var(--dim); white-space: pre; }
+.sc-c .sc-panel { position: relative; padding: calc(var(--u) * 2); background: var(--paper); }
+.sc-c .sc-tower { background: var(--win); }
+.sc-c .sc-cell svg { image-rendering: pixelated; }
+.sc-c .sc-cell.sc-red, .sc-c .sc-cell.sc-orange, .sc-c .sc-cell.sc-yellow, .sc-c .sc-cell.sc-green, .sc-c .sc-cell.sc-blue, .sc-c .sc-cell.sc-cubo { background: none; }
+.sc-c .sc-bar { height: 76px; padding: 0 20px 6px; border-top: 4px solid var(--paper); }
+.sc-c .sc-key { min-width: 88px; height: 40px; font-size: 16px; color: var(--paper); background: var(--paper); position: relative; }
+/* a pixel key: a paper ring 4 px wide with its corners stepped, ink inside; pressed, it goes paper */
+.sc-c .sc-key { clip-path: var(--out); }
+.sc-c .sc-key::before { content: ""; position: absolute; inset: 4px; background: var(--ink); clip-path: var(--in); z-index: -1; }
+.sc-c .sc-key { isolation: isolate; }
+.sc-c .sc-key:active { color: var(--ink); }
+.sc-c .sc-key:active::before { background: var(--paper); }
+.sc-c .sc-count { font-size: 16px; line-height: 16px; color: var(--dim); }
+.sc-c .sc-count b { font-weight: normal; color: var(--ink); background: var(--paper); padding: 4px 6px; margin-left: 4px; }
