@@ -481,7 +481,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row>.tally{flex:1 1 0;overflow:hidden}
 .row>#undo{flex:0 0 48px;overflow:hidden}
 .row>.slide{flex:0 0 54px;width:auto}
-.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--key);overflow:hidden;opacity:0;scale:.6;
+.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--gold);color:var(--on-gold);overflow:hidden;opacity:0;scale:.6;
  transform-origin:100% 50%;margin-left:-6px;visibility:hidden;grid-auto-flow:column;place-content:center;
  transition-duration:.32s,.18s,.3s,.32s,.32s,.16s,0s;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-delay:0s,0s,0s,0s,0s,0s,.32s}
 .bar.open .row>.tally{flex:0 0 0;opacity:0;scale:.8;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
