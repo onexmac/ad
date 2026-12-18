@@ -31,7 +31,7 @@ let sfxOn = P(KS), musOn = P(KM);
 export const soundOn = () => sfxOn, musicOn = () => musOn;
 export function setSound(v) {sfxOn = v; try {localStorage.setItem(KS, v ? 'on' : 'off')} catch {} if (v) wake()}
 export function setMusic(v) {musOn = v; try {localStorage.setItem(KM, v ? 'on' : 'off')} catch {} if (wake()) musBus.gain.setTargetAtTime(v ? LEVEL.music : 0, ctx.currentTime, .3)}
-export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0)});   // for the bench
+export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0), away, tense, chord: ctx ? chordAt(ctx.currentTime) : null});   // for the bench
 
 const LEVEL = {music: .30, fx: .85, verb: .22};
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -204,7 +204,23 @@ function grid(div = 1, from = 0) {
   gk = step + k; return stepT + k * S16;
 }
 // the chord sounding at a time: the bar the score is on, the one before it, or the one it goes to next
-const chordAt = t => {const F = song.form; return F[t < barT ? prev % F.length : t >= barT + 16 * S16 ? (jump >= 0 ? jump : bar + 1) % F.length : bar % F.length].c};
+const chordAt = t => {const F = song.form; return tint(F[t < barT ? prev % F.length : t >= barT + 16 * S16 ? (jump >= 0 ? jump : bar + 1) % F.length : bar % F.length].c)};
+
+// ---- the mood -----------------------------------------------------------------------------------------------------
+// The tune lives on the pawn's path (Marcos, 18 Dec: "Main tune lives on the pawn path, we should mixed it up when action
+// happens on other squares, when a black threatens a square for the pawn or a block is about to burst the tune should
+// switch up a little bit into a slightly tense melody (not too much, more like mild suspense)"). The game says where the
+// play is (mood): on the pawn's way the song plays as written; with the action elsewhere the tune wanders, a third
+// higher over the same chords, its notes on the beat pulled to the chord; with a square of the pawn's way under a black
+// piece's eye, or a block cracking to burst, the song turns to its minor (the third and the sixth of the key go down a
+// half step, the leading tone stays, so the chords darken and the dominant still pulls home), the tune a little softer
+// over a quiet heartbeat in the bass. Mild suspense: the same song, a cloud over it. Each comes in on the next beat.
+let away = false, tense = false, wantAway = false, wantTense = false;
+export function mood({tense: t = false, away: a = false} = {}) {wantTense = !!t; wantAway = !!a}
+// the key's tonic is G (7) moved by the song's key: B is its third (4 over it) and E its sixth (9)
+const tint = c => tense ? c.map(m => {const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m}) : c;
+const dark = m => {if (!tense) return m; const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m};
+const wander = (m, c, s) => {if (!away) return m; let x = walk(m, 2, song.key); while (x > 88 + song.key) x -= 12; return s % 4 === 0 ? nearest(c, x, x - 5, x + 5) : x};
 
 // the score, read a little ahead of the clock; the energy, the tempo, the voice's line and a new song come in here
 function pump() {
@@ -216,6 +232,7 @@ function pump() {
     let s = step % 16;
     if (pending && s % 4 === 0) {song = pending; pending = null; step += (16 - s) % 16; s = 0; bar = -1; jump = 0; homeAll()}
     if (s === 0 && (step > 0 || bar < 0)) {prev = Math.max(0, bar); bar = jump >= 0 ? jump % song.form.length : (bar + 1) % song.form.length; jump = -1; barT = stepT}
+    if (s % 4 === 0) {away = scene === 'play' && wantAway; tense = scene === 'play' && wantTense}
     if (musOn) play(song.form[bar], s, stepT);
     while (line.length && line[0].at <= step) {const n = line.shift(); if (n.at === step) sing(n, s, stepT)}
     if (drag.on && sfxOn) shushStep(s, stepT);
@@ -223,7 +240,7 @@ function pump() {
   }
 }
 function play(b, s, t) {
-  const c = b.c, r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .65;   // root G2..F#3
+  const c = tint(b.c), r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .65;   // root G2..F#3
   const lh = tones(c, root, root + 16), L = song.lh;
   if (s === 0) piano(t, root - 12 < 31 ? root : root - 12, .22 * lv, 1.8, musBus);
   if (Ev < .25) {
@@ -253,16 +270,18 @@ function play(b, s, t) {
     if (s === 4 || s === 12) pluck(t, tones(c, 62, 74)[s === 4 ? 1 : 2] ?? c[0] + 24, .1 * lv, musBus, .3);
     if (s % 2 === 0) hiss(t, 'highpass', 7000, .7, (s % 4 ? .018 : .03) * Ev, .05, musBus);
   }
+  // the heartbeat under a tense moment: the root, low and soft, on one and just after it, twice a bar
+  if (tense && (s === 0 || s === 3 || s === 8 || s === 11)) timpani(t, root - 12 >= 31 ? root - 12 : root, s % 8 ? .05 : .08);
   // the right hand: the tune, the flute's in a puzzle, the piano's in the box; calm keeps only its long notes and the
   // beats, and it steps back while a voice is speaking
   const n = b.on.get(s);
   if (n) {
-    const [m, l] = n;
+    const [m0, l] = n, m = dark(wander(m0, c, s));
     if (Ev < .2 && l < 4 && s % 4) return;
-    const vel = .2 * lv * (t > duck0 && t < duck1 ? .3 : 1);
+    const vel = .2 * lv * (t > duck0 && t < duck1 ? .3 : 1) * (tense ? .8 : 1);
     if (scene === 'home') piano(t, m - 12, vel, Math.max(.6, l * S16 * 1.6), musBus);
     else flute(t, m + song.fl.oct, l * S16 * .96, vel * (song.fl.oct ? .8 : 1), musBus);
-    if (Ev > .8) celesta(t, m + 12, .045, .6, musBus);
+    if (Ev > .8 && !tense) celesta(t, m + 12, .045, .6, musBus);
   }
 }
 // The voice's line after its note (Marcos, 17 Dec: "the after tune always seems to just go down after a move no melody
@@ -332,6 +351,7 @@ function sing(n, s, t) {
   const v = voice[n.black ? 'b' : 'w'], key = n.black ? 'b' : 'w';
   let m = n.m;
   if (m == null) m = n.d === 'h' ? nearest(chordAt(t), sung.w, sung.w - 4, sung.w + 3) : pitch(n.d, n.base, sung[key], t, s, v);
+  m = dark(m);
   const prev = sung[key]; if (!n.black && n.d !== 'h') {sung.dir = Math.sign(m - prev) || sung.dir; sung.w = m} else if (n.black) sung.b = m;
   mv(t, m, n.vel, n.black, n.len ?? .8); heard.push(m);
   if (n.cad) piano(t, m - 12, n.vel * .6, 2, fxBus);   // the cadence, with its octave below

@@ -63,7 +63,7 @@ const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
 function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
  if(gest)cancelDrag(false);waiting=null;unflood();
- clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
+ clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];lastAct=null;index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
  const key=`${state.indexOf('*')%p.n}${p.goal%p.n}`;$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
@@ -98,7 +98,22 @@ function tally(){
  $('next').classList.toggle('go',done);
  
 }
+// the music's mood (sound.js mood): the tune lives on the pawn's way, wanders when the play is elsewhere, and darkens a
+// little while a black piece eyes a square of that way or a block is cracking to burst (Marcos, 18 Dec)
+let lastAct=null;
+function way(b){
+ const h=Math.max(b.indexOf('*'),b.indexOf('@'));if(h<0)return [];
+ if(b[h]==='@')return [h,p.goal];
+ const out=[h];for(let q=h-p.n;q>=0;q-=p.n)out.push(q);return out;
+}
+function feel(){
+ if(view!=='play'||!p||solved(state,p)||lost(state)){snd.mood();return}
+ const path=way(state),seen=new Set();for(const l of attackLines(state,p))for(const q of l.squares)seen.add(q);
+ const tense=path.some(q=>seen.has(q))||(p.rise||[]).some(([sq,at])=>at===count+1&&state[sq]!=='#');
+ snd.mood({tense,away:!!lastAct&&!lastAct.some(q=>path.includes(q))});
+}
 function render(){
+ feel();
  const done=solved(state,p), options=selected<0||done?[]:moves(state,p,selected);
  board.innerHTML=[...state].map((t,i)=>{
   if(t==='_')return '<span class="cell off" aria-hidden="true"></span>';
@@ -183,7 +198,7 @@ function attempt(from,to){
  const dx=v.offsetLeft-a.offsetLeft,dy=v.offsetTop-a.offsetTop;
  if(isBlack(victim))took++;
  let yours=`${before==='*'?'P':before==='@'?'Q':before}${square(from,p)}-${square(to,p)}${isBlack(victim)?' takes '+victim:''}`;
- state=apply(state,from,to,p);count++;selected=-1;
+ lastAct=[from,to];state=apply(state,from,to,p);count++;selected=-1;
  crowned=before==='*'&&state[to]==='@';if(crowned)yours+=', promotes';
  if(solved(state,p)){
   const s=score(count),st=starsFor(count);
@@ -215,7 +230,7 @@ function eat(r,then){
  if(!r.quiet){if(r.hero)taken=state[r.to];else gave++;kick(lift(r.to),dx,dy,.2);if(r.hero)haptic(25)}
  snd.brush(ms/1000);snd.down(true,ms/1000);if(!r.quiet)snd.kick(ms/1000+.1);
  // a quiet move is a threat: once it lands, its line to your piece lights up
- eatTimer=setTimeout(()=>{state=r.b;if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
+ eatTimer=setTimeout(()=>{state=r.b;lastAct=[r.from,r.to];if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
 }
 // the taken piece leaves its square as a copy in a layer of its own over the board, so the board can redraw under it
 function lift(i){
