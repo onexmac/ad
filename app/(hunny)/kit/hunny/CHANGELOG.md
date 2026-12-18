@@ -72,7 +72,7 @@ The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi
   - Don't: give one way of reading a gesture the others lack.
 - Read as a scroll (Scroll and Snap), a finger sliding the words left opens the box that says where you are, as in Pages, and sliding on draws a ribbon in over the right edge at the paragraph under the finger: hollow until letting go would lay it, then full. Let go and it falls into the page, swinging about where it is held, and settles beside that paragraph, scrolling with the words. On a paragraph that has one, the slide draws it back out over the edge. The ribbon key marks the paragraph at the top, with the same fall.
 - In a book whose words can be changed (Hobbitaciones), leaving the app lays a ribbon at the paragraph at the top of the screen, one a book, moved each time. Coming back, it falls in again where it lies.
-- In Pages nothing changed: the ribbon still hangs from the top of the page.
+- In Pages nothing changed: the ribbon still hangs from the top of the page. ([#542](https://github.com/onexmac/nerv/pull/542))
 
 ## 3.3.8 · 2026-12-17 20:27
 
@@ -81,7 +81,7 @@ The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi
 - **Bug fix.** Marcos, 18 Dec: "the save check button on hobbitaciones is not letting me save".
   - Cause: not seen here. On a phone emulator, a tap on the tick kept the words and sent them, before and after this change; the portal has had no new change since 14 Dec, so on the iPhone the tap never got as far as sending. Three ways it could stop there are closed: the words were sent only after their highlights were drawn over them again (a highlight that no longer fit could throw first); a key pressed by a touch whose end never came stayed pressed, and no key answered again until the app was opened anew; and a tap whose touch said nothing pressed nothing.
   - Don't: send a change after the drawing it causes; wait on a touch's end that may not come.
-- The tick sends the change first and draws after. A press left hanging is let go when the next touch starts. A key's pointer press stands in when its touch says nothing within a moment.
+- The tick sends the change first and draws after. A press left hanging is let go when the next touch starts. A key's pointer press stands in when its touch says nothing within a moment. ([#542](https://github.com/onexmac/nerv/pull/542))
 
 ## 3.3.7 · 2026-12-17 20:27
 
@@ -91,7 +91,7 @@ The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi
   - Cause: three moves the frame made for a moment each. The phone slides the page to the line being typed and the frame was put back a frame late; going down, the keyboard lets go of the typing first and slides the page back after, and the frame was put back only while typing, so it jumped up and came down; and the heights the visual viewport passed through on the way counted for a moment as Safari's bar, lifting the frame's foot.
   - Don't: hold the frame only while typing, read a moving keyboard as a bar, or wait for the phone's slide to put it back.
 - vvv (`components/vvv/measure.ts`, for every app): `calmTaps` sets the caret where a low tap lands, scrolls that line to under halfway to the keyboard's top, makes room under the words and focuses them without a scroll, so the phone slides nothing; `holdVvv` puts any slide back, every frame while a keyboard is near; `keyboardNear` keeps a keyboard on its way from counting as a bar; a page of its own is never cut. Hunny's frame measures the same way.
-- Not tried on an iPhone: a keyboard here is a guess. Tap low in Hobbitaciones, type, put the keyboard away, and watch the frame's top and foot.
+- Not tried on an iPhone: a keyboard here is a guess. Tap low in Hobbitaciones, type, put the keyboard away, and watch the frame's top and foot. ([#542](https://github.com/onexmac/nerv/pull/542))
 
 ## 3.3.5 · 2026-12-16 21:59
 
