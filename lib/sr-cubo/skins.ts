@@ -120,15 +120,23 @@ const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
 // a cubo glowing (Cargo on, it fits; Marcos, 18 Dec, on an electric blue cube: "a bit of pixel glow outside to make it
 // glow, colors become brighter pixel gradient inside from almost white to the og color but brighter, it gotta feel
 // like it's really glowing"; then "Gradient is the dithered approach and light of the cubes come from the center,
-// like they have a lightbulb in there"): the outline in its own colour; inside, lit from its middle, near white there
-// and out through four steps to its own colour at the rim, each step dithered into the next (a 4 × 4 ordered
-// dither); the top a step lighter and its edge white, so it still reads as a cube; round it three rings of that
+// like they have a lightbulb in there"; "more light than color … gradient should start after some rounded block of
+// light (that way the borders all have a similar gradient, the bigger the cubo the brighter it'll look"): the outline
+// in its own colour; inside, a rounded block of near white light, and from its edge out to the rim four steps to its
+// own colour, each dithered into the next (a 4 × 4 ordered dither); the top a step lighter and its edge white, so it still reads as a cube; round it three rings of that
 // colour, fainter outward, round at the corners
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 function glowCube(W: number, H: number, k: Shades) {
   const bright = mix(k.M, "#ffffff", 0.18), white = mix(k.H, "#ffffff", 0.7);
-  const LV = [white, mix(white, bright, 0.35), mix(white, bright, 0.7), bright, k.M];
-  const cx = (W - 1) / 2, cy = (H - 1) / 2 + 2, rx = W / 2, ry = H / 2;
+  // more light than colour: three of the steps lean to white
+  const LV = [white, mix(white, bright, 0.2), mix(white, bright, 0.45), mix(white, bright, 0.75), bright];
+  // the light: a block of it, rounded, inset EDGE pixels from every side; outside it the steps run EDGE pixels to the
+  // rim, the same on every side and every cubo, so a bigger cubo holds more light and looks brighter
+  const EDGE = 5, RC = 3;
+  const x0 = Math.min(EDGE + RC, (W - 1) / 2), x1 = Math.max(W - 1 - EDGE - RC, (W - 1) / 2);
+  const y0 = Math.min(EDGE + RC, (H - 1) / 2), y1 = Math.max(H - 1 - EDGE - RC, (H - 1) / 2);
+  const away = (px: number, py: number) =>
+    Math.max(0, Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(y0 - py, 0, py - y1)) - RC) / EDGE;
   let out = "";
   cubeRows(W, H).forEach((row, y) => {
     let x = 0;
@@ -138,7 +146,7 @@ function glowCube(W: number, H: number, k: Shades) {
         if (ch === ".") return "";
         if (ch === "D") return k.M;
         if (y === 4) return "#ffffff";                    // the top's edge
-        const t = Math.min(1, Math.hypot((px - cx) / rx, (y - cy) / ry)) - (y < 4 ? 0.25 : 0);
+        const t = Math.min(1, away(px, y)) - (y < 4 ? 0.25 : 0);
         const L = Math.max(0, t) * (LV.length - 1), base = Math.min(LV.length - 2, Math.floor(L));
         return LV[(L - base) * 16 > BAYER[y % 4][px % 4] + 0.5 ? base + 1 : base];
       };
