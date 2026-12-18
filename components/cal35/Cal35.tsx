@@ -1045,9 +1045,9 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const top = d.kind === "move" ? y + d.oy : y - 58;
     return { hi: Math.min(y, top), lo: Math.max(y, top + E.h) };
   };
-  /** What the canvas keeps clear above its foot: the A grip lies over the canvas's last 58 px, and a line under it
-   *  can't be grabbed. */
-  const clearance = () => Math.max(20, (scroller.current?.parentElement?.querySelector<HTMLElement>(".cal-foot")?.offsetHeight ?? 0) + 8);
+  /** What a placed line keeps clear above the canvas's foot. The A grip has its own strip under the canvas now, never
+   *  over it (Marcos, 18 Dec: "sometimes picking a number there gets confuse with a handle grab"). */
+  const clearance = () => 20;
   const edgeStep = () => {
     const E = edge.current, sc = scroller.current, p = E.pt;
     if (!E.d || !sc) { E.raf = 0; return; }

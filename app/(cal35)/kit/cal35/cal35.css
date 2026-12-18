@@ -259,7 +259,8 @@ html, body { background: #000; }
 .cal-foot { display: none; }
 /* a: the card's foot. Its grip reaches 58 px up into the card, the pill in its lowest 30: covered, the foot lies on
    the frame's foot, where iOS's own swipe up from the bottom edge can take a touch that starts too low */
-.inv .cal-foot { display: grid; place-items: end center; box-sizing: border-box; padding-bottom: 13px; position: absolute; left: 0; right: 0; bottom: 0; height: 58px; z-index: 3; touch-action: none; cursor: grab; }
+.inv .cal-foot { display: grid; place-items: end center; box-sizing: border-box; padding-bottom: 13px; position: relative; flex: none; height: 58px; z-index: 3; touch-action: none; cursor: grab; } /* its own strip under the canvas, never over it: a number at the canvas's foot is a number, not the handle (Marcos, 18 Dec) */
+.inv .cal-foot::before { content: ""; position: absolute; top: 0; left: 64px; right: 64px; height: 1px; background: var(--line); } /* the canvas is cut here: a line marks it, short of the edges */
 .inv .cal-foot i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
 .inv .cal-bar:not(.sheet) .cal-grip { display: none; }
 /* b: the keypad's band, its top 28 px (BAND in Cal35.tsx) over the bar's own padding: the keys slide down out of the
@@ -269,7 +270,7 @@ html, body { background: #000; }
    card's is drawn from it (CALC_CORNER, inline), the rest its own 12. Over the foot's grip */
 .cal-calc { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--faint); background: var(--paper); color: var(--slate); }
 .cal-calc:active { background: var(--key); }
-.inv .cal-kgrip { display: grid; place-items: center; height: 28px; margin: -10px -8px 0; touch-action: none; cursor: grab; }
+.inv .cal-kgrip { display: grid; place-items: center; height: 28px; margin: 0 -8px; touch-action: none; cursor: grab; }
 .inv .cal-kgrip i { width: 40px; height: 5px; border-radius: 3px; background: var(--faint); }
 /* the keys by the frame's corners take its curve, drawn inward by their distance (vvv) */
 .inv .cal-bar:not(.sheet) :is(.cal-key.bl, .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
