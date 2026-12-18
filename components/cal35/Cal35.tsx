@@ -35,6 +35,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import { animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import * as tm from "@/lib/cal35/telemetry";
+import { track, type Track } from "@/lib/cal35/track";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
@@ -90,7 +91,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   // over the keys (folded: the card fills the screen) or up off them. `lift`: how far it is down, 0 open.
   const lift = useMotionValue(0);
   const cardFoot = useTransform(lift, (v) => -v);
-  const footG = useRef<{ y0: number; l0: number; s: [number, number][]; moved: boolean } | null>(null);
+  const footG = useRef<{ y0: number; l0: number; tr: Track; moved: boolean } | null>(null);
   // the keypad recedes as the foot comes down: a touch smaller, a touch fainter, never gone; on a spring of its own
   // behind the foot, so it gives a little after the finger, both ways
   const barHeight = useMotionValue(300);
@@ -960,7 +961,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
     lift.stop();
-    footG.current = { y0: e.clientY, l0: lift.get(), s: [[e.timeStamp, e.clientY]], moved: false };
+    footG.current = { y0: e.clientY, l0: lift.get(), tr: track(), moved: false };
+    footG.current.tr.add(e);
     tm.begin("card-foot");
   };
   const footMove = (e: React.PointerEvent) => {
@@ -972,16 +974,14 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     // one to one between open and covered; past either end it gives, against friction
     const give = (x: number) => 22 * (1 - Math.exp(-x / 60));
     lift.set(raw < 0 ? -give(-raw) : raw > max ? max + give(raw - max) : raw);
-    g.s.push([e.timeStamp, e.clientY]);
-    if (g.s.length > 5) g.s.shift();
+    g.tr.add(e);
   };
   const footUp = (e: React.PointerEvent, cancel = false) => {
     e.stopPropagation();
     const g = footG.current;
     footG.current = null;
     if (!g) return;
-    const max = footMax(), a = g.s[0], z = g.s[g.s.length - 1];
-    const v = g.s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0;
+    const max = footMax(), v = g.tr.velocity(e.timeStamp).y;
     // a tap on the handle toggles; a flick goes its way; otherwise the nearer end
     const down = !g.moved ? !folded : cancel ? folded : Math.abs(v) > 0.4 ? v > 0 : lift.get() > max / 2;
     tm.end("card-foot", down ? "covered" : "open");
@@ -1434,18 +1434,17 @@ function Bar({ children, sheet, page, close, fold, onHeight, recede }: { childre
   // past the first pixels (Losa Flotante: travel = MAX·(1 − e^(−finger/MAX))); let go, it closes on distance or on
   // a flick, and springs home carrying the finger's speed. No CSS transition on it, no render per frame.
   const y = useMotionValue(0);
-  const pull = useRef<{ y0: number; s: [number, number][] } | null>(null);
+  const pull = useRef<{ y0: number; tr: Track } | null>(null);
   const MAX = 150;
   const cornerL = useVvvCorner(8, 8, 20);
   const cornerR = useVvvCorner(8, 8, 20);
   // inverted, the bar has no surface: the corner keys are what sits by the frame's corners (8 in from each edge)
   const keyCorner = useVvvCorner(8, 8, 11);
-  const release = (cancel: boolean) => {
+  const release = (cancel: boolean, now?: number) => {
     const p = pull.current;
     pull.current = null;
     if (!p) return;
-    const s = p.s, a = s[0], z = s[s.length - 1];
-    const v = s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0; // px/ms over the last moves
+    const v = p.tr.velocity(now).y; // px/ms, from every sample the screen took
     const go = !cancel && (y.get() > 56 || (v > 0.45 && y.get() > 10));
     tm.end("bar-pull", go ? "close" : "back");
     if (go) { haptic.select(); if (sheet) close(); else fold(); }
@@ -1460,7 +1459,8 @@ function Bar({ children, sheet, page, close, fold, onHeight, recede }: { childre
         if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
         y.stop();
-        pull.current = { y0: e.clientY - y.get(), s: [[e.timeStamp, e.clientY]] };
+        pull.current = { y0: e.clientY - y.get(), tr: track() };
+        pull.current.tr.add(e);
         tm.begin("bar-pull");
       }}
       onPointerMove={(e) => {
@@ -1468,10 +1468,9 @@ function Bar({ children, sheet, page, close, fold, onHeight, recede }: { childre
         if (!p) return;
         const raw = e.clientY - p.y0;
         y.set(raw > 0 ? MAX * (1 - Math.exp(-raw / MAX)) : -6 * (1 - Math.exp(raw / 30)));
-        p.s.push([e.timeStamp, e.clientY]);
-        if (p.s.length > 5) p.s.shift();
+        p.tr.add(e);
       }}
-      onPointerUp={() => release(false)}
+      onPointerUp={(e) => release(false, e.timeStamp)}
       onPointerCancel={() => release(true)}
     >
       <motion.div ref={inner} className="cal-bar-in" style={recede && !sheet ? { scale: recede.scale, opacity: recede.opacity, transformOrigin: "50% 100%" } : undefined}>
@@ -1578,7 +1577,7 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
   const wrap = useRef<HTMLDivElement>(null);
   const w = useRef(0);
   const x = useMotionValue(0);
-  const g = useRef<{ id: number; x: number; y: number; x0: number; lock?: "h" | "v"; trail: { x: number; t: number }[] } | null>(null);
+  const g = useRef<{ id: number; x: number; y: number; x0: number; lock?: "h" | "v"; tr: Track } | null>(null);
   const swallow = useRef(false);
   const n = children.length;
   useLayoutEffect(() => {
@@ -1612,7 +1611,8 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
       className="cal-pad"
       onPointerDown={(e) => {
         if (g.current) { land(); g.current = null; return; } // a second finger: settle
-        g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: x.get(), trail: [{ x: e.clientX, t: e.timeStamp }] };
+        g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: x.get(), tr: track() };
+        g.current.tr.add(e);
       }}
       onPointerMove={(e) => {
         const s = g.current;
@@ -1628,17 +1628,15 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
         if (to > 0) to *= 0.32; // the ends give, with friction
         else if (to < min) to = min + (to - min) * 0.32;
         x.set(to);
-        s.trail.push({ x: e.clientX, t: e.timeStamp });
-        if (s.trail.length > 6) s.trail.shift();
+        s.tr.add(e);
       }}
       onPointerUp={(e) => {
         const s = g.current;
         if (!s || s.id !== e.pointerId) return;
         g.current = null;
         if (s.lock !== "h") return;
-        // velocity from the last 80 ms; a finger that rested has none
-        const recent = s.trail.filter((p) => e.timeStamp - p.t < 80);
-        const v = recent.length > 1 ? (recent[recent.length - 1].x - recent[0].x) / Math.max(1, recent[recent.length - 1].t - recent[0].t) : 0;
+        // velocity from every sample of the last 60 ms; a finger that rested has none
+        const v = s.tr.velocity(e.timeStamp).x;
         tm.end("pad", v.toFixed(2));
         land(v);
         window.setTimeout(() => (swallow.current = false), 60);
