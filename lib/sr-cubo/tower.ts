@@ -119,6 +119,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     b.classList.toggle("sc-belt-held", held);
     b.style.backgroundPositionX = `${Math.round((rolled[r] * step() + extra) / u) * u}px`;
   };
+  let laidFor = "";
   function layout() {
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return;
@@ -127,7 +128,14 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, ui.uiW ? frame.clientWidth / ui.uiW : 99);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     const dpr = window.devicePixelRatio || 1;
-    u = Math.max(2, Math.floor(fit * dpr) / dpr);
+    // the bars round the tower grow with the pixel, so a bigger pixel leaves less room for the tower, which asks for a
+    // smaller one, which leaves room for a bigger one: on some screens it flipped every frame (Marcos, 18 Dec: "Artifact
+    // is shaking the screen"). While the frame keeps its size the pixel only ever goes down, so it settles on the
+    // biggest that fits with its own bars.
+    const room = `${frame.clientWidth}x${frame.clientHeight}`, next = Math.max(2, Math.floor(fit * dpr) / dpr);
+    if (room === laidFor && next >= u) return;
+    laidFor = room;
+    u = next;
     size = look.px * u; sizeY = py * u; gap = look.gap * u; pad = look.pad * u;
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
     tower.style.height = `${2 * pad + ROWS * sizeY + (ROWS - 1) * gap}px`;
