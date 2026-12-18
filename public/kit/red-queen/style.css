@@ -78,14 +78,25 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .crown-hint.flooded .crown-edge{opacity:0}
 /* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
 .relit .tray{visibility:hidden}
-.relit .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent));transition:filter .6s ease}
-.relit .won .gl-under,.won.relit .gl-under,.relit.won .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent)) drop-shadow(0 0 22px color-mix(in srgb,var(--gold) 55%,transparent))}
+/* its drop is a layer of its own under it, the tray's shape blurred once, never a filter on the canvas: a filter there is
+   worked out again every frame the scene draws, the whole canvas wide (Marcos, 17 Dec: "Some animations are
+   stuttering"). Two layers, the shadow and the win's gold, each the tray picture's shape (game.js open sets --tray-l and
+   --tray-d), blurred as the old drop-shadow was (22 px is a deviation of 11); the blur on the outer, the shape on the
+   inner, so the blur spreads past the shape */
+.tray-drop{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;filter:blur(11px)}
+.relit .tray-drop{display:block}
+.tray-drop i{position:absolute;inset:0;translate:0 14px;background:color-mix(in srgb,var(--drop) 45%,transparent);
+ -webkit-mask:var(--tray-l) 0 0/100% 100% no-repeat;mask:var(--tray-l) 0 0/100% 100% no-repeat}
+@media(prefers-color-scheme:dark){.tray-drop i{-webkit-mask-image:var(--tray-d);mask-image:var(--tray-d)}}
+.tray-drop i.g{translate:none;background:color-mix(in srgb,var(--gold) 55%,transparent);opacity:0;transition:opacity .6s ease}
+.won .tray-drop i.g{opacity:1}
+.rs.flying .tray-drop{opacity:clamp(0,1 - 4*var(--tip,0),1)}
 .gl-over{z-index:7}
 .board{z-index:1}
 .three .figure img,.three .lifted img,.three .shade,.three .lifted .spot{visibility:hidden}
 .three .figure.block{background:none}
 .three .lifted .model{filter:none}
-/* in 3D a piece changes hands at once (Marcos, 18 Dec: "Still, pieces flicker when put down for a second"): the piece
+/* in 3D a piece changes hands at once (Marcos, 17 Dec: "Still, pieces flicker when put down for a second"): the piece
    on its square came back from hidden on a 110 ms fade, so the model, its woods turned see-through, blinked out and
    in as the piece in hand let go of it. No fade on the hand-off, lifted or put down */
 .three .figure:not(.going):not(.pushed){transition:transform 140ms cubic-bezier(.18,.79,.35,1)}
@@ -170,6 +181,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @property --spin{syntax:'<number>';inherits:false;initial-value:0}
 @property --blur{syntax:'<number>';inherits:false;initial-value:0}
 @property --glow{syntax:'<number>';inherits:false;initial-value:0}
+@property --won{syntax:'<number>';inherits:false;initial-value:1}
+/* going home from a win the red and its light leave with the board as it flies (scene3d reads --won) */
+.flood.leave{--won:0;transition:--won .45s ease}
 .cell.promoting .figure{z-index:7;animation:promote 1.3s linear both}
 .cell.promoting .shade{animation:promote-shade 1.3s ease both}
 .cell.promoting.landing-piece .figure,.cell.promoting.landing-piece .shade{animation-play-state:paused}
@@ -208,7 +222,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .flooded .goal .coord{opacity:0}
 @keyframes glow{0%{--glow:0}30%{--glow:1.5}100%{--glow:1}}
 .flood i{position:relative;background:var(--crown-stain);mix-blend-mode:var(--crown-blend);opacity:0;
- transform:perspective(240px) rotateX(75deg) scale(.35);animation:flood .46s var(--fd) cubic-bezier(.3,1.5,.5,1) both}
+ transform:perspective(240px) rotateX(75deg) scale(.35);animation:flood .55s var(--fd) cubic-bezier(.3,1.5,.5,1) both}
 @keyframes flood{to{opacity:1;transform:perspective(240px) rotateX(0) scale(1)}}
 .flood i.g{background:radial-gradient(closest-side,#fff6ec 0,#ffd6c2 45%,#ff9c8000 100%);mix-blend-mode:screen;
  transform:none;animation:lit .7s ease-out both}
@@ -236,7 +250,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* home: the puzzle box, laid as Hunny's shelf */
 .box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
 .tile{display:flex;flex-direction:column;gap:9px;text-align:left}
-/* a puzzle's board in the box is the tray seen from straight above, in its true proportions (Marcos, 18 Dec: "make the
+/* a puzzle's board in the box is the tray seen from straight above, in its true proportions (Marcos, 17 Dec: "make the
    3d board come from a top view and into the angle it's going to be played, so it matches the preview when tapped"):
    the flight starts from this very view and the 3D board tips down from it (scene3d.js). The tray is 4.28 wide and
    5.18 deep (four squares of .9 and the ledge's row, a rail of .34 all round): the rail is 7.94% of the width on every
@@ -390,6 +404,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #home::-webkit-scrollbar{display:none}
 #home[hidden]{display:none}
 .top{position:relative;z-index:2;transition:translate .28s ease}
+/* in the box, the header is carried by its scroll (game.js dock) */
+.top.docked{position:absolute;margin:0;box-sizing:border-box}
 .bar{z-index:3}
 /* the board flying to and from its tile (game.js, fly): the board above the box while it flies, the play view's
    other words out of the way, the box's other tiles fading in or out around it */
@@ -397,6 +413,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rs.flying #play>:not(.stage){transition:opacity .25s;opacity:0}
 .rs.to-play #play>:not(.stage){opacity:1;transition:opacity .3s .25s}
 .rs.flying #home{pointer-events:none}
+/* the chrome changing screens: out, its words and keys swapped half way, back in (game.js fly) */
+.tally,#count,#eva,#undo,#slide,#next,#menuKey{transition:filter .16s ease}
+.rs.swap :is(.tally,#count,#eva,#undo,#slide,#next,#menuKey){filter:opacity(0)}
+/* the two frames before a flight starts: going home the box is shown already, its tiles and title not yet */
+.rs.pre-home #home .tile:not(.hold),.rs.pre-home #home .label{opacity:0}
+.rs.to-home #home .label{animation:label-in .35s .12s both}
+@keyframes label-in{from{opacity:0}}
 .rs.to-home #home .tile:not(.hold){animation:tile-in .42s both}
 .rs.to-play #home .tile:not(.hold),.rs.to-play #home .label{transition:opacity .25s;opacity:0}
 @keyframes tile-in{from{opacity:0;scale:.94}}
@@ -416,3 +439,34 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cell.rising .figure.block{animation:rise .52s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 100%}
 @keyframes rise{from{scale:1 0}}
 .mini-grid i.r{box-shadow:inset 0 0 0 1.5px var(--crack)}
+
+/* the settings (Marcos, 17 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu
+   that expands the footer as a card"): on the puzzle box, back and reset give way to the burger; the bar grows up into
+   the card the way it grows into the win card, a touch past its height and back, and folds without the overshoot.
+   harmonics: the bar's 20 less its 1 border and 8 padding is 11, the language key's corners; the switches are pills */
+#menuKey{display:none}
+.rs.at-home #menuKey{display:grid}
+.rs.at-home #undo,.rs.at-home #slide{display:none}
+#menuKey path{transform-box:fill-box;transform-origin:center;transition:translate .32s cubic-bezier(.3,1.4,.5,1),rotate .32s cubic-bezier(.3,1.4,.5,1),opacity .18s,scale .25s}
+.bar.menu #menuKey .b1{translate:0 4.5px;rotate:45deg}
+.bar.menu #menuKey .b2{opacity:0;scale:0 1}
+.bar.menu #menuKey .b3{translate:0 -4.5px;rotate:-45deg}
+.prefs{height:0;overflow:hidden;transition:height .36s cubic-bezier(.4,0,.2,1)}
+.bar.menu .prefs{transition:height .55s cubic-bezier(.3,1.45,.5,1)}
+.bar.dragging .prefs,.bar.dragging{transition:none!important}
+.bar{transition:transform .45s cubic-bezier(.3,1.35,.5,1);-webkit-touch-callout:none}
+.prefs-in{display:flex;flex-direction:column;padding:4px 0 10px}
+.pref{display:flex;align-items:center;gap:12px;min-height:62px;padding:0 6px 0 10px;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);font:inherit}
+.pref[hidden]{display:none}
+.pref .pl{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.pref b{font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.pref small{font:500 12px/1.2 var(--ui);letter-spacing:.02em;color:var(--mute)}
+.pref .v{font:500 12px/1 var(--ui);letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums;padding-right:4px}
+.sw{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:var(--well);box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:background .22s}
+.sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--key);box-shadow:0 1px 2px color-mix(in srgb,var(--drop) 45%,transparent);
+ transition:translate .34s cubic-bezier(.3,1.5,.5,1),background .22s}
+.pref[aria-checked=true] .sw{background:var(--gold)}
+.pref[aria-checked=true] .sw i{translate:18px 0;background:var(--on-gold)}
+.lang-key{margin-top:12px;height:54px;border-radius:11px;border:0;background:var(--key);color:var(--ink);font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.lang-key:active,.pref:active{filter:brightness(1.06)}
+@media(prefers-reduced-motion:reduce){.prefs,.bar.menu .prefs,.sw i,#menuKey path{transition:none}}

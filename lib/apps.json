@@ -79,6 +79,12 @@
       "tagline": "Adelante",
       "apps": [
         {
+          "slug": "cal35",
+          "name": "Cal35",
+          "description": "Prueba de 120 Hz: cuántos cuadros le da el iPhone a una página web, antes de que llegue la calculadora",
+          "code": "app/(cal35hz)/ad/cal35"
+        },
+        {
           "slug": "puncheo",
           "name": "Puncheo",
           "description": "Puncheo de formaleta N1: pre-armado y pre-chorrea",
