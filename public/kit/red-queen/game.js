@@ -79,7 +79,7 @@ function open(i){
 }
 function tally(){
  const done=solved(state,p);
- rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');snd.setScene(view==='home'?'home':'play');
+ rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');snd.setScene(view==='home'?'home':'play');snd.setSong(view==='home'?-1:index);
  if(view==='home'){
   const solvedN=puzzles.filter((_,i)=>saved.best[i]).length;
   $('big').textContent=t('Puzzle box');$('small').textContent=tt(`${solvedN} of ${puzzles.length} solved`,`${solvedN} de ${puzzles.length} resueltos`);
@@ -607,7 +607,7 @@ const crit=w=>t=>1-(1+w*t)*Math.exp(-w*t);
 const sstep=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
 const OUT={move:under(14,.7),tip:under(12,.62),end:.8},HOME={pop:.13,move:crit(13),tip:crit(12),end:.79};
 function fly(toHome,i){
- snd.fly();snd.setScene(toHome?'home':'play');
+ snd.fly();snd.setScene(toHome?'home':'play');snd.setSong(toHome?-1:index);
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
  undock();
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
