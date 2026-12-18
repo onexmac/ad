@@ -2061,8 +2061,8 @@ const IcSlider = () => <svg {...S}><path d="M3 12h18" /><rect x="9" y="8" width=
 const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
 const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
 const IcSwap = () => <svg {...S}><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5" /></svg>;
-/** Delete: a key-cap pointing left, its corners square like every hairline here, the cross on the cap's own centre. */
-const IcBackspace = () => <svg {...S} width={28} height={28} strokeWidth={1.35}><path d="M8 6.5h13v11H8L3 12z" /><path d="M12.5 10l4 4M16.5 10l-4 4" /></svg>;
+/** Delete: a key-cap pointing left, its corners square like every hairline here, the cross a touch left of the cap's middle, toward the point, where the eye puts the centre. */
+const IcBackspace = () => <svg {...S} width={28} height={28} strokeWidth={1.35}><path d="M8 6.5h13v11H8L3 12z" /><path d="M11.5 10l4 4M15.5 10l-4 4" /></svg>;
 
 /** The brick: Adelante green, from the AD Visual file's cover. */
 export function Brick({ size = 22 }: { size?: number }) {
