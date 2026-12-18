@@ -6,7 +6,7 @@
 // otherwise from the app's own changelog page, fetched the first time the list opens.
 const ver = document.documentElement.dataset.version, key = document.getElementById('ver');
 if (ver && key) {
-  key.textContent = ver; key.hidden = false;
+  (key.querySelector('.v') || key).textContent = ver; key.hidden = false;
   const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const plain = s => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').replace(/\[(.+?)\]\(.+?\)/g, '$1');
   function parseLog(md) {
