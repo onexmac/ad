@@ -3,9 +3,56 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-17",
-  "updatedAt": "2026-12-17T18:02:07.610Z",
+  "updatedAt": "2026-12-18T00:04:18.975Z",
   "isSample": false,
   "items": [
+    {
+      "id": "cod-free-play-days-call-of-duty-modern-warfa",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Free Play Days: NBA 2K27, Palworld and Modern Warfare 4 Season 1.5",
+      "dek": "Xbox's weekend trials run Dec 17-20, with Call of Duty: Modern Warfare 4 Season 1.5 free from Friday.",
+      "body": [
+        "NBA 2K27 Standard Edition, Palworld, ARK: Survival Ascended, SLEEP AWAKE, Wildgate, Stellaris: Console Edition and Thomas & Friends: Wonders of Sodor are playable from Thursday, December 17 through Sunday, December 20.",
+        "Bloodstained: Ritual of the Night, WWE 2K26 and PGA TOUR 2K25 are Free Play Days for All, with no Game Pass membership required. Mega Man Legacy Collection and Legacy Collection 2 are two-hour trials for all players.",
+        "Call of Duty: Modern Warfare 4 Season 1.5 is free from Friday, December 18, 10am PT until Monday, December 21, 10am PT."
+      ],
+      "date": "2026-12-17",
+      "when": "2026-12-17",
+      "tags": [
+        "xbox",
+        "free play days",
+        "call of duty"
+      ],
+      "genre": "FPS",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026",
+      "image": "https://store-images.s-microsoft.com/image/apps.4715.13559635275456449.72d1efe7-e297-4b01-9ff5-81f9541bc9a1.a25cb344-59ba-49dd-8858-37563c544636?w=400&h=600",
+      "added": "2026-12-17",
+      "photos": [
+        "https://store-images.s-microsoft.com/image/apps.4715.13559635275456449.72d1efe7-e297-4b01-9ff5-81f9541bc9a1.a25cb344-59ba-49dd-8858-37563c544636?w=400&h=600",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FY26-Social-FPD_12-17-2026_1920x1080-JPG-2d04a1a2b389bcdd1ddb.jpg"
+      ],
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "call-of-duty",
+        "fps",
+        "games",
+        "xbox-series",
+        "season",
+        "multiplayer",
+        "palworld",
+        "survival",
+        "free-to-play",
+        "console",
+        "microsoft"
+      ]
+    },
     {
       "id": "tf-update-12-8-0",
       "franchise": "finals",
@@ -223,6 +270,146 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-fell-sell-s-console-release-brings-playe",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fell & Sell comes to Xbox Series X|S",
+      "dek": "The shopkeeper action-roguelike is out on console with the Death & No Taxes update built in.",
+      "body": [
+        "You fight through dungeons, then return to appraise, price and sell your loot to customers. Profits go back into your business.",
+        "Decorating your shop gives permanent combat buffs for dungeon runs. The console version includes the Village Market where you can spend your gold."
+      ],
+      "date": "2026-12-17",
+      "when": "2026-12-17",
+      "tags": [
+        "xbox",
+        "roguelike"
+      ],
+      "genre": "Action roguelike",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/17/fell-sells-console-release",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset1-1ec34d785fcaf25dcb2b-1024x576.jpg",
+      "video": {
+        "id": "8ECCuXEsl6s",
+        "kind": "video",
+        "title": "Fell & Sell Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/8ECCuXEsl6s/maxresdefault.jpg"
+      },
+      "added": "2026-12-17",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset1-1ec34d785fcaf25dcb2b-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Hero-Image-3e71a860e4b3642ce08e.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset2-040a5842a2780b62fcdc.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset3-a3d7e320cbfc36697dae.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset4-9181c16d5f03932b07d0.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset5-bcdf72e9770d6e3dcedf.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset6-7370cb41cf8aa12622e9.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/In-line-asset7-d632cd582f624154c0f6.jpg"
+      ],
+      "nodes": [
+        "games",
+        "roguelike",
+        "shopkeeper-roguelike",
+        "xbox-series",
+        "console",
+        "patch-notes",
+        "dlc",
+        "indie",
+        "single-player"
+      ]
+    },
+    {
+      "id": "rdr-paradox-reportedly-tells-employees-ai-is",
+      "franchise": "radar",
+      "kind": "article",
+      "status": "live",
+      "importance": 2,
+      "title": "Paradox reportedly makes AI use mandatory for staff",
+      "dek": "A town hall slide reportedly calls generative AI \"company direction, not a personal choice\" after the Crusader Kings 3 DLC row.",
+      "body": [
+        "A slide reportedly said opting out or waiting for AI to go away will no longer be accepted. Employees also said AI use is being included in performance evaluations.",
+        "Silk & Silver, released last month, drew criticism over AI-written events, and Paradox then published a blog about AI. Two weeks ago it announced a voluntary severance program."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "paradox",
+        "ai",
+        "crusader kings 3"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/paradox-reportedly-tells-employees-ai-is-mandatory-after-crusader-kings-3-dlc-controversy",
+      "image": "https://assets-prd.ignimgs.com/2023/05/11/crusaderkings3toursandtournamentslaunchtrailer-ign-blogroll1-1683824738072.jpg",
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.477,
+        "y": 0.285
+      },
+      "nodes": [
+        "games",
+        "ai",
+        "business-news",
+        "paradox-interactive",
+        "studios",
+        "politics"
+      ]
+    },
+    {
+      "id": "rdr-everything-you-need-to-know-from-the-str",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Stranger Than Heaven demo is live ahead of January 15 launch",
+      "dek": "A free prologue demo carries saves over and unlocks the Bamboo Bokuto weapon.",
+      "body": [
+        "The demo covers the start of Makoto Daito's 50-year journey and lets you try directional combat.",
+        "The full theme song, performed by Snoop Dogg, Tori Kelly, Satoshi Fujihara and Ado, is now on streaming services."
+      ],
+      "date": "2026-12-17",
+      "when": "2027-01-15",
+      "tags": [
+        "stranger than heaven",
+        "demo"
+      ],
+      "genre": "Action-adventure",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/17/stranger-than-heaven-special-show-recap",
+      "also": [
+        "https://www.youtube.com/watch?v=Yx2D2nubGrE"
+      ],
+      "image": "https://store-images.s-microsoft.com/image/apps.35833.14507423712206357.cc6f1987-8b37-4465-b5c2-3ffec8a9bee8.52393652-6e84-4b8c-933f-1f9a117778e4?w=400&h=600",
+      "video": {
+        "id": "vBXkYqZRIm0",
+        "kind": "video",
+        "title": "STRANGER THAN HEAVEN Special Show",
+        "by": "SEGA",
+        "thumb": "https://i.ytimg.com/vi/vBXkYqZRIm0/maxresdefault.jpg"
+      },
+      "added": "2026-12-17",
+      "photos": [
+        "https://store-images.s-microsoft.com/image/apps.35833.14507423712206357.cc6f1987-8b37-4465-b5c2-3ffec8a9bee8.52393652-6e84-4b8c-933f-1f9a117778e4?w=400&h=600",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/STHSpecialShow-497a1fc4842c4f87c93f.jpg"
+      ],
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "games",
+        "action-rpg",
+        "release-date",
+        "xbox-series",
+        "single-player",
+        "japan",
+        "crime",
+        "demo",
+        "snoop-dogg"
+      ]
+    },
     {
       "id": "rdr-six-bethesda-dlc-packs-arrive-for-xbox-g",
       "franchise": "radar",
@@ -1370,7 +1557,6 @@
         "x": 0.508,
         "y": 0.246
       },
-      "away": "2026-12-17T18:01:43.398Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -1379,6 +1565,253 @@
         "family-friendly",
         "wholesome",
         "dlc"
+      ]
+    },
+    {
+      "id": "rdr-squadron-42-star-citizen-s-singleplayer",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Squadron 42 launches June 30, 2027",
+      "dek": "Star Citizen's single-player campaign finally has a date, 15 years after its Kickstarter reveal.",
+      "body": [
+        "Set in 2945, you play a UEE Navy recruit aboard a capital ship.",
+        "It was first announced as part of Star Citizen's 2012 Kickstarter."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-06-30",
+      "tags": [
+        "squadron 42",
+        "star citizen"
+      ],
+      "genre": "Space sim",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/sim/squadron-42-star-citizens-singleplayer-campaign-is-finally-set-to-launch-in-june-2027-15-years-after-it-was-announced",
+      "image": "https://cdn.mos.cms.futurecdn.net/xujwArJRuRerpwz6BhxiUn-1920-80.jpg",
+      "video": {
+        "id": "oTw2fI0o7Jw",
+        "kind": "video",
+        "title": "Squadron 42 - Official Release Date Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-17",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/xujwArJRuRerpwz6BhxiUn-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ffac6f2b57e6996eac29ee7672158e5f-1600-80.jpg"
+      ],
+      "nodes": [
+        "games",
+        "sci-fi",
+        "space",
+        "single-player",
+        "release-date",
+        "pc",
+        "star-citizen"
+      ]
+    },
+    {
+      "id": "rdr-palworld-farming-sim-lets-you-romance-an",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Palfarm adds romance and marriage",
+      "dek": "Pocketpair's Palworld farming spin-off will let you romance islanders, possibly Pals too.",
+      "body": [
+        "You build relationships through conversation, teamwork and gifts.",
+        "The official teaser hints Pals may be romance options too."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "palfarm",
+        "palworld"
+      ],
+      "genre": "Farming sim",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/simulation/palworld-farming-sim-lets-you-romance-and-marry-islanders-stardew-valley-style-pocketpair-reveals-or-even-a-pal",
+      "image": "https://cdn.mos.cms.futurecdn.net/WhrREyuRFEcTg5TfgRdt9C-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-17",
+      "nodes": [
+        "games",
+        "romance",
+        "cozy",
+        "palfarm",
+        "trailer",
+        "wholesome",
+        "studios",
+        "palworld"
+      ]
+    },
+    {
+      "id": "rdr-vampire-survivors-final-updates-roadmap",
+      "franchise": "radar",
+      "kind": "collab",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Vampire Survivors roadmap adds PS cross-save",
+      "dek": "The Final Roadmap includes Terraria collab and cross-save for PS5 and PS4.",
+      "body": [
+        "The roadmap includes the Terraria collaboration.",
+        "The game is available on consoles, PC, mobile and Netflix."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "vampire survivors"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/vampire-survivors-final-updates-roadmap-announced-including-terraria-collaboration",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26.jpg",
+      "random": true,
+      "added": "2026-12-17",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26_Roadmap.jpg"
+      ],
+      "focus": {
+        "x": 0.778,
+        "y": 0.346
+      },
+      "nodes": [
+        "collab",
+        "games",
+        "roguelike",
+        "ps5",
+        "ps4",
+        "pc",
+        "console",
+        "mobile",
+        "netflix",
+        "vampire-survivors",
+        "patch-notes"
+      ]
+    },
+    {
+      "id": "rdr-everholm-coming-to-ps5-xbox-series-and-s",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Everholm heads to consoles January 7",
+      "dek": "The cozy life sim comes to PS5, Xbox Series and Switch.",
+      "body": [
+        "You play Lilly, searching for her lost sister on a magical island.",
+        "Farming, fishing, cooking and building relationships with residents."
+      ],
+      "date": "2026-12-17",
+      "when": "2027-01-07",
+      "tags": [
+        "everholm",
+        "consoles"
+      ],
+      "genre": "Life sim",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/everholm-coming-to-ps5-xbox-series-and-switch-on-january-7-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Everholme-Console_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-17",
+      "nodes": [
+        "games",
+        "cozy",
+        "life-sim",
+        "ps5",
+        "xbox-series",
+        "switch",
+        "release-date",
+        "adventure",
+        "romance",
+        "wholesome",
+        "console"
+      ]
+    },
+    {
+      "id": "rdr-company-of-heroes-definitive-edition-lau",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Company of Heroes Definitive Edition due February 11",
+      "dek": "The $29.99 PC bundle includes both expansions; owners get 30% off.",
+      "body": [
+        "It bundles the base game with Opposing Fronts and Tales of Valor.",
+        "Three campaigns, four armies and more than 50 maps."
+      ],
+      "date": "2026-12-17",
+      "when": "2027-02-11",
+      "tags": [
+        "company of heroes",
+        "remaster"
+      ],
+      "genre": "RTS",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/company-of-heroes-definitive-edition-launches-february-11-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/CoH-DE-Date_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.541,
+        "y": 0.319
+      },
+      "nodes": [
+        "games",
+        "strategy",
+        "war",
+        "tactical",
+        "historical",
+        "pc",
+        "release-date",
+        "dlc",
+        "company-of-heroes"
+      ]
+    },
+    {
+      "id": "rdr-storybook-series-the-liar-princess-the-c",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Liar Princess and Cruel King bundle coming to PS5 and Switch",
+      "dek": "Nippon Ichi's bundle launches February 25, 2027 in Japan for 4,980 yen.",
+      "body": [
+        "It bundles The Liar Princess and the Blind Prince with The Cruel King and the Great Hero.",
+        "PS5 and Switch are digital-only; Switch 2 also gets a physical game-key card."
+      ],
+      "date": "2026-12-17",
+      "when": "2027-02-25",
+      "tags": [
+        "nippon ichi",
+        "bundle"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/storybook-series-the-liar-princess-the-cruel-king-announced-for-ps5-switch-2-and-switch",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-NIS-Ann_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-17",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-NIS-Ann_12-17-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_011.jpg"
+      ],
+      "nodes": [
+        "games",
+        "ps5",
+        "switch",
+        "switch-2",
+        "release-date",
+        "japan",
+        "rpg",
+        "nippon-ichi",
+        "collab"
       ]
     },
     {
@@ -1581,7 +2014,6 @@
         "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_010.jpg",
         "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_011.jpg"
       ],
-      "away": "2026-12-17T18:01:43.398Z",
       "nodes": [
         "games",
         "strategy",
@@ -1748,7 +2180,6 @@
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Bunny-Garden-Mahjong-Ann_12-17-26.jpg",
       "random": true,
       "added": "2026-12-17",
-      "away": "2026-12-17T18:01:43.398Z",
       "nodes": [
         "games",
         "puzzle",
@@ -2749,6 +3180,72 @@
       ]
     },
     {
+      "id": "trl-1666-amsterdam-major-update-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "1666: Amsterdam – Major Update Launch Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on Indie Games Hub and GameTrailers.",
+      "body": [
+        "Check out the latest trailer for 1666: Amsterdam to see what to expect with the update, which brings a new Esbat, including a new Original to the action adventure game. The update also features the new Oude Kerk region, more Lux spells, more Nux spells and combos, new jewels and potions, and expansions to the story, the explorable area, and the powers you can unleash.",
+        "In 1666: Amsterdam, every 333 years, something stirs. 1666: Amsterdam is a third-person dark, story-led, action-adventure where Noa, the Collector, wields witchcraft to uncover demonic entities hiding behind human faces. Investigate by day. Face your demons at night.",
+        "That is IGN's own description of the video. The same trailer is on Indie Games Hub and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=TwYE1MjHWH8",
+      "image": "https://i.ytimg.com/vi/TwYE1MjHWH8/maxresdefault.jpg",
+      "video": {
+        "id": "TwYE1MjHWH8",
+        "kind": "video",
+        "title": "1666: Amsterdam - Official Major Update Launch Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/TwYE1MjHWH8/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "1666: Amsterdam, a story-led action-adventure about Noa, a Collector who uses witchcraft to expose demons hiding behind human faces, gets a major update. It adds a new Esbat with a new Original, the Oude Kerk region, more Lux and Nux spells, new jewels and potions, and a longer story.",
+      "focus": {
+        "x": 0.508,
+        "y": 0.21
+      }
+    },
+    {
+      "id": "trl-conscript-directors-cut-update-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Conscript – Director's Cut Update Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The war isn't over yet! CONSCRIPT: DIRECTOR'S CUT Update is available now on XBOX.",
+        "This massive FREE overhaul features new difficulty modes, items, achievements, QOL improvements, accessibility settings and more!",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=r9Byg6VbGQY",
+      "image": "https://i.ytimg.com/vi/r9Byg6VbGQY/maxresdefault.jpg",
+      "video": {
+        "id": "r9Byg6VbGQY",
+        "kind": "video",
+        "title": "Conscript - Director's Cut Update Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/r9Byg6VbGQY/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "Conscript, a game set in a war that isn't over, gets its free Director's Cut update on Xbox. The trailer shows an overhaul with new difficulty modes, items and achievements, plus quality-of-life and accessibility improvements. The story is kept back."
+    },
+    {
       "id": "trl-december-event-skin-briefing-first-descendan",
       "franchise": "descendant",
       "kind": "game",
@@ -2781,6 +3278,36 @@
         "x": 0.816,
         "y": 0.151
       }
+    },
+    {
+      "id": "trl-falling-frontier-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Falling Frontier – New Gameplay Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Get a fresh new look at gameplay from Falling Frontier in this trailer for the upcoming sci-fi RTS where intel and logistics are decisive factors. Conquer a vast procedurally generated star system in Falling Frontier. Design ships and raid enemy supply lines, lay minefields and construct recon stations, and ambush enemy forces within asteroid fields and nebulae.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=aqIC9y-fJ4U",
+      "image": "https://i.ytimg.com/vi/aqIC9y-fJ4U/maxresdefault.jpg",
+      "video": {
+        "id": "aqIC9y-fJ4U",
+        "kind": "video",
+        "title": "Falling Frontier - Official New Gameplay Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/aqIC9y-fJ4U/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about conquering a vast, procedurally generated star system in a sci-fi real-time strategy where intel and logistics decide battles. The new gameplay shows ship design, supply-line raids, minefields, recon stations, and ambushes in asteroid fields and nebulae."
     },
     {
       "id": "trl-gungrave-g-o-r-e-blood-heat-release-date",
@@ -2816,6 +3343,197 @@
         "x": 0.261,
         "y": 0.188
       }
+    },
+    {
+      "id": "trl-hot-wheels-infinite-rush-ferrari-expansion-p",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "HOT WHEELS Infinite Rush – Ferrari Expansion Pack",
+      "dek": "Trailer from Xbox's channel; the same one is on GameTrailers and PlayStation.",
+      "body": [
+        "The Ferrari Expansion Pack is out now* for #HotWheelsInfiniteRush. Get behind the wheel of 8 iconic Ferrari vehicles and take them for a spin in a brand-new environment designed for pure speed. 🏁",
+        "*Additional purchase is necessary. Also included in the Ultimate Edition.",
+        "That is Xbox's own description of the video. The same trailer is on GameTrailers and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "expansion"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=DXnXSsRCc08",
+      "image": "https://i.ytimg.com/vi/DXnXSsRCc08/maxresdefault.jpg",
+      "video": {
+        "id": "DXnXSsRCc08",
+        "kind": "video",
+        "title": "HOT WHEELS™ Infinite Rush - Ferrari Expansion Pack",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/DXnXSsRCc08/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "Hot Wheels Infinite Rush, a racing game, gets the Ferrari Expansion Pack. It adds eight Ferrari vehicles and a new environment built for speed. It's a paid add-on, and is also included in the Ultimate Edition."
+    },
+    {
+      "id": "trl-humankind-2-mother-nature-gameplay-overview",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Humankind 2 – 'Mother Nature' Gameplay Overview Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Join senior writer Bridget Behrmann for a deep dive into the Mother Nature gameplay system of Humankind 2 in this latest trailer for the upcoming 4X turn-based strategy game. Learn how climate change affects your journey into history, first steps, the adaptation tree, the Maya evolution, and much more.",
+        "Humankind 2 will be available in Steam Early Access on March 16, 2027.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=vDQPKtrNLE8",
+      "image": "https://i.ytimg.com/vi/vDQPKtrNLE8/maxresdefault.jpg",
+      "video": {
+        "id": "vDQPKtrNLE8",
+        "kind": "video",
+        "title": "Humankind 2 - Official 'Mother Nature' Gameplay Overview Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/vDQPKtrNLE8/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about leading a civilization through history, Humankind 2 is a 4X turn-based strategy game. This overview explains its Mother Nature system, in which climate change shapes your journey, covering the adaptation tree and the Maya evolution. Early Access on Steam starts March 16, 2027.",
+      "focus": {
+        "x": 0.413,
+        "y": 0.332
+      }
+    },
+    {
+      "id": "trl-jumanji-open-world-4k",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "JUMANJI: OPEN WORLD – Final Trailer (4K)",
+      "dek": "Trailer from Sony Pictures's channel.",
+      "body": [
+        "Watch the new #Jumanji: Open World trailer now! The final game lands in theatres in ONE WEEK. 🎄 Get tickets.",
+        "That is Sony Pictures's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "film"
+      ],
+      "source": "Sony Pictures",
+      "url": "https://www.youtube.com/watch?v=SLiWA0DIMQw",
+      "image": "https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg",
+      "video": {
+        "id": "SLiWA0DIMQw",
+        "kind": "video",
+        "title": "JUMANJI: OPEN WORLD - Final Trailer (4K)",
+        "by": "Sony Pictures Entertainment",
+        "thumb": "https://i.ytimg.com/vi/SLiWA0DIMQw/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.494,
+        "y": 0.603
+      }
+    },
+    {
+      "id": "trl-lords-of-fallen-2-aggression-unleashed-comba",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Lords of the Fallen 2 – Aggression Unleashed: New Combat Gameplay Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Check out the evolution of brutal, aggressive combat in this new gameplay trailer for Lords of the Fallen 2, as a new Aggression System comes to the action RPG. Lords of the Fallen 2 will be available on PC, PlayStation 5 (PS5), and Xbox Series X/S on April 29, 2027.",
+        "From the trailer's official description: \"From visceral executions and devastating Umbral Rites to perfectly timed dodges and the all-new Umbral Grapple, discover more ways than ever to unleash devastation on your enemies. Stay on the offensive. Harness your aggression. Show no mercy. One world. Two realms. No mercy.\"",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=VuxIh17rdsM",
+      "image": "https://i.ytimg.com/vi/VuxIh17rdsM/maxresdefault.jpg",
+      "video": {
+        "id": "VuxIh17rdsM",
+        "kind": "video",
+        "title": "Lords of the Fallen 2 - Official Aggression Unleashed: New Combat Gameplay Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/VuxIh17rdsM/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about fighting across two realms, Lords of the Fallen 2 is an action RPG due April 29, 2027. This trailer focuses on combat and the new Aggression System, showing executions, Umbral Rites, timed dodges and the new Umbral Grapple."
+    },
+    {
+      "id": "trl-rise-of-merchants-content-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Rise of the Merchants – Content Update Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Get a deep dive into what you can expect from the first content update for Rise of the Merchants in this new trailer for the medieval city-building, economic, political, and trade simulation set in a persistent online world. The new trailer showcases that the content update brings seasons, master workshops, hidden paths and trade routes, a coat of arms editor, and new quests.",
+        "In Rise of the Merchants, you start with a small settlement in your county, develop it into an influential city, and establish a trade network that extends far beyond its borders.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=XgQmMNWkIJM",
+      "image": "https://i.ytimg.com/vi/XgQmMNWkIJM/maxresdefault.jpg",
+      "video": {
+        "id": "XgQmMNWkIJM",
+        "kind": "video",
+        "title": "Rise of the Merchants - Official Content Update Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/XgQmMNWkIJM/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "Rise of the Merchants, a medieval city-building and trade simulation in a persistent online world, gets its first content update. It brings seasons, master workshops, hidden paths and trade routes, a coat of arms editor, and new quests."
+    },
+    {
+      "id": "trl-rot-rivets-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Rot and Rivets – Gameplay Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "Scavenge a fully destructible world in a dozen vehicles you rebuild yourself, from an ice cream truck to a heavy tank. Spill fuel, start fires, drive through houses, then get back in time to defend your camp from mutants and raiders. Play solo or in online co-op for up to four.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=mzpn4E1ybus",
+      "image": "https://i.ytimg.com/vi/mzpn4E1ybus/maxresdefault.jpg",
+      "video": {
+        "id": "mzpn4E1ybus",
+        "kind": "video",
+        "title": "Rot and Rivets - Official Gameplay Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/mzpn4E1ybus/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about scavenging a fully destructible world in a dozen vehicles you rebuild yourself, from an ice cream truck to a heavy tank. The trailer shows spilled fuel, fires and driving through houses, then defending your camp from mutants and raiders. It supports solo or four-player co-op."
     },
     {
       "id": "trl-armatus-launch",
@@ -2942,34 +3660,69 @@
       }
     },
     {
-      "id": "trl-neverwake-launch",
+      "id": "trl-police-simulator-faremont-citys-most-wanted",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
-      "importance": 1,
-      "title": "NEVERWAKE – Launch Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "importance": 2,
+      "title": "Police Simulator – Faremont City's Most Wanted Views Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on GameTrailers.",
       "body": [
-        "You won't survive your first adventure. Probably not your second, either. Explore a retro pixel art fantasy world, fight monsters in turn-based battles, collect loot, and unlock permanent RPG upgrades. Die, learn, grow stronger, and push further with every new run.",
-        "That is Indie Games Hub's own description of the video."
+        "Take the scenic route through Faremont City in the latest Police Simulator trailer. From street level to the skyline, get a glimpse of the landmarks you’ll pass on patrol across Westside, Downtown, and Uptown.",
+        "Police Simulator is coming to XBOX Series X|S in 2027.",
+        "That is Xbox's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=O00C1F-fo-o",
+      "image": "https://i.ytimg.com/vi/O00C1F-fo-o/maxresdefault.jpg",
+      "video": {
+        "id": "O00C1F-fo-o",
+        "kind": "video",
+        "title": "Police Simulator | Faremont City's Most Wanted Views Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/O00C1F-fo-o/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "Police Simulator is a game about patrolling the streets of Faremont City. This trailer is a scenic tour of the city's landmarks across Westside, Downtown and Uptown, from street level to the skyline. It comes to Xbox Series X|S in 2027."
+    },
+    {
+      "id": "trl-revamp-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "ReVamp – Announcement Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "ReVamp, a Tower Defensevania coming on Spring 2027 to PS5!",
+        "From the creators of Moonlighter, ReVamp is a castle-defense roguelite where you rule as Dracula, cursed to defend your throne for eternity. Build and rebuild your castle room by room, command a legion of nightmarish creatures, and repel relentless waves of mortal invaders.",
+        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-16",
       "tags": [
         "trailer",
-        "launch"
+        "announcement"
       ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=YrKutUJWBmk",
-      "image": "https://i.ytimg.com/vi/YrKutUJWBmk/maxresdefault.jpg",
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=puY2DY96tmQ",
+      "image": "https://i.ytimg.com/vi/puY2DY96tmQ/maxresdefault.jpg",
       "video": {
-        "id": "YrKutUJWBmk",
+        "id": "puY2DY96tmQ",
         "kind": "video",
-        "title": "NEVERWAKE - Official Launch Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/YrKutUJWBmk/maxresdefault.jpg"
+        "title": "ReVamp - Announcement Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/puY2DY96tmQ/maxresdefault.jpg"
       },
       "reel": true,
-      "about": "A game about dying and coming back stronger, Neverwake is a pixel-art fantasy RPG with turn-based monster battles and loot. Each run ends in defeat, but permanent upgrades carry over, so you push further next time. This trailer marks its launch."
+      "about": "A game about ruling as Dracula, cursed to defend his throne forever. ReVamp is a castle-defense roguelite in which you build your castle room by room, command nightmarish creatures and repel mortal invaders. It's from the makers of Moonlighter, coming to PS5 in spring 2027.",
+      "focus": {
+        "x": 0.336,
+        "y": 0.117
+      }
     },
     {
       "id": "trl-rideshare-stimulator-stimulation-depth",
@@ -3001,41 +3754,6 @@
       "focus": {
         "x": 0.166,
         "y": 0.208
-      }
-    },
-    {
-      "id": "trl-squadron-42-release-date",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Squadron 42 – Release Date Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
-      "body": [
-        "Get a fresh look at Squadron 42 in this new trailer for the upcoming cinematic single-player sci-fi adventure set in the Star Citizen universe. Squadron 42 will e avaialble on PC via Steam on June 30, 2027.",
-        "Set in the year 2945, the United Empire of Earth faces an uncertain future as threats from outlaws and hostile alien forces emerge from the darkest reaches of space. As a new recruit in the UEE Navy, players are thrust into the heart of the conflict, stationed aboard a massive capital ship, where they’ll live and work alongside a dynamic crew, forging relationships and navigating the sacrifices and split-second…",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer",
-        "release date"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=oTw2fI0o7Jw",
-      "image": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg",
-      "video": {
-        "id": "oTw2fI0o7Jw",
-        "kind": "video",
-        "title": "Squadron 42 - Official Release Date Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about a new recruit in the UEE Navy, stationed aboard a capital ship in the year 2945 as outlaws and hostile aliens threaten Earth's empire. The single-player sci-fi adventure is set in the Star Citizen universe, and this trailer sets its release for June 30, 2027 on PC via Steam.",
-      "focus": {
-        "x": 0.654,
-        "y": 0.239
       }
     },
     {
@@ -3270,6 +3988,38 @@
       "about": "A game about a platforming adventure against villain Capital B, Yooka-Laylee and the Impossible Lair mixes a puzzling 3D overworld with challenging side-scrolling levels. This trailer launches the Definitive Edition on Nintendo's platform."
     },
     {
+      "id": "sht-cryo-archive-returns-marathon",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Cryo Archive Returns – Marathon",
+      "dek": "Short from Marathon's channel.",
+      "body": [
+        "❄️ In Expedition, loot keys from Perimeter, Dire Marsh, and Outpost challenge run bosses to permanently unlock Cryo. ❄️ In Extraction, you need to be level 25 with all factions unlocked and 5000 loadout value per run.",
+        "From Marathon's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "short"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/shorts/lX8KxekgypQ",
+      "image": "https://i.ytimg.com/vi/lX8KxekgypQ/oar2.jpg",
+      "video": {
+        "id": "lX8KxekgypQ",
+        "kind": "short",
+        "title": "Cryo Archive Returns | Marathon",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/lX8KxekgypQ/oar2.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
       "id": "sht-some-things-come-before-the-infil",
       "franchise": "cod",
       "kind": "game",
@@ -3392,6 +4142,506 @@
         "x": 0.5,
         "y": 0
       }
+    },
+    {
+      "id": "mag-anthropic-1tyywarhwck",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Introducing Claude Conjectures",
+      "dek": "Anthropic's molecular biology team has worked with Claude to generate tens of thousands of candidate discoveries.",
+      "body": [
+        "Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them.",
+        "The conjectures are supported by strong evidence, but they haven’t been confirmed by experiment. Some won’t hold up and others may already be known to scientists, but many would be important if confirmed. We can’t test this many ideas alone, so the catalog is open for anyone to pursue.",
+        "That is Anthropic's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "tech",
+        "video",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://www.youtube.com/watch?v=1tyywaRhWck",
+      "image": "https://i.ytimg.com/vi/1tyywaRhWck/maxresdefault.jpg",
+      "video": {
+        "id": "1tyywaRhWck",
+        "kind": "video",
+        "title": "Introducing Claude Conjectures",
+        "by": "Anthropic",
+        "thumb": "https://i.ytimg.com/vi/1tyywaRhWck/maxresdefault.jpg"
+      },
+      "about": "Anthropic's molecular biology team has worked with Claude to generate tens of thousands of candidate discoveries. The first several hundred are now in an open catalog called Claude Conjectures. Strong evidence supports each one, but no experiment has confirmed them. Some may fail, and others may already be known, but many would matter if they held up. Because the team can't test this many ideas alone, it is offering up to $100 million in grants for scientists to pursue them.",
+      "added": "2026-12-17",
+      "nodes": [
+        "tech",
+        "ai",
+        "science",
+        "anthropic",
+        "business-news",
+        "molecular-biology"
+      ]
+    },
+    {
+      "id": "mag-anthropic-my9lemotqmu",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The latest from our biology team",
+      "dek": "From Anthropic's channel.",
+      "body": [
+        "Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement.",
+        "What do you want to know about AI? Send your questions to podcast@anthropic.com.",
+        "That is Anthropic's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "tech",
+        "video",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+      "image": "https://i.ytimg.com/vi/mY9lemOtqmU/maxresdefault.jpg",
+      "video": {
+        "id": "mY9lemOtqmU",
+        "kind": "video",
+        "title": "The latest from our biology team",
+        "by": "Anthropic",
+        "thumb": "https://i.ytimg.com/vi/mY9lemOtqmU/maxresdefault.jpg"
+      },
+      "added": "2026-12-17",
+      "nodes": [
+        "tech",
+        "ai",
+        "science",
+        "interview",
+        "anthropic",
+        "molecular-biology"
+      ]
+    },
+    {
+      "id": "mag-verge-9yf9pyc6fx4",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The AI industry is having a Muse moment – The Vergecast",
+      "dek": "The Verge's Hayden Field joins the Vergecast to take stock of AI at the end of 2026.",
+      "body": [
+        "About a year ago, a bunch of folks in the tech industry discovered that AI models could suddenly write usable code. Things changed fast, and maybe forever. The Verge’s Hayden Field joins the show to take stock of things at the end of 2026 — is Muse the next inflection point? Are agents or computer use ready for prime time? And is the AI world going to shift from model warfare to product management?",
+        "0:00 Year End AI Reset: 00:41 Product Wave Hits 02:42 Google Back On Top 04:11 Simplicity Over Frontier 05:26 Why Priorities Shifted 09:50 Museification And Mass Market 12:29 CES Live Plug 15:53 Are Agents Mainstream 18:54 What People Actually Want 19:49 Make It Dumb And Simple 21:21 Simplifying ChatGPT Tabs 22:04 Muse Changes Product Thinking 24:34 Next Muse Moment Bet 26:24 Fixing Gmail With Gemini 27:52 AI…",
+        "That is The Verge's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "tech",
+        "video",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/watch?v=9Yf9PYc6fx4",
+      "image": "https://i.ytimg.com/vi/9Yf9PYc6fx4/maxresdefault.jpg",
+      "video": {
+        "id": "9Yf9PYc6fx4",
+        "kind": "video",
+        "title": "The AI industry is having a Muse moment | The Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/9Yf9PYc6fx4/maxresdefault.jpg"
+      },
+      "about": "The Verge's Hayden Field joins the Vergecast to take stock of AI at the end of 2026. The question is whether Muse is the next inflection point, after a year in which AI models learned to write usable code. The hosts ask whether agents and computer use are ready for the mass market. They also ask whether the industry will shift from model warfare to product management. Their discussion covers Google's return to the top, simpler products over frontier models, and the AI backlash.",
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.293,
+        "y": 0.202
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "interview",
+        "opinion",
+        "trend",
+        "business-news"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-wevnxhxbtxa",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "From past film roles to the ultimate Batman movie debate—who won the most points?",
+      "dek": "Short from Vanity Fair's channel.",
+      "body": [
+        "Watch the cast of 'Dune: Part Three' test their IMDb knowledge and debate their ultimate favorite Batman movies.",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "From Vanity Fair's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/shorts/wEVNxHXBtxA",
+      "image": "https://i.ytimg.com/vi/wEVNxHXBtxA/oar2.jpg",
+      "video": {
+        "id": "wEVNxHXBtxA",
+        "kind": "short",
+        "title": "From past film roles to the ultimate Batman movie debate—who won the most points?",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/wEVNxHXBtxA/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.477,
+        "y": 0.189
+      },
+      "nodes": [
+        "culture",
+        "dune-part-three",
+        "actors",
+        "comedic",
+        "sci-fi",
+        "dc",
+        "batman",
+        "short",
+        "politics"
+      ]
+    },
+    {
+      "id": "mag-pagesix-75dvijcfx1g",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Kanye West and Kim Kardashian both attended son Saint West's squishy-themed birthday party",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Exes Kanye West and Kim Kardashian both attended son Saint West's squishy-themed birthday party 🎥: SAINT2STEEZY/TikTok",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/75dvIjcfX1g",
+      "image": "https://i.ytimg.com/vi/75dvIjcfX1g/oar2.jpg",
+      "video": {
+        "id": "75dvIjcfX1g",
+        "kind": "short",
+        "title": "Kanye West and Kim Kardashian both attended son Saint West's squishy-themed birthday party #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/75dvIjcfX1g/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.513,
+        "y": 0.248
+      },
+      "nodes": [
+        "culture",
+        "celebrity-gossip",
+        "kim-kardashian",
+        "comedic",
+        "short",
+        "kanye-west"
+      ]
+    },
+    {
+      "id": "mag-wired-buxzhxiavdi",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Why Can't You Divide by Zero?",
+      "dek": "Short from WIRED's channel.",
+      "body": [
+        "Mathematician and Professor of Mathematics Po-Shen Loh joins WIRED to answer the internet’s burning math questions. How did math happen: did it always exist? Can you really win the lottery with maths? Why can’t you divide by zero? Answers to these questions and many more await on Math Support.",
+        "From WIRED's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/shorts/bUxzHxiAvdI",
+      "image": "https://i.ytimg.com/vi/bUxzHxiAvdI/oar2.jpg",
+      "video": {
+        "id": "bUxzHxiAvdI",
+        "kind": "short",
+        "title": "Why Can't You Divide by Zero?",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/bUxzHxiAvdI/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.564,
+        "y": 0.226
+      },
+      "nodes": [
+        "tech",
+        "science",
+        "po-shen-loh",
+        "comedic",
+        "interview",
+        "short",
+        "wired"
+      ]
+    },
+    {
+      "id": "mag-ft-alie5rx1q5g",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "The Bank of Mum and Dad has a 'Neets' problem – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "Neets' prolonged financial reliance on parents is delaying retirement plans and risks creating a cycle of dependency that is difficult to break, explains the FT's consumer editor Claer Barrett",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/ALIE5rx1q5g",
+      "image": "https://i.ytimg.com/vi/ALIE5rx1q5g/oar2.jpg",
+      "video": {
+        "id": "ALIE5rx1q5g",
+        "kind": "short",
+        "title": "The Bank of Mum and Dad has a 'Neets' problem | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/ALIE5rx1q5g/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.393,
+        "y": 0.265
+      },
+      "nodes": [
+        "business",
+        "business-news",
+        "opinion",
+        "short",
+        "intergenerational-finance"
+      ]
+    },
+    {
+      "id": "mag-insideedition-zzvxooo2beo",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "'Ben Franklin' Busted In Beantown",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "Officer bodycam shows Boston police arresting a costumed Ben Franklin reenactor.",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/ZzvXoOO2Beo",
+      "image": "https://i.ytimg.com/vi/ZzvXoOO2Beo/oar2.jpg",
+      "video": {
+        "id": "ZzvXoOO2Beo",
+        "kind": "short",
+        "title": "'Ben Franklin' Busted In Beantown #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/ZzvXoOO2Beo/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.136,
+        "y": 0.307
+      },
+      "nodes": [
+        "culture",
+        "comedic",
+        "crime",
+        "urban",
+        "short",
+        "costumed-reenactor"
+      ]
+    },
+    {
+      "id": "mag-verge-179obcn1g_0",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "AI hypocrisy",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Using AI isn’t evidence that you secretly like AI. The Verge’s Hayden Field joins us on The Vergecast to explain how we might be reckoning with AI in 2027.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/179OBCn1G_0",
+      "image": "https://i.ytimg.com/vi/179OBCn1G_0/oar2.jpg",
+      "video": {
+        "id": "179OBCn1G_0",
+        "kind": "short",
+        "title": "AI hypocrisy #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/179OBCn1G_0/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.449,
+        "y": 0.254
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "opinion",
+        "interview",
+        "trend",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-hbr-o8e8curhz9y",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Masterclass: The Cost of Avoiding Difficult Conversations",
+      "dek": "Short from Harvard Business Review's channel.",
+      "body": [
+        "What are people in your organization talking about that you’re not hearing as a leader?",
+        "In this HBR Executive Masterclass, Harvard Business School’s Christina Wing explains why an open-door policy isn’t enough—and how leaders can initiate difficult conversations to make better-informed decisions.",
+        "From Harvard Business Review's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Harvard Business Review",
+      "url": "https://www.youtube.com/shorts/o8e8curHz9Y",
+      "image": "https://i.ytimg.com/vi/o8e8curHz9Y/oar2.jpg",
+      "video": {
+        "id": "o8e8curHz9Y",
+        "kind": "short",
+        "title": "Masterclass: The Cost of Avoiding Difficult Conversations",
+        "by": "Harvard Business Review",
+        "thumb": "https://i.ytimg.com/vi/o8e8curHz9Y/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.488,
+        "y": 0.206
+      },
+      "nodes": [
+        "business",
+        "business-news",
+        "short",
+        "leadership-masterclass",
+        "interview",
+        "review"
+      ]
+    },
+    {
+      "id": "mag-variety-_urstrebjjk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Lance Oppenheim tells Denis Villeneuve that Nathan Fielder should be the next Bond villain",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/_URsTRebJJk",
+      "image": "https://i.ytimg.com/vi/_URsTRebJJk/oar2.jpg",
+      "video": {
+        "id": "_URsTRebJJk",
+        "kind": "short",
+        "title": "Lance Oppenheim tells Denis Villeneuve that Nathan Fielder should be the next Bond villain",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/_URsTRebJJk/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.543,
+        "y": 0.245
+      },
+      "nodes": [
+        "culture",
+        "comedic",
+        "satire",
+        "short",
+        "nathan-fielder",
+        "lance-oppenheim"
+      ]
+    },
+    {
+      "id": "mag-cosmo-rmkyfjjvtlq",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Simu Liu's Secret Paris Proposal Had a Taylor Swift Surprise – Blind Date",
+      "dek": "Short from Cosmopolitan's channel.",
+      "body": [
+        "Simu Liu was more nervous for his proposal than his wedding. 💍 He flew his now-wife Allison's friends and siblings to Paris, surprised her on a rooftop, and arranged a video from Gracie Abrams. Then, because Allison is such a Swiftie, he reached out to Taylor Swift's team. A few days later, a video arrived with a very fitting message.",
+        "Watch the full Blind Date with Simu Liu on our channel! 💌",
+        "From Cosmopolitan's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "style",
+        "short"
+      ],
+      "source": "Cosmopolitan",
+      "url": "https://www.youtube.com/shorts/rmKYFjjVTLQ",
+      "image": "https://i.ytimg.com/vi/rmKYFjjVTLQ/oar2.jpg",
+      "video": {
+        "id": "rmKYFjjVTLQ",
+        "kind": "short",
+        "title": "Simu Liu's Secret Paris Proposal Had a Taylor Swift Surprise 💍 | Blind Date",
+        "by": "Cosmopolitan",
+        "thumb": "https://i.ytimg.com/vi/rmKYFjjVTLQ/oar2.jpg"
+      },
+      "added": "2026-12-17",
+      "focus": {
+        "x": 0.41,
+        "y": 0.208
+      },
+      "nodes": [
+        "style",
+        "romance",
+        "celebrity-gossip",
+        "wholesome",
+        "short",
+        "simu-liu",
+        "taylor-swift"
+      ]
     },
     {
       "id": "mag-ft-jjp5kb74t2c",
@@ -8359,6 +9609,202 @@
       ]
     },
     {
+      "id": "ps-marieclaire-monica-barbaro-s-latest-winter-coat-has-london-g",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Monica Barbaro's Latest Winter Coat Has London Girl Dressing Written All Over It",
+      "dek": "If I didn't already know Monica Barbaro was born in San Francisco, I would assume her effortlessly chic coat collection belonged to a London girl.",
+      "body": [
+        "If I didn't already know Monica Barbaro was born in San Francisco, I would assume her effortlessly chic coat collection belonged to a London girl. Two months ago at the London Film Festival, she looked every bit a local in London label ME+EM's take on the pub jacket trend. Once the Artificial press tour arrived in New York this week, she didn't stop exuding Londoner elegance. Need proof? See the way the actor wore \" The London Coat \" from British brand Groes.",
+        "For a trip to The Today Show on December 17, Barbaro and her stylist, Elizabeth Saltzman, gave a polished, in-office London look a glamorous, movie-star makeover. It all started with the coat, courtesy of Dilly Groes, the English-born designer behind the two-year-old brand . With its double-breasted bodice, classic winter color, and slightly oversized silhouette, the outerwear checked every box on a London girl' s winter wardrobe list.",
+        "Barbaro proved the calf-sweeping style has major day-to-night potential, slipping its warm wool blend over a workwear set from French girl -beloved brand Sébline . She cinched the identical cotton-poplin tie around the collar of the striped blue-and-white button-down and made it evening-appropriate with a dark blue (borderline black) velvet mini skirt."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/celebrity-style/monica-barbaro-groes-london-coat",
+      "image": "https://cdn.mos.cms.futurecdn.net/N69BUQmHWtsPm9LrWD4bSm-1600-80.png",
+      "added": "2026-12-17",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/N69BUQmHWtsPm9LrWD4bSm-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/g5dFtNbUTuD2jfcQhaDUa-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/MuAfkxB8byGPpf7L6NATo3-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/yGgPeHpkYLKEcuGc3L2Gt9-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/gQDQBE7Ykp8XECPvnWaEMD-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/hekhhF5P48VrM5PFkQ3963-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/UUvpkBix6EpfZHPdd3ghR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/pCq6RMPE7dzEdBS2LMW2QZ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/RoYFCWB9nh58Eg2VueSF3H-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Xi8b7JUnhxTtbL9PdiHVbJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/6xMKW2iLf4k5gJrCi9eufP-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Zgx2aZwD7swUhf6mVqwdL7-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/bCdSkPLN9eYkdkGffjPeN8-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/N2T8yZ78NgkoQJnqZsrqBQ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fpPavaBz57ey4efnTzxcQU-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/HuZCjuMh7WaTYzRgr3L6CV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/tTiJA6LCnwFobNyRJtbM5Z-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/komm6hXS5CXeK7URskWbqc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/6dKkdJVkVcwAALnSTxiMdd-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/NPZtfdgeAeEydYmS8phC7W-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/kSVLFNirY2nqyrPeQRoLNk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/7YWMhKEqouAg38EJiirFKY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/vqwKceemvsMXFvHoZvbyEe-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.484,
+        "y": 0.125
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "glamorous",
+        "brand",
+        "monica-barbaro",
+        "trend"
+      ]
+    },
+    {
+      "id": "ps-elle-kendall-jenner-and-jacob-elordi-s-complete-relat",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Kendall Jenner and Jacob Elordi’s Complete Relationship Timeline",
+      "dek": "Kendall Jenner started her 29th year with a major decision: to stop actively dating after having what felt like “a lot” of relationships in her twenties.",
+      "body": [
+        "Kendall Jenner started her 29th year with a major decision: to stop actively dating after having what felt like “a lot” of relationships in her twenties. “When I turned 29, I really made like a minor commitment to myself,” she told Owen Thiele during a January 2026 episode of In Your Dreams , “where I was like, ‘I’m not going to reject anything…I’m going to stay open to anything that feels like it would suit me.’ But I really wanted to have like a me year where I chose myself.”",
+        "Fast-forward to spring 2026, and Jenner has seemingly found someone who suits her very well: Australian actor Jacob Elordi.",
+        "The two stars first sparked dating rumors at Coachella, but in May 2026, the speculation intensified. Jenner and Elordi were photographed on a Hawaii trip and then out in Los Angeles with Jenner’s sister, Kylie, and her partner, actor Timothée Chalamet, days later."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/celebrities/a71340974/kendall-jenner-jacob-elordi-relationship-timeline",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/b2728ef2-99ff-4de7-9e17-f87906f10df3.jpg?resize=1600:*",
+      "added": "2026-12-17",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/b2728ef2-99ff-4de7-9e17-f87906f10df3.jpg?resize=1600:*",
+        "https://akns-images.eonline.com/eol_images/Entire_Site/20260921/1730d704-e4c3-4490-a72c-c714481db0c9_1790010850.jpg?fit=around%7C1024:759&output-quality=90&crop=1024:759;center,top",
+        "https://hips.hearstapps.com/hmg-prod/images/09991ff0-4453-479a-a14e-1cc6c523e81b.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/gettyimages-2202979260-67c5a9263f889.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/7001c967-d06a-4cc7-9a63-4eebd73e161a.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/f6d6c19b-5694-4b2c-93de-0969dcb8f23f.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/78150b12-0085-4ae3-93d9-a27bb180deb3.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a6895026-c665-49e0-92fe-020e02240f34.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/57fcfc0d-8d61-45d6-be2c-5c6be0c3111e.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/f9f2087b-33e9-47d3-93d7-20219271399f.jpeg?resize=1600:*"
+      ],
+      "nodes": [
+        "photoshoot",
+        "people",
+        "celebrity-gossip",
+        "romance",
+        "jacob-elordi",
+        "profile",
+        "kendall-jenner"
+      ]
+    },
+    {
+      "id": "ps-ellemx-alexia-ulibarri-revive-la-nostalgia-de-my-little",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Alexia Ulibarri revive la nostalgia de My Little Pony con una nueva colección",
+      "dek": "Hay personajes de nuestra infancia que nunca dejamos atrás.",
+      "body": [
+        "Hay personajes de nuestra infancia que nunca dejamos atrás. Entre la nostalgia , la fantasía y nuestra fascinación por revisitar el pasado a través de la moda , Alexia Ulibarri anuncia una nueva colaboración con My Little Pony . De la mano de Hasbro, la diseñadora mexicana recupera la estética original de los icónicos ponis para reinterpretarla bajo su propio lenguaje creativo. ¿El resultado? Una colección que debuta esta Navidad y que nos invita a reconectar con nuestro lado más soñador.",
+        "Alexia Ulibarri x My Little Pony: una historia de casi diez años",
+        "Esta no es la primera vez que ambos universos se encuentran. En 2017, Alexia Ulibarri llevó a la pasarela de Fashion Week México los personajes que habían marcado su infancia. Para entonces, estos también formaban parte del imaginario de su hija, Mar. Así, lo que comenzó como una conexión personal terminó por convertirse en un diálogo entre generaciones a través de la moda. “Soy fan de My Little Pony. Me encanta su estética y la magia que transmite. Poder volver a visitar este universo es realmente especial para mí” , comparte la diseñadora."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE México",
+      "url": "https://elle.mx/moda/2026/12/17/alexia-ulibarri-revive-la-nostalgia-de-my-little-pony-con-una-nueva-coleccion",
+      "image": "https://cdn-3.expansion.mx/dims4/default/98ac824/2147483647/strip/true/crop/1600x840+0+30/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F6a%2F52%2F154e401e483eac02ae775290174a%2Falexia.jpg",
+      "added": "2026-12-17",
+      "photos": [
+        "https://cdn-3.expansion.mx/dims4/default/98ac824/2147483647/strip/true/crop/1600x840+0+30/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F6a%2F52%2F154e401e483eac02ae775290174a%2Falexia.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/d7cad7b/2147483647/strip/true/crop/4160x6240+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fe6%2F5e%2F69181c2c49f1b854d054f185cb68%2Fdscf2759.JPG",
+        "https://cdn-3.expansion.mx/dims4/default/bed378f/2147483647/strip/true/crop/4160x6240+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Ff2%2Fa4%2F2088ce604091a35f141e57bdf472%2Fdscf2540.JPG",
+        "https://cdn-3.expansion.mx/dims4/default/de456eb/2147483647/strip/true/crop/4160x6240+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F57%2Fb9%2F1277a3c84cfab1aa75709516a099%2Fdscf2643.JPG",
+        "https://cdn-3.expansion.mx/dims4/default/0114c5f/2147483647/strip/true/crop/4160x6240+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fb9%2Fb8%2F9caaba00457abc084df36e1bd9ef%2Fdscf2943.JPG"
+      ],
+      "focus": {
+        "x": 0.198,
+        "y": 0.139
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "collab",
+        "brand",
+        "fantasy",
+        "wholesome",
+        "alexia-ulibarri",
+        "my-little-pony",
+        "mexico"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-princess-kate-was-keen-to-extend-an-olive-branch",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Princess Kate Was \"Keen\" to Extend an Olive Branch to Beatrice and Eugenie",
+      "dek": "The Royal Family showed up in droves to support Princess Kate at her Together at Christmas concert on Friday, December 11, including Princess Beatrice and Princess Eugenie.",
+      "body": [
+        "The Royal Family showed up in droves to support Princess Kate at her Together at Christmas concert on Friday, December 11, including Princess Beatrice and Princess Eugenie. Andrew Mountbatten-Windsor and Sarah Ferguson’s daughters attended for the first time since their parents were stripped of their titles last year, and a friend of the Princess of Wales shared that she feels the York girls have “suffered.”",
+        "The last time Eugenie and Beatrice both attended Kate’s annual carol service was in 2023. Princess Beatrice took part with her husband and stepson in 2024, but last year, neither of the princesses made an appearance at the event in the wake of their parents’ Jeffrey Epstein scandal .",
+        "Daily Mail columnist Richard Eden wrote about Kate’s olive branch to Beatrice and Eugenie on Thursday, December 17, reporting that a friend of the Princess of Wales told him she “was keen to include the princesses” this year. “She feels they have suffered through no fault of their own,” the insider added."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/princess-kate-olive-branch-eugenie-beatrice-christmas-concert",
+      "image": "https://cdn.mos.cms.futurecdn.net/y64SrxCaeGpQfxP3P6WoRe-1600-80.jpg",
+      "added": "2026-12-17",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/y64SrxCaeGpQfxP3P6WoRe-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/VYSn8Q7DjcMgMCFBcpnut3-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dhePPjhwHzh2TqSpYrjWLg-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/B2mc8xNW8itmPAxG3n4JsA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/kep78vC2TZyJQXCxJJoZoR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YxzzDRvxW7sMPUVdq3RjWc-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.576,
+        "y": 0.095
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "royal-family",
+        "celebrity-gossip",
+        "politics",
+        "princess-kate",
+        "princess-beatrice",
+        "princess-eugenie"
+      ]
+    },
+    {
       "id": "ps-elle-the-exact-neutral-pink-nail-polish-kylie-jenner",
       "franchise": "shoots",
       "kind": "shoot",
@@ -9804,13 +11250,14 @@
       "franchise": "cod",
       "label": "Season 2",
       "state": "expected",
-      "at": "2027-01-07",
-      "now": "S1 Reloaded live",
-      "source": "esports.gg",
-      "url": "https://esports.gg/guides/call-of-duty/when-is-season-2-in-modern-warfare-4-warzone-answered/",
+      "window": "Early January",
+      "now": "Season 1.5 is live",
+      "source": "dotesports.com",
+      "url": "https://dotesports.com/call-of-duty/guides/mw4-warzone-season-2-release-date",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "cod-mw4-season-2-timing",
+      "asked": "cod-free-play-days-call-of-duty-modern-warfa",
       "also": [
+        "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026",
         "https://fanboydestroy.com/games/call-of-duty-mw4-ranked-play-season-2-release/",
         "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
       ]
@@ -9819,9 +11266,10 @@
       "franchise": "descendant",
       "label": "Season 5",
       "state": "tba",
+      "now": "Season 4 is live",
       "source": "tfd.nexon.com",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
-      "asked": "stm-4e9a911e5edbe1be",
+      "asked": "stm-448736216621f3ef",
       "also": [
         "https://store.steampowered.com/news/app/2074920/view/1851729137132168"
       ]
@@ -9830,10 +11278,10 @@
       "franchise": "finals",
       "label": "Season 13",
       "state": "tba",
-      "now": "12.8.0 is live",
+      "now": "Season 12 is live",
       "source": "Steam",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "tf-update-12-8-0",
+      "asked": "stm-8e65defc5d264275",
       "also": [
         "https://store.steampowered.com/news/app/2073850/view/1852363463728594",
         "https://store.steampowered.com/news/app/2073850/view/1852363463723721",
@@ -9915,7 +11363,7 @@
     "url": "https://store.steampowered.com/app/3248990/",
     "trailer": 257548412
   },
-  "run": "refresh",
+  "run": "full",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
