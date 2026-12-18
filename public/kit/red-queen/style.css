@@ -398,6 +398,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* the box is one scrolling page from the frame's top: the header above rides its scroll (game.js) */
 #home{position:absolute;inset:0;z-index:1;display:block;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
  padding:var(--top-h,31px) 16px 0}
+/* vvt: no mask at the top (Marcos, 18 Dec, on an iPhone screenshot: "No mask frame on top, content just flushes away from
+   the screen"). The frame runs to the screen's top and keeps the status bar's height as padding; the box reaches up
+   through it, so the puzzles scroll on under the status bar and off the screen's edge instead of being cut by a band. */
+#home{top:calc(-1*var(--sat,env(safe-area-inset-top,0px)));padding-top:calc(var(--top-h,31px) + var(--sat,env(safe-area-inset-top,0px)))}
 #home::-webkit-scrollbar{display:none}
 #home[hidden]{display:none}
 .top{position:relative;z-index:2;transition:translate .28s ease}
