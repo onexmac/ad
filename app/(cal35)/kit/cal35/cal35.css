@@ -168,7 +168,15 @@ html, body { background: #000; }
 .cal-folded span { flex: 1; font: 400 12.5px/1.3 var(--ui); color: var(--mute); text-align: center; }
 .cal-close { display: block; width: 100%; height: 46px; margin-top: 8px; border-radius: 11px; background: var(--key); font: 600 13px/1 var(--ui); letter-spacing: .04em; color: var(--ink); }
 
+/* Tydlig's keypad in Cal35's dress: a header row of shorter, quieter keys (delete, brackets, search) across the top;
+   under it the digits in three columns, and the operations in the fourth, = the tallest of them (1.4 of the others),
+   so the column and the digits end together */
 .cal-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cal-keys-head { display: contents; }
+.cal-keys-body { grid-column: 1 / 4; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cal-keys-ops { grid-column: 4; grid-row: 2; display: flex; flex-direction: column; gap: 6px; }
+.cal-keys-ops .cal-key { height: auto; flex: 1 1 0; min-height: 0; }
+.cal-keys-ops .cal-key.eq { flex-grow: 1.4; }
 .cal-key { height: 50px; border-radius: 11px; background: var(--key); box-shadow: inset 0 -1px 0 var(--key-edge); font: 500 22px/1 var(--ui); color: var(--ink); display: grid; place-items: center; transition: transform .12s, background .15s; } /* harmonics: 20 − 1 − 8 = 11 */
 .cal-key:active { transform: scale(.95); }
 .cal-key { position: relative; }
@@ -178,6 +186,7 @@ html, body { background: #000; }
 .cal-key.eq { background: var(--green); color: var(--ink); box-shadow: inset 0 -2px 0 var(--green-deep); font-weight: 600; font-size: 24px; }
 .cal-key.fn { color: var(--slate); font-size: 19px; }
 .cal-key.find { color: var(--slate); }
+.cal-key.head { height: 40px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; }
 
 .cal-sheet-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.2 var(--ui); padding: 2px 4px 10px; }
 .cal-search { display: flex; flex-direction: column; gap: 10px; }
@@ -248,8 +257,12 @@ html, body { background: #000; }
 /* b: the keypad's band, its top 28 px (BAND in Cal35.tsx) over the bar's own padding: the keys slide down out of the
    frame, all but this, and it stays to be grabbed back */
 .cal-kgrip { display: none; }
+/* folded, the calculator key in the card's lower right corner: stroked, no fill of its own; its corner toward the
+   card's is drawn from it (CALC_CORNER, inline), the rest its own 12. Over the foot's grip */
+.cal-calc { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--faint); background: var(--paper); color: var(--slate); }
+.cal-calc:active { background: var(--key); }
 .inv .cal-kgrip { display: grid; place-items: center; height: 28px; margin: -10px -8px 0; touch-action: none; cursor: grab; }
 .inv .cal-kgrip i { width: 40px; height: 5px; border-radius: 3px; background: var(--faint); }
 /* the keys by the frame's corners take its curve, drawn inward by their distance (vvv) */
-.inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:nth-last-child(4), .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
-.inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:last-child, .cal-folded > .cal-key:last-child, .cal-tape-foot > :last-child) { border-bottom-right-radius: var(--kc, 11px); }
+.inv .cal-bar:not(.sheet) :is(.cal-key.bl, .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
+.inv .cal-bar:not(.sheet) :is(.cal-key.br, .cal-folded > .cal-key:last-child, .cal-tape-foot > :last-child) { border-bottom-right-radius: var(--kc, 11px); }

@@ -33,7 +33,7 @@ import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/ca
 import * as sys from "@/lib/cal35/system";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
-import { animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import * as tm from "@/lib/cal35/telemetry";
 import { track, type Track } from "@/lib/cal35/track";
 
@@ -59,6 +59,8 @@ type Sheet =
   | null;
 
 const STORE = "cal35.doc";
+/** eva04, folded: the calculator key 12 px in from the card's lower right corner (28): harmonics(28, 12, 12) = 16. */
+const CALC_CORNER = "16px";
 /** eva04 b: the keypad's band, what stays in the frame when the keys go down (cal35.css .cal-kgrip). */
 const BAND = 28;
 const H = 68; // a line's pitch on the canvas
@@ -887,7 +889,10 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const lowest = Math.max(...made.map((l) => l.y));
     edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, x, made[0].y, lowest + H - made[0].y), ...made] }));
     setSheet(null);
-    setActive(null);
+    // one value brought from BC: the caret waits right after it, the keys up on their main page, so the next key
+    // (an operation, most likely) chains on to it (Marcos, 18 Dec)
+    if (made.length === 1) { setActive({ line: made[0].id }); setPage(1); setFolded(false); }
+    else setActive(null);
     window.setTimeout(settle);
     window.setTimeout(() => scrollTo(x, made[0].y), 60);
   };
@@ -1284,6 +1289,26 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             )}
           </div>
         </div>
+        {/* folded, a small key in the card's lower right corner brings the keys back (Marcos, 18 Dec: "a small
+            stroked button with blocks as calculator symbol"); it springs in as the card covers them, and out */}
+        <AnimatePresence>
+          {inverted && folded && !sheet && (
+            <motion.button
+              key="calc"
+              className="cal-calc"
+              style={{ borderBottomRightRadius: CALC_CORNER }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={springs.popping}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => { e.stopPropagation(); haptic.select(); setFolded(false); }}
+              aria-label="Mostrar el teclado"
+            >
+              <IcCalc />
+            </motion.button>
+          )}
+        </AnimatePresence>
         {inverted && handle === "a" && (
           <div className="cal-foot" onPointerDown={footDown} onPointerMove={footMove} onPointerUp={(e) => footUp(e)} onPointerCancel={(e) => footUp(e, true)} onClick={(e) => e.stopPropagation()} aria-label="Teclado: arrastrá o tocá">
             <i />
@@ -1582,20 +1607,12 @@ function Slider({ x, y, v0, set, done }: { x: number; y: number; v0: number; set
 }
 
 // Calcbot's keypad: three pages on one strip. Left of the keys, the tape; right of them, more keys.
-const MAIN = [
-  ["(", ")", "search", "÷"],
-  ["7", "8", "9", "×"],
-  ["4", "5", "6", "−"],
-  ["1", "2", "3", "+"],
-  [",", "0", "⌫", "="],
-];
-const MORE = [
-  ["₡", "$", "⇄", "÷"],
-  ["√", "x²", "^", "×"],
-  ["1/x", "%", "±", "−"],
-  ["π", "000", "AC", "+"],
-  ["(", ")", "⌫", "="],
-];
+// Tydlig's keypad, in Cal35's dress (Marcos, 18 Dec): a header row of shorter keys (delete, the brackets, search), the
+// digits under it, and the operations in their own column on the right, = the tallest of them, at the foot.
+type Layout = { head: string[]; body: string[][]; ops: string[] };
+const OPS = ["÷", "×", "−", "+", "="];
+const MAIN: Layout = { head: ["⌫", "(", ")", "search"], body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ",", "±"]], ops: OPS };
+const MORE: Layout = { head: ["⌫", "(", ")", "AC"], body: [["₡", "$", "⇄"], ["√", "x²", "^"], ["1/x", "%", "±"], ["π", "000", "search"]], ops: OPS };
 
 /** The strip under the finger: it follows a sideways drag (rubber-banding past either end) and lands on a page on a
  *  spring, carrying the release velocity. A drag that turned sideways is not a tap: its click is swallowed. */
@@ -1681,13 +1698,11 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
   );
 }
 
-function Keys({ rows, press }: { rows: string[][]; press: (k: string) => void }) {
-  return (
-    <div className="cal-keys">
-      {rows.flat().map((k, i) => (
+function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
+  const key = (k: string, i: number, where: string) => (
         <button
           key={i}
-          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9,]$|^000$/.test(k) ? "" : "fn"}`}
+          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9,]$|^000$/.test(k) ? "" : "fn"}${where}`}
           onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add("down"); haptic.select(); }}
           onPointerUp={(e) => e.currentTarget.classList.remove("down")}
           onPointerLeave={(e) => e.currentTarget.classList.remove("down")}
@@ -1704,7 +1719,14 @@ function Keys({ rows, press }: { rows: string[][]; press: (k: string) => void })
             <span className="cal-key-tc"><IcSwap /><small>TC {fmt(TC)}</small></span>
           ) : k === "x²" ? <span>x<sup>2</sup></span> : k === "^" ? <span>x<sup>y</sup></span> : k}
         </button>
-      ))}
+  );
+  const body = rows.body.flat();
+  return (
+    <div className="cal-keys">
+      <div className="cal-keys-head">{rows.head.map((k, i) => key(k, i, " head"))}</div>
+      {/* the keys at the frame's lower corners are marked: inverted, they take its curve */}
+      <div className="cal-keys-body">{body.map((k, i) => key(k, i, i === body.length - 3 ? " bl" : ""))}</div>
+      <div className="cal-keys-ops">{rows.ops.map((k, i) => key(k, i, k === "=" ? " br" : ""))}</div>
     </div>
   );
 }
@@ -2024,6 +2046,8 @@ const IcTag = () => <svg {...S}><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8z" /><ci
 const IcX = () => <svg {...S}><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>;
 const IcUnlock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" /></svg>;
 const IcUnlink = () => <svg {...S}><path d="M9 7.5 7.4 9.1a3.6 3.6 0 0 0 5.1 5.1M15 16.5l1.6-1.6a3.6 3.6 0 0 0-5.1-5.1M4 4l16 16" /></svg>;
+/** A calculator in blocks: the display, and six keys under it. */
+const IcCalc = () => <svg {...S}><rect x="4" y="3.5" width="16" height="5" /><rect x="4" y="11" width="4" height="4" /><rect x="10" y="11" width="4" height="4" /><rect x="16" y="11" width="4" height="4" /><rect x="4" y="17" width="4" height="4" /><rect x="10" y="17" width="4" height="4" /><rect x="16" y="17" width="4" height="4" /></svg>;
 const IcKeys = () => <svg {...S}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8" /></svg>;
 const IcOpen = () => <svg {...S}><path d="M6 9l6 6 6-6" /></svg>;
 const IcLock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
