@@ -89,3 +89,13 @@ html, body { margin: 0; background: #000; }
 .sc-c .sc-key:active::before { background: var(--paper); }
 .sc-c .sc-count { font-size: 16px; line-height: 16px; color: var(--dim); }
 .sc-c .sc-count b { font-weight: normal; color: var(--ink); background: var(--paper); padding: 4px 6px; margin-left: 4px; }
+
+/* ---- the labs' A B C switch (a bench tool, lab only): over the frame's top, below the status bar; the page makes
+   room for it. A pill of 36 px with 3 px inside holds 30 px pills (harmonics: 18 − 3 = 15, each a full pill). */
+.sc-bench .sc-page { padding-top: 48px; }
+.sc-abc { position: fixed; z-index: 10; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 3px; border-radius: 18px; background: rgba(20, 20, 24, 0.86);
+  font: 600 13px/1 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+.sc-abc button { width: 44px; height: 30px; border: 0; border-radius: 15px; background: none; color: #9a9ca2; font: inherit;
+  letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sc-abc button[aria-pressed="true"] { background: #f1f0eb; color: #17191e; }

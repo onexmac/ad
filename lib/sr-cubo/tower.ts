@@ -73,9 +73,9 @@ function stairs(k: number | [number, number, number, number], u: number) {
 
 const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
-export function mountTower(host: HTMLElement, skin: Skin) {
+export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const RADIUS = 28, GUTTER = 6;
-  const { frame } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: GUTTER, className: `sc sc-${skin}` });
+  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: GUTTER, className: `sc sc-${skin}` });
   const pixel = skin === "c";
 
   // ---- the page: a head, the tower on its stage, the bar at the foot
@@ -175,7 +175,8 @@ export function mountTower(host: HTMLElement, skin: Skin) {
     for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.x.v = cell.y.v = 0; }
     draw(true);
   }
-  new ResizeObserver(layout).observe(stage);
+  const sizes = new ResizeObserver(layout);
+  sizes.observe(stage);
 
   // ---- moves
   let moves = 0;
@@ -342,12 +343,17 @@ export function mountTower(host: HTMLElement, skin: Skin) {
     const cubos = cells.filter((c) => c.kind === "cubo" && c.mood === "smile" && !c.moodUntil);
     const who = cubos[Math.floor(Math.random() * cubos.length)];
     if (who) { mood(who, "blink", 150); kick(); }
-    setTimeout(blink, 1400 + Math.random() * 2200);
+    blinking = window.setTimeout(blink, 1400 + Math.random() * 2200);
   };
-  setTimeout(blink, 1600);
+  let blinking = window.setTimeout(blink, 1600);
 
   // the tower starts mixed, the same mix every time (so A, B and C open on the same puzzle)
   for (let k = 0; k < 24; k++) randomMove();
   for (const cell of cells) { cell.pop = null; cell.rot.v = 0; if (cell.kind === "cubo") { cell.moodUntil = 0; paint(cell, "smile"); } }
   layout();
+
+  // taken down whole (the labs' A B C switch lays the tower again in the other look)
+  return {
+    stop() { sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(mixing); unframe(); },
+  };
 }
