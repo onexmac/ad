@@ -22,6 +22,7 @@ type R = [number, number, number, number, string];
 export type Skin = {
   id: SkinId;
   px: number; gap: number; pad: number;                  // a square, the gap, the tower's padding, in its pixels
+  py?: number;                                           // a place's height, when it isn't square
   square(kind: Square): string;
   cubo(m: Mood): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
@@ -68,17 +69,18 @@ const pixel: Skin = {
 // ---- B: Cubes. Read pixel by pixel off the cube Marcos sent (18 Dec: "Do a pixel readout and decide on 4 shades of
 // the same color to paint it"): its four greys 120 / 187 / 215 / 250 are four shades of one hue: dark (the outline,
 // and Sr. Cubo's face), mid (the front), light (the top, the bevels), hi (the edge and the glints). The readout is
-// 16 × 18; drawn at that size its pixels came out thin ("Not as thick as your approach"), so it keeps the chunky
-// pixel of 12 a place and folds to 12 × 12: one row of top, five of plain front gone, the order of shades kept.
+// 16 × 18, and so is each cube here, row for row ("Your blocks are smaller, or your lines thicker … to match the pixel
+// size you had to make it bigger"): folded down to 12 its one-pixel lines had weighed a third more.
 // Rows, left to right, the middle pixel stretched to the cube's width: . nothing, D dark, M mid, L light, H hi.
 const ROWS_B = [
   ["..D", "D", "D.."],
   [".DH", "L", "HD."],
+  ["DLL", "L", "LLD"],
   ["DHL", "L", "LHD"],
   ["DHH", "H", "HHD"],   // the edge where the top meets the front
   ["DHL", "M", "LHD"],
   ["DLM", "M", "MLD"],
-  ...Array.from({ length: 4 }, () => ["DMM", "M", "MMD"]),
+  ...Array.from({ length: 9 }, () => ["DMM", "M", "MMD"]),
   ["DDM", "M", "MDD"],
   [".DD", "D", "DD."],
 ];
@@ -107,23 +109,23 @@ function cube(w: number, k: Shades) {
   return out;
 }
 // his face (Cubo's, lib/axis-cube/cubo.js) in his own four shades, low on the front as on the readout: eyes on rows
-// 6 and 7 of 12, the mouth under them, centred across his two places
+// 9 and 10 of 18 as on the readout, the mouth under them, centred across his two places
 const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cubo.L, blush: SHADES.cubo.L, tear: SHADES.cubo.H };
 const lowFace = (m: Mood, w: number): R[] =>
-  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + (y < 6 ? 3 : 2), fw, h, c] as R);
+  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + 6, fw, h, c] as R);
 const cubes: Skin = {
-  id: "b", px: 12, gap: 1, pad: 2,
-  square(kind) { return svg(12, 12, cube(12, SHADES[kind]), true); },
+  id: "b", px: 16, py: 18, gap: 1, pad: 2,
+  square(kind) { return svg(16, 18, cube(16, SHADES[kind]), true); },
   cubo(m) {
-    return svg(25, 12, cube(25, SHADES.cubo) + rects(lowFace(m, 25), CUBO_FACE), true);
+    return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
   // an empty socket at every place, a shade up from the dark well
   ground(cols, rows) {
-    const { px, gap, pad } = cubes, W = 2 * pad + cols * px + (cols - 1) * gap, H = 2 * pad + rows * px + (rows - 1) * gap;
+    const { px, gap, pad } = cubes, py = cubes.py!, W = 2 * pad + cols * px + (cols - 1) * gap, H = 2 * pad + rows * py + (rows - 1) * gap;
     let out = "";
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = pad + c * (px + gap), y = pad + r * (px + gap);
-      out += `<path d="M${x + 1} ${y}h${px - 2}v1h1v${px - 2}h-1v1h-${px - 2}v-1h-1v-${px - 2}h1z" fill="#23242d"/>`;
+      const x = pad + c * (px + gap), y = pad + r * (py + gap);
+      out += `<path d="M${x + 1} ${y}h${px - 2}v1h1v${py - 2}h-1v1h-${px - 2}v-1h-1v-${py - 2}h1z" fill="#23242d"/>`;
     }
     return { svg: svg(W, H, out, true), over: 0, under: 0 };
   },
@@ -131,4 +133,4 @@ const cubes: Skin = {
 
 export const SKINS: Record<SkinId, Skin> = { a: pixel, b: cubes };
 // for the labs' bench: B's cube in any four shades, and Sr. Cubo as B draws him
-export const benchB = { cube: (k: Shades) => svg(12, 12, cube(12, k), true), cubo: (m: Mood) => cubes.cubo(m) };
+export const benchB = { cube: (k: Shades) => svg(16, 18, cube(16, k), true), cubo: (m: Mood) => cubes.cubo(m) };

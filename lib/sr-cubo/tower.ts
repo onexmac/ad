@@ -204,24 +204,28 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
 
   // ---- sizes: everything on the look's grid (u px to its unit), as big as the stage holds, a square at most 84 px;
   // pixel art in whole pixels of the display, the same pixel for the interface as for the tower
-  let size = 64, gap = 8, pad = 10, u = 3;
-  const step = () => size + gap;
+  // (a place can be taller than wide: B's cubes are 16 × 18, as Marcos's block is; step is across, stepY down)
+  let size = 64, sizeY = 64, gap = 8, pad = 10, u = 3;
+  const py = look.py ?? look.px;
+  const step = () => size + gap, stepY = () => sizeY + gap;
+  const stepOf = (col: boolean) => (col ? stepY() : step());
   const slotX = (c: number) => pad + c * step();
-  const slotY = (r: number) => pad + r * step();
+  const slotY = (r: number) => pad + r * stepY();
   function layout() {
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return;
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    const H = ROWS * look.px + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + back.over + back.under;
+    const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + back.over + back.under;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, ui.uiW ? frame.clientWidth / ui.uiW : 99);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     const dpr = window.devicePixelRatio || 1;
     u = Math.max(2, Math.floor(fit * dpr) / dpr);
-    size = look.px * u; gap = look.gap * u; pad = look.pad * u;
+    size = look.px * u; sizeY = py * u; gap = look.gap * u; pad = look.pad * u;
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
-    tower.style.height = `${2 * pad + ROWS * size + (ROWS - 1) * gap}px`;
+    tower.style.height = `${2 * pad + ROWS * sizeY + (ROWS - 1) * gap}px`;
     frame.style.setProperty("--u", `${u}px`);
     tower.style.setProperty("--cell", `${size}px`);
+    tower.style.setProperty("--cell-h", `${sizeY}px`);
     tower.style.setProperty("--gap", `${gap}px`);
     ground.style.top = `${-back.over * u}px`; ground.style.bottom = `${-back.under * u}px`;
     tower.style.margin = `${back.over * u}px 0 ${back.under * u}px`;
@@ -304,11 +308,11 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
         const p = cell.pop;
         if (p && p.phase === "out") {
           // out past the end it was pushed off: from its old place, a half-square further on
-          tx = p.ox + p.dx * step() * 0.6; ty = p.oy + p.dy * step() * 0.6;
+          tx = p.ox + p.dx * step() * 0.6; ty = p.oy + p.dy * stepY() * 0.6;
           ts = 0; sS = OUT;
           if (cell.s.x < 0.025 || now - p.t0 > 220) {
             // gone: the same square, at the other end, a half-square out, small, growing in
-            cell.x.x = slotX(cell.c) - p.dx * step() * 0.6; cell.y.x = slotY(cell.r) - p.dy * step() * 0.6;
+            cell.x.x = slotX(cell.c) - p.dx * step() * 0.6; cell.y.x = slotY(cell.r) - p.dy * stepY() * 0.6;
             cell.x.v = cell.y.v = 0; cell.s.x = 0; cell.s.v = 0;
             p.phase = "in"; p.t0 = now;
             clack(1.5, steps);
@@ -353,14 +357,14 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const at = (e: PointerEvent) => { const b = tower.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const cellAt = (x: number, y: number) => ({
     c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
-    r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / step()))),
+    r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / stepY()))),
   });
   // the line in the hand is outlined in light, the rest stays put, and the sockets show how far it has gone
   function held(l: Line, on: boolean) { for (const p of l.cells) p.el.classList.toggle("sc-held", on); }
   // lay the held line at its offset: a piece past an end shrinks out as it goes and grows in at the other end; a Sr.
   // Cubo going round a row's end does it whole, shrinking out at one end before he grows in at the other
   function lay(g: Held) {
-    const { l, base, off } = g, L = l.n * step(), col = l.axis === "col", S = step();
+    const { l, base, off } = g, col = l.axis === "col", S = stepOf(col), L = l.n * S;
     for (const p of l.cells) {
       let rel = base.get(p)! + off - pad, s: number;
       if (col || p.w === 1) {
@@ -402,7 +406,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     down.lx = p.x; down.ly = p.y; down.lt = e.timeStamp;
     g.off = col ? dy : dx;
     // a clack at every step the line passes, as a dial clicks
-    const k = Math.round(g.off / step());
+    const k = Math.round(g.off / stepOf(col));
     if (k !== g.at) { g.at = k; clack(1, steps); haptic.select(); }
     lay(g);
     draw(!steps);
@@ -425,7 +429,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       return;
     }
     // land on the nearest step that leaves every Sr. Cubo whole; a flick carries it on its way
-    const target = g.off / step() + (Math.abs(v) > 450 ? 0.45 * Math.sign(v) : 0);
+    const target = g.off / stepOf(g.l.axis === "col") + (Math.abs(v) > 450 ? 0.45 * Math.sign(v) : 0);
     let k = 0, best = Infinity;
     for (let c = Math.round(target) - 2; c <= Math.round(target) + 2; c++) {
       const d = Math.abs(c - target);
@@ -447,7 +451,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       const slot = col ? slotY(p.r) - pad : slotX(p.c) - pad, far = d.rel - slot;
       if (col) { p.y.x = pad + d.rel; p.y.v = v; } else { p.x.x = pad + d.rel; p.x.v = v; }
       p.s.x = d.s;
-      if (Math.abs(far) > step() * 0.75) {
+      if (Math.abs(far) > stepOf(col) * 0.75) {
         const dir = Math.sign(far);
         p.pop = { phase: "out", t0: now, dx: col ? 0 : dir, dy: col ? dir : 0, ox: col ? slotX(p.c) : pad + d.rel, oy: col ? pad + d.rel : slotY(p.r) };
       }
@@ -460,7 +464,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     if (!down || e.pointerId !== down.id) return;
     down = null;
     if (dragging) held(dragging.l, false);
-    if (dragging) for (const p of dragging.l.cells) if (Math.abs((dragging.disp.get(p)?.rel ?? 0) + pad - (dragging.l.axis === "col" ? slotY(p.r) : slotX(p.c))) > step() * 0.75) p.s.x = 0;
+    if (dragging) for (const p of dragging.l.cells) if (Math.abs((dragging.disp.get(p)?.rel ?? 0) + pad - (dragging.l.axis === "col" ? slotY(p.r) : slotX(p.c))) > stepOf(dragging.l.axis === "col") * 0.75) p.s.x = 0;
     dragging = null; kick();
   });
 

@@ -1,7 +1,7 @@
 // A bench tool for look B (Marcos, 18 Dec: "Try to recreate pixel by pixel the reference block I gave you and then put
 // it next to one of the blocks or sr. Cubo"): the block he sent, read off his picture a pixel at a time (16 × 18, its
 // four greys as measured), beside B's cube painted in those same four greys and Sr. Cubo, all on the tower's pixel,
-// standing on one line. It stays in the lab and never goes to the app.
+// standing on one line: the cube should be the block, pixel for pixel, but for the face. It stays in the lab and never goes to the app.
 import { benchB } from "../../../lib/sr-cubo/skins";
 
 const GREY = { D: "#787878", M: "#bbbbbb", L: "#d7d7d7", H: "#fafafa" } as const;
@@ -50,6 +50,6 @@ export function mountCompare(frame: ParentNode) {
   if (!head) return;
   const strip = document.createElement("div");
   strip.className = "sc-cmp";
-  strip.append(piece(refSvg(), 16, 18), piece(benchB.cube(GREY), 12, 12), piece(benchB.cubo("smile"), 25, 12));
+  strip.append(piece(refSvg(), 16, 18), piece(benchB.cube(GREY), 16, 18), piece(benchB.cubo("smile"), 33, 18));
   head.after(strip);
 }

@@ -16,7 +16,7 @@ html, body { margin: 0; background: #000; }
 .sc-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .sc-panel { position: relative; }
 .sc-tower { position: relative; touch-action: none; }
-.sc-cell { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); transform-origin: 50% 50%; will-change: transform; }
+.sc-cell { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell-h, var(--cell)); transform-origin: 50% 50%; will-change: transform; }
 .sc-cell svg { display: block; width: 100%; height: 100%; overflow: visible; }
 /* Sr. Cubo: two squares and the gap between them wide, one tall (Cubo's face block) */
 .sc-cell.sc-cubo { width: calc(var(--cell) * 2 + var(--gap)); }
