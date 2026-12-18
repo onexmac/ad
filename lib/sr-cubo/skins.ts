@@ -105,9 +105,15 @@ function cube(w: number, k: Shades, fold = false, h = 18) {
 // his face (Cubo's, lib/axis-cube/cubo.js) in his own four shades, low on the front as on the readout: eyes on rows
 // 9 and 10 of 18 as on the readout, the mouth under them, centred across his two places
 const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cubo.L, blush: SHADES.cubo.L, tear: SHADES.cubo.H };
-const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] =>
-  pixFace(m).filter(([, , , , c]) => c !== "face")
-    .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + 6 + (h - 18) / 2 - (k - 1) * 4, fw * k, fh * k, c] as R);
+// the face sits low: its middle two thirds of the way down the cube, whatever the cube's size (Marcos, 18 Dec: "Face
+// like to sit at 2/3 always lower from it's container cube"); the middle is the smile's (its ink on rows 3 to 7 of
+// its block), so a blink or a grin doesn't move it
+const FACE_MID = 5.5;
+const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
+  const dy = Math.round((h * 2) / 3 - FACE_MID * k);
+  return pixFace(m).filter(([, , , , c]) => c !== "face")
+    .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + dy, fw * k, fh * k, c] as R);
+};
 // a place across and down, in the look's pixels (the gap between places included)
 const span = (n: number, px: number) => n * px + (n - 1) * 2;
 const cubes: Skin = {
