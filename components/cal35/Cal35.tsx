@@ -885,12 +885,14 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   // the version on screen is always in sight in the tag strip: the newest sits at its far end
   const tagStrip = useRef<HTMLDivElement>(null);
   const tagCount = snapOpen?.versions.length ?? 0;
+  // Measured on screen, against the strip's gutter (it runs to the card's edges): the tag lands whole on the gutter.
   useLayoutEffect(() => {
     const el = tagStrip.current, on = el?.querySelector<HTMLElement>(".cal-chip.on");
     if (!el || !on) return;
-    const r = on.offsetLeft + on.offsetWidth - el.clientWidth, l = on.offsetLeft;
-    if (el.scrollLeft < r) el.scrollTo({ left: r, behavior: "smooth" });
-    else if (el.scrollLeft > l) el.scrollTo({ left: l, behavior: "smooth" });
+    const v = el.getBoundingClientRect(), c = on.getBoundingClientRect(), pad = 18;
+    const over = c.right - (v.right - pad), under = v.left + pad - c.left;
+    if (over > 0) el.scrollBy({ left: over, behavior: "smooth" });
+    else if (under > 0) el.scrollBy({ left: -under, behavior: "smooth" });
   }, [open?.version, tagCount]);
   /** The presupuesto of a house model as AD has it: one line per partida, typed in by the system, and their total
    *  as a formula, so it reads like any Cal35 sheet and takes formulas, AD numbers and locks the same way. */
@@ -1040,7 +1042,6 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     if (made.length === 1) { setActive({ line: made[0].id }); setPage(1); setFolded(false); }
     else setActive(null);
     window.setTimeout(settle);
-    window.setTimeout(() => scrollTo(x, made[0].y), 60);
   };
 
   const scrollTo = (x: number, y: number) => {
@@ -1071,7 +1072,6 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     made.push(sum);
     edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, l.x, l.y + 1, (made.length + 0.4) * H, l.id), ...made] }));
     window.setTimeout(settle);
-    window.setTimeout(() => scrollTo(l.x, l.y), 60);
   };
 
   const setFrozen = (capId: string, frozen: boolean) =>
@@ -1273,14 +1273,63 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     }, 260);
   };
 
+  // ----- what's new is in sight (Marcos, 18 Dec: "When a new item gets added the screen should be able to make it
+  // visible, never hidden from view") -----
+  // Whatever adds lines (a key, a search, a drill, a paste, a container's own lines), the canvas scrolls, gently and
+  // only as far as it must, until all of them show whole in its open area: above the keypad, clear of the grip.
+  // Read from the model, not the DOM: a line far off isn't mounted. A space just opened keeps its own place.
+  const spaceRef = useRef(space);
+  spaceRef.current = space;
+  const known = useRef<{ at: string; ids: Set<string> } | null>(null);
+  const inSight = (ids: string[]) => {
+    window.setTimeout(() => {
+      const sc = scroller.current, b = board.current;
+      const ls = spaceRef.current.lines.filter((l) => ids.includes(l.id));
+      if (!sc || !b || !ls.length || tm.moving()) return;
+      const { width } = measure();
+      const top = b.offsetTop + Math.min(...ls.map((l) => l.y)) - 6;
+      const bottom = b.offsetTop + Math.max(...ls.map((l) => l.y)) + H - 6;
+      const left = b.offsetLeft + Math.min(...ls.map((l) => l.x)) - 6;
+      const right = b.offsetLeft + Math.max(...ls.map((l) => l.x + (width.get(l.id) ?? 48))) + 6;
+      const openH = sc.clientHeight - (inverted ? 0 : barH.current) - clearance();
+      let dy = 0, dx = 0;
+      if (bottom > sc.scrollTop + openH) dy = bottom - (sc.scrollTop + openH);
+      if (top - dy < sc.scrollTop + 24) dy = top - 24 - sc.scrollTop; // taller than the open area: its top first
+      if (right > sc.scrollLeft + sc.clientWidth - 16) dx = right - (sc.scrollLeft + sc.clientWidth - 16);
+      if (left - dx < sc.scrollLeft + 16) dx = left - 16 - sc.scrollLeft;
+      if (Math.abs(dy) > 1 || Math.abs(dx) > 1) sc.scrollBy({ top: dy, left: dx, behavior: "smooth" });
+    }, 280); // once the new lines have taken their rows, and the keypad its height
+  };
+  useLayoutEffect(() => {
+    const at = open ? `${open.snap}/${open.version}` : "canvas";
+    const k = known.current, ids = new Set(space.lines.map((l) => l.id));
+    known.current = { at, ids };
+    if (!ready || !k || k.at !== at || drag) return;
+    const fresh = space.lines.filter((l) => !k.ids.has(l.id)).map((l) => l.id);
+    if (fresh.length) inSight(fresh);
+  });
+
   // ----- render -----
   const lines = space.lines;
   // Only lines near the screen are mounted (the canvas grows forever; the DOM doesn't). The window moves in bands,
   // so a scroll re-renders once per 240 px, not once per frame. What's being touched stays mounted wherever it is.
   const [view, setView] = useState({ top: 0, left: 0, h: 900, w: 500 });
   const scrollRaf = useRef(0);
+  // Each space keeps its own scroll: a snap or a presupuesto opens at its top, and going back finds the canvas where
+  // it was left, the number that opened it still in sight. They share one scroller; before, a scroll inside a
+  // presupuesto came back with the canvas and slid that number under the header, a row each time.
+  const canvasAt = useRef({ top: 0, left: 0 });
+  const wasIn = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const sc = scroller.current, now = open?.snap ?? null;
+    if (!sc || now === wasIn.current) return;
+    if (now) sc.scrollTo({ top: 0, left: 0 });
+    else sc.scrollTo({ top: canvasAt.current.top, left: canvasAt.current.left });
+    wasIn.current = now;
+  }, [open?.snap]);
   const onScroll = () => {
     tm.busy("scroll");
+    if (!wasIn.current && scroller.current) canvasAt.current = { top: scroller.current.scrollTop, left: scroller.current.scrollLeft };
     if (scrollRaf.current) return;
     scrollRaf.current = requestAnimationFrame(() => {
       scrollRaf.current = 0;
