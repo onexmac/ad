@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@source "../../../../components/cal35";
+@source "../../../../components/vvv";
+
+/* Cal35: a calculator on an open canvas, reading Adelante's data with its metadata.
+   VOICE: a site office's tool: plain, exact, calm. Hunny's air, not its warmth.
+   PICTURE: a paper canvas in a tall rounded frame on black (vvt); Red Queen's chrome, a floating bar at the foot.
+   TYPE: Inter, tabular figures for every number; JetBrains Mono for the small labels.
+   COLOUR: the AD Visual file. Paper and ink; the grey keys and slate operators of its Graveyard frames;
+           Adelante green (the brick) for a number that came from the system; blue for a link. Tokens below.
+   LAYOUT: the canvas scrolls both ways inside the frame; everything you touch sits at the bottom. */
+
+:root {
+  --paper: #f7f7f4;
+  --ink: #191c22;
+  --mute: #868b93;
+  --faint: #b9bcc1;
+  --line: #e2e3de;
+  --panel: #ffffff;
+  --key: #eef0ec;
+  --key-edge: #dcdfd8;
+  --slate: #4b525c;
+  --on-slate: #ffffff;
+  --green: #add010;
+  --green-deep: #91ab25;
+  --green-ink: #5c7000;
+  --green-soft: #f1f8cf;
+  --blue: #2f7cf6;
+  --blue-soft: #e6effe;
+  --amber: #b97a00;
+  --amber-soft: #fdf0d2;
+  --red: #d9482b;
+  --drop: 25 28 34;
+  --ui: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body { background: #000; }
+
+.cal-frame { background: var(--paper); overflow: hidden !important; }
+.cal { position: relative; height: 100%; display: flex; flex-direction: column; font-family: var(--ui); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+/* ----- top: Red Queen's label, and the bench ----- */
+.cal-top { flex: none; padding: 10px 18px 0; position: relative; z-index: 4; }
+.cal-label { display: flex; align-items: center; gap: 10px; height: 34px; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.cal-label i { flex: 1; height: 1px; background: var(--line); }
+.cal-demo, .cal-eva { font: 600 9.5px/1 var(--mono); letter-spacing: .16em; padding: 5px 8px; border-radius: 9px; }
+.cal-demo { background: var(--amber-soft); color: var(--amber); }
+.cal-eva { border: 1px solid var(--line); color: var(--mute); }
+.cal-bench { display: flex; gap: 6px; align-items: center; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.cal-bench span { font: 600 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--faint); flex: none; }
+.cal-bench button { flex: none; font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--key-edge); background: transparent; }
+.cal-snaphead { display: flex; align-items: center; gap: 10px; height: 34px; }
+.cal-back { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; background: var(--key); color: var(--ink); flex: none; }
+.cal-snapname { font: 600 15px/1 var(--ui); flex: none; }
+.cal-versions { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+
+/* ----- the canvas ----- */
+.cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; }
+.cal-scroll::-webkit-scrollbar { display: none; }
+.cal-board { position: relative; touch-action: pan-x pan-y; padding-bottom: 360px; }
+.cal-board.snapping { cursor: crosshair; }
+.cal-hint { position: absolute; left: 24px; top: 40px; font: 400 15px/1.5 var(--ui); color: var(--faint); pointer-events: none; }
+
+.cal-line { position: absolute; padding: 6px 8px; margin: -6px -8px; border-radius: 12px; transition: background .2s; }
+.cal-line.active { background: color-mix(in srgb, var(--blue-soft) 55%, transparent); }
+.cal-line.moving { background: var(--panel); box-shadow: 0 12px 28px rgb(var(--drop) / .14); z-index: 5; }
+.cal-linelabel { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); margin: 0 0 6px 2px; white-space: nowrap; }
+.cal-row { display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 500 22px/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cal-op { color: var(--mute); font-weight: 400; padding: 0 1px; }
+.cal-num { position: relative; padding: 4px 3px; border-radius: 8px; }
+.cal-num.editing { background: var(--panel); box-shadow: 0 0 0 1.5px var(--blue); }
+.cal-fresh { background: var(--blue-soft); border-radius: 4px; }
+.cal-caret { display: inline-block; width: 2px; height: 22px; margin-left: 1px; vertical-align: -3px; background: var(--blue); animation: cal-blink 1s steps(1) infinite; }
+@keyframes cal-blink { 50% { opacity: 0; } }
+.cal-empty { display: inline-flex; height: 30px; align-items: center; }
+.cal-ref { padding: 4px 8px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); }
+.cal-cap { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border-radius: 9px; background: var(--green-soft); color: var(--ink); position: relative; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); }
+.cal-cap.frozen { background: #eceef0; box-shadow: inset 0 0 0 1px var(--key-edge); }
+.cal-cap.frozen svg { color: var(--slate); }
+.cal-src { font: 700 9px/1 var(--mono); letter-spacing: .08em; padding: 4px 4px; border-radius: 5px; background: var(--green); color: var(--ink); }
+.cal-cap.frozen .cal-src { background: var(--slate); color: var(--on-slate); }
+.cal-driftmark { position: absolute; left: 0; top: calc(100% + 4px); font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--amber); background: var(--amber-soft); padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+.cal-cap.drift { box-shadow: inset 0 0 0 1.5px var(--amber); }
+.cal-eq { color: var(--mute); font-weight: 400; padding: 4px 4px; cursor: grab; touch-action: none; border-radius: 8px; }
+.cal-res { font-weight: 650; padding: 4px 8px; border-radius: 9px; touch-action: none; cursor: grab; transition: background .2s, color .2s, box-shadow .2s; }
+.cal-res.picked, .cal-handle.picked { background: var(--ink); color: var(--paper); }
+.cal-res.lifted { opacity: .35; }
+.cal-handle { width: 22px; height: 22px; border-radius: 11px; background: var(--key); box-shadow: inset 0 0 0 1px var(--key-edge); touch-action: none; position: relative; }
+.cal-handle::after { content: ""; position: absolute; inset: 7px; border-radius: 4px; background: var(--faint); }
+.cal-handle.picked::after { background: var(--paper); }
+.cal-ghost { position: absolute; z-index: 9; pointer-events: none; font: 650 22px/1 var(--ui); font-variant-numeric: tabular-nums; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); box-shadow: 0 14px 30px rgb(var(--drop) / .28); }
+
+.cal-snap { position: absolute; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--panel); box-shadow: 0 1px 0 var(--key-edge), 0 8px 22px rgb(var(--drop) / .08); border: 1px solid var(--line); }
+.cal-snap-ic { width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center; background: var(--slate); color: var(--on-slate); } /* harmonics: 16 − 1 − 8 = 7, under half of 16, so 8; its own 9 */
+.cal-snap-tx { display: flex; flex-direction: column; gap: 5px; }
+.cal-snap-tx b { font: 600 15px/1 var(--ui); }
+.cal-snap-tx span { font: 500 11px/1 var(--mono); color: var(--mute); }
+.cal-snaprect { position: absolute; border: 1.5px dashed var(--slate); background: color-mix(in srgb, var(--green) 10%, transparent); border-radius: 12px; pointer-events: none; z-index: 3; }
+
+.cal-banner { position: absolute; left: 14px; right: 14px; top: 58px; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--slate); color: var(--on-slate); font: 500 13px/1.2 var(--ui); }
+.cal-banner button { padding: 8px 12px; border-radius: 9px; background: rgb(255 255 255 / .14); font: 600 12px/1 var(--ui); }
+.cal-toast { position: absolute; left: 50%; translate: -50% 0; top: 58px; z-index: 7; max-width: calc(100% - 40px); padding: 10px 14px; border-radius: 14px; background: var(--ink); color: var(--paper); font: 500 13px/1.3 var(--ui); box-shadow: 0 10px 24px rgb(var(--drop) / .25); animation: cal-in .32s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes cal-in { from { opacity: 0; scale: .92; } }
+
+/* ----- menu: Tydlig's, so it feels at home. A dark strip of segments over the item, its point on it ----- */
+.cal-scrim { position: fixed; inset: 0; z-index: 8; }
+.cal-menu { position: fixed; z-index: 9; translate: 0 -100%; filter: drop-shadow(0 10px 22px rgb(var(--drop) / .28)); animation: cal-pop .32s cubic-bezier(.3, 1.35, .5, 1); max-width: calc(100vw - 16px); }
+.cal-menu.below { translate: 0 0; }
+.cal-menu::after { content: ""; position: absolute; left: var(--tip); top: 100%; width: 16px; height: 9px; translate: -50% -1px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.cal-menu.below::after { top: auto; bottom: 100%; translate: -50% 1px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+@keyframes cal-pop { from { opacity: 0; scale: .7; } }
+.cal-menu-in { display: flex; height: 46px; border-radius: 12px; background: var(--ink); overflow-x: auto; scrollbar-width: none; }
+.cal-mi { flex: none; min-width: 48px; height: 46px; padding: 0 13px; display: grid; place-items: center; color: #fff; border-left: 1px solid rgb(255 255 255 / .16); transition: background .15s; }
+.cal-mi:first-child { border-left: 0; }
+.cal-mi.word { font: 500 16px/1 var(--ui); padding: 0 18px; }
+.cal-mi svg { width: 21px; height: 21px; }
+.cal-mi:active { background: rgb(255 255 255 / .14); }
+.marked { box-shadow: 0 0 0 1.5px var(--blue) !important; border-radius: 10px; }
+
+/* ----- the bar: Red Queen's chrome; the keypad and the sheets it becomes ----- */
+.cal-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; border-radius: 20px; background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(var(--drop) / .12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; transition: height .5s cubic-bezier(.3, 1.2, .45, 1), transform .25s; }
+.cal-bar-in { padding: 6px 8px 8px; }
+.cal-swap { animation: cal-fade .3s ease; }
+@keyframes cal-fade { from { opacity: 0; } }
+.cal-grip { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); margin: 0 auto 7px; touch-action: none; position: relative; }
+.cal-grip::before { content: ""; position: absolute; inset: -12px -30px; } /* a finger-sized hold */
+.cal-folded { display: flex; align-items: center; gap: 10px; }
+.cal-folded .cal-key { width: 54px; height: 44px; flex: none; }
+.cal-folded span { flex: 1; font: 400 12.5px/1.3 var(--ui); color: var(--mute); text-align: center; }
+.cal-close { display: block; width: 100%; height: 46px; margin-top: 8px; border-radius: 11px; background: var(--key); font: 600 13px/1 var(--ui); letter-spacing: .04em; color: var(--ink); }
+
+.cal-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cal-key { height: 50px; border-radius: 11px; background: var(--key); box-shadow: inset 0 -1px 0 var(--key-edge); font: 500 22px/1 var(--ui); color: var(--ink); display: grid; place-items: center; transition: transform .12s, background .15s; } /* harmonics: 20 − 1 − 8 = 11 */
+.cal-key:active { transform: scale(.95); }
+.cal-key.op { background: var(--slate); color: var(--on-slate); box-shadow: none; font-size: 24px; }
+.cal-key.eq { background: var(--green); color: var(--ink); box-shadow: inset 0 -2px 0 var(--green-deep); font-weight: 600; font-size: 24px; }
+.cal-key.fn { color: var(--slate); font-size: 19px; }
+.cal-key.find { color: var(--slate); }
+
+.cal-sheet-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.2 var(--ui); padding: 2px 4px 10px; }
+.cal-search { display: flex; flex-direction: column; gap: 10px; }
+.cal-input { width: 100%; resize: none; padding: 12px; border-radius: 11px; border: 1px solid var(--key-edge); background: var(--panel); font: 400 16px/1.35 var(--ui); color: var(--ink); outline: none; user-select: text; -webkit-user-select: text; }
+.cal-input:focus { border-color: var(--blue); }
+.cal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-chip { padding: 7px 10px; border-radius: 9px; background: var(--key); font: 500 12px/1 var(--ui); color: var(--ink); box-shadow: inset 0 0 0 1px var(--key-edge); white-space: nowrap; }
+.cal-chip.on { background: var(--slate); color: var(--on-slate); box-shadow: none; }
+.cal-found { display: flex; flex-direction: column; gap: 6px; }
+.cal-hit { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 11px; background: var(--green-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); text-align: left; }
+.cal-hit span { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.cal-hit b { font: 600 14px/1 var(--ui); }
+.cal-hit small { font: 500 10.5px/1.2 var(--mono); color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
+.cal-hit em { font: 650 18px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
+.cal-primary { height: 48px; border-radius: 11px; background: var(--ink); color: var(--paper); font: 600 14px/1 var(--ui); }
+.cal-note { font: 400 12px/1.4 var(--ui); color: var(--mute); padding: 0 4px; }
+
+.cal-seal { font: 600 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 5px 7px; border-radius: 7px; }
+.cal-seal.ok { background: var(--green-soft); color: var(--green-ink); }
+.cal-seal.bad { background: #fde3dc; color: var(--red); }
+.cal-log-list { max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.cal-entry { padding: 12px 4px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+.cal-entry-top { display: flex; justify-content: space-between; font: 600 13.5px/1 var(--ui); }
+.cal-entry-top span { font: 500 11px/1 var(--mono); color: var(--mute); }
+.cal-entry-v { font: 600 18px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.cal-entry-meta, .cal-entry-q, .cal-entry-from, .cal-entry-seal { font: 500 11px/1.35 var(--mono); color: var(--mute); }
+.cal-entry-q { color: var(--slate); }
+.cal-entry-seal { color: var(--faint); }

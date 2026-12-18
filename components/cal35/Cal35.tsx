@@ -1,0 +1,1188 @@
+"use client";
+/* eslint-disable react-hooks/purity, react-hooks/refs, react-hooks/preserve-manual-memoization --
+   The clock and the ids (Date.now, uid) are read in event handlers; the compiler sees them through the menu's
+   items, which are built in render but only run on a tap. */
+// Cal35: a calculator on an open canvas (Tydlig's model), reading Adelante's data with its metadata (the babychain).
+//
+//   tap            a number to edit it; a result to pick it (an operator then makes a linked line below);
+//                  empty canvas to start a line there
+//   drag           a result onto a line (or empty canvas) to link it; the = to move its line
+//   press & hold   a number or a result: the menu
+//   double-tap     empty canvas: the menu (search, snap). The first tap acts at once; the second upgrades it.
+//
+// Snaps: Snap in the menu takes one corner where the menu opened; a double-tap sets the other. What's inside
+// becomes a folder. It is live but never updates in the background: opening it is the update, and what changed
+// flaps in down the links. Edits by someone other than a version's author fork it inside the folder.
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Vvt, useVvvCorner } from "@/components/vvv/Vvv";
+import { Flap } from "./Flap";
+import { depths, draftValue, fmt, inputsOf, results, uid, type Line, type Op, type Tok } from "@/lib/cal35/engine";
+import { append, head, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
+import * as sys from "@/lib/cal35/system";
+
+type Caps = Record<string, sys.Capture>;
+type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
+type Version = Space & { id: string; who: string; t: number; parent?: string };
+type Snap = { id: string; name: string; x: number; y: number; owner: string; versions: Version[]; chain: Chain };
+type Doc = Space & { snaps: Snap[] };
+
+type Target =
+  | { kind: "tok"; line: string; tok: string }
+  | { kind: "result"; line: string }
+  | { kind: "snap"; snap: string }
+  | { kind: "empty" };
+type Menu = { ax: number; at: number; ab: number; cx: number; cy: number; target: Target };
+type Item = { label: string; icon?: ReactNode; word?: boolean; act: () => void; tone?: "danger" };
+type Sheet =
+  | { kind: "search"; cx?: number; cy?: number; text: string }
+  | { kind: "log"; node: string; title: string; snap?: string }
+  | { kind: "label"; line: string; text: string }
+  | null;
+
+const STORE = "cal35.doc";
+const H = 68; // a line's pitch on the canvas
+const EMPTY: Doc = { lines: [], caps: {}, chains: {}, snaps: [] };
+const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+
+export function Cal35({ bench = true }: { bench?: boolean }) {
+  const [doc, setDoc] = useState<Doc>(EMPTY);
+  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState<{ snap: string; version: string } | null>(null);
+  const [who, setWho] = useState("Marcos");
+  // the line being written; `tok` the number being edited, `draft` its text, `fresh` until the first key replaces it
+  const [active, setActive] = useState<{ line: string; tok?: string; draft?: string; fresh?: boolean } | null>(null);
+  const [picked, setPicked] = useState<string | null>(null); // a result picked for linking
+  const [menu, setMenu] = useState<Menu | null>(null);
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [snapping, setSnapping] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const [drag, setDrag] = useState<{ kind: "result" | "move"; line: string; x: number; y: number; ox: number; oy: number } | null>(null);
+  const [delays, setDelays] = useState<Map<string, number>>(new Map());
+  const [toast, setToast] = useState<string | null>(null);
+  const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
+  const barH = useRef(300);
+  const [clip, setClip] = useState<{ v: number; line?: string } | null>(null); // Copy, then Paste on empty canvas
+  const [late, setLate] = useState(0);
+  // the cascade's stagger holds for one update, then every change lands at once again
+  useEffect(() => {
+    if (!delays.size) return;
+    const t = window.setTimeout(() => setDelays(new Map()), 4000);
+    return () => clearTimeout(t);
+  }, [delays]);
+
+  // ----- the space on screen: the canvas, or an open snap's version -----
+  const snapOpen = open ? doc.snaps.find((s) => s.id === open.snap) : undefined;
+  const version = snapOpen?.versions.find((v) => v.id === open!.version);
+  const space: Space = version ?? doc;
+
+  const res = useMemo(() => results(space.lines, (c) => space.caps[c]?.v ?? NaN), [space]);
+
+  const say = (t: string) => {
+    setToast(t);
+    window.setTimeout(() => setToast((x) => (x === t ? null : x)), 2600);
+  };
+
+  // Write to the space on screen. In a snap version someone else made, the first edit forks it.
+  const forks = useRef(new Map<string, string>()); // a version → the fork this person made of it
+  const edit = useCallback(
+    (fn: (s: Space) => Space, noFork = false) => {
+      setDoc((d) => {
+        if (!open) return { ...d, ...fn({ lines: d.lines, caps: d.caps, chains: d.chains }) };
+        const snaps = d.snaps.map((s) => {
+          if (s.id !== open.snap) return s;
+          const vid = forks.current.get(`${open.version}/${who}`) ?? open.version;
+          const v = s.versions.find((x) => x.id === vid)!;
+          if (v.who !== who && !noFork) {
+            const fork: Version = { ...clone(v), ...fn(clone(v)), id: uid("v"), who, t: Date.now(), parent: v.id };
+            forks.current.set(`${open.version}/${who}`, fork.id);
+            window.setTimeout(() => {
+              setOpen({ snap: s.id, version: fork.id });
+              say(`Fork de ${who} dentro del snap`);
+            });
+            return { ...s, versions: [...s.versions, fork], chain: append(s.chain, { t: Date.now(), who, why: "forked", src: "Cal35", note: `desde la versión de ${v.who}` }) };
+          }
+          return { ...s, versions: s.versions.map((x) => (x.id === v.id ? { ...x, ...fn(x) } : x)) };
+        });
+        return { ...d, snaps };
+      });
+    },
+    [open, who],
+  );
+
+  // Bring every chain up to date with what is on screen: a number typed or edited, a result calculated.
+  const settle = useCallback((noFork = false) => {
+    edit((s) => {
+      const r = results(s.lines, (c) => s.caps[c]?.v ?? NaN);
+      const chains = { ...s.chains };
+      const sealOf = (t: Tok) => (t.k === "cap" ? head(s.caps[t.cap]?.chain) : t.k === "ref" ? head(chains[t.to]) : head(chains[t.id]));
+      for (const l of s.lines) {
+        for (const t of l.toks) {
+          if (t.k !== "num") continue;
+          const h = head(chains[t.id]);
+          if (!h || h.v !== t.v) chains[t.id] = append(chains[t.id] || [], { t: Date.now(), who, v: t.v, why: h ? "edited" : "typed", src: "Cal35" });
+        }
+      }
+      // results in dependency order, so each one's `from` points at its inputs' newest entries
+      const order = [...s.lines].sort((a, b) => depthOf(s.lines, a.id) - depthOf(s.lines, b.id));
+      for (const l of order) {
+        const v = r.get(l.id)!;
+        if (!Number.isFinite(v)) continue;
+        const h = head(chains[l.id]);
+        if (h && h.v === v) continue;
+        const from = l.toks.filter((t) => t.k !== "op" && t.k !== "par").map((t) => ({ node: t.k === "ref" ? t.to : t.k === "cap" ? t.cap : t.id, seal: sealOf(t)?.seal || "?" }));
+        chains[l.id] = append(chains[l.id] || [], { t: Date.now(), who, v, why: h ? "recalculated" : "calculated", src: "Cal35", from });
+      }
+      return { ...s, chains };
+    }, noFork);
+  }, [edit, who]);
+
+  /** Opening is the update: each live capture is checked against the system; what moved flaps in, down the links. */
+  const refresh = useCallback(
+    (target: { snap: string; version: string } | null) => {
+      setDoc((d) => {
+        const run = (s: Space): { s: Space; moved: number } => {
+          const caps = { ...s.caps };
+          const changed = new Set<string>();
+          for (const c of Object.values(caps)) {
+            if (c.carried) continue;
+            const now = sys.live(c.q);
+            if (now.v === c.v && now.version === c.version) { if (c.drift) caps[c.id] = { ...c, drift: undefined }; continue; }
+            if (c.frozen) { caps[c.id] = { ...c, drift: { ...now, at: Date.now() } }; continue; }
+            caps[c.id] = { ...c, v: now.v, version: now.version, chain: append(c.chain, { t: Date.now(), who, v: now.v, why: "refreshed", src: "BC", q: sys.describe(c.q), ref: sys.recordId(c.q, now.version), note: `antes ${fmt(c.v, true)}` }) };
+            changed.add(c.id);
+          }
+          if (changed.size) {
+            const dep = depths(s.lines, new Set(), changed);
+            const m = new Map<string, number>();
+            for (const l of s.lines) {
+              for (const t of l.toks) if (t.k === "cap" && changed.has(t.cap)) m.set(t.id, 0);
+              if (dep.has(l.id)) m.set(l.id, 320 + dep.get(l.id)! * 380);
+            }
+            window.setTimeout(() => { setDelays(m); settle(true); });
+          }
+          return { s: { ...s, caps }, moved: changed.size };
+        };
+        if (!target) {
+          const { s, moved } = run(d);
+          if (moved) window.setTimeout(() => say(`${moved} ${moved === 1 ? "número cambió" : "números cambiaron"} en BC desde la última vez`));
+          return { ...d, ...s };
+        }
+        return {
+          ...d,
+          snaps: d.snaps.map((sn) => {
+            if (sn.id !== target.snap) return sn;
+            let moved = 0;
+            const versions = sn.versions.map((v) => {
+              if (v.id !== target.version) return v;
+              const r = run(v);
+              moved = r.moved;
+              return { ...v, ...r.s };
+            });
+            return { ...sn, versions, chain: moved ? append(sn.chain, { t: Date.now(), who, why: "refreshed", src: "Cal35", note: `${moved} ${moved === 1 ? "número" : "números"} al abrir` }) : sn.chain };
+          }),
+        };
+      });
+    },
+    [who, settle],
+  );
+
+  // ----- load, and the update on open -----
+  useEffect(() => {
+    let d = EMPTY;
+    try { d = { ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) || "null") }; } catch {}
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the canvas lives on the device: read once, on mount
+    setDoc(d);
+    setLate(sys.lateCount());
+    setReady(true);
+    window.setTimeout(() => refresh(null), 450);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    const t = window.setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(doc)); } catch {} }, 250);
+    return () => clearTimeout(t);
+  }, [doc, ready]);
+
+  // ----- editing -----
+  const lineOf = (id: string) => space.lines.find((l) => l.id === id);
+
+  const commit = () => {
+    if (active?.tok) settle();
+    setActive((a) => (a ? { line: a.line } : a));
+  };
+
+  const newLine = (x: number, y: number, toks: Tok[] = []) => {
+    const l: Line = { id: uid("l"), x: Math.max(16, Math.round(x / 4) * 4), y: Math.max(12, Math.round(y / 4) * 4), toks };
+    edit((s) => ({ ...s, lines: [...s.lines, l] }));
+    return l;
+  };
+
+  const press = (k: string) => {
+    setMenu(null);
+    if (/^[0-9,]$/.test(k)) {
+      if (active?.tok) {
+        const before = active.fresh ? "" : active.draft ?? "";
+        if (k === "," && before.includes(",")) return;
+        const draft = before + (k === "," && !before ? "0," : k);
+        setActive({ ...active, draft, fresh: false });
+        const v = draftValue(draft);
+        edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === active.line ? { ...l, toks: l.toks.map((t) => (t.id === active.tok && t.k === "num" ? { ...t, v } : t)) } : l)) }));
+        return;
+      }
+      let line = active ? lineOf(active.line) : undefined;
+      if (!line || picked) {
+        const base = picked ? lineOf(picked) : undefined;
+        line = newLine(base ? base.x : 24, base ? base.y + H : nextY());
+        setPicked(null);
+      }
+      const last = line.toks[line.toks.length - 1];
+      const t: Tok = { k: "num", id: uid("n"), v: draftValue(k === "," ? "0," : k) };
+      if (last && last.k !== "op" && !(last.k === "par" && last.p === "(")) {
+        // a value right after a value: start a new line under it
+        const nl = newLine(line.x, line.y + H, [t]);
+        setActive({ line: nl.id, tok: t.id, draft: k === "," ? "0," : k });
+        return;
+      }
+      const lid = line.id;
+      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lid ? { ...l, toks: [...l.toks, t] } : l)) }));
+      setActive({ line: lid, tok: t.id, draft: k === "," ? "0," : k });
+      return;
+    }
+    if (["+", "−", "×", "÷"].includes(k)) {
+      const op = k as Op;
+      if (picked) {
+        const base = lineOf(picked)!;
+        const nl = newLine(base.x, base.y + H, [{ k: "ref", id: uid("r"), to: base.id }, { k: "op", id: uid("o"), op }]);
+        setPicked(null);
+        setActive({ line: nl.id });
+        settle();
+        return;
+      }
+      if (!active) return;
+      settle();
+      edit((s) => ({
+        ...s,
+        lines: s.lines.map((l) => {
+          if (l.id !== active.line) return l;
+          const last = l.toks[l.toks.length - 1];
+          if (!last) return op === "−" ? { ...l, toks: [{ k: "op", id: uid("o"), op }] } : l;
+          if (last.k === "op") return { ...l, toks: [...l.toks.slice(0, -1), { ...last, op }] };
+          return { ...l, toks: [...l.toks, { k: "op", id: uid("o"), op }] };
+        }),
+      }));
+      setActive({ line: active.line });
+      return;
+    }
+    if (k === "(" || k === ")") {
+      if (!active) return;
+      settle();
+      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === active.line ? { ...l, toks: [...l.toks, { k: "par", id: uid("p"), p: k }] } : l)) }));
+      setActive({ line: active.line });
+      return;
+    }
+    if (k === "=") {
+      settle();
+      if (active) { setPicked(active.line); setActive(null); }
+      return;
+    }
+    if (k === "⌫") {
+      if (!active) { if (picked) { setPicked(null); } return; }
+      if (active.tok && active.draft) {
+        const draft = active.draft.slice(0, -1);
+        if (draft !== "-") {
+          // down to nothing, it reads 0 and stays; one more ⌫ takes the number out
+          setActive({ ...active, draft, fresh: false });
+          edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === active.line ? { ...l, toks: l.toks.map((t) => (t.id === active.tok && t.k === "num" ? { ...t, v: draftValue(draft) } : t)) } : l)) }));
+          return;
+        }
+      }
+      const line = lineOf(active.line);
+      if (!line) return;
+      const toks = active.tok ? line.toks.filter((t) => t.id !== active.tok) : line.toks.slice(0, -1);
+      if (!toks.length && !line.toks.length) { removeLine(line.id); setActive(null); return; }
+      edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === line.id ? { ...l, toks } : l)) }));
+      setActive({ line: line.id });
+      return;
+    }
+    if (k === "search") openSearch();
+  };
+
+  const nextY = () => (space.lines.length ? Math.max(...space.lines.map((l) => l.y)) + H : 40);
+
+  const removeLine = (id: string) => {
+    edit((s) => ({
+      ...s,
+      // a line that read from this one keeps the value it had, as a number
+      lines: s.lines.filter((l) => l.id !== id).map((l) => ({ ...l, toks: l.toks.map((t) => (t.k === "ref" && t.to === id ? ({ k: "num", id: uid("n"), v: res.get(id) ?? 0 } as Tok) : t)) })),
+    }));
+  };
+
+  // ----- gestures on the canvas -----
+  const board = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const g = useRef<{ x: number; y: number; t: number; target: HTMLElement; moved: boolean; held: boolean; timer: number; id: number } | null>(null);
+  const lastTap = useRef<{ t: number; x: number; y: number; created?: string } | null>(null);
+
+  const toCanvas = (cx: number, cy: number) => {
+    const r = board.current!.getBoundingClientRect();
+    return { x: cx - r.left, y: cy - r.top };
+  };
+  const targetOf = (el: HTMLElement): Target => {
+    const n = el.closest<HTMLElement>("[data-k]");
+    if (!n) return { kind: "empty" };
+    const k = n.dataset.k!;
+    if (k === "tok") return { kind: "tok", line: n.dataset.line!, tok: n.dataset.tok! };
+    if (k === "result" || k === "eq" || k === "line") return { kind: "result", line: n.dataset.line! };
+    if (k === "snap") return { kind: "snap", snap: n.dataset.snap! };
+    return { kind: "empty" };
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    if (e.button > 0) return;
+    const target = e.target as HTMLElement;
+    const kind = target.closest<HTMLElement>("[data-k]")?.dataset.k;
+    const timer = window.setTimeout(() => {
+      const s = g.current;
+      if (!s || s.moved) return;
+      const tg = targetOf(s.target);
+      if (tg.kind === "empty") return;
+      s.held = true;
+      navigator.vibrate?.(8);
+      const c = toCanvas(s.x, s.y);
+      const box = (s.target.closest("[data-k='tok'], [data-k='result'], [data-k='eq'], [data-k='snap']") ?? s.target.closest("[data-k]"))!.getBoundingClientRect();
+      setMenu({ ax: box.left + box.width / 2, at: box.top, ab: box.bottom, cx: c.x, cy: c.y, target: tg });
+    }, 460);
+    g.current = { x: e.clientX, y: e.clientY, t: Date.now(), target, moved: false, held: false, timer, id: e.pointerId };
+    if (kind === "result" || kind === "eq") (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+
+  const onMove = (e: React.PointerEvent) => {
+    const s = g.current;
+    if (snapping) { const c = toCanvas(e.clientX, e.clientY); setSnapping((r) => (r ? { ...r, x1: c.x, y1: c.y } : r)); }
+    if (!s || s.held) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.moved && Math.hypot(dx, dy) > 8) {
+      s.moved = true;
+      clearTimeout(s.timer);
+      const n = s.target.closest<HTMLElement>("[data-k]");
+      const k = n?.dataset.k;
+      if ((k === "result" || k === "eq") && n) {
+        const l = lineOf(n.dataset.line!)!;
+        const c = toCanvas(e.clientX, e.clientY);
+        commit();
+        setDrag({ kind: k === "eq" ? "move" : "result", line: l.id, x: c.x, y: c.y, ox: l.x - c.x, oy: l.y - c.y });
+      }
+    }
+    if (drag) {
+      const c = toCanvas(e.clientX, e.clientY);
+      setDrag({ ...drag, x: c.x, y: c.y });
+      if (drag.kind === "move") edit((sp) => ({ ...sp, lines: sp.lines.map((l) => (l.id === drag.line ? { ...l, x: Math.max(8, Math.round((c.x + drag.ox) / 4) * 4), y: Math.max(8, Math.round((c.y + drag.oy) / 4) * 4) } : l)) }));
+    }
+  };
+
+  const onUp = (e: React.PointerEvent) => {
+    const s = g.current;
+    g.current = null;
+    if (!s) return;
+    clearTimeout(s.timer);
+    if (drag) { drop(e.clientX, e.clientY); setDrag(null); return; }
+    if (s.moved || s.held) return;
+    tap(s.target, e.clientX, e.clientY);
+  };
+
+  const drop = (cx: number, cy: number) => {
+    if (!drag || drag.kind !== "result") return;
+    const under = document.elementsFromPoint(cx, cy).find((el) => (el as HTMLElement).dataset?.line && (el as HTMLElement).dataset.line !== drag.line) as HTMLElement | undefined;
+    const ref: Tok = { k: "ref", id: uid("r"), to: drag.line };
+    if (under) {
+      const target = under.dataset.line!;
+      if (readsFrom(space.lines, drag.line, target)) { say("Eso haría un círculo: esa línea ya depende de esta"); return; }
+      edit((sp) => ({
+        ...sp,
+        lines: sp.lines.map((l) => {
+          if (l.id !== target) return l;
+          const last = l.toks[l.toks.length - 1];
+          const needOp = last && last.k !== "op" && !(last.k === "par" && last.p === "(");
+          return { ...l, toks: [...l.toks, ...(needOp ? [{ k: "op", id: uid("o"), op: "+" } as Tok] : []), ref] };
+        }),
+      }));
+      setActive({ line: target });
+    } else {
+      const c = toCanvas(cx, cy);
+      const nl = newLine(c.x - 20, c.y - 22, [ref]);
+      setActive({ line: nl.id });
+    }
+    window.setTimeout(settle);
+  };
+
+  const tap = (el: HTMLElement, cx: number, cy: number) => {
+    setMenu(null);
+    const c = toCanvas(cx, cy);
+    const prev = lastTap.current;
+    const double = prev && Date.now() - prev.t < 320 && Math.hypot(cx - prev.x, cy - prev.y) < 30;
+    let tg = targetOf(el);
+    // the second tap lands on the line the first one just started: it is still a double-tap on empty canvas
+    if (double && prev?.created && tg.kind === "result" && tg.line === prev.created) tg = { kind: "empty" };
+    const now: { t: number; x: number; y: number; created?: string } = { t: Date.now(), x: cx, y: cy };
+    lastTap.current = now;
+
+    if (snapping) {
+      if (double && tg.kind !== "snap") finishSnap({ ...snapping, x1: c.x, y1: c.y });
+      else setSnapping({ ...snapping, x1: c.x, y1: c.y });
+      return;
+    }
+    if (tg.kind === "empty") {
+      if (double) {
+        // the first tap already started a line here: the second takes it back and opens the menu
+        if (prev?.created) edit((s) => ({ ...s, lines: s.lines.filter((l) => l.id !== prev.created || l.toks.length) }));
+        setActive(null);
+        setMenu({ ax: cx, at: cy - 6, ab: cy + 6, cx: c.x, cy: c.y, target: { kind: "empty" } });
+        return;
+      }
+      commit();
+      setPicked(null);
+      if (active) {
+        const cur = lineOf(active.line);
+        if (cur && !cur.toks.length) removeLine(cur.id);
+      }
+      const nl = newLine(c.x - 12, c.y - 26);
+      now.created = nl.id;
+      setActive({ line: nl.id });
+      setFolded(false);
+      return;
+    }
+    if (tg.kind === "snap") { openSnap(tg.snap); return; }
+    if (tg.kind === "tok") {
+      const line = lineOf(tg.line)!;
+      const t = line.toks.find((x) => x.id === tg.tok)!;
+      commit();
+      setPicked(null);
+      if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v).replace(".", ","), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
+      else setActive({ line: line.id });
+      return;
+    }
+    if (tg.kind === "result") {
+      commit();
+      const l = lineOf(tg.line);
+      if (!l) return;
+      if (el.closest("[data-k]")?.getAttribute("data-k") === "line") { setActive({ line: l.id }); setPicked(null); return; }
+      setActive(null);
+      setPicked((p) => (p === l.id ? null : l.id));
+    }
+  };
+
+  // ----- snaps -----
+  const startSnap = (cx: number, cy: number) => {
+    setMenu(null);
+    commit();
+    setActive(null);
+    setPicked(null);
+    setSnapping({ x0: cx, y0: cy, x1: cx + 1, y1: cy + 1 });
+  };
+
+  const finishSnap = (r: { x0: number; y0: number; x1: number; y1: number }) => {
+    setSnapping(null);
+    const x0 = Math.min(r.x0, r.x1), x1 = Math.max(r.x0, r.x1), y0 = Math.min(r.y0, r.y1), y1 = Math.max(r.y0, r.y1);
+    const inside = new Set<string>();
+    const b = board.current!.getBoundingClientRect();
+    board.current!.querySelectorAll<HTMLElement>("[data-k='line']").forEach((n) => {
+      const q = n.getBoundingClientRect();
+      const mx = q.left - b.left + q.width / 2, my = q.top - b.top + q.height / 2;
+      if (mx >= x0 && mx <= x1 && my >= y0 && my <= y1) inside.add(n.dataset.line!);
+    });
+    if (!inside.size) { say("No quedó ningún número adentro"); return; }
+    const now = Date.now();
+    setDoc((d) => {
+      const carry = (lines: Line[], chains: Record<string, Chain>, keep: (id: string) => boolean) =>
+        lines.map((l) => ({
+          ...l,
+          toks: l.toks.map((t) => {
+            if (t.k !== "ref" || keep(t.to)) return t;
+            // a link across the edge: carried in as the value it had, pointing back to where it came from
+            const id = uid("n");
+            chains[id] = append([], { t: now, who, v: res.get(t.to), why: "carried", src: "Cal35", from: [{ node: t.to, seal: head(d.chains[t.to])?.seal || "?" }], note: "desde el otro lado del snap" });
+            return { k: "num", id, v: res.get(t.to) ?? 0 } as Tok;
+          }),
+        }));
+      const inLines = d.lines.filter((l) => inside.has(l.id));
+      const outLines = d.lines.filter((l) => !inside.has(l.id));
+      const chainsIn: Record<string, Chain> = {};
+      const chainsOut: Record<string, Chain> = { ...d.chains };
+      const linesIn = carry(clone(inLines), chainsIn, (id) => inside.has(id));
+      const linesOut = carry(outLines, chainsOut, (id) => !inside.has(id));
+      const capIds = new Set(inLines.flatMap((l) => l.toks.filter((t) => t.k === "cap").map((t) => (t as Extract<Tok, { k: "cap" }>).cap)));
+      const ids = new Set(inLines.flatMap((l) => [l.id, ...l.toks.map((t) => t.id)]));
+      for (const [k, v] of Object.entries(d.chains)) if (ids.has(k)) chainsIn[k] = v;
+      const caps: Caps = {};
+      for (const c of capIds) caps[c] = clone(d.caps[c]);
+      const minX = Math.min(...linesIn.map((l) => l.x)), minY = Math.min(...linesIn.map((l) => l.y));
+      linesIn.forEach((l) => { l.x = l.x - minX + 24; l.y = l.y - minY + 40; });
+      const n = d.snaps.length + 1;
+      const snap: Snap = {
+        id: uid("s"),
+        name: `Snap ${n}`,
+        x: x0,
+        y: y0,
+        owner: who,
+        versions: [{ id: uid("v"), who, t: now, lines: linesIn, caps, chains: chainsIn }],
+        chain: append([], { t: now, who, why: "snapped", src: "Cal35", note: `${linesIn.length} ${linesIn.length === 1 ? "línea" : "líneas"}`, from: linesIn.map((l) => ({ node: l.id, seal: head(chainsIn[l.id])?.seal || "?" })) }),
+      };
+      const restCaps = { ...d.caps };
+      const usedOut = new Set(linesOut.flatMap((l) => l.toks.filter((t) => t.k === "cap").map((t) => (t as Extract<Tok, { k: "cap" }>).cap)));
+      for (const c of capIds) if (!usedOut.has(c)) delete restCaps[c];
+      return { ...d, lines: linesOut, chains: chainsOut, caps: restCaps, snaps: [...d.snaps, snap] };
+    });
+  };
+
+  const openSnap = (id: string) => {
+    const s = doc.snaps.find((x) => x.id === id);
+    if (!s) return;
+    commit();
+    setActive(null);
+    setPicked(null);
+    const v = s.versions[0];
+    setOpen({ snap: id, version: v.id });
+    window.setTimeout(() => refresh({ snap: id, version: v.id }), 420);
+  };
+
+  // ----- search -----
+  const openSearch = (cx?: number, cy?: number) => {
+    setMenu(null);
+    commit();
+    setSheet({ kind: "search", cx, cy, text: "conciliación de costos de los Burgos de los últimos 3 meses en Castilla" });
+  };
+
+  const insertCaptures = (qs: sys.Query[], at?: { cx?: number; cy?: number }, withDiff = false) => {
+    const base = active ? lineOf(active.line) : undefined;
+    let x = at?.cx ?? (base ? base.x : 24);
+    let y = at?.cy ?? (base ? base.y + H : nextY());
+    x = Math.max(16, x - 12);
+    y = Math.max(16, y - 20);
+    const made: Line[] = [];
+    const caps: Caps = {};
+    for (const q of qs) {
+      const c = sys.capture(q, who, uid("c"));
+      caps[c.id] = c;
+      made.push({ id: uid("l"), x, y, toks: [{ k: "cap", id: uid("t"), cap: c.id }], label: c.label });
+      y += H;
+    }
+    if (withDiff && made.length === 2) {
+      made.push({ id: uid("l"), x, y, label: "Diferencia · real − presupuesto", toks: [{ k: "ref", id: uid("r"), to: made[1].id }, { k: "op", id: uid("o"), op: "−" }, { k: "ref", id: uid("r"), to: made[0].id }] });
+      y += H;
+      made.push({ id: uid("l"), x, y, label: "Desvío %", toks: [{ k: "ref", id: uid("r"), to: made[2].id }, { k: "op", id: uid("o"), op: "÷" }, { k: "ref", id: uid("r"), to: made[0].id }, { k: "op", id: uid("o"), op: "×" }, { k: "num", id: uid("n"), v: 100 }] });
+    }
+    const lowest = Math.max(...made.map((l) => l.y));
+    edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, x, made[0].y, lowest + H - made[0].y), ...made] }));
+    setSheet(null);
+    setActive(null);
+    window.setTimeout(settle);
+    window.setTimeout(() => scrollTo(x, made[0].y), 60);
+  };
+
+  const scrollTo = (x: number, y: number) => {
+    const sc = scroller.current;
+    if (!sc) return;
+    const open = sc.clientHeight - barH.current - 16;
+    if (y < sc.scrollTop + 40 || y > sc.scrollTop + open - 90) sc.scrollTo({ top: Math.max(0, y - 40), behavior: "smooth" });
+    if (x < sc.scrollLeft || x > sc.scrollLeft + sc.clientWidth - 160) sc.scrollTo({ left: Math.max(0, x - 24), behavior: "smooth" });
+  };
+
+  // ----- menu actions -----
+  const drill = (lineId: string, capId: string) => {
+    const l = lineOf(lineId)!;
+    const c = space.caps[capId];
+    const kids = sys.children(c.q);
+    if (!kids.length) { say("Este número ya es un movimiento: no hay más abajo"); return; }
+    const caps: Caps = {};
+    const made: Line[] = [];
+    let y = l.y + H;
+    for (const q of kids) {
+      const k = sys.capture(q, who, uid("c"));
+      if (c.frozen) { k.frozen = true; k.chain = append(k.chain, { t: Date.now(), who, v: k.v, why: "frozen", src: "Cal35", note: "como su padre" }); }
+      caps[k.id] = k;
+      made.push({ id: uid("l"), x: l.x + 28, y, toks: [{ k: "cap", id: uid("t"), cap: k.id }], label: k.label });
+      y += H;
+    }
+    const sum: Line = { id: uid("l"), x: l.x + 28, y, label: `Suma · ${c.label}`, toks: made.flatMap((m, i) => [...(i ? [{ k: "op", id: uid("o"), op: "+" } as Tok] : []), { k: "ref", id: uid("r"), to: m.id } as Tok]) };
+    made.push(sum);
+    edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, l.x, l.y + 1, (made.length + 0.4) * H, l.id), ...made] }));
+    window.setTimeout(settle);
+    window.setTimeout(() => scrollTo(l.x, l.y), 60);
+  };
+
+  const setFrozen = (capId: string, frozen: boolean) =>
+    edit((s) => {
+      const c = s.caps[capId];
+      return { ...s, caps: { ...s.caps, [capId]: { ...c, frozen, chain: append(c.chain, { t: Date.now(), who, v: c.v, why: frozen ? "frozen" : "unfrozen", src: "Cal35" }) } } };
+    });
+
+  const takeDrift = (capId: string) => {
+    const c = space.caps[capId];
+    if (!c.drift) return;
+    const m = new Map<string, number>();
+    space.lines.forEach((l) => l.toks.forEach((t) => t.k === "cap" && t.cap === capId && m.set(t.id, 0)));
+    depths(space.lines, new Set(), new Set([capId])).forEach((d, id) => m.set(id, 320 + d * 380));
+    setDelays(m);
+    edit((s) => {
+      const k = s.caps[capId];
+      return { ...s, caps: { ...s.caps, [capId]: { ...k, v: k.drift!.v, version: k.drift!.version, drift: undefined, chain: append(k.chain, { t: Date.now(), who, v: k.drift!.v, why: "refreshed", src: "BC", q: sys.describe(k.q), ref: sys.recordId(k.q, k.drift!.version), note: `a mano, sigue congelado; antes ${fmt(k.v, true)}` }) } } };
+    });
+    window.setTimeout(settle);
+  };
+
+  const zero = (lineId: string, tokId: string) => {
+    edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, toks: l.toks.map((t) => (t.id === tokId && t.k === "num" ? { ...t, v: 0 } : t)) } : l)) }));
+    window.setTimeout(settle);
+  };
+
+  // ----- bench (eva01) -----
+  const postLate = () => {
+    const q = Object.values(doc.caps)[0]?.q ?? doc.snaps.flatMap((s) => s.versions.flatMap((v) => Object.values(v.caps)))[0]?.q;
+    const m = sys.postLate(q);
+    setLate(sys.lateCount());
+    if (m) say(`BC: ${m.id} por ${fmt(m.v, true)}. Se ve al abrir.`);
+  };
+  const reset = () => {
+    try { localStorage.removeItem(STORE); localStorage.removeItem("cal35.system"); } catch {}
+    location.reload();
+  };
+
+  // ----- render -----
+  const lines = space.lines;
+  const extentW = Math.max(900, ...lines.map((l) => l.x + 640), ...(open ? [] : doc.snaps.map((s) => s.x + 300)));
+  const extentH = Math.max(1400, ...lines.map((l) => l.y + 900), ...(open ? [] : doc.snaps.map((s) => s.y + 900)));
+
+  const nodeTitle = (node: string) => {
+    for (const l of space.lines) {
+      if (l.id === node) return l.label || `Resultado · ${fmt(res.get(l.id) ?? NaN)}`;
+      for (const t of l.toks) if (t.id === node) return `Número · ${t.k === "num" ? fmt(t.v) : ""}`;
+    }
+    return "Número";
+  };
+
+  // Tydlig's menu, so it feels at home: Copy first as a word, delete, then the rest as marks
+  const menuItems = (m: Menu): Item[] => {
+    const tg = m.target;
+    if (tg.kind === "empty")
+      return [
+        ...(clip ? [{ label: "Pegar", word: true, act: () => paste(m.cx, m.cy) }] : []),
+        { label: "Buscar en BC", icon: <IcSearch />, act: () => openSearch(m.cx, m.cy) },
+        ...(open ? [] : [{ label: "Snap", icon: <IcSnap />, act: () => startSnap(m.cx, m.cy) }]),
+      ];
+    if (tg.kind === "snap") {
+      const s = doc.snaps.find((x) => x.id === tg.snap)!;
+      return [
+        { label: "Abrir", word: true, act: () => openSnap(s.id) },
+        { label: "Borrar snap", icon: <IcX />, act: () => setDoc((d) => ({ ...d, snaps: d.snaps.filter((x) => x.id !== s.id) })) },
+        { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: s.id, title: s.name, snap: s.id }) },
+      ];
+    }
+    const l = lineOf(tg.line)!;
+    const tail: Item[] = [
+      { label: "Etiqueta", icon: <IcTag />, act: () => setSheet({ kind: "label", line: l.id, text: l.label || "" }) },
+      ...(open ? [] : [{ label: "Snap", icon: <IcSnap />, act: () => startSnap(l.x - 10, l.y - 18) }]),
+    ];
+    if (tg.kind === "result")
+      return [
+        { label: "Copiar", word: true, act: () => { setClip({ v: res.get(l.id) ?? NaN, line: l.id }); say("Copiado: doble toque en blanco para pegar"); } },
+        { label: "Borrar línea", icon: <IcX />, act: () => removeLine(l.id) },
+        { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: l.id, title: nodeTitle(l.id) }) },
+        ...tail,
+      ];
+    const t = l.toks.find((x) => x.id === tg.tok)!;
+    const value = t.k === "num" ? t.v : t.k === "ref" ? res.get(t.to) ?? NaN : t.k === "cap" ? space.caps[t.cap]?.v ?? NaN : NaN;
+    const head0: Item[] = [
+      { label: "Copiar", word: true, act: () => { setClip({ v: value, line: t.k === "ref" ? t.to : undefined }); say("Copiado: doble toque en blanco para pegar"); } },
+      { label: "Borrar", icon: <IcX />, act: () => removeTok(l.id, t.id) },
+    ];
+    if (t.k === "cap") {
+      const c = space.caps[t.cap];
+      return [
+        ...head0,
+        ...(sys.children(c.q).length ? [{ label: "Abrir: de qué está hecho", icon: <IcOpen />, act: () => drill(l.id, c.id) }] : []),
+        ...(c.drift ? [{ label: "Tomar valor nuevo", icon: <IcRefresh />, act: () => takeDrift(c.id) }] : []),
+        { label: c.frozen ? "Descongelar" : "Congelar", icon: c.frozen ? <IcUnlock /> : <IcLock />, act: () => setFrozen(c.id, !c.frozen) },
+        { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: c.id, title: c.label }) },
+        ...tail,
+      ];
+    }
+    return [
+      ...head0,
+      ...(t.k === "ref" ? [{ label: "Romper el link", icon: <IcUnlink />, act: () => unlink(l.id, t.id) }] : []),
+      ...(t.k === "num" ? [{ label: "Cero", icon: <IcZero />, act: () => zero(l.id, t.id) }] : []),
+      { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: t.k === "ref" ? t.to : t.id, title: nodeTitle(t.k === "ref" ? t.to : t.id) }) },
+      ...tail,
+    ];
+  };
+
+  const paste = (cx: number, cy: number) => {
+    if (!clip) return;
+    const live = clip.line && space.lines.some((l) => l.id === clip.line);
+    const nl = newLine(cx - 12, cy - 26, [live ? { k: "ref", id: uid("r"), to: clip.line! } : { k: "num", id: uid("n"), v: clip.v }]);
+    setActive({ line: nl.id });
+    window.setTimeout(settle);
+  };
+
+  /** Take one item out of its line, with the operator that tied it to the rest. */
+  const removeTok = (lineId: string, tokId: string) => {
+    edit((s) => ({
+      ...s,
+      lines: s.lines.map((l) => {
+        if (l.id !== lineId) return l;
+        const i = l.toks.findIndex((t) => t.id === tokId);
+        const toks = [...l.toks];
+        const cut = i > 0 && toks[i - 1].k === "op" ? [i - 1, 2] : toks[i + 1]?.k === "op" ? [i, 2] : [i, 1];
+        toks.splice(cut[0], cut[1]);
+        return { ...l, toks };
+      }),
+    }));
+    window.setTimeout(settle);
+  };
+
+  /** A link becomes the number it showed. */
+  const unlink = (lineId: string, tokId: string) => {
+    edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, toks: l.toks.map((t) => (t.id === tokId && t.k === "ref" ? ({ k: "num", id: uid("n"), v: res.get(t.to) ?? 0 } as Tok) : t)) } : l)) }));
+    window.setTimeout(settle);
+  };
+
+  const marked = menu ? (menu.target.kind === "tok" ? menu.target.tok : menu.target.kind === "result" ? menu.target.line : null) : null;
+
+  return (
+    <Vvt radius={28} gutter={6} className="cal-frame">
+      <div className="cal">
+        <header className="cal-top">
+          {open && snapOpen ? (
+            <div className="cal-snaphead">
+              <button className="cal-back" onClick={() => { setOpen(null); setActive(null); setPicked(null); }} aria-label="Volver al canvas">
+                <IcBack />
+              </button>
+              <div className="cal-snapname">{snapOpen.name}</div>
+              <div className="cal-versions">
+                {snapOpen.versions.map((v) => (
+                  <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
+                    {v.parent ? "fork" : "principal"} · {v.who}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="cal-label">
+              <Brick />
+              <span>Cal35</span>
+              <i />
+              <b className="cal-demo">DEMO</b>
+              <b className="cal-eva">eva01</b>
+            </div>
+          )}
+          {bench && (
+            <div className="cal-bench">
+              <span>Banco</span>
+              <button onClick={postLate}>+ movimiento BC{late ? ` · ${late}` : ""}</button>
+              <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
+              <button onClick={reset}>Reiniciar</button>
+            </div>
+          )}
+        </header>
+
+        <div ref={scroller} className="cal-scroll">
+          <div
+            ref={board}
+            className={`cal-board ${snapping ? "snapping" : ""}`}
+            style={{ width: extentW, height: extentH }}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; setDrag(null); }}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            {!lines.length && !(doc.snaps.length && !open) && (
+              <div className="cal-hint">
+                Tocá para escribir.
+                <br />
+                Doble toque para buscar en BC o hacer un snap.
+              </div>
+            )}
+            {!open &&
+              doc.snaps.map((s) => (
+                <div key={s.id} className="cal-snap" data-k="snap" data-snap={s.id} style={{ left: s.x, top: s.y }}>
+                  <div className="cal-snap-ic"><IcSnap /></div>
+                  <div className="cal-snap-tx">
+                    <b>{s.name}</b>
+                    <span>
+                      {s.versions[0].lines.length} líneas · {s.owner}
+                      {s.versions.length > 1 ? ` · ${s.versions.length - 1} fork${s.versions.length > 2 ? "s" : ""}` : ""}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            {lines.map((l) => (
+              <LineView
+                key={l.id}
+                line={l}
+                space={space}
+                value={res.get(l.id) ?? NaN}
+                res={res}
+                active={active?.line === l.id ? active : null}
+                picked={picked === l.id}
+                dragging={drag?.line === l.id ? drag.kind : null}
+                marked={marked}
+                delays={delays}
+              />
+            ))}
+            {drag?.kind === "result" && (
+              <div className="cal-ghost" style={{ left: drag.x - 30, top: drag.y - 46 }}>
+                {fmt(res.get(drag.line) ?? NaN)}
+              </div>
+            )}
+            {snapping && (
+              <div
+                className="cal-snaprect"
+                style={{ left: Math.min(snapping.x0, snapping.x1), top: Math.min(snapping.y0, snapping.y1), width: Math.abs(snapping.x1 - snapping.x0), height: Math.abs(snapping.y1 - snapping.y0) }}
+              />
+            )}
+          </div>
+        </div>
+
+        {snapping && (
+          <div className="cal-banner">
+            <span>Doble toque donde termina el snap</span>
+            <button onClick={() => setSnapping(null)}>Cancelar</button>
+          </div>
+        )}
+        {toast && <div className="cal-toast">{toast}</div>}
+
+        {menu && (
+          <>
+            <div className="cal-scrim" onPointerDown={() => setMenu(null)} />
+            <MenuView m={menu} items={menuItems(menu)} close={() => setMenu(null)} />
+          </>
+        )}
+
+        <Bar sheet={sheet} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
+          {sheet?.kind === "search" ? (
+            <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
+          ) : sheet?.kind === "log" ? (
+            <LogView sheet={sheet} space={space} doc={doc} />
+          ) : sheet?.kind === "label" ? (
+            <LabelEdit
+              sheet={sheet}
+              save={(text) => {
+                edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === sheet.line ? { ...l, label: text || undefined } : l)) }));
+                setSheet(null);
+              }}
+            />
+          ) : folded ? (
+            <div className="cal-folded">
+              <button className="cal-key fn" onClick={() => setFolded(false)} aria-label="Teclado"><IcKeys /></button>
+              <span>Tocá un número o el canvas para escribir</span>
+              <button className="cal-key find" onClick={() => openSearch()} aria-label="Buscar en BC"><IcSearch /></button>
+            </div>
+          ) : (
+            <Keys press={press} active={!!active || !!picked} />
+          )}
+        </Bar>
+      </div>
+    </Vvt>
+  );
+}
+
+// ----- a line on the canvas -----
+
+function LineView({ line, space, value, res, active, picked, dragging, delays, marked }: { line: Line; space: Space; value: number; res: Map<string, number>; active: { tok?: string; draft?: string; fresh?: boolean } | null; picked: boolean; dragging: "result" | "move" | null; delays: Map<string, number>; marked: string | null }) {
+  const mk = (id: string) => (marked === id ? " marked" : "");
+  const caps = space.caps;
+  const single = line.toks.length === 1 && line.toks[0].k === "cap";
+  const money = line.toks.some((t) => t.k === "cap") || line.toks.some((t) => t.k === "ref" && Math.abs(res.get((t as { to: string }).to) ?? 0) >= 10_000);
+  const pct = line.label?.includes("%");
+  return (
+    <div className={`cal-line ${active ? "active" : ""} ${dragging === "move" ? "moving" : ""}`} data-k="line" data-line={line.id} style={{ left: line.x, top: line.y }}>
+      {line.label && <div className="cal-linelabel">{line.label}</div>}
+      <div className="cal-row">
+        {line.toks.map((t) => {
+          if (t.k === "op") return <span key={t.id} className="cal-op">{t.op}</span>;
+          if (t.k === "par") return <span key={t.id} className="cal-op">{t.p}</span>;
+          if (t.k === "num") {
+            const editing = active?.tok === t.id;
+            return (
+              <span key={t.id} className={`cal-num ${editing ? "editing" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
+                {editing ? <span className={active!.fresh ? "cal-fresh" : ""}>{active!.draft || "0"}</span> : <Flap text={fmt(t.v)} delay={delays.get(t.id)} />}
+                {editing && <i className="cal-caret" />}
+              </span>
+            );
+          }
+          if (t.k === "ref")
+            return (
+              <span key={t.id} className={`cal-ref${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
+                <Flap text={fmt(res.get(t.to) ?? NaN, Math.abs(res.get(t.to) ?? 0) >= 10_000)} delay={delays.get(t.to)} />
+              </span>
+            );
+          const c = caps[t.cap];
+          if (!c) return <span key={t.id} className="cal-cap">?</span>;
+          return (
+            <span key={t.id} className={`cal-cap ${c.frozen ? "frozen" : ""} ${c.drift ? "drift" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
+              <b className="cal-src">BC</b>
+              {c.frozen && <IcLockS />}
+              <Flap text={fmt(c.v, true)} delay={delays.get(t.id)} />
+              {c.drift && <em className="cal-driftmark">ahora {fmt(c.drift.v, true)} · {c.drift.v >= c.v ? "+" : "−"}{fmt(Math.abs((c.drift.v - c.v) / (c.v || 1)) * 100)} %</em>}
+            </span>
+          );
+        })}
+        {!single && line.toks.length > 0 && (
+          <>
+            <span className="cal-eq" data-k="eq" data-line={line.id}>=</span>
+            <span className={`cal-res ${picked ? "picked" : ""} ${dragging === "result" ? "lifted" : ""}${mk(line.id)}`} data-k="result" data-line={line.id}>
+              <Flap text={Number.isFinite(value) ? (pct ? fmt(Math.round(value * 100) / 100) + " %" : fmt(value, money)) : "…"} delay={delays.get(line.id)} />
+            </span>
+          </>
+        )}
+        {single && <span className={`cal-handle ${picked ? "picked" : ""}${mk(line.id)}`} data-k="result" data-line={line.id} aria-label="Tomar este número" />}
+        {!line.toks.length && <span className="cal-empty"><i className="cal-caret" /></span>}
+      </div>
+    </div>
+  );
+}
+
+// ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
+
+function Bar({ children, sheet, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
+  const inner = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => { setH(el.offsetHeight); onHeight(el.offsetHeight); });
+    ro.observe(el);
+    setH(el.offsetHeight);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- measured once; onHeight only reports
+  }, []);
+  // pull down to close a sheet
+  const pull = useRef<{ y: number } | null>(null);
+  const [dy, setDy] = useState(0);
+  const cornerL = useVvvCorner(8, 8, 20);
+  const cornerR = useVvvCorner(8, 8, 20);
+  return (
+    <div
+      className={`cal-bar ${sheet ? "sheet" : ""}`}
+      style={{ height: h ? h + 2 : undefined, transform: dy ? `translateY(${dy}px)` : undefined, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR }}
+      onPointerDown={(e) => { if ((e.target as HTMLElement).closest(".cal-grip")) pull.current = { y: e.clientY }; }}
+      onPointerMove={(e) => { if (pull.current) setDy(Math.max(0, e.clientY - pull.current.y)); }}
+      onPointerUp={() => { if (pull.current && dy > 50) { if (sheet) close(); else fold(); } pull.current = null; setDy(0); }}
+      onPointerCancel={() => { pull.current = null; setDy(0); }}
+    >
+      <div ref={inner} className="cal-bar-in">
+        <div className="cal-grip" />
+        <div key={sheet?.kind ?? "keys"} className="cal-swap">{children}</div>
+        {sheet && (
+          <button className="cal-close" onClick={close}>
+            Cerrar
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Keys({ press, active }: { press: (k: string) => void; active: boolean }) {
+  const rows = [
+    ["(", ")", "search", "÷"],
+    ["7", "8", "9", "×"],
+    ["4", "5", "6", "−"],
+    ["1", "2", "3", "+"],
+    [",", "0", "⌫", "="],
+  ];
+  return (
+    <div className={`cal-keys ${active ? "" : "idle"}`}>
+      {rows.flat().map((k) => (
+        <button
+          key={k}
+          className={`cal-key ${/[÷×−+]/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /[()⌫]/.test(k) ? "fn" : ""}`}
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={() => press(k)}
+          aria-label={k === "search" ? "Buscar en BC" : k}
+        >
+          {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Search({ sheet, setText, insert }: { sheet: Extract<Sheet, { kind: "search" }>; setText: (t: string) => void; insert: (qs: sys.Query[], at?: { cx?: number; cy?: number }, withDiff?: boolean) => void }) {
+  const p = sys.parse(sheet.text);
+  const [over, setOver] = useState<Partial<sys.Parsed>>({});
+  const q: sys.Parsed = { ...p, ...over };
+  const qs = sys.queriesFor(q);
+  const { from, to } = sys.period(q.months);
+  const cycle = <T,>(list: T[], cur: T) => list[(list.indexOf(cur) + 1) % list.length];
+  return (
+    <div className="cal-search">
+      <div className="cal-sheet-title">Buscar en BC</div>
+      <textarea className="cal-input" rows={2} value={sheet.text} onChange={(e) => { setText(e.target.value); setOver({}); }} placeholder="Ej.: conciliación de costos de los Burgos de los últimos 3 meses en Castilla" />
+      <div className="cal-chips">
+        <button className="cal-chip" onClick={() => setOver({ ...over, project: cycle([undefined, ...sys.PROJECTS.map((x) => x.id)], q.project) })}>{sys.projectName(q.project)}</button>
+        <button className="cal-chip" onClick={() => setOver({ ...over, model: cycle([undefined, ...sys.MODELS.map((x) => x.id)], q.model) })}>{sys.modelName(q.model)}</button>
+        <button className="cal-chip" onClick={() => setOver({ ...over, months: cycle([1, 3, 6, 12], q.months) })}>
+          entregadas {sys.dayLabel(from)} – {sys.dayLabel(to)}
+        </button>
+        <button className="cal-chip" onClick={() => setOver({ ...over, kind: cycle(["conciliacion", "real", "presupuesto"] as const, q.kind) })}>
+          {q.kind === "conciliacion" ? "Conciliación: presupuesto vs real" : q.kind === "real" ? "Costo real" : "Presupuesto"}
+        </button>
+      </div>
+      <div className="cal-found">
+        {qs.map((x) => {
+          const r = sys.live(x);
+          return (
+            <button key={x.measure} className="cal-hit" onClick={() => insert([x], sheet)}>
+              <span>
+                <b>{x.measure === "real" ? "Costo real" : "Presupuesto"}</b>
+                <small>{r.version} registros · {sys.recordId(x, r.version)}</small>
+              </span>
+              <em>{fmt(r.v, true)}</em>
+            </button>
+          );
+        })}
+      </div>
+      {qs.length > 1 && (
+        <button className="cal-primary" onClick={() => insert(qs, sheet, true)}>
+          Poner la conciliación en el canvas
+        </button>
+      )}
+      <p className="cal-note">Datos de demostración con la forma de Business Central. Lo que se captura lleva su metadata.</p>
+    </div>
+  );
+}
+
+function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>; space: Space; doc: Doc }) {
+  const chain: Chain = sheet.snap ? doc.snaps.find((s) => s.id === sheet.snap)?.chain ?? [] : space.caps[sheet.node]?.chain ?? space.chains[sheet.node] ?? [];
+  const ok = verify(chain);
+  return (
+    <div className="cal-log">
+      <div className="cal-sheet-title">
+        {sheet.title}
+        <span className={`cal-seal ${ok ? "ok" : "bad"}`}>{ok ? "cadena íntegra" : "cadena rota"}</span>
+      </div>
+      <div className="cal-log-list">
+        {!chain.length && <p className="cal-note">Sin historial todavía.</p>}
+        {[...chain].reverse().map((e) => (
+          <div key={e.seal} className="cal-entry">
+            <div className="cal-entry-top">
+              <b>{WHY_ES[e.why]}</b>
+              <span>{new Date(e.t).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+            </div>
+            {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, e.src === "BC")}</div>}
+            <div className="cal-entry-meta">
+              {e.who} · {e.src}
+              {e.ref ? ` · ${e.ref}` : ""}
+            </div>
+            {e.q && <div className="cal-entry-q">{e.q}</div>}
+            {e.note && <div className="cal-entry-q">{e.note}</div>}
+            {e.from && e.from.length > 0 && <div className="cal-entry-from">de {e.from.map((f) => "#" + f.seal.slice(0, 6)).join(" ")}</div>}
+            <div className="cal-entry-seal">#{e.seal.slice(0, 8)} ← #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LabelEdit({ sheet, save }: { sheet: Extract<Sheet, { kind: "label" }>; save: (t: string) => void }) {
+  const [t, setT] = useState(sheet.text);
+  return (
+    <div className="cal-search">
+      <div className="cal-sheet-title">Etiqueta</div>
+      <input className="cal-input" value={t} autoFocus onChange={(e) => setT(e.target.value)} onKeyDown={(e) => e.key === "Enter" && save(t.trim())} placeholder="Qué representa este número" />
+      <button className="cal-primary" onClick={() => save(t.trim())}>Guardar</button>
+    </div>
+  );
+}
+
+/** Tydlig's menu: a dark strip of segments over the item, its point on the item; under it when there's no room above. */
+function MenuView({ m, items, close }: { m: Menu; items: Item[]; close: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  useLayoutEffect(() => setW(ref.current?.offsetWidth ?? 0), [items.length]);
+  const vw = typeof innerWidth === "number" ? innerWidth : 390;
+  const below = m.at < 120;
+  const left = Math.min(Math.max(8, m.ax - w / 2), vw - w - 8);
+  const tip = Math.min(Math.max(18, m.ax - left), w - 18);
+  return (
+    <div
+      ref={ref}
+      className={`cal-menu ${below ? "below" : ""}`}
+      style={{ left, top: below ? m.ab + 12 : m.at - 12, visibility: w ? "visible" : "hidden", ["--tip" as string]: `${tip}px`, transformOrigin: `${tip}px ${below ? "0" : "100%"}` }}
+    >
+      <div className="cal-menu-in">
+        {items.map((it) => (
+          <button key={it.label} className={`cal-mi ${it.word ? "word" : ""}`} aria-label={it.label} title={it.label} onClick={() => { close(); it.act(); }}>
+            {it.word ? it.label : it.icon}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ----- helpers -----
+
+function depthOf(lines: Line[], id: string, seen = new Set<string>()): number {
+  if (seen.has(id)) return 0;
+  seen.add(id);
+  const l = lines.find((x) => x.id === id);
+  if (!l) return 0;
+  const ins = inputsOf(l);
+  return ins.length ? 1 + Math.max(...ins.map((i) => depthOf(lines, i, seen))) : 0;
+}
+
+/** Does `from` read (directly or down the links) from `target`? Linking target ← from would then make a loop. */
+function readsFrom(lines: Line[], from: string, target: string, seen = new Set<string>()): boolean {
+  if (from === target) return true;
+  if (seen.has(from)) return false;
+  seen.add(from);
+  const l = lines.find((x) => x.id === from);
+  return !!l && inputsOf(l).some((i) => readsFrom(lines, i, target, seen));
+}
+
+/** Make room: lines below `y` near `x` move down by `by`, so new lines never land on old ones. */
+function pushDown(lines: Line[], x: number, y: number, by: number, except?: string): Line[] {
+  return lines.map((l) => (l.id !== except && l.y >= y && l.x > x - 200 && l.x < x + 420 ? { ...l, y: l.y + by } : l));
+}
+
+
+// ----- marks -----
+const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+const IcSearch = () => <svg {...S}><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>;
+const IcSnap = () => <svg {...S}><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" /><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" /></svg>;
+const IcLog = () => <svg {...S}><path d="M5 6h14M5 12h14M5 18h9" /></svg>;
+const IcTag = () => <svg {...S}><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8z" /><circle cx="8.5" cy="8.5" r="1.3" /></svg>;
+const IcX = () => <svg {...S}><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>;
+const IcUnlock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" /></svg>;
+const IcUnlink = () => <svg {...S}><path d="M9 7.5 7.4 9.1a3.6 3.6 0 0 0 5.1 5.1M15 16.5l1.6-1.6a3.6 3.6 0 0 0-5.1-5.1M4 4l16 16" /></svg>;
+const IcKeys = () => <svg {...S}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8" /></svg>;
+const IcOpen = () => <svg {...S}><path d="M6 9l6 6 6-6" /></svg>;
+const IcLock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
+const IcLockS = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
+const IcRefresh = () => <svg {...S}><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" /><path d="M19.5 4.5v4h-4" /></svg>;
+const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
+const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
+const IcBackspace = () => <svg {...S}><path d="M9 5h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" /><path d="m12 9.5 5 5M17 9.5l-5 5" /></svg>;
+
+/** The brick: Adelante green, from the AD Visual file's cover. */
+export function Brick({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="cal-brick" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d6ec6a" />
+          <stop offset="1" stopColor="#add010" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="9" fill="url(#cal-brick)" />
+      <g fill="#91ab25" opacity=".85">
+        <rect x="7" y="8" width="3" height="5" rx="1.5" /><rect x="12" y="8" width="9" height="5" rx="1.5" /><rect x="23" y="8" width="10" height="5" rx="1.5" />
+        <rect x="7" y="15" width="9" height="5" rx="1.5" /><rect x="18" y="15" width="9" height="5" rx="1.5" /><rect x="29" y="15" width="4" height="5" rx="1.5" />
+        <rect x="7" y="22" width="3" height="5" rx="1.5" /><rect x="12" y="22" width="9" height="5" rx="1.5" /><rect x="23" y="22" width="10" height="5" rx="1.5" />
+        <rect x="7" y="29" width="9" height="4" rx="1.5" /><rect x="18" y="29" width="9" height="4" rx="1.5" /><rect x="29" y="29" width="4" height="4" rx="1.5" />
+      </g>
+    </svg>
+  );
+}
