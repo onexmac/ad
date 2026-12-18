@@ -1,9 +1,9 @@
 // Sr. Cubo's labs as one Claude artifact (Marcos, 18 Dec: "one artifact, abc toggle on top when we develop"): the
 // tower (lib/sr-cubo/tower.ts) in the look the A B C switch at the top picks, laid again on each switch. The switch
-// is a bench tool: it stays in the lab and never goes to the app. The look is kept in the address (#a, #b, #c).
+// is a bench tool: it stays in the lab and never goes to the app. The look is kept in the address (#a, #b).
 import { mountTower, type Skin } from "../../../lib/sr-cubo/tower";
 
-const SKINS: Skin[] = ["a", "b", "c"];
+const SKINS: Skin[] = ["a", "b"];
 const fromHash = (): Skin => (SKINS.includes(location.hash.slice(1) as Skin) ? (location.hash.slice(1) as Skin) : "a");
 let skin = fromHash();
 let tower = mountTower(document.body, skin);

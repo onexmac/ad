@@ -1,4 +1,4 @@
-// Sr. Cubo's pixel letters: five pixels tall, three across (M, N and W wider, I, dot and colon narrower), a pixel
+// Sr. Cubo's pixel letters: five pixels tall, three across (M, N, O and W wider, I, dot and colon narrower), a pixel
 // between letters. B draws its whole interface with them on the tower's own pixel (Marcos, 18 Dec: "all pixel (same
 // size pixels (chunky ones)"), so a letter's pixel is a square's pixel; C writes its titles and its lanes' big
 // letters with them. Only the letters the labs use are here.
@@ -6,7 +6,7 @@ const G: Record<string, string> = {
   A: ".#.|#.#|###|#.#|#.#", B: "##.|#.#|##.|#.#|##.", C: ".##|#..|#..|#..|.##", D: "##.|#.#|#.#|#.#|##.",
   E: "###|#..|##.|#..|###", F: "###|#..|##.|#..|#..", G: ".##|#..|#.#|#.#|.##", H: "#.#|#.#|###|#.#|#.#",
   I: "#|#|#|#|#", K: "#.#|#.#|##.|#.#|#.#", L: "#..|#..|#..|#..|###", M: "#...#|##.##|#.#.#|#...#|#...#",
-  N: "#..#|##.#|#.##|#..#|#..#", O: ".#.|#.#|#.#|#.#|.#.", P: "##.|#.#|##.|#..|#..", R: "##.|#.#|##.|#.#|#.#",
+  N: "#..#|##.#|#.##|#..#|#..#", O: ".##.|#..#|#..#|#..#|.##.", P: "##.|#.#|##.|#..|#..", R: "##.|#.#|##.|#.#|#.#",
   S: ".##|#..|.#.|..#|##.", T: "###|.#.|.#.|.#.|.#.", U: "#.#|#.#|#.#|#.#|###", V: "#.#|#.#|#.#|#.#|.#.",
   W: "#...#|#...#|#.#.#|##.##|#...#", X: "#.#|#.#|.#.|#.#|#.#", Y: "#.#|#.#|.#.|.#.|.#.",
   "0": "###|#.#|#.#|#.#|###", "1": ".#.|##.|.#.|.#.|###", "2": "##.|..#|.#.|#..|###", "3": "##.|..#|.#.|..#|##.",

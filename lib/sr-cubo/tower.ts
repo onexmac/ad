@@ -1,6 +1,6 @@
 // Sr. Cubo's tower (Marcos, 18 Dec: "The puzzle tower thing will move like a 2d Rubik's cube I can clack and the
 // bottom most square pops on top, same for the sides, let's put three Sr. Cubos scattered among normal squares on a
-// multicolor column"). A tower of squares, four across and five up, in the cubes' colours and pink, with three Sr.
+// multicolor column"). A tower of squares, six by six, in the cubes' colours and pink, with three Sr.
 // Cubos among them. A tap moves its line a step toward the edge nearest the finger, the piece pushed off one end
 // popping back on at the other; a swipe takes hold of a line and moves it as far as the finger goes. The rules of the
 // game come later; this is the toy.
@@ -19,9 +19,9 @@
 // the other end, a touch past full size and back. Every piece rides springs (position, size), so a swipe hands its
 // speed to them and a clack on top of a clack carries on from where things are.
 //
-// Three looks over one engine (./skins.ts): A smooth vector, moving smoothly; B the same window in chunky pixels, the
-// interface too, one pixel size for all of it; C the Chunks: jelly cubes in golden lanes. B and C are pixel art: they
-// move in steps, snapped to their pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
+// Two looks over one engine (./skins.ts): A a desktop window in chunky pixels, the interface too, one pixel size for
+// all of it; B the Chunks: jelly cubes in golden lanes. Both are pixel art: they move in steps, snapped to their
+// pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { harmonics } from "../harmonics";
 import { haptic } from "../histok/haptic";
@@ -30,16 +30,17 @@ import { SKINS, type Kind, type Mood, type SkinId } from "./skins";
 import { clack, wake } from "./sound";
 
 export type Skin = SkinId;
-const COLS = 4, ROWS = 5;
+const COLS = 6, ROWS = 6;
 // the tower as it's made, top to bottom: the cubes' five colours and pink (Marcos, 18 Dec: "we could add a figure
 // color pink to see if we can have more"; no white: that's Sr. Cubo's), and the three Sr. Cubos (two squares'
 // places each)
-const MADE: Kind[][] = [
-  ["red", "red", "cubo", "cubo"],
-  ["orange", "orange", "orange", "orange"],
-  ["cubo", "cubo", "yellow", "yellow"],
-  ["green", "green", "cubo", "cubo"],
-  ["pink", "pink", "blue", "blue"],
+const MADE: Kind[][] = [                                 // (six by six, Marcos, 18 Dec: "have more blocks let's try a 6x6";
+  ["red", "red", "red", "red", "cubo", "cubo"],          // five of each colour)
+  ["orange", "orange", "orange", "orange", "orange", "red"],
+  ["cubo", "cubo", "yellow", "yellow", "yellow", "yellow"],
+  ["green", "green", "green", "green", "green", "yellow"],
+  ["blue", "blue", "cubo", "cubo", "blue", "blue"],
+  ["pink", "pink", "pink", "pink", "pink", "blue"],
 ];
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
@@ -92,34 +93,6 @@ type Chrome = {
 const RADIUS = 28;
 const three = (n: number) => String(n).padStart(3, "0");
 
-// ---- A: Vector. A cream window on a green desktop, ink outlines, hard shadows, rounded type; the tower in a well.
-function vectorDesk(frame: HTMLElement): Chrome {
-  const page = el("div", "sc-page"), win = el("div", "sc-win");
-  const bar = el("header", "sc-titlebar"), dots = el("span", "sc-dots");
-  dots.append(el("i"), el("i"), el("i"));
-  bar.append(dots, el("span", "sc-stripes"), el("span", "sc-title", "Sr. Cubo"), el("span", "sc-stripes"));
-  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), tower = el("div", "sc-tower");
-  panel.append(tower); stage.append(panel);
-  const foot = el("footer", "sc-bar"), mix = el("button", "sc-key sc-key-l", "Mix"), reset = el("button", "sc-key sc-key-r", "Reset");
-  const count = el("div", "sc-count");
-  foot.append(mix, count, reset);
-  win.append(bar, stage, foot); page.append(win); frame.append(page);
-  // the window, 14 px in from the frame's sides and foot: its foot's corners are the frame's curve drawn in (28 − 14);
-  // its top keeps its own 12 (vvt: the frame has no top curve). The keys sit 10 px inside its 3 px ring
-  const WIN_IN = 14, LINE = 3, KEY_IN = 10, KEY_OWN = 8;
-  const wr = harmonics(RADIUS, WIN_IN, 12);
-  win.style.borderRadius = `12px 12px ${wr}px ${wr}px`;
-  const kr = `${harmonics(wr - LINE, KEY_IN, KEY_OWN)}px`, o = `${KEY_OWN}px`;
-  mix.style.borderRadius = `${o} ${o} ${o} ${kr}`; reset.style.borderRadius = `${o} ${o} ${kr} ${o}`;
-  return {
-    stage, panel, tower, mix, reset,
-    count: (n) => (count.innerHTML = `Moves <b>${three(n)}</b>`),
-    edge: { u: 0, px: LINE },
-    // the well's corner holds the squares' (4 of their units) out past the tower's padding and its own ring
-    fit: (u, pad) => { panel.style.borderRadius = `${Math.round(4 * u + pad + LINE)}px`; },
-  };
-}
-
 // a box drawn in pixels: an outline a pixel wide in stairs, its fill inside (tower.css: .sc-box, --out, --in; set on a
 // wrapper, the box inside it and its shadow both read them)
 const box = (e: HTMLElement, out: [number, number, number, number], u: number) => {
@@ -132,7 +105,7 @@ const pixKey = (text: string, cls: string, fill: string) => {
   return { wrap, key };
 };
 
-// ---- B: Pixel. A, every bit of it on the tower's pixel: the window, its stripes and dots, the letters, the keys.
+// ---- A: Pixel. Every bit of it on the tower's pixel: the window, its stripes and dots, the letters, the keys.
 function pixelDesk(frame: HTMLElement): Chrome {
   const INK = "#1d1d1b";
   const page = el("div", "sc-page"), win = el("div", "sc-win"), body = el("div", "sc-box sc-winbox");
@@ -166,18 +139,20 @@ function pixelDesk(frame: HTMLElement): Chrome {
   };
 }
 
-// ---- C: Chunks. On black: a title in white pixel letters with a navy shadow, the tower in its golden lanes, the keys
-// gold pixel blocks.
+// ---- B: Chunks. On black, as the reference: a title in white pixel letters with a navy shadow over the golden
+// lanes, a bigger one under them; the keys gold pixel blocks.
 function chunkDesk(frame: HTMLElement): Chrome {
   const WHITE = "#ffffff", NAVY = "#1e3a6e", BROWN = "#4a2b00";
   const page = el("div", "sc-page"), head = el("header", "sc-head");
-  head.append(pixLabel("INTRODUCING", WHITE, NAVY), pixLabel("SR.", WHITE, NAVY));
+  head.append(pixLabel("INTRODUCING", WHITE, NAVY));
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), tower = el("div", "sc-tower");
   panel.append(tower); stage.append(panel);
   const foot = el("footer", "sc-bar"), count = el("div", "sc-count");
   const mix = pixKey("MIX", "sc-key-l", BROWN), reset = pixKey("RESET", "sc-key-r", BROWN);
   foot.append(mix.wrap, count, reset.wrap);
-  page.append(head, stage, foot); frame.append(page);
+  const sub = el("p", "sc-sub");
+  sub.append(pixLabel("IN THE TOWER", WHITE, NAVY));
+  page.append(head, stage, sub, foot); frame.append(page);
   return {
     stage, panel, tower, mix: mix.key, reset: reset.key,
     count: (n) => count.replaceChildren(pixLabel(three(n), WHITE, NAVY)),
@@ -194,11 +169,12 @@ function chunkDesk(frame: HTMLElement): Chrome {
 export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const look = SKINS[skin];
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: `sc sc-${skin}` });
-  const steps = look.pixel;                               // pixel art moves in steps
-  const ui = skin === "a" ? vectorDesk(frame) : skin === "b" ? pixelDesk(frame) : chunkDesk(frame);
+  const steps = true;                                     // pixel art: it moves in steps
+  const ui = skin === "a" ? pixelDesk(frame) : chunkDesk(frame);
   const { stage, tower, mix, reset } = ui;
-  let ground: HTMLElement | null = null;
-  if (look.ground) { ground = el("div", "sc-ground"); ground.innerHTML = look.ground(COLS, ROWS); tower.append(ground); }
+  // what stands behind the tower: A's sockets, B's lanes (which stand taller than it)
+  const back = look.ground(COLS, ROWS), ground = el("div", "sc-ground");
+  ground.innerHTML = back.svg; tower.append(ground);
 
   // ---- the squares, and the Sr. Cubos (two slots of the grid each)
   const cells: Cell[] = [];
@@ -236,17 +212,19 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return;
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    const H = ROWS * look.px + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H);
+    const H = ROWS * look.px + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + back.over + back.under;
+    const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, ui.uiW ? frame.clientWidth / ui.uiW : 99);
+    // a pixel is a whole number of the display's pixels, so every one of them is the same size
     const dpr = window.devicePixelRatio || 1;
-    if (steps) u = Math.max(2, Math.min(Math.floor(fit), ui.uiW ? Math.floor(frame.clientWidth / ui.uiW) : 99));
-    else u = Math.max(1, Math.floor(fit * dpr) / dpr);
+    u = Math.max(2, Math.floor(fit * dpr) / dpr);
     size = look.px * u; gap = look.gap * u; pad = look.pad * u;
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
     tower.style.height = `${2 * pad + ROWS * size + (ROWS - 1) * gap}px`;
     frame.style.setProperty("--u", `${u}px`);
     tower.style.setProperty("--cell", `${size}px`);
     tower.style.setProperty("--gap", `${gap}px`);
+    ground.style.top = `${-back.over * u}px`; ground.style.bottom = `${-back.under * u}px`;
+    tower.style.margin = `${back.over * u}px 0 ${back.under * u}px`;
     ui.fit(u, pad);
     for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.x.v = cell.y.v = 0; }
     draw(true);
@@ -345,7 +323,8 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
           Math.abs(cell.x.v) + Math.abs(cell.y.v) > 2 || Math.abs(cell.s.v) > 0.02) busy = true;
       }
     }
-    if (!busy) for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.s.x = 1; cell.x.v = cell.y.v = cell.s.v = 0; }
+    // (settled: everything to its place, but the line in the hand, which the finger holds where it is)
+    if (!busy) for (const cell of cells) if (!dragging?.l.cells.includes(cell)) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.s.x = 1; cell.x.v = cell.y.v = cell.s.v = 0; }
     draw(!busy, now);
     if (busy || dragging || cells.some((c) => c.moodUntil)) raf = requestAnimationFrame(frameTick);
   }
@@ -376,6 +355,8 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
     r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / step()))),
   });
+  // the line in the hand is outlined in light, as the reference's picked chunks are, the rest stays put: the marks
+  function held(l: Line, on: boolean) { for (const p of l.cells) p.el.classList.toggle("sc-held", on); }
   // lay the held line at its offset: a piece past an end shrinks out as it goes and grows in at the other end; a Sr.
   // Cubo going round a row's end does it whole, shrinking out at one end before he grows in at the other
   function lay(g: Held) {
@@ -411,6 +392,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       const base = new Map(l.cells.map((q) => [q, axis === "col" ? slotY(q.r) : slotX(q.c)] as [Cell, number]));
       for (const q of l.cells) { q.pop = null; q.x.v = q.y.v = 0; }
       dragging = { l, base, off: 0, at: 0, disp: new Map() };
+      held(l, true);
       haptic.drag();
     }
     if (!dragging) return;
@@ -431,6 +413,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     // (a finger that stopped before letting go has no flick left in it)
     const g = dragging, v = e.timeStamp - down.lt > 80 ? 0 : down.v, start = down;
     down = null; dragging = null;
+    if (g) held(g.l, false);
     if (!g) {
       // a tap: its line one step toward the nearest edge
       const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height, { r, c } = cellAt(start.x, start.y);
@@ -476,6 +459,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   tower.addEventListener("pointercancel", (e) => {
     if (!down || e.pointerId !== down.id) return;
     down = null;
+    if (dragging) held(dragging.l, false);
     if (dragging) for (const p of dragging.l.cells) if (Math.abs((dragging.disp.get(p)?.rel ?? 0) + pad - (dragging.l.axis === "col" ? slotY(p.r) : slotX(p.c))) > step() * 0.75) p.s.x = 0;
     dragging = null; kick();
   });
@@ -512,7 +496,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   let blinking = window.setTimeout(blink, 1600);
 
   // the tower starts mixed, the same mix every time (so A, B and C open on the same puzzle)
-  for (let k = 0; k < 24; k++) randomMove();
+  for (let k = 0; k < 60; k++) randomMove();
   for (const cell of cells) { cell.pop = null; if (cell.kind === "cubo") { cell.moodUntil = 0; paint(cell, "smile"); } }
   layout();
 
