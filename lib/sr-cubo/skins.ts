@@ -86,13 +86,15 @@ const mix = (a: string, b: string, t: number) => "#" + [1, 3, 5].map((i) => {
   const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
   return Math.round(x + (y - x) * t).toString(16).padStart(2, "0");
 }).join("");
+// a cube's rows, w pixels across and h down: the readout's, its middle pixel stretched across, its front row down
+const cubeRows = (w: number, h: number) =>
+  [...ROWS_B.slice(0, 7), ...Array.from({ length: 9 + h - 18 }, () => ROWS_B[7]), ...ROWS_B.slice(16)].map(([l, m, r]) => l + m.repeat(w - 6) + r);
 // a cube w pixels across and h down (18 a place): the readout's rows, its flat front stretched to the height
 function cube(w: number, k: Shades, fold = false, h = 18) {
   const tone = { ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) };
   let out = "";
-  const rows = [...ROWS_B.slice(0, 7), ...Array.from({ length: 9 + h - 18 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
-  rows.forEach(([l, m, r], y) => {
-    let row = l + m.repeat(w - 6) + r;
+  cubeRows(w, h).forEach((row0, y) => {
+    let row = row0;
     if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
     for (let x = 0; x < w;) {
       const ch = row[x]; let n = 1;
@@ -117,21 +119,37 @@ const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
 };
 // a cubo glowing (Cargo on, it fits; Marcos, 18 Dec, on an electric blue cube: "a bit of pixel glow outside to make it
 // glow, colors become brighter pixel gradient inside from almost white to the og color but brighter, it gotta feel
-// like it's really glowing"): the outline in its own colour, the top near white, the front in bands from near white
-// down to its colour made brighter, and round it three rings of that colour, fainter outward, round at the corners
-const glowShades = (k: Shades) => {
-  const bright = mix(k.M, "#ffffff", 0.18), white = mix(k.H, "#ffffff", 0.6);
-  return { k: { D: k.M, M: bright, L: white, H: "#ffffff" }, bright, white };
-};
+// like it's really glowing"; then "Gradient is the dithered approach and light of the cubes come from the center,
+// like they have a lightbulb in there"): the outline in its own colour; inside, lit from its middle, near white there
+// and out through four steps to its own colour at the rim, each step dithered into the next (a 4 × 4 ordered
+// dither); the top a step lighter and its edge white, so it still reads as a cube; round it three rings of that
+// colour, fainter outward, round at the corners
+const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 function glowCube(W: number, H: number, k: Shades) {
-  const g = glowShades(k), BANDS = 5;
-  let out = cube(W, g.k, false, H);
-  // the front, rows 7 to H − 3, in bands
-  const top = 7, bot = H - 3, n = bot - top;
-  for (let b = 0; b < BANDS; b++) {
-    const y0 = top + Math.round((n * b) / BANDS), y1 = top + Math.round((n * (b + 1)) / BANDS);
-    out += `<rect x="3" y="${y0}" width="${W - 6}" height="${y1 - y0}" fill="${mix(g.white, g.bright, (b + 1) / BANDS)}"/>`;
-  }
+  const bright = mix(k.M, "#ffffff", 0.18), white = mix(k.H, "#ffffff", 0.7);
+  const LV = [white, mix(white, bright, 0.35), mix(white, bright, 0.7), bright, k.M];
+  const cx = (W - 1) / 2, cy = (H - 1) / 2 + 2, rx = W / 2, ry = H / 2;
+  let out = "";
+  cubeRows(W, H).forEach((row, y) => {
+    let x = 0;
+    while (x < W) {
+      const col = (px: number) => {
+        const ch = row[px];
+        if (ch === ".") return "";
+        if (ch === "D") return k.M;
+        if (y === 4) return "#ffffff";                    // the top's edge
+        const t = Math.min(1, Math.hypot((px - cx) / rx, (y - cy) / ry)) - (y < 4 ? 0.25 : 0);
+        const L = Math.max(0, t) * (LV.length - 1), base = Math.min(LV.length - 2, Math.floor(L));
+        return LV[(L - base) * 16 > BAYER[y % 4][px % 4] + 0.5 ? base + 1 : base];
+      };
+      const c = col(x);
+      let n = 1;
+      while (x + n < W && col(x + n) === c) n++;
+      if (c) out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;
+      x += n;
+    }
+  });
+  const g = { bright };
   // the rings, a pixel each, fainter outward
   let rings = "";
   const ALPHA = [0.9, 0.8, 0.5, 0.25];
