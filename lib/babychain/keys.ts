@@ -44,9 +44,9 @@ export async function createSigner(): Promise<Signer> {
 
 const imported = new Map<string, Promise<CryptoKey>>();
 
-/** Checks a signature against a raw public key. Imported keys are cached by id. */
+/** Checks a signature against a raw public key. Imported keys are cached by the whole key, never by its short id: two keys can share an id. */
 export async function verifySignature(publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array): Promise<boolean> {
-  const id = idOf(publicKey);
+  const id = hex(publicKey);
   let key = imported.get(id);
   if (!key) {
     key = subtle().importKey("raw", publicKey as BufferSource, ALG, false, ["verify"]);
