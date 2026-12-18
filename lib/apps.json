@@ -35,6 +35,12 @@
           "code": "app/(red-queen)/kit/red-queen"
         },
         {
+          "slug": "sr-cubo",
+          "name": "Sr. Cubo",
+          "description": "Un puzzle de cubitos en pixel: girá las filas como un cubo plano, armá cajas de un color con Sr. Cubo, cargá el camión y despachalo antes de que se acabe el tiempo",
+          "code": "app/(sr-cubo)/kit/sr-cubo"
+        },
+        {
           "slug": "ex30",
           "name": "EX30",
           "description": "Mi Volvo EX30 en 3D, trazado de fotos, para diseñarle un livery",

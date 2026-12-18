@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, crate, emptyOcc, fill, fits, take, TRUCK, type Occ } from "./cargo";
-import { BACK, cubeDesk, GAP } from "./menu";
+import { BACK, cubeDesk, GAP, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -74,7 +74,7 @@ function mulberry(seed: number) {
   };
 }
 
-export function mountTower(host: HTMLElement): { stop(): void } {
+export function mountTower(host: HTMLElement, release?: Release): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
@@ -83,7 +83,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     cargo: (v) => { cargoOn = v; lit(); },
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
     ship, canShip: () => state === "play" && fill(occ) > 0,
-  });
+  }, release);
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);

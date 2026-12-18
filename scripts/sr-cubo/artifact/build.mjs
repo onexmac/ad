@@ -15,6 +15,10 @@ const js = await esbuild.build({
   resolveExtensions: [".ts", ".js"], nodePaths: [path.join(ROOT, "node_modules")],
 });
 const css = fs.readFileSync(path.join(ROOT, "lib/sr-cubo/tower.css"), "utf8");
+// the app's changelog rides in the page, escaped to plain ASCII, as The Cubes' does (docs/changelog.md, "Artifacts")
+const logFile = path.join(ROOT, "app/(sr-cubo)/kit/sr-cubo/CHANGELOG.md");
+const log = fs.existsSync(logFile) ? fs.readFileSync(logFile, "utf8") : "";
+const logJs = JSON.stringify(log).replace(/[\u007f-\uffff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0")).replace(/</g, "\\u003c");
 const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap near an edge to slide that row or column a step, the piece pushed off one end popping back on at the other; drag to slide it several steps, like a flat Rubik's cube. Pixel-art cubes on black, a title screen and pop-up menus.";
 {
   const page = `<!DOCTYPE html>
@@ -26,6 +30,7 @@ const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr.
 <meta name="claude:search" content="${SEARCH}">
 <style>${css}</style>
 <body>
+<script>window.SC_CHANGELOG = ${logJs};</script>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 </body>
 </html>

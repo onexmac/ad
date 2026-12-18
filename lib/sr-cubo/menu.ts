@@ -57,7 +57,25 @@ function honeyKey(label: string | HTMLElement, aria: string, cls = "") {
   return { wrap, key };
 }
 
-export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
+/** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
+export type Release = { version: string; log: () => Promise<string> };
+type Entry = { version: string; date: string; line: string; said: string };
+// the entries of CHANGELOG.md, newest first: each version, its date, Claude's line and what Marcos said (docs/changelog.md)
+export function parseLog(text: string): Entry[] {
+  const out: Entry[] = [];
+  for (const part of text.split(/^## /m).slice(1)) {
+    const head = part.match(/^(\d+\.\d+\.\d+) · (\S+)/);
+    if (!head) continue;
+    const line = part.match(/\*\*Claude:\*\*\s*(.+)/)?.[1] ?? "";
+    const said = part.match(/^(?:Asked by Marcos[^\n]*|- \*\*Bug fix\.\*\* Marcos[^\n]*)/m)?.[0] ?? "";
+    // (in the letters the game has: straight quotes and apostrophes)
+    const plain = (x: string) => x.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/—|–/g, "-").replace(/…/g, "...").trim();
+    out.push({ version: head[1], date: head[2], line: plain(line), said: plain(said.replace(/\*\*/g, "").replace(/^- /, "")) });
+  }
+  return out;
+}
+
+export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chrome {
   let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
@@ -195,6 +213,14 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
   const choose = (i: number) => rows.forEach((b, k) => b.classList.toggle("sc-on", k === i));
   choose(0);
   title.append(name, hero, list);
+  // the version, quiet at the foot of the title; a tap opens the list of changes
+  if (release) {
+    const ver = el("button", "sc-ver");
+    ver.append(pixText(release.version, { cls: "sc-t-mute" }));
+    ver.setAttribute("aria-label", `Version ${release.version}, what changed`);
+    ver.addEventListener("click", () => { wake(); buzz.select(); changes(ver); });
+    title.append(ver);
+  }
   frame.append(title);
   const blinkPtr = () => { list.classList.toggle("sc-blink"); later(420, blinkPtr); };
   blinkPtr();
@@ -253,7 +279,8 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
     const x = honeyKey(pixText("×", { cls: "sc-t-key", face: "big", shadow: false }), "Close", "sc-x");
     head.append(pixText(label, { cls: "sc-t-head", face: "big", bold: true }), x.wrap);
     const fw = frame.clientWidth, fh = frame.clientHeight;
-    const W = Math.floor(Math.min(fw - 12 * u, 92 * u) / u) * u;
+    // (wide as the screen allows, to 128 pixels: at a small pixel 92 left the cards a narrow column)
+    const W = Math.floor(Math.min(fw - 12 * u, 128 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
     fill(body, Math.round(W / u) - 2 * (1 + 4) - 2 * (1 + 3));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
@@ -336,6 +363,33 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
       body.append(label("Cargo"));
       body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
+  }
+  // the list of changes, newest first: each version, and Claude's line on it; a tap on the line unfolds what Marcos
+  // said above it, in grey, and folds it again (docs/changelog.md, "The screen")
+  function changes(from: HTMLElement) {
+    release!.log().then((t) => {
+      const all = parseLog(t), saids: HTMLElement[] = [];
+      let list: HTMLElement | null = null;
+      openPanel("What's new", (body, w) => {
+        list = body;
+        body.classList.add("sc-pop-scroll");
+        body.style.maxHeight = `${Math.floor((frame.clientHeight - 60 * u) / u) * u}px`;
+        all.forEach((e, i) => {
+          body.append(row(label(e.version), pixText(i === 0 ? e.date : "", { cls: "sc-t-ink" })));
+          const said = e.said ? pixText(e.said, { cls: "sc-t-grey", maxW: w }) : null;
+          const c = card(...(said ? [said] : []), text(e.line, w));
+          if (said) {
+            saids.push(said); c.classList.add("sc-fold");
+            c.addEventListener("click", () => { said.style.display = said.style.display === "none" ? "" : "none"; buzz.select(); });
+          }
+          body.append(c);
+        });
+      }, from);
+      // the box is sized with every entry open, so one unfolding never outgrows it; then they fold
+      const b = list as HTMLElement | null;
+      if (b) b.style.height = `${b.offsetHeight}px`;
+      for (const x of saids) x.style.display = "none";
+    }).catch(() => {});
   }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {

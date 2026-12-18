@@ -7,7 +7,7 @@ html, body { margin: 0; background: #000; }
 /* B: black for play and the title; pop-ups in Hunny's light colours (its paper and hunny themes: paper, hunny, line,
    ink, accent) and keys in honey */
 .sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --white: #ffffff; --white-sh: #3a3d4e; --mute: #8a8ea0; --mute-sh: #22232b;
-  --hp-paper: #fbf8f1; --hp-hunny: #f4e8ca; --hp-line: #e0cfa4; --hp-rule: #e7e0d3; --hp-ink: #2a2015; --hp-accent: #b9621d; --hp-card: #ffffff;
+  --hp-paper: #fbf8f1; --hp-grey: #9a8f7c; --hp-hunny: #f4e8ca; --hp-line: #e0cfa4; --hp-rule: #e7e0d3; --hp-ink: #2a2015; --hp-accent: #b9621d; --hp-card: #ffffff;
   --belt: #22232b; --belt-hi: #3d3f4c; --belt-lo: #121318; --belt-rim: #34364a;
   --honey: #f6c453; --honey-hi: #fde6a6; --honey-lo: #d08a1c; --honey-sh: #7a4b0c; --dim: rgba(0, 0, 0, 0.62); }
 
@@ -55,6 +55,7 @@ html, body { margin: 0; background: #000; }
 .sc-t-head { --tf: var(--hp-ink); --ts: var(--hp-line); }
 .sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
 .sc-t-ink { --tf: var(--hp-ink); --ts: var(--hp-rule); }
+.sc-t-grey { --tf: var(--hp-grey); --ts: transparent; }
 
 /* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
    Ship below */
@@ -172,6 +173,13 @@ html, body { margin: 0; background: #000; }
   background: var(--hp-hunny); border-bottom: var(--u) solid var(--hp-line); }
 .sc-pop-head .sc-keyw .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
 .sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+/* a pop-up longer than the screen (the list of changes) scrolls inside its body */
+.sc-pop-body.sc-pop-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-sizing: border-box; }
+.sc-pop-scroll > * { flex: none; }
+.sc-fold { cursor: pointer; }
+/* the version, quiet at the title's foot */
+.sc-ver { position: absolute; right: calc(var(--u) * 8); bottom: calc(var(--u) * 8 + env(safe-area-inset-bottom)); border: 0; padding: calc(var(--u) * 2);
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
 .sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }

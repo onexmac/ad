@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Sr. Cubo's app icon (lib/sr-cubo/skins.ts, iconSvg): writes icon.svg and, rendered by Playwright's Chromium,
- * icon-1024.png and apple-icon.png (180), plus a preview page, preview.html, showing it as the home screen would.
+ * icon-1024.png and apple-icon.png (180), plus a preview page, preview.html, showing it as the home screen would; and
+ * the route's own icon.png (512) and apple-icon.png (180), which Next.js serves as the app's icons.
  *
  *   npm i --no-save esbuild@0.24.2 && node scripts/sr-cubo/icon.mjs <outDir>
  */
@@ -23,10 +24,12 @@ await fs.writeFile(path.join(OUT, "icon.svg"), svg);
 const { chromium } = require("playwright");
 const b = await chromium.launch();
 const p = await b.newPage();
-for (const [name, size] of [["icon-1024.png", 1024], ["apple-icon.png", 180]]) {
+const ROUTE = path.join(ROOT, "app/(sr-cubo)/kit/sr-cubo");
+for (const [file, size] of [[path.join(OUT, "icon-1024.png"), 1024], [path.join(OUT, "apple-icon.png"), 180],
+  [path.join(ROUTE, "icon.png"), 512], [path.join(ROUTE, "apple-icon.png"), 180]]) {
   await p.setViewportSize({ width: size, height: size });
   await p.setContent(`<style>html,body{margin:0}svg{display:block;width:${size}px;height:${size}px;image-rendering:pixelated}</style>${svg}`);
-  await p.screenshot({ path: path.join(OUT, name) });
+  await p.screenshot({ path: file });
 }
 await b.close();
 
