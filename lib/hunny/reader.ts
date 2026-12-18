@@ -12,12 +12,13 @@
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
-import { BAR_MAX, holdVvv, typingNow, watchVvvCut } from "../../components/vvv/measure";
+import { BAR_MAX, KB_SETTLE, calmTaps, holdVvv, keyboardNear, watchVvvCut } from "../../components/vvv/measure";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap, FlapEdge } from "./flap";
 import { Ribbon } from "./ribbon";
+import { drape, drapeAway, drapeHold, drapeTo } from "./drape";
 import { shelfDrag } from "./shelf";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
@@ -80,7 +81,7 @@ const PICKED = 2; // 1: chosen while Snap was the default
 type Pos = { u: string; i: number; f: number; c?: number };
 /** A bookmark is a place in a book, whatever language it is read in: the editions run paragraph for paragraph
  *  (`lang` is what older stores kept, and is not read). A highlight is of words, so it stays with its language. */
-type Mark = { id: string; book: string; lang?: Lang; u: string; i: number; t: number };
+type Mark = { id: string; book: string; lang?: Lang; u: string; i: number; t: number; /** laid by the reader where it was left, one a book (a book whose words can be changed) */ auto?: true };
 type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
 /** `pos` and `open` go by book ("hunny"): a book has one place, kept when its language changes. `v` 3 says so (in
  *  2 they went by edition, "hunny:es", every edition being its own book on the shelf; before that by book, in the
@@ -289,7 +290,7 @@ function loadStore(fresh = false, key = KEY): Store {
 // frame was cut twice, down to a strip of paper with the page laid again inside it. While words are being typed, or
 // whenever the visual viewport is short by more than a bar could be, the frame stays whole and the keyboard goes over
 // its foot; the phone slides the page to the caret, and the frame's top is drawn again below the cut (watchVvvCut).
-// (BAR_MAX and typingNow: components/vvv/measure.ts, shared by every vvv)
+// (BAR_MAX and keyboardNear: components/vvv/measure.ts, shared by every vvv)
 
 function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => void) {
   const probe = h("div");
@@ -308,7 +309,8 @@ function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => voi
     const L = vh[0].getBoundingClientRect().height;
     const seen = window.visualViewport?.height ?? window.innerHeight;
     const short = L - seen;
-    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !typingNow() ? short : 0);
+    // (a keyboard on its way up or down passes through bar-sized heights: none of them is a bar, `keyboardNear`)
+    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !keyboardNear() ? short : 0);
     root.style.setProperty("--ft", `${Math.round(sat + gutter)}px`);
     root.style.setProperty("--fb", `${Math.round(Math.max(bar, sab) + gutter)}px`);
     onSat?.(sat);
@@ -316,10 +318,13 @@ function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => voi
   measure();
   // the keyboard going down sends its last resize before the focus has gone: measure again once it has settled
   let later = 0;
+  let settled = 0;
   const onFocus = () => {
     clearTimeout(later);
+    clearTimeout(settled);
     measure();
     later = window.setTimeout(measure, 450);
+    settled = window.setTimeout(measure, KB_SETTLE + 50);
   };
   window.addEventListener("resize", measure);
   window.visualViewport?.addEventListener("resize", measure);
@@ -327,6 +332,7 @@ function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => voi
   document.addEventListener("focusout", onFocus);
   return () => {
     clearTimeout(later);
+    clearTimeout(settled);
     window.removeEventListener("resize", measure);
     window.visualViewport?.removeEventListener("resize", measure);
     document.removeEventListener("focusin", onFocus);
@@ -439,16 +445,18 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!was || was.u === FRONT || was.u === "note") store.pos[id] = { u: at.u, i: at.i, f: 0 };
   }
   let saveT = 0;
+  const saveNow = () => {
+    clearTimeout(saveT);
+    if (data.fresh) return;
+    const json = JSON.stringify(store);
+    try {
+      localStorage.setItem(data.key ?? KEY, json);
+    } catch {}
+    data.onStore?.(json);
+  };
   const save = () => {
     clearTimeout(saveT);
-    saveT = window.setTimeout(() => {
-      if (data.fresh) return;
-      const json = JSON.stringify(store);
-      try {
-        localStorage.setItem(data.key ?? KEY, json);
-      } catch {}
-      data.onStore?.(json);
-    }, 250);
+    saveT = window.setTimeout(saveNow, 250);
   };
   const S = store.s;
   // the app's own words are in the device's language; a book's pages are in the book's (`tb`)
@@ -3642,9 +3650,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const sl = window.getSelection();
       return !!sl && !sl.isCollapsed;
     };
+    let ribBlock: HTMLElement | null = null; // read as a scroll: the paragraph the finger slid at
     scroller.addEventListener("pointerdown", (e) => {
       turnMoved = false;
-      if (S.mode !== "pages" || e.pointerType === "mouse") return;
+      // (read as a scroll, the slide to the side is the only gesture here: up and down is the phone's own scroll.
+      // Marcos, 18 Dec: "the app is not letting me slide left to see where I am or to put a bookmark")
+      if (e.pointerType === "mouse") return;
       if (id !== -1) {
         // Marcos, 4 Dec: "There's a bug that doesn't let the user flip the pages". A finger still on the books
         // whose end never came: a phone that takes a long press for its own selection need not say the touch is
@@ -3674,7 +3685,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         // landed do not stop one: a swipe lets them go and turns the page, where it used to do nothing at all
         // for as long as the selection stood.
         const selecting = selected() && (!hadSel || performance.now() - t0 > 350);
-        if (selecting || going || (across && dx > 0 && x0 - sr.left < EDGE_BACK)) {
+        if (selecting || going || (across && dx > 0 && x0 - sr.left < EDGE_BACK) || (S.mode !== "pages" && Math.abs(dx) < Math.abs(dy) * 1.2)) {
           lock = "no";
           return;
         }
@@ -3687,7 +3698,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           push.jump(0); // the finger has the column now, from where the box has it
           sideLeft = false;
           ribArmed = false;
-          ribCan = !!visibleMark() || !!capture();
+          ribBlock = S.mode === "pages" ? null : blockAtY(y0);
+          ribCan = S.mode === "pages" ? !!visibleMark() || !!capture() : !!ribBlock;
         } else {
           dir = dy < 0 ? 1 : -1;
           col = x0 - sr.left;
@@ -3732,11 +3744,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         tr.add(fx, 0);
         if (ribCan) {
           const r = sideLeft ? clamp((far - boxRun - RIB_GAP) / RIB_RUN, 0, 1) : 0;
-          pullRibbon(r);
           if (r >= 1 !== ribArmed) {
             ribArmed = r >= 1;
             if (ribArmed) haptic.select();
           }
+          if (ribBlock) {
+            if (r > 0 || mribPull) pullMrib(ribBlock, r, ribArmed);
+          } else pullRibbon(r);
         }
         return;
       }
@@ -3756,8 +3770,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         push.jump(x + boxPush());
         push.to(0, { ...SPRINGS.lively, velocity: tr.velocity().x * 1000 });
         showGauge(false);
-        if (ribCan) dropRibbon(ribArmed && !cancel);
+        if (ribCan) {
+          if (ribBlock) dropMrib(ribArmed && !cancel);
+          else dropRibbon(ribArmed && !cancel);
+        }
         ribArmed = false;
+        ribBlock = null;
         return;
       }
       if (lock === "plain" && !cancel && Math.abs(e.clientY - y0) > 36) turn(dir);
@@ -4030,6 +4048,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (opening) return;
     const m = visibleMark();
     kMark.classList.toggle("marked", !!m && !shelf);
+    // read as a scroll, a mark lies in the margin beside its paragraph (below); the ribbon at the top is for pages
+    placeMribs(instant);
+    if (S.mode !== "pages") {
+      if (ribShown) ribbonTo(false, true);
+      ribShown = null;
+      return;
+    }
     if (!!m === !!ribShown) {
       ribShown = m;
       return;
@@ -4037,8 +4062,24 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     ribShown = m;
     ribbonTo(!!m, instant);
   }
-  function toggleMark() {
+  function toggleMark(at?: HTMLElement | null) {
     if (!book || !unit) return;
+    // read as a scroll and slid at a paragraph: the mark is that paragraph's, laid or taken up
+    if (at && S.mode !== "pages") {
+      const i = +at.dataset.i!;
+      const had = store.marks.find((x) => x.book === book!.id && x.u === unit!.id && x.i === i && !x.auto);
+      if (had) {
+        store.marks = store.marks.filter((x) => x !== had);
+        haptic.select();
+        say(t().unmarked);
+      } else {
+        store.marks.push({ id: uid(), book: book.id, u: unit.id, i, t: Date.now() });
+        haptic.complete();
+      }
+      save();
+      syncRibbon();
+      return;
+    }
     const m = visibleMark();
     if (m) {
       store.marks = store.marks.filter((x) => x.id !== m.id);
@@ -4095,6 +4136,145 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (take) toggleMark();
     if (!!ribShown === !!was) ribbonTo(!!ribShown);
   }
+
+  // ---------- the ribbon in the margin (Scroll and Snap) ----------
+  // Marcos, 18 Dec: "the app is not letting me slide left to see where I am or to put a bookmark, bookmark should fall
+  // from the right side into the page". Read as a scroll there is no page for a ribbon to hang from the top of, so a
+  // mark is a ribbon laid in the right margin beside its paragraph, scrolling with the words. It is cloth (drape.ts):
+  // slid in flat from the right along the paragraph's first line, let go, and it falls and hangs; taken up, it is
+  // drawn back out over the edge and the cloth follows. A finger sliding the words left draws it in at the paragraph
+  // the finger is on, hollow until letting go would lay it (as the ribbon at the top does); on a paragraph that has
+  // one, it draws it out.
+  const mribs = new Map<string, HTMLElement>(); // a mark's id: its ribbon
+  let mribPull: { el: HTMLElement; b: HTMLElement; had: Mark | undefined } | null = null;
+  const mribAt = (el: HTMLElement, b: HTMLElement) => (el.style.top = `${Math.round(topOf(b) - 2)}px`);
+  function mribNew(from: boolean, auto = false) {
+    const el = h("i", "mrib");
+    if (auto) el.classList.add("auto");
+    // in the scroll itself, not in the column: the words slide aside under a finger and the ribbon stays at the edge
+    scroller.appendChild(el);
+    return drape(el, from);
+  }
+  /** Laid (0) or drawn out (1); `done` once it is there. */
+  const mribSwing = (el: HTMLElement, to: 0 | 1, done?: () => void) => drapeTo(el, to, done, stillPlease());
+  function placeMribs(instant = false) {
+    const on = !!book && !!unit && S.mode !== "pages" && !shelf;
+    const want = new Set<string>();
+    if (on) {
+      for (const m of store.marks) {
+        if (m.book !== book!.id || m.u !== unit!.id) continue;
+        const b = blockEls.find((e) => +e.dataset.i! === m.i);
+        if (!b) continue;
+        want.add(m.id);
+        let el = mribs.get(m.id);
+        if (el && !el.isConnected) el = undefined; // the scroll was laid anew under it
+        if (!el) {
+          // the one a finger has just drawn in is this mark's: it is laid from where the finger left it
+          if (mribPull && mribPull.b === b && !m.auto) {
+            el = mribPull.el;
+            el.classList.remove("hollow", "pull");
+            mribPull = null;
+            mribSwing(el, 0);
+          } else {
+            el = mribNew(!instant, m.auto);
+            if (!instant) mribSwing(el, 0);
+          }
+          mribs.set(m.id, el);
+        }
+        mribAt(el, b);
+      }
+    }
+    for (const [id, el] of mribs) {
+      if (want.has(id)) continue;
+      mribs.delete(id);
+      if (!on || instant) el.remove();
+      else mribSwing(el, 1, () => el.remove());
+    }
+  }
+  /** A finger sliding the words left, at paragraph `b`: `r` of the way to where letting go lays a mark there, or takes
+   *  the one there up. */
+  function pullMrib(b: HTMLElement, r: number, armed: boolean) {
+    if (!book || !unit) return;
+    if (!mribPull) {
+      const i = +b.dataset.i!;
+      const had = store.marks.find((x) => x.book === book!.id && x.u === unit!.id && x.i === i && !x.auto);
+      const el = had ? mribs.get(had.id) : mribNew(true);
+      if (!el) return;
+      if (!had) {
+        el.classList.add("hollow");
+        mribAt(el, b);
+      }
+      el.classList.add("pull");
+      mribPull = { el, b, had };
+    }
+    const { el, had } = mribPull;
+    drapeHold(el, had ? r * 0.9 : 1 - r * 0.9);
+    el.classList.toggle("hollow", had ? armed : !armed);
+  }
+  /** The finger let go: `take`, and the mark is laid or taken up; otherwise the ribbon goes back to how it was. */
+  function dropMrib(take: boolean) {
+    const p = mribPull;
+    if (!p) return;
+    if (take) {
+      if (p.had) mribPull = null;
+      toggleMark(p.b); // laid: placeMribs takes the drawn one up as the mark's; taken up: it swings out and goes
+      return;
+    }
+    mribPull = null;
+    p.el.classList.remove("pull");
+    if (p.had) {
+      p.el.classList.remove("hollow");
+      mribSwing(p.el, 0);
+    } else mribSwing(p.el, 1, () => p.el.remove());
+  }
+  /** The paragraph at a height on the screen. */
+  function blockAtY(cy: number): HTMLElement | null {
+    let best: HTMLElement | null = null;
+    for (const el of blockEls) {
+      const r = el.getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.top > cy) return best ?? el;
+      best = el;
+      if (r.bottom >= cy) return el;
+    }
+    return best;
+  }
+  // Where it was left (Marcos, 18 Dec: "in the case of the hobbitaciones edit more it should save my position, if i
+  // leave the app the last known viewpoint should have the bookmark so I'm aware of what was my last location ...
+  // mapping the upper most as the bookmark point"). A book whose words can be changed, read as a scroll: leaving the
+  // app lays a ribbon at the paragraph at the top of the screen, one a book, moved each time; coming back, it falls in
+  // again where it lies, so the eye finds it.
+  function markLeft() {
+    if (!book || !unit || shelf || S.mode === "pages" || !data.shelf.find((x) => x.id === book!.id)?.edit) return;
+    const p = capture();
+    if (!p) return;
+    let i = p.i;
+    if (p.f > 0.55) {
+      const nx = blockEls.find((e) => +e.dataset.i! > i);
+      if (nx) i = +nx.dataset.i!;
+    }
+    const was = store.marks.find((x) => x.book === book!.id && x.auto);
+    if (was && was.u === unit.id && was.i === i) return;
+    store.marks = store.marks.filter((x) => !(x.book === book!.id && x.auto));
+    store.marks.push({ id: uid(), book: book.id, u: unit.id, i, t: Date.now(), auto: true });
+    saveNow();
+    syncRibbon(true);
+  }
+  const onLeave = () => {
+    if (document.hidden) return markLeft();
+    // back: the ribbon where it was left falls in again
+    const m = book && store.marks.find((x) => x.book === book!.id && x.auto && x.u === unit?.id);
+    const el = m && mribs.get(m.id);
+    if (!el) return;
+    drapeAway(el);
+    window.setTimeout(() => mribSwing(el, 0), 250);
+  };
+  document.addEventListener("visibilitychange", onLeave);
+  window.addEventListener("pagehide", markLeft);
+  cleanups.push(() => {
+    document.removeEventListener("visibilitychange", onLeave);
+    window.removeEventListener("pagehide", markLeft);
+  });
 
   // ---------- the dock grows into its panes ----------
   let paneId: "" | "toc" | "set" | "quote" | "lib" = "";
@@ -5570,14 +5750,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         continue;
       }
       blk.html = toHtml(md, blk.k);
-      if (el.isConnected) {
-        el.innerHTML = blk.html;
-        for (const hh of store.highs) if (hh.book === d.b.id && hh.lang === d.b.lang && hh.u === d.u.id && hh.a.i <= i && hh.b.i >= i) wrapHigh(hh, false, [el]);
-      }
+      // kept first, drawn after: nothing in the drawing (a highlight over words that are not there now) can keep a
+      // change from being kept (Marcos, 18 Dec: "the save check button on hobbitaciones is not letting me save")
       const k = `${d.b.id}:${d.b.lang}:${d.u.id}:${i}`;
       if (data.edits) data.edits[k] = { md, was: data.edits[k]?.was ?? was };
       data.edit!({ book: d.b.id, lang: d.b.lang, u: d.u.id, i, k: blk.k, md, was });
       n++;
+      if (el.isConnected) {
+        el.innerHTML = blk.html;
+        try {
+          for (const hh of store.highs) if (hh.book === d.b.id && hh.lang === d.b.lang && hh.u === d.u.id && hh.a.i <= i && hh.b.i >= i) wrapHigh(hh, false, [el]);
+        } catch {
+          /* a highlight that no longer fits its words: the words are kept all the same */
+        }
+      }
     }
     dirty.clear();
     steps.length = 0;
@@ -5586,7 +5772,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (n) say(t().saved);
     if (!lay) return;
     if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
-    relayout(at);
+    try {
+      relayout(at);
+    } catch {
+      /* kept already; laid again with the next change */
+    }
     haptic.select();
   }
   function revertEdits() {
@@ -5655,6 +5845,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     document.addEventListener(
       "touchstart",
       (e) => {
+        // a press whose touch never said it ended (the phone can take a touch for itself and say nothing): it is over,
+        // or no key could be pressed again until the app was opened anew
+        if (pressed && touchId >= 0 && ![...e.touches].some((x) => x.identifier === touchId)) {
+          touchId = -1;
+          letGo(false);
+        }
         if (pressed || e.touches.length > 1) return;
         const t0 = e.changedTouches[0];
         const k = keyAt(t0.clientX, t0.clientY, KEY_SLACK);
@@ -5703,7 +5899,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       } catch {}
     });
     edKeysEl.addEventListener("pointerup", (e) => {
-      if (e.pointerType === "touch" || !pressed) return;
+      if (e.pointerType === "touch") {
+        // the touch's own end is the one that presses; if it has not come a moment after the pointer's, the pointer
+        // presses instead, so a key under a finger always answers
+        const at = Date.now();
+        const k = keyAt(e.clientX, e.clientY, LET_GO);
+        window.setTimeout(() => {
+          if (lastTouch >= at - 20 || !k) return;
+          touchId = -1;
+          if (pressed) letGo(true);
+          else {
+            lastTouch = Date.now();
+            if (k === edOk) keepEdits();
+            else undoStep();
+            placeKeys();
+          }
+        }, 160);
+        return;
+      }
+      if (!pressed) return;
       letGo(!!keyAt(e.clientX, e.clientY, LET_GO));
     });
     edKeysEl.addEventListener("pointercancel", (e) => {
@@ -5719,6 +5933,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     edNo.onclick = keyClick(edNo);
     edOk.onclick = keyClick(edOk);
+    // a tap that brings the keyboard up over the line it lands on scrolls the words up first, so the phone slides
+    // nothing and the frame has nothing to put back (components/vvv/measure.ts, calmTaps; Marcos, 18 Dec: "Pulling up
+    // the keyboard makes the vvv flicker"). The words make room under them for the keyboard before it comes; if none
+    // comes (a keyboard of keys), the room goes again.
+    let roomT = 0;
+    cleanups.push(
+      calmTaps(page, scroller, (px) => {
+        if (S.mode === "pages") return false;
+        clearTimeout(roomT);
+        root.style.setProperty("--kb", `${px}px`);
+        roomT = window.setTimeout(() => {
+          if (!kbNow) root.style.setProperty("--kb", "0px");
+        }, KB_SETTLE + 300);
+      }),
+      () => clearTimeout(roomT),
+    );
     let tall = 0;
     page.addEventListener("focusin", (e) => {
       if (!isEd(e.target)) return;

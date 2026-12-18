@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* Cal35 · 120 Hz: a probe in a vvt, technical minimalism (the portal's indices, components/tech-index). Black beyond
+   the frame, the frame's deck, and on it light panels on a 6 px gutter. Every colour the page uses is a token here.
+   Radii inside a panel come from Probe.tsx (harmonics) as --inner, --bar and --ver. Tailwind is imported for the
+   frame's own classes (components/vvv/Vvv.tsx). */
+:root {
+  --void: #000;              /* beyond the frame: vvv is always black */
+  --deck: #191c22;           /* the frame's surface, the gutter */
+  --panel: #f2f2f2;
+  --panel-2: #e6e6e8;
+  --hair: #d0d3d8;
+  --ink: #191c22;
+  --ink-soft: #5d636c;
+  --ink-faint: #959ca7;
+  --signal: #86ad00;
+  --dim: rgba(0, 0, 0, 0.56);
+  --gutter: 6px;
+  --frame: 28px;             /* the frame: panel radius + gutter (harmonics: 22 + 6); <Vvt radius={28}> */
+  --cell: 22px;              /* panel radius: 28 − 6 */
+  --key: 10px;               /* the sheet's close key: 22 − 12 (it sits 12 px from the sheet's side and foot) */
+  --font-label: var(--font-mono-face), ui-monospace, monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-num: var(--font-tech), var(--font-label);
+}
+html, body { height: 100%; margin: 0; background: var(--void); overflow: hidden; overscroll-behavior: none; }
+body { color: var(--ink); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+/* the focus ring is drawn inside its element, on the element's own corners */
+:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--signal); }
+
+.hz-deck { background: var(--deck); }
+/* the panels scroll inside the frame, so the frame itself holds still and the list of changes covers it wherever
+   the panels are */
+.hz-main {
+  box-sizing: border-box; height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: var(--gutter); display: flex; flex-direction: column; gap: var(--gutter);
+}
+.hz-main::-webkit-scrollbar { display: none; }
+.hz-panel { flex: none; }
+.hz-panel {
+  position: relative; border-radius: var(--cell); background: var(--panel); padding: 16px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.hz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hz-label { font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.hz-title { margin: 18px 0 14px; font: 700 56px/0.9 var(--font-num); letter-spacing: 0.01em; color: var(--ink); }
+.hz-where { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 600 17px/1.2 var(--font-body); color: var(--signal); }
+
+/* a measurement: the number in Chakra Petch, its unit in mono */
+.hz-big { margin: 14px 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.hz-big b { font: 700 48px/0.9 var(--font-num); letter-spacing: 0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hz-big span { font: 500 12px/1 var(--font-label); letter-spacing: 0.12em; color: var(--ink-faint); }
+.hz-sub { margin: 0 0 14px; font: 500 10px/1.3 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.hz-note { margin: 12px 0 0; font: 400 13px/1.45 var(--font-body); color: var(--ink-soft); }
+
+/* 01 + 02: two tracks, a bar in each, the same sweep. Bars move by transform only (Probe.tsx and the compositor). */
+.hz-tracks { display: grid; gap: 6px; }
+.hz-tracks .hz-label { margin-top: 4px; }
+.hz-track { position: relative; height: 36px; border-radius: var(--inner); background: var(--panel-2); overflow: hidden; }
+.hz-bar {
+  position: absolute; left: 4px; top: 4px; bottom: 4px; width: 22px; border-radius: var(--bar); background: var(--ink);
+  will-change: transform;
+}
+
+/* 03: the pad a finger drags on; the dot follows it */
+.hz-pad {
+  position: relative; height: 180px; border-radius: var(--inner); background: var(--panel-2); overflow: hidden;
+  touch-action: none;
+  background-image: radial-gradient(circle, var(--hair) 1px, transparent 1.5px); background-size: 16px 16px;
+}
+.hz-dot {
+  position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--signal);
+  opacity: 0; pointer-events: none; will-change: transform;
+}
+
+/* 04: a ruler to scroll sideways, natively */
+.hz-strip {
+  height: 56px; border-radius: var(--inner); background: var(--panel-2); overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.hz-strip::-webkit-scrollbar { display: none; }
+.hz-ruler {
+  width: 4000px; height: 100%;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(90deg, var(--ink-faint) 0 1px, transparent 1px 16px);
+  background-size: 100% 60%, 100% 30%; background-position: 14px 100%, 14px 100%; background-repeat: repeat-x;
+}
+
+/* the result: one line to copy, the key, how to read it, and the version at the bottom right */
+.hz-end { padding-bottom: 56px; }
+.hz-summary { margin: 12px 0 14px; font: 500 12px/1.5 var(--font-label); color: var(--ink); -webkit-user-select: text; user-select: text; }
+.hz-key {
+  width: 100%; height: 44px; border-radius: var(--inner); background: var(--panel-2);
+  font: 500 10px/1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.hz-key:active { transform: scale(0.97); }
+.hz-ver {
+  position: absolute; right: 6px; bottom: 6px; min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px;
+  border-radius: 8px; border-bottom-right-radius: var(--ver);
+  font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+.hz-ver b { font: 600 12px/1 var(--font-num); letter-spacing: 0.04em; }
+.hz-ver:active { color: var(--ink); }
+
+/* the list of changes (Changes.tsx): a sheet over the panel, inside the frame. It springs up from the foot; under a
+   finger it follows (Changes.tsx writes its translate) and springs back or away on release. The dim takes the
+   frame's own curve, and clips the sheet while it waits below: a sheet out of sight must not give the frame
+   something to scroll to. The sheet sits a gutter in, at the panel's radius. */
+.hz-log-dim { position: absolute; inset: 0; z-index: 4; border-radius: inherit; overflow: hidden; background: var(--dim); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.hz-log-dim.open { opacity: 1; pointer-events: auto; }
+.hz-log {
+  position: absolute; inset: var(--gutter); border-radius: var(--cell); background: var(--panel); color: var(--ink);
+  display: flex; flex-direction: column; overflow: hidden;
+  translate: 0 105%; transition: translate 0.34s cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+.hz-log-dim.open .hz-log { translate: 0 0; transition: translate 0.62s linear(0, 0.18 6%, 0.5 15%, 0.82 25%, 1.0 36%, 1.045 45%, 1.03 54%, 1.006 66%, 0.997 78%, 1); }
+.hz-log-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 22px 20px 8px; }
+.hz-log-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.hz-log-head b { font: 700 26px/1 var(--font-num); letter-spacing: 0.02em; }
+.hz-log-note { font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); padding: 12px 0; }
+.hz-rel { padding: 14px 0 16px; border-top: 1px solid var(--hair); }
+.hz-rel h3 { margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; font: 500 10px/1 var(--font-label); letter-spacing: 0.1em; color: var(--ink-faint); }
+.hz-rel h3 .num { font: 700 17px/1 var(--font-num); letter-spacing: 0.04em; color: var(--ink); }
+.hz-rel .line { display: block; width: 100%; margin: 0; text-align: left; font: 400 15px/1.45 var(--font-body); color: var(--ink); -webkit-user-select: text; user-select: text; }
+.hz-rel .line b, .hz-rel .said b { display: block; font: 500 9px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+/* the line's OUTPUT title is there only while its input is open */
+.hz-rel .line b { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease; }
+.hz-rel.on .line b { max-height: 12px; opacity: 1; margin-bottom: 6px; }
+/* what Marcos said: folded to nothing, and let out above the line, in grey */
+.hz-rel .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.36s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.hz-rel.on .fold { grid-template-rows: 1fr; }
+.hz-rel .fold > div { overflow: hidden; min-height: 0; }
+.hz-rel .said { margin: 0; padding-bottom: 12px; font: 400 15px/1.45 var(--font-body); color: var(--ink-soft); opacity: 0; transition: opacity 0.3s ease; }
+.hz-rel.on .said { opacity: 1; transition-delay: 0.08s; }
+.hz-rel .said b { margin-bottom: 6px; }
+/* the foot cuts the scroll: a line marks the cut, so the list reads as sliding under it */
+.hz-log-foot { flex: none; margin: 0 12px; padding: 12px 0; border-top: 1px solid var(--hair); }
+.hz-log-close { width: 100%; border-radius: var(--key); }
+@media (prefers-reduced-motion: reduce) { .hz-log, .hz-log-dim.open .hz-log { transition: none; } }
