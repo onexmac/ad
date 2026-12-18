@@ -1,7 +1,6 @@
 // Babychain's page, in plain DOM so the portal and the Claude artifact run the same code: a vvs frame, Sr. Cubo on
 // the first panel with the diagram of how it works already open (a tap on him folds it, the same panel shrinking),
-// the live chain, the documents, and the code. It runs Babychain Mini (lib/babychain-mini); the full Babychain is
-// private.
+// the live chain and the documents. It runs Babychain Mini (lib/babychain-mini).
 import { animate } from "motion";
 import { makeCubo } from "@/lib/axis-cube/cubo.js";
 import { haptic } from "@/lib/histok/haptic";
@@ -11,8 +10,6 @@ import { figures } from "./figures";
 import { mountDemo } from "./demo";
 import { changeLog } from "./log";
 
-const CODE = "https://github.com/onexmac/nerv/tree/main/lib/babychain-mini";
-const ARROW = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3H9V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
 const FOLD = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8L6 4L10 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
 
 const WHY: [string, string][] = [
@@ -20,20 +17,15 @@ const WHY: [string, string][] = [
   ["A block is a puzzle strangers race to solve", "A block is a timer: what arrived in the last 100 ms, under one root"],
   ["Consensus makes rewriting impossible", "Signatures, seals and anchors make rewriting visible"],
 ];
-/** [what it does, what it's for, where it runs: Mini on this page, or the private full Babychain] */
-const FEATURES: [string, string, "Mini" | "Full"][] = [
-  ["Tamper evidence: edit a row and its block stops verifying", "No one changes history silently, not even whoever runs the database", "Mini"],
-  ["Key moments: devices sign approvals, purchases, installs", "Who committed what, with one signature locking everything before it; routine writes pay nothing", "Mini"],
-  ["Provable order, in every stream and across blocks", "Show the approval came before the purchase, not after", "Mini"],
-  ["Since when: every record sealed in a timed block, held by the next anchor", "Know when a record or a whole new feature began; backfilled data shows when it was really written", "Mini"],
-  ["One record, its own proof: a few hundred bytes, checked offline", "Show a bank, BANHVI or a buyer one record without opening the database", "Mini"],
-  ["The mesh: records name what they were built from", "Trace any number to its sources; old records get harder to change over time", "Mini"],
-  ["Missing records show: gaps in a stream's numbering", "A deleted event can't hide", "Mini"],
-  ["Double entry with transit accounts that must clear", "Materials and money reconcile themselves; a pipe that won't empty says what's missing or late", "Full"],
-  ["State print: every balance in 16 bytes", "Two copies compared in one step: run Business Central and the new system side by side", "Full"],
-  ["The vault: personal data beside the chain, erasable", "The right to deletion (Ley 8968) without breaking the history", "Full"],
-  ["Retries: the same request twice is recorded once", "No double posting when a phone loses signal mid-save", "Full"],
-  ["Packing: 61 bytes an event with key moments, against 456 as JSON", "Years of history in little space, verified on load", "Full"],
+/** [what it does, what it's for] */
+const FEATURES: [string, string][] = [
+  ["Tamper evidence: edit a row and its block stops verifying", "No one changes history silently, not even whoever runs the database"],
+  ["Key moments: devices sign approvals, purchases, installs", "Who committed what, with one signature locking everything before it; routine writes pay nothing"],
+  ["Provable order, in every stream and across blocks", "Show the approval came before the purchase, not after"],
+  ["Since when: every record sealed in a timed block, held by the next anchor", "Know when a record or a whole new feature began; backfilled data shows when it was really written"],
+  ["One record, its own proof: a few hundred bytes, checked offline", "Show a bank or a buyer one record without opening the database"],
+  ["The mesh: records name what they were built from", "Trace any number to its sources; old records get harder to change over time"],
+  ["Missing records show: gaps in a stream's numbering", "A deleted event can't hide"],
 ];
 const THREATS: [string, string, boolean?][] = [
   ["A row edited by hand in the database", "Fingerprints: verify() breaks at that block"],
@@ -47,14 +39,6 @@ const NUMBERS: [string, string, string][] = [
   ["10", "siblings", "prove one event in a 1,000-event block: 160 bytes"],
   ["16", "bytes", "for a fingerprint: an event's, a block's, the head's"],
   ["3 of 5", "signed", "in an order's five steps: each key moment locks everything before it"],
-];
-const FILES: [string, string][] = [
-  ["chain.ts", "Streams, the mesh, blocks, verify, proofs, anchors"],
-  ["blake3.ts", "BLAKE3, with keyed and derive_key modes"],
-  ["bytes.ts", "Canonical encoding"],
-  ["merkle.ts", "RFC 6962 tree and audit paths"],
-  ["keys.ts", "ECDSA P-256 signers, non-extractable"],
-  ["mini.test.ts", "The tests, with BLAKE3's official vectors"],
 ];
 
 export interface Options {
@@ -99,10 +83,10 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
     <section class="bc-panel">
       <p class="bc-label"><b>Features</b> · and what they're for</p>
       <h2 class="bc-h2">What it gives a company</h2>
-      <p class="bc-p">Four things an ordinary database doesn't: <b>no silent edits</b>, even by whoever runs it; <b>who committed what</b>, signed at the moments that matter; <b>since when</b>, for every record and every new feature; and <b>proof you can hand over</b>, one record at a time, without opening the books. For leaving Business Central, two more: history imported with the date it happened and the date it was recorded, and two systems compared in one step.</p>
+      <p class="bc-p">Four things an ordinary database doesn't: <b>no silent edits</b>, even by whoever runs it; <b>who committed what</b>, signed at the moments that matter; <b>since when</b>, for every record and every new feature; and <b>proof you can hand over</b>, one record at a time, without opening the books.</p>
       <div class="bc-rows bc-feats">
         <div class="bc-row head"><span>Feature</span><span>What it's for</span></div>
-        ${FEATURES.map(([a, b, where]) => `<div class="bc-row"><span>${a}<i class="bc-tag${where === "Full" ? " full" : ""}">${where === "Mini" ? "Mini · live here" : "Full · private"}</i></span><span>${b}</span></div>`).join("")}
+        ${FEATURES.map(([a, b]) => `<div class="bc-row"><span>${a}</span><span>${b}</span></div>`).join("")}
       </div>
     </section>
 
@@ -145,16 +129,6 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
       <div class="bc-reads" style="margin-top:12px">
         ${NUMBERS.map(([v, u, what]) => `<div class="bc-read"><p class="bc-read-v">${v} <span class="bc-label">${u}</span></p><p class="bc-p" style="font-size:12px;margin-top:6px">${what}</p></div>`).join("")}
       </div>
-    </section>
-
-    <section class="bc-panel bc-src">
-      <p class="bc-label"><b>Code</b> · lib/babychain-mini</p>
-      <h2 class="bc-h2">Babychain Mini, in the open</h2>
-      <p class="bc-p">This page runs <b>Babychain Mini</b>: the hash, the chain and the mesh, the block, key-moment signatures, proofs and anchors. TypeScript, no dependencies, browsers and Node 20+. It writes the same bytes as the full Babychain, so a Mini chain verifies there unchanged. The full one, with its accounting, the state print, erasable personal data, packing and the production stores, is private.</p>
-      <div class="bc-code">${FILES.map(([f, w]) => `<div class="bc-file"><code>${f}</code><span>${w}</span></div>`).join("")}</div>
-      <div class="bc-cmd">npm i --no-save esbuild@0.24.2
-node scripts/babychain/test.mjs</div>
-      <a class="bc-link" href="${CODE}" target="_blank" rel="noopener">Read the code ${ARROW}</a>
       <div class="bc-foot"><p class="bc-label">magi0s · ad/babychain</p><button class="bc-ver" type="button" aria-label="Changes">${opts.version ? `v${opts.version}` : ""}</button></div>
     </section>`;
 
