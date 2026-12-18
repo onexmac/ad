@@ -4254,7 +4254,7 @@ varying vec3 vFaceN, vWp; uniform vec3 gc; uniform float gg;`).replace("gl_FragC
         vec2 cell = vec2((vUv.x * 1032. + 44. - 128.) / 216., ((1. - vUv.y) * 1058. + 71. - 157.42) / 170.21);
         vec2 ic = floor(cell), fc = cell - ic;
         float d = max(abs(ic.x - goal.x), abs(ic.y - goal.y));
-        // each ring a quarter second after the last, its squares turning in one after another around it (Marcos, 18 Dec:
+        // each ring a quarter second after the last, its squares turning in one after another around it (Marcos, 17 Dec:
         // "make the tiles grow more cascaded so we can notice the red growing"); game.js celebrate keeps the same clock
         vec2 dv = ic - goal; float sw = fract(atan(dv.y, dv.x) / 6.28318 + 1.);
         float p = clamp((wt - (d < .5 ? .02 : .18 + (d - 1.) * .24 + .16 * sw)) / .55, 0., 1.), q = p - 1.;

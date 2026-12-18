@@ -47,7 +47,7 @@ scene.add(sun, sun.target);
 // its shadow should blur a tiny bit and lose strength"; "lifted is closer to the source so it should be casting a
 // bigger shadow and blurrier one"). On the wood, the lamp's shadow is the window's. Layer 1 is the piece in hand; layer
 // 31 holds nothing, a shadow switched off.
-// its cone wide enough to hold the shadow of a piece held high, thrown well off its square (Marcos, 18 Dec: "the shadow of
+// its cone wide enough to hold the shadow of a piece held high, thrown well off its square (Marcos, 17 Dec: "the shadow of
 // the queen looks cropped here": at .4 the lamp's shadow camera cut it square)
 const handSun = new THREE.SpotLight(0xffffff, 0, 0, 1, 0, 0); handSun.castShadow = true;
 handSun.shadow.camera.near = .3; handSun.shadow.camera.far = 20;
@@ -59,7 +59,7 @@ const sky = new THREE.HemisphereLight(0xfff4e6, 0x3a2a1c, .05); scene.add(sky);
 // the render's two others: a cool fill from the front right, a rim from behind on the right
 const fill = new THREE.DirectionalLight(0xe8efff, .45); fill.position.set(2, 4, 9);
 const rim = new THREE.DirectionalLight(0xfff4e6, .7); rim.position.set(4, 4.5, -6.5); scene.add(fill, rim);
-// the red square turned to light when the puzzle is won (game.js celebrate). Marcos, 18 Dec: "The shining light from the
+// the red square turned to light when the puzzle is won (game.js celebrate). Marcos, 17 Dec: "The shining light from the
 // square still has a cheap 2d gradient fix ... render that properly in 3d, it's a queen piece and a lighted square".
 // The square itself is a panel of light: an area light its own size lying on it, facing up, so the queen standing on
 // it and the pieces near it are lit from below as a lamp under them would, evenly, with no hot spot. Its strength is
@@ -93,7 +93,7 @@ function ask() {
   const D = window.DeviceOrientationEvent;
   if (D?.requestPermission) D.requestPermission().then(r => {if (r === 'granted') addEventListener('deviceorientation', orient)}).catch(() => {});
 }
-// asked at the page's first touch, whatever it lands on, even the loading screen (index.html: Marcos, 18 Dec: "First
+// asked at the page's first touch, whatever it lands on, even the loading screen (index.html: Marcos, 17 Dec: "First
 // thing to do when webapp loads is to trigger the accelerometer"); iOS asks only from a touch
 if (window.__rqOrient) {asked = true; window.__rqOrient.then(r => {if (r === 'granted') addEventListener('deviceorientation', orient)})}
 else if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) addEventListener('deviceorientation', orient);
@@ -188,7 +188,7 @@ const THEMES = {
          sunC: 0xfff1e0, skyC: 0xfff4e6, groundC: 0x3a2a1c},
 };
 let mats = null;
-// the square's light on what stands on it and near it (Marcos, 18 Dec: "it doesn't light properly on the piece"): a light
+// the square's light on what stands on it and near it (Marcos, 17 Dec: "it doesn't light properly on the piece"): a light
 // lying flat under a piece reaches only what faces down, the collars' undersides, and a lacquered body facing sideways
 // stays dark. What the eye takes from a lamp under a piece is the piece glowing up from its foot: each piece's own colour
 // takes the square's light by how near the square it stands, how low the point is, and how much it faces down. The
@@ -276,7 +276,7 @@ const trayMat = new THREE.ShaderMaterial({
         vec2 cell = vec2((vUv.x * 1032. + 44. - 128.) / 216., ((1. - vUv.y) * 1058. + 71. - 157.42) / 170.21);
         vec2 ic = floor(cell), fc = cell - ic;
         float d = max(abs(ic.x - goal.x), abs(ic.y - goal.y));
-        // each ring a quarter second after the last, its squares turning in one after another around it (Marcos, 18 Dec:
+        // each ring a quarter second after the last, its squares turning in one after another around it (Marcos, 17 Dec:
         // "make the tiles grow more cascaded so we can notice the red growing"); game.js celebrate keeps the same clock
         vec2 dv = ic - goal; float sw = fract(atan(dv.y, dv.x) / 6.28318 + 1.);
         float p = clamp((wt - (d < .5 ? .02 : .18 + (d - 1.) * .24 + .16 * sw)) / .55, 0., 1.), q = p - 1.;
@@ -442,7 +442,7 @@ function frameCamera(now) {
   const cx = c.left + c.width / 2, cy = c.top + c.height / 2, tx = (cx - origin[0]) / scale, tz = (cy - origin[1]) / (scale * sinE);
   Object.assign(playCam, {left: -c.width / 2 / scale, right: c.width / 2 / scale, top: c.height / 2 / scale, bottom: -c.height / 2 / scale});
   playCam.position.set(tx, 20 * sinE, tz + 20 * cosE); playCam.lookAt(tx, 0, tz); playCam.updateProjectionMatrix(); playCam.updateMatrixWorld();
-  // the board tipping (Marcos, 18 Dec: "make the 3d board come from a top view and into the angle it's going to be
+  // the board tipping (Marcos, 17 Dec: "make the 3d board come from a top view and into the angle it's going to be
   // played, so it matches the preview when tapped"): game.js flies the board between its tile and its place and says
   // how far it is tipped, 0 as played to 1 straight down, the same clock as its flight (window.__rqTip). The camera
   // swings up over the tray about the tray's own middle, so the tray stays where the flight puts it; the pieces and
@@ -476,7 +476,7 @@ addEventListener('pointermove', e => {finger = [e.clientX, e.clientY]}, {passive
 addEventListener('pointerdown', e => {finger = [e.clientX, e.clientY]}, {passive: true});
 
 let dirty = 6, last = performance.now(), sig = '';
-// the knight is set down by hand, never square to the board (Marcos, 18 Dec: "some sort of natural grab for the horse, so
+// the knight is set down by hand, never square to the board (Marcos, 17 Dec: "some sort of natural grab for the horse, so
 // when we grab him he never lands straight, always at a random angle"): each square holding a knight keeps its turn
 // (yawAt, by square, since the board's figures are rebuilt every move); in the hand he turns, eased, from the turn he had
 // toward a new one, so he comes down already turned and keeps it; a knight that shows up anywhere else gets one of its own
@@ -491,7 +491,7 @@ function place(fig, p, dt, mode) {
   if (mode === 'hand') {
     const lifted = fig.closest('.lifted'), down = lifted.classList.contains('settle') || lifted.classList.contains('sliding');
     const want = window.__rqH ?? (down || !finger ? 0 : Math.max(0, (finger[1] - fy) / (scale * cosE)));   // __rqH: a test's height
-    // it rises to the finger over a few frames, not in one (Marcos, 18 Dec: "Grabbing a piece the shadow snaps at once into
+    // it rises to the finger over a few frames, not in one (Marcos, 17 Dec: "Grabbing a piece the shadow snaps at once into
     // grabbed mode, it flickers")
     p.h += (want - p.h) * (down ? 1 - Math.exp(-dt / .07) : 1 - Math.exp(-dt / .09)); h = p.h;
     // the sway follows the finger eased, and lets go of it the same way, so a piece let go of mid-swing comes down without
@@ -575,14 +575,14 @@ function tick(now) {
   if (window.__rqTrace) window.__rqTrace.push({t: now, hand: lift, ps: [...live.values()].map(p => `${p.key}${p.hand ? '*' : ''}:${p.obj.visible ? 1 : 0}:${p.faded ? p.faded[0]?.opacity.toFixed(2) : 's'}:${p.obj.position.x.toFixed(2)},${p.obj.position.y.toFixed(2)},${p.obj.position.z.toFixed(2)}:${p.obj.scale.x.toFixed(2)}:${p.obj.rotation.y.toFixed(2)}`)});
   if (sig === lastSig && dirty <= 0) return;
   // a phone is never still: the light following the hand, with nothing else moving, redraws at most 30 times a second,
-  // so the hand's tremor never keeps the whole scene drawing every frame (Marcos, 18 Dec: "Some animations are stuttering")
+  // so the hand's tremor never keeps the whole scene drawing every frame (Marcos, 17 Dec: "Some animations are stuttering")
   const core = sig.slice(sig.indexOf(';') + 1);
   if (core === lastCore && dirty <= 0 && now - lastDraw < 32) return;
   if (sig !== lastSig) dirty = 2; lastSig = sig; lastCore = core; lastDraw = now; dirty--;
   draw();
 }
 let lastSig = '', lastCore = '', lastDraw = 0;
-// ---- the glare (Marcos, 18 Dec: "Still the glowing square doesn't feel like light"): a light reads as light by what it
+// ---- the glare (Marcos, 17 Dec: "Still the glowing square doesn't feel like light"): a light reads as light by what it
 // does to the eye: it spills past its own edges, over what stands in front of it. The square is drawn alone, bright, in
 // the scene's own depth, with every piece and the rim black in front of it, so what hides it hides its source; that is
 // blurred out at three widths and laid over the board and the pieces as light, on the canvas above the page
@@ -665,7 +665,7 @@ function draw() {
   layer(3);   // over the page, the piece in hand shades what stands below it as any other
   set([...tw, mats.lifted], false); for (const m of pw) {m.colorWrite = true; m.depthWrite = true}
   for (const p of live.values()) p.shadow.visible = false;
-  // the rim stands in front of what is behind it (Marcos, 18 Dec: "Block looks off here with the wooden frame": a stone on
+  // the rim stands in front of what is behind it (Marcos, 17 Dec: "Block looks off here with the wooden frame": a stone on
   // the square behind the ledge showed its foot over the ledge's wood): over the page the tray is drawn into depth alone,
   // solid, so it goes down before the pieces; as the see-through shadow catcher it went down after them and hid nothing
   tray?.traverse(o => {if (o.isMesh) o.material = rimDepth});
@@ -681,7 +681,7 @@ track('fonts', document.fonts?.ready ?? Promise.resolve());
 for (const k of TRAYS) track(`tray-${k}`, load(`models/tray-${k}.glb`).then(s => (s.traverse(o => {if (o.isMesh) {o.castShadow = false; o.receiveShadow = true}}), trays[k] = s)));
 const frame = () => new Promise(r => requestAnimationFrame(() => r()));
 // every shader the game will need, compiled now, behind the loading screen, not on the frame that first needs it (Marcos,
-// 18 Dec: "There's a tiny flicker between pawn and queen"; "Some animations are stuttering"): each piece in each wood,
+// 17 Dec: "There's a tiny flicker between pawn and queen"; "Some animations are stuttering"): each piece in each wood,
 // see-through (a fade, a spin's trail), the shadow of a piece in hand, the tray tipped, the red square's glare. The
 // see-through copies are kept, never disposed, so their programs stay for the next piece that fades.
 const warmKeep = [];

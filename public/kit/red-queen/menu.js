@@ -1,4 +1,4 @@
-// The settings (Marcos, 18 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu
+// The settings (Marcos, 17 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu
 // that expands the footer as a card. With sound, changelog, language (same button text as the cubes)"): on the puzzle
 // box the bar's right corner is a burger; a tap grows the bar itself up into a card (the win card's pop, a touch past
 // its height and back) holding Sound, Tilt, the list of changes and the language key, and the burger turns into its

@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
 .relit .tray{visibility:hidden}
 /* its drop is a layer of its own under it, the tray's shape blurred once, never a filter on the canvas: a filter there is
-   worked out again every frame the scene draws, the whole canvas wide (Marcos, 18 Dec: "Some animations are
+   worked out again every frame the scene draws, the whole canvas wide (Marcos, 17 Dec: "Some animations are
    stuttering"). Two layers, the shadow and the win's gold, each the tray picture's shape (game.js open sets --tray-l and
    --tray-d), blurred as the old drop-shadow was (22 px is a deviation of 11); the blur on the outer, the shape on the
    inner, so the blur spreads past the shape */
@@ -96,7 +96,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .three .figure img,.three .lifted img,.three .shade,.three .lifted .spot{visibility:hidden}
 .three .figure.block{background:none}
 .three .lifted .model{filter:none}
-/* in 3D a piece changes hands at once (Marcos, 18 Dec: "Still, pieces flicker when put down for a second"): the piece
+/* in 3D a piece changes hands at once (Marcos, 17 Dec: "Still, pieces flicker when put down for a second"): the piece
    on its square came back from hidden on a 110 ms fade, so the model, its woods turned see-through, blinked out and
    in as the piece in hand let go of it. No fade on the hand-off, lifted or put down */
 .three .figure:not(.going):not(.pushed){transition:transform 140ms cubic-bezier(.18,.79,.35,1)}
@@ -250,7 +250,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* home: the puzzle box, laid as Hunny's shelf */
 .box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
 .tile{display:flex;flex-direction:column;gap:9px;text-align:left}
-/* a puzzle's board in the box is the tray seen from straight above, in its true proportions (Marcos, 18 Dec: "make the
+/* a puzzle's board in the box is the tray seen from straight above, in its true proportions (Marcos, 17 Dec: "make the
    3d board come from a top view and into the angle it's going to be played, so it matches the preview when tapped"):
    the flight starts from this very view and the 3D board tips down from it (scene3d.js). The tray is 4.28 wide and
    5.18 deep (four squares of .9 and the ledge's row, a rail of .34 all round): the rail is 7.94% of the width on every
@@ -440,7 +440,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @keyframes rise{from{scale:1 0}}
 .mini-grid i.r{box-shadow:inset 0 0 0 1.5px var(--crack)}
 
-/* the settings (Marcos, 18 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu
+/* the settings (Marcos, 17 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu
    that expands the footer as a card"): on the puzzle box, back and reset give way to the burger; the bar grows up into
    the card the way it grows into the win card, a touch past its height and back, and folds without the overshoot.
    harmonics: the bar's 20 less its 1 border and 8 padding is 11, the language key's corners; the switches are pills */

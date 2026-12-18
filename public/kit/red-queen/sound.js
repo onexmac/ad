@@ -1,11 +1,11 @@
-// Red Queen's music and sounds (Marcos, 18 Dec: "a beatbox of sort but for classic music, happier like the cubes,
+// Red Queen's music and sounds (Marcos, 17 Dec: "a beatbox of sort but for classic music, happier like the cubes,
 // flute, piano, and the board should sound like they are part of the same song ... The game has to feel like you are
 // making a symphony"). Nothing is recorded: every note is made here with Web Audio, as The Cubes' are.
 //
-// Second pass (Marcos, 18 Dec: "the notes a piece makes has to change a bit the pitch but same instrument in a rhythmic
+// Second pass (Marcos, 17 Dec: "the notes a piece makes has to change a bit the pitch but same instrument in a rhythmic
 // way when you move a piece ... then it calms down if the user doesn't move anything, if they keep moving the app tries
 // to make the song work with it, swoosh also has to be more melodic ... it has to be adaptive"): the conductor below.
-// Third (Marcos, 18 Dec: "after a piece sounds that instrument doesn't [go] down again trying to make a melody? Also each
+// Third (Marcos, 17 Dec: "after a piece sounds that instrument doesn't [go] down again trying to make a melody? Also each
 // puzzle tries to make its own song, slightly different flutes and blips, and pianos"): a move's note carries on down
 // the scale on the beat until the next move, and every puzzle has its own song, made from the box's by a seed.
 //

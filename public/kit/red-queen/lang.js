@@ -1,4 +1,4 @@
-// Red Queen in Spanish (Marcos, 18 Dec: the menu's language key, "same button text as the cubes"): every word the game
+// Red Queen in Spanish (Marcos, 17 Dec: the menu's language key, "same button text as the cubes"): every word the game
 // shows passes through t(), keyed by its English; what is written in the page carries data-t (its words) or data-ta
 // (its label for a screen reader). The list of changes stays in English, as The Cubes' does.
 const KEY = 'red-queen-lang';

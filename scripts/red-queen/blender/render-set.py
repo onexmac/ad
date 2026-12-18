@@ -448,7 +448,7 @@ WIN_SCAN = {'light': dict(frame=('teak_veneer', (.84, .17, .14)), a=('cherry_ven
                           b=('rosewood_veneer1', (.15, .012, .014), .24, 90, True))}
 WIN_GLOW = []   # (light, emission node, strength): put out for the window's renders
 def lamp(m, th, x, y):
-    """the red square as a light panel (Marcos, 18 Dec: "The shining light from the square still has a cheap 2d gradient
+    """the red square as a light panel (Marcos, 17 Dec: "The shining light from the square still has a cheap 2d gradient
     ... render that properly in 3d"): its face glows evenly, and an area light the size of the square lies on it facing
     up, so its light spreads as a panel's does, over the pocket's walls, the rails and the frame, with no hot spot"""
     nt = m.node_tree; nd = nt.nodes; out = nd.get('Material Output'); bs = nd.get('Principled BSDF')
@@ -459,7 +459,7 @@ def lamp(m, th, x, y):
     tint.inputs['B'].default_value = (1, .62, .42, 1)
     if src: nt.links.new(src, tint.inputs['A'])
     else: tint.inputs['A'].default_value = (.55, .08, .05, 1)
-    # and a light's core runs hot (Marcos, 18 Dec: "Still the glowing square doesn't feel like light"): a warm white under
+    # and a light's core runs hot (Marcos, 17 Dec: "Still the glowing square doesn't feel like light"): a warm white under
     # the red, so the face burns pale at its brightest and only the light it throws stays red
     hot = nd.new('ShaderNodeMix'); hot.data_type = 'RGBA'; hot.blend_type = 'ADD'; hot.inputs['Factor'].default_value = 1
     nt.links.new(tint.outputs['Result'], hot.inputs['A']); hot.inputs['B'].default_value = (.35, .19, .11, 1)

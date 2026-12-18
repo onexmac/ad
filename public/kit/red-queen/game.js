@@ -26,7 +26,7 @@ let index=Math.min(window.RQ_START??saved.at|0,puzzles.length-1),p,state,count=0
 const isBlack=t=>/^[nbrq]$/.test(t), movable=t=>t&&t!=='.'&&t!=='#'&&t!=='_'&&!isBlack(t);
 const rows=()=>p.rows||p.n;
 // efficiency leans on material the way the stars do: seven parts material, three parts moves
-// material is in points, as a chess player counts it (Marcos, 18 Dec: "material is how much it could have how much it end
+// material is in points, as a chess player counts it (Marcos, 17 Dec: "material is how much it could have how much it end
 // up having, those pieces aren't worth 2 points"): knight and bishop 3, rook 5, queen 9, a pawn 1, the pawn you are
 // crowning left out. What you end with is your pieces still standing and the black ones you took; what you could have,
 // the same at the end of the puzzle's best line (levels.js worth, or played out here with black's answers and the blocks).
@@ -40,7 +40,7 @@ const pad=i=>String(i+1).padStart(2,'0');
 // square; the second for material as good as the best win's, in points; the third for that within
 // its moves too. A quick win that loses pieces, or leaves black's standing, stays at one star.
 // material counts wherever a piece can be won or lost: black to take, or a rising block that crushes what stands on it
-// (Marcos, 18 Dec: "There was some material lost here due to the blocks": the stars and efficiency counted the loss, the
+// (Marcos, 17 Dec: "There was some material lost here due to the blocks": the stars and efficiency counted the loss, the
 // material line showed a dash)
 const stakes=()=>/[nbrq]/.test(p.start)||!!(p.rise||[]).length||took>0||gave>0;
 const starsFor=m=>haul(state)<could()?1:m>p.par?2:3;
@@ -137,7 +137,7 @@ function promote(i){
  // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
  // before the red queen transformation happens")
  // She takes the pawn's place at the height of the spin, read off the spin itself, never off a timer: a late frame used
- // to swap them after the blur had cleared, and the pawn blinked into a queen in plain sight (Marcos, 18 Dec: "There's
+ // to swap them after the blur had cleared, and the pawn blinked into a queen in plain sight (Marcos, 17 Dec: "There's
  // a tiny flicker between pawn and queen")
  const go=()=>{if(!c.isConnected)return;if(c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
   let swapped=false;
@@ -566,7 +566,7 @@ function show(v){
 // the puzzle box scrolls as one page (Marcos, 17 Dec: "the whole title should move with the puzzles, this fake indented
 // mask under the squiggle line looks awful"): the box runs from the frame's top, and the header rides its scroll, so
 // header, title and puzzles go up together and off the top of the frame, with no cut between them.
-// Pulled down, the header stuttered (Marcos, 18 Dec: "When swiping down on the menu the upper most header text
+// Pulled down, the header stuttered (Marcos, 17 Dec: "When swiping down on the menu the upper most header text
 // stutters"): it was moved by script from the scroll, a frame behind, and iOS's bounce runs off the main thread. Now, as
 // a finger or wheel starts on the box, the header is docked into the box at the very place it shows, so the box carries
 // it natively, bounce and all; leaving, it is undocked where it shows and eases home. One header, moved between parents.
@@ -597,7 +597,7 @@ let undock=()=>{};
 // shelving the pieces) is done first and the flight waits two frames for it to paint, so its first frames are never the
 // ones that drop; a longer, softer ease, the same both ways; and the two boards cross for longer, one fading into the other.
 const FLY=+new URLSearchParams(location.search).get('fly')||640;
-// springs (Marcos, 18 Dec: "let's add a springy tap interaction (on tap and while going back, not when it gets put on
+// springs (Marcos, 17 Dec: "let's add a springy tap interaction (on tap and while going back, not when it gets put on
 // the felt)"): out of its tile the board flies on an underdamped spring, past its place a touch and back, and tips
 // down from overhead to the angle it is played at, past it a little and back (scene3d.js turns the camera by
 // window.__rqTip, read on the same clock). Going back it is lifted first, a small pop up off the tray's place, then
@@ -618,7 +618,7 @@ function fly(toHome,i){
  if(toHome){const r=tile.getBoundingClientRect(),h=home.getBoundingClientRect(),foot=h.bottom-120;
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
  // out of its tile a puzzle always starts from its beginning: nothing of a game left half way, or won, is kept (Marcos,
- // 18 Dec: "if user completes a puzzle and goes to main it stays red, it should go back to the beginning. Don't save mid
+ // 17 Dec: "if user completes a puzzle and goes to main it stays red, it should go back to the beginning. Don't save mid
  // states")
  else{holdGather=true;open(i);holdGather=false}
  // a won board takes its red home with it, fading as it flies, so it lands as the tile it is (style.css, .flood.leave)
@@ -637,7 +637,7 @@ function fly(toHome,i){
    return{p:m,tip:S.tip(u),k:1+pop,op:1-sstep(T/1000-.34,T/1000-.04,t),mop:sstep(T/1000-.4,T/1000-.1,t)}}
   const m=S.move(t);return{p:1-m,tip:1-S.tip(t),k:1,op:sstep(0,.28,t),mop:1-sstep(0,.28,t)};
  };
- // the drawing and the board are one thing in flight (Marcos, 18 Dec: "the board and the drawing has to match in motion
+ // the drawing and the board are one thing in flight (Marcos, 17 Dec: "the board and the drawing has to match in motion
  // and proportions so it feels like a natural transition"): the tile's drawing rides on the board, the same width, and
  // it is the tray's top seen from the angle the board is at: in an orthographic view its depth shortens by the sine of
  // the angle, and it sits above the tray's middle (the point the board turns about, halfway down its thickness) by
@@ -669,7 +669,7 @@ function fly(toHome,i){
   };
  }));
 }
-// a tile pressed gives under the finger and springs back when let go (Marcos, 18 Dec: "a springy tap interaction")
+// a tile pressed gives under the finger and springs back when let go (Marcos, 17 Dec: "a springy tap interaction")
 $('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(t)t.classList.add('press')});
 for(const ev of ['pointerup','pointercancel','pointerleave'])$('box').addEventListener(ev,e=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')});
 $('box').addEventListener('scroll',()=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')},{passive:true});
