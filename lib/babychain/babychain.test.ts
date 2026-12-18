@@ -274,3 +274,58 @@ test("blocks close by themselves, and a receipt resolves when its block is seale
   assert.equal(block.height, 1);
   assert.ok((await chain.verify()).ok);
 });
+
+// ---- found in review (PR #545 audit)
+
+test("bytes: a key named __proto__ stays a key, and maps out of order are refused", () => {
+  const body = JSON.parse('{"__proto__":1,"a":2}');
+  const back = decodeValue(encodeValue(body)) as Record<string, unknown>;
+  assert.deepEqual(Object.keys(back), ["__proto__", "a"]);
+  assert.equal(Object.getPrototypeOf(back), Object.prototype);
+  assert.deepEqual(encodeValue(back as never), encodeValue(body));
+  // tag 7 (map), two entries, "b" then "a": a second way to write the same map is not canonical
+  const unsorted = new Writer().u8(7).uvar(2).str("b").u8(0).str("a").u8(0).done();
+  assert.throws(() => decodeValue(unsorted), /out of order/);
+  const twice = new Writer().u8(7).uvar(2).str("a").u8(0).str("a").u8(0).done();
+  assert.throws(() => decodeValue(twice), /out of order or repeated/);
+});
+
+test("ledger: a draft changed after append() doesn't change history", async () => {
+  const door = await createSigner();
+  const chain = await Babychain.create("drafts", door);
+  const dev = await createSigner();
+  await chain.enroll(dev, "phone");
+  const moves = [{ from: "a", to: "b", amount: 100, unit: "kg" }];
+  const body = { note: "first" };
+  await chain.append(dev, { stream: "s", kind: "k", body, moves });
+  moves[0].amount = 500; // a template reused for the next order
+  body.note = "changed";
+  await chain.append(dev, { stream: "s", kind: "k", body, moves });
+  await chain.seal();
+  assert.equal(chain.stream("s")[0].moves[0].amount, 100);
+  assert.equal(chain.stream("s")[0].body.note, "first");
+  assert.ok((await chain.verify()).ok);
+});
+
+test("proofs: the tree's size comes from the header, so a real leaf can't be moved", async () => {
+  const { chain, door, used } = await world();
+  const p = chain.prove(used.event.fp); // the last block holds three events; this is the third
+  assert.equal(p.size, 3);
+  assert.ok((await verifyProof(p, door.publicKey)).ok);
+  // root = node(node(L0, L1), L2): with size 2 and index 1 the same sibling reaches the same root
+  const moved = { ...p, index: 1, size: 2 };
+  const r = await verifyProof(moved, door.publicKey);
+  assert.ok(!r.ok);
+  assert.equal(r.steps[2].ok, false);
+});
+
+test("verify: blocks that seal while it runs don't make a healthy chain look broken", async () => {
+  const { chain, ana } = await world();
+  const running = chain.verify();
+  await chain.append(ana, { stream: "obra/7", kind: "note" });
+  await chain.seal();
+  const report = await running;
+  assert.ok(report.ok, JSON.stringify(report.breaks));
+  assert.equal(report.blocks, chain.blocks.length - 1);
+  assert.ok((await chain.verify()).ok);
+});
