@@ -389,17 +389,17 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const cur = active ? lineOf(active.line) : undefined;
     const last = cur?.toks[cur.toks.length - 1];
     const ended = !!cur && !wantsValue(last); // the line being written ends in a value
-    if (/^([0-9,]|000)$/.test(k)) {
+    if (/^([0-9.]|000)$/.test(k)) {
       if (active?.tok) {
         const before = active.fresh ? "" : active.draft ?? "";
-        if (k === "," && before.includes(",")) return;
-        const draft = before + (k === "," && !before.replace("-", "") ? "0," : k === "000" && !before.replace("-", "") ? "0" : k);
+        if (k === "." && before.includes(".")) return;
+        const draft = before + (k === "." && !before.replace("-", "") ? "0." : k === "000" && !before.replace("-", "") ? "0" : k);
         setActive({ ...active, draft, fresh: false });
         const v = draftValue(draft);
         edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === active.line ? { ...l, toks: l.toks.map((t) => (t.id === active.tok && t.k === "num" ? { ...t, v } : t)) } : l)) }));
         return;
       }
-      const d = k === "," ? "0," : k === "000" ? "0" : k;
+      const d = k === "." ? "0." : k === "000" ? "0" : k;
       placeValue({ k: "num", id: uid("n"), v: draftValue(d) }, d);
       return;
     }
@@ -420,7 +420,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     if (k === "±") {
       const t = cur?.toks.find((x) => x.id === active?.tok) ?? (last?.k === "num" ? last : undefined);
       if (!cur || !t || t.k !== "num") { if (cur && wantsValue(last)) press("−"); return; }
-      const was = active?.tok === t.id && !active.fresh ? active.draft ?? "" : String(t.v).replace(".", ",");
+      const was = active?.tok === t.id && !active.fresh ? active.draft ?? "" : String(t.v);
       const draft = was.startsWith("-") ? was.slice(1) : "-" + was;
       setActive({ line: cur.id, tok: t.id, draft, fresh: false });
       edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === cur.id ? { ...l, toks: l.toks.map((x) => (x.id === t.id && x.k === "num" ? { ...x, v: draftValue(draft) } : x)) } : l)) }));
@@ -508,12 +508,6 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         }),
       }));
       setActive({ line: active.line });
-      return;
-    }
-    // one key for both brackets: it closes one when the line has one open and ends in a value, otherwise it opens
-    if (k === "()") {
-      const open = (cur?.toks ?? []).reduce((n, t) => (t.k === "par" ? n + (t.p === "(" ? 1 : -1) : n), 0);
-      press(open > 0 && ended ? ")" : "(");
       return;
     }
     if (k === "(" || k === ")") {
@@ -775,7 +769,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       const t = line.toks.find((x) => x.id === tg.tok)!;
       commit();
       setPicked(null);
-      if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v).replace(".", ","), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
+      if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
       else setActive({ line: line.id });
       return;
     }
@@ -1613,13 +1607,13 @@ function Slider({ x, y, v0, set, done }: { x: number; y: number; v0: number; set
 }
 
 // Calcbot's keypad: three pages on one strip. Left of the keys, the tape; right of them, more keys.
-// Tydlig's keypad, in Cal35's dress (Marcos, 18 Dec): a header row (the brackets in one key, search, delete, and ÷ at
-// its end, heading the operations), the digits under it, and the other operations in their own column on the right,
+// Tydlig's keypad, in Cal35's dress (Marcos, 18 Dec): a header row (the brackets, each its own key, sharing the first
+// place; search, delete, and ÷ at its end, heading the operations), the digits under it, and the other operations in their own column on the right,
 // as tall as the digits' rows, = a tad taller, at the foot. Marcos: "operation buttons can't be this small".
-type Layout = { head: string[]; body: string[][]; ops: string[] };
-const HEAD = ["()", "search", "⌫", "÷"];
+type Layout = { head: (string | string[])[]; body: string[][]; ops: string[] };
+const HEAD = [["(", ")"], "search", "⌫", "÷"];
 const OPS = ["×", "−", "+", "="];
-const MAIN: Layout = { head: HEAD, body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ",", "±"]], ops: OPS };
+const MAIN: Layout = { head: HEAD, body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ".", "±"]], ops: OPS };
 const MORE: Layout = { head: HEAD, body: [["₡", "$", "⇄"], ["√", "x²", "^"], ["1/x", "%", "±"], ["π", "000", "AC"]], ops: OPS };
 
 /** The strip under the finger: it follows a sideways drag (rubber-banding past either end) and lands on a page on a
@@ -1710,7 +1704,7 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
   const key = (k: string, i: number, where: string) => (
         <button
           key={i}
-          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9,]$|^000$/.test(k) ? "" : "fn"}${where}`}
+          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9.]$|^000$/.test(k) ? "" : "fn"}${where}`}
           onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add("down"); haptic.select(); }}
           onPointerUp={(e) => e.currentTarget.classList.remove("down")}
           onPointerLeave={(e) => e.currentTarget.classList.remove("down")}
@@ -1721,17 +1715,19 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
             press(k);
             requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; if (ms > 40) tm.log("key", k, Math.round(ms)); }));
           }}
-          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k === "()" ? "Paréntesis" : k}
+          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k === "±" ? "Más o menos" : k}
         >
           {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k === "⇄" ? (
             <span className="cal-key-tc"><IcSwap /><small>TC {fmt(TC)}</small></span>
-          ) : k === "x²" ? <span>x<sup>2</sup></span> : k === "^" ? <span>x<sup>y</sup></span> : k}
+          ) : k === "±" ? <span className="cal-pm"><sup>+</sup>/<sub>−</sub></span> : k === "x²" ? <span>x<sup>2</sup></span> : k === "^" ? <span>x<sup>y</sup></span> : k}
         </button>
   );
   const body = rows.body.flat();
   return (
     <div className="cal-keys">
-      <div className="cal-keys-head">{rows.head.map((k, i) => key(k, i, k === "÷" ? "" : " head"))}</div>
+      <div className="cal-keys-head">
+        {rows.head.map((k, i) => (Array.isArray(k) ? <div key={i} className="cal-keys-pair">{k.map((x, j) => key(x, j, " head"))}</div> : key(k, i, k === "÷" ? "" : " head")))}
+      </div>
       {/* the keys at the frame's lower corners are marked: inverted, they take its curve */}
       <div className="cal-keys-body">{body.map((k, i) => key(k, i, i === body.length - 3 ? " bl" : ""))}</div>
       <div className="cal-keys-ops">{rows.ops.map((k, i) => key(k, i, k === "=" ? " br" : ""))}</div>
@@ -2065,7 +2061,8 @@ const IcSlider = () => <svg {...S}><path d="M3 12h18" /><rect x="9" y="8" width=
 const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
 const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
 const IcSwap = () => <svg {...S}><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5" /></svg>;
-const IcBackspace = () => <svg {...S}><path d="M9 5h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" /><path d="m12 9.5 5 5M17 9.5l-5 5" /></svg>;
+/** Delete: a key-cap pointing left, its corners square like every hairline here, the cross on the cap's own centre. */
+const IcBackspace = () => <svg {...S} width={28} height={28} strokeWidth={1.35}><path d="M8 6.5h13v11H8L3 12z" /><path d="M12.5 10l4 4M16.5 10l-4 4" /></svg>;
 
 /** The brick: Adelante green, from the AD Visual file's cover. */
 export function Brick({ size = 22 }: { size?: number }) {

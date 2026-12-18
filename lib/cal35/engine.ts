@@ -173,19 +173,19 @@ export function depths(lines: Line[], changedLines: Set<string>, changedCaps: Se
 /** The lines a line reads from, directly. */
 export const inputsOf = (l: Line) => l.toks.filter((t): t is Extract<Tok, { k: "ref" }> => t.k === "ref").map((t) => t.to);
 
-// ----- numbers, as Costa Rica writes them: a space between thousands, a comma for decimals -----
+// ----- numbers: a space between thousands, a point for decimals (Marcos, 18 Dec: "use points for decimals not commas") -----
 
 export function fmt(v: number, money = false): string {
   if (!Number.isFinite(v)) return "—";
   const neg = v < 0;
   let a = Math.abs(v);
-  if (a !== 0 && (a >= 1e15 || a < 1e-6)) return (neg ? "−" : "") + a.toExponential(4).replace(".", ",").replace("e+", "e").replace("e-", "e−");
+  if (a !== 0 && (a >= 1e15 || a < 1e-6)) return (neg ? "−" : "") + a.toExponential(4).replace("e+", "e").replace("e-", "e−");
   const dec = money ? (a >= 1000 ? 0 : 2) : Math.min(6, Math.max(0, 9 - Math.floor(Math.log10(a || 1))));
   a = Number(a.toFixed(dec));
   let [int, frac = ""] = a.toFixed(dec).split(".");
   frac = frac.replace(/0+$/, "");
   int = int.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return (neg ? "−" : "") + (money ? "₡" : "") + int + (frac ? "," + frac : "");
+  return (neg ? "−" : "") + (money ? "₡" : "") + int + (frac ? "." + frac : "");
 }
 
 /** A value in its currency: colones as money, dollars with their cents (when it has any), a quantity as it is. */
@@ -194,12 +194,13 @@ export function fmtCur(v: number, cur: Cur | undefined, big = false): string {
   if (cur === "USD") {
     if (!Number.isFinite(v)) return "—";
     const [int, frac] = Math.abs(v).toFixed(2).split(".");
-    return (v < 0 ? "−" : "") + "$" + int.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac === "00" ? "" : "," + frac);
+    return (v < 0 ? "−" : "") + "$" + int.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac === "00" ? "" : "." + frac);
   }
   return fmt(v, big);
 }
 
-/** What the keypad has typed so far into a number, kept as text so "12," and "0,50" show as typed. */
+/** What the keypad has typed so far into a number, kept as text so "12." and "0.50" show as typed (a comma, from a
+ *  draft kept before points, reads as one too). */
 export function draftValue(s: string): number {
   const n = Number(s.replace(",", "."));
   return Number.isFinite(n) ? n : 0;
