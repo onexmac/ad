@@ -533,11 +533,19 @@ export function fanfare() {
   timpani(T, 43 + k, .5); celesta(T + .02, 98 + k, .2, 2);
   duck0 = t; duck1 = T + S16 * 12; jump = 0; E = 1; homeAll();   // the piece starts over from its top at the next bar, full
 }
-// no way on: the flute sighs down, and the piece goes quiet with it
+// no way on: the flute sighs down, and the piece goes quiet with it. The sigh keeps the puzzle's time: it starts on
+// the next beat and walks in its tempo, in the gait of its left hand (Marcos, 18 Dec: "The losing jingle should match
+// the rythm of each puzzle"): the waltz's long-short-short, the arpeggio's lilt, the Alberti's even eighths, the
+// chorale's quarters, always ending on a long note held over the chord's root
+const SIGH = {waltz: [4, 2, 2, 12], arp: [3, 3, 2, 8], alberti: [2, 2, 2, 10], chorale: [4, 4, 4, 8]};
 export function resign() {
-  if (!go()) return; const t = now(), k = song.key; E = Math.min(E, .05); hush();
-  [[71, .22], [70, .22], [69, .22], [68, .7]].reduce((s, [m, l]) => (flute(s, m + k, l, .16, fxBus), s + l + .04), t);
-  duck0 = t; duck1 = t + 1.6;
+  if (!go()) return; const k = song.key, t = grid(4), g = SIGH[song.lh] || SIGH.alberti; E = Math.min(E, .05); hush();
+  let m = nearest(chordAt(t), 71 + k, 66 + k, 78 + k), s = t;
+  g.forEach((n, i) => {const last = i === g.length - 1, l = n * S16;
+    flute(s, m, last ? l : l * .85, last ? .17 : .15, fxBus);
+    if (last) {const r = tones(chordAt(s), 36 + k, 48 + k)[0] ?? 43 + k; piano(s, r, .1, l * 1.4, fxBus); piano(s, r + 12, .06, l * 1.2, fxBus)}
+    s += l; m -= 1});
+  duck0 = t; duck1 = s + S16 * 2;
 }
 // the pieces floating in to set up: a harp up the chord
 export function gather() {if (!go()) return; const t = grid(), run = tones(chordAt(t), 55, 84); run.forEach((m, i) => pluck(t + i * .045, m, .2, fxBus, .6)); homeAll()}
