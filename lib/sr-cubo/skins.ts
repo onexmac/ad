@@ -127,46 +127,29 @@ const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
 // the 3d equivalent of another face so no gradient there"), flat in the first step, its edges white; round it three
 // rings of that colour, fainter outward, round at the corners
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-function glowCube(W: number, H: number, k: Shades) {
-  const bright = mix(k.M, "#ffffff", 0.18);
-  // the light white with a hint of its colour, out to the top face's own tint at the rim, no deeper (Marcos, 18 Dec:
-  // "a better hue of the light so it stays white but with a hint of the color … the farthest point of color should
-  // be the same as the top face")
+// the light white with a hint of its colour, out to the top face's own tint at the rim, no deeper (Marcos, 18 Dec:
+// "a better hue of the light so it stays white but with a hint of the color … the farthest point of color should be
+// the same as the top face")
+const lightOf = (k: Shades) => {
   const light = mix("#ffffff", k.M, 0.08), top = mix("#ffffff", k.M, 0.32);
-  const LV = [0, 0.25, 0.5, 0.75, 1].map((t) => mix(light, top, t));
-  // the light: a block of it, rounded, inset EDGE pixels from every side; outside it the steps run EDGE pixels to the
-  // rim, the same on every side and every cubo, so a bigger cubo holds more light and looks brighter
-  const EDGE = 5, RC = 3;
-  // (the front only, rows 5 to H − 2: the top is another face, flat)
-  const FY0 = 5, FY1 = H - 2, fx = (W - 1) / 2, fy = (FY0 + FY1) / 2;
-  const x0 = Math.min(1 + EDGE + RC, fx), x1 = Math.max(W - 2 - EDGE - RC, fx);
-  const y0 = Math.min(FY0 + EDGE + RC, fy), y1 = Math.max(FY1 - EDGE - RC, fy);
-  const away = (px: number, py: number) =>
-    Math.max(0, Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(y0 - py, 0, py - y1)) - RC) / EDGE;
-  let out = "";
-  cubeRows(W, H).forEach((row, y) => {
-    let x = 0;
-    while (x < W) {
-      const col = (px: number) => {
-        const ch = row[px];
-        if (ch === ".") return "";
-        if (ch === "D") return k.M;
-        if (y < FY0) return ch === "H" ? "#ffffff" : top;     // the top: flat, lit, its edge white
-        const t = Math.min(1, away(px, y));
-        const L = Math.max(0, t) * (LV.length - 1), base = Math.min(LV.length - 2, Math.floor(L));
-        return LV[(L - base) * 16 > BAYER[y % 4][px % 4] + 0.5 ? base + 1 : base];
-      };
-      const c = col(x);
-      let n = 1;
-      while (x + n < W && col(x + n) === c) n++;
-      if (c) out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;
-      x += n;
-    }
-  });
-  const g = { bright };
-  // the rings, a pixel each, fainter outward
-  let rings = "";
+  return { top, bright: mix(k.M, "#ffffff", 0.18), LV: [0, 0.25, 0.5, 0.75, 1].map((t) => mix(light, top, t)) };
+};
+/** The light's colour at a pixel of a face from fx0, fy0 to fx1, fy1: a rounded block of it inset edge from every
+ * side, and the steps out to the rim, dithered. */
+function lightAt(LV: string[], f: [number, number, number, number], edge: number, rc: number) {
+  const [fx0, fy0, fx1, fy1] = f, mx = (fx0 + fx1) / 2, my = (fy0 + fy1) / 2;
+  const x0 = Math.min(fx0 + edge + rc, mx), x1 = Math.max(fx1 - edge - rc, mx);
+  const y0 = Math.min(fy0 + edge + rc, my), y1 = Math.max(fy1 - edge - rc, my);
+  return (px: number, py: number) => {
+    const t = Math.min(1, Math.max(0, Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(y0 - py, 0, py - y1)) - rc) / edge);
+    const L = t * (LV.length - 1), base = Math.min(LV.length - 2, Math.floor(L));
+    return LV[(L - base) * 16 > BAYER[py % 4][px % 4] + 0.5 ? base + 1 : base];
+  };
+}
+/** Three rings of a colour round a box W × H, a pixel each, fainter outward, round at the corners. */
+function ringsRound(W: number, H: number, colour: string) {
   const ALPHA = [0.9, 0.8, 0.5, 0.25];
+  let out = "";
   for (let y = -3; y < H + 3; y++) for (let x = -3; x < W + 3;) {
     const ring = (px: number) => {
       const dx = Math.max(0, -px, px - (W - 1)), dy = Math.max(0, -y, y - (H - 1));
@@ -175,13 +158,72 @@ function glowCube(W: number, H: number, k: Shades) {
     const d = ring(x);
     let m = 1;
     while (x + m < W + 3 && ring(x + m) === d) m++;
-    if (d >= 1 && d <= 3) rings += `<rect x="${x}" y="${y}" width="${m}" height="1" fill="${g.bright}" fill-opacity="${ALPHA[d]}"/>`;
+    if (d >= 1 && d <= 3) out += `<rect x="${x}" y="${y}" width="${m}" height="1" fill="${colour}" fill-opacity="${ALPHA[d]}"/>`;
     x += m;
   }
+  return out;
+}
+const runs = (W: number, y: number, col: (x: number) => string) => {
+  let out = "";
+  for (let x = 0; x < W;) {
+    const c = col(x);
+    let n = 1;
+    while (x + n < W && col(x + n) === c) n++;
+    if (c) out += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`;
+    x += n;
+  }
+  return out;
+};
+function glowCube(W: number, H: number, k: Shades) {
+  const { top, bright, LV } = lightOf(k);
+  // the light on the front only, rows 5 to H − 2 (the top is another face, flat); its edge five pixels deep, the same
+  // on every side and every cubo, so a bigger cubo holds more light and looks brighter
+  const FY0 = 5, at = lightAt(LV, [1, FY0, W - 2, H - 2], 5, 3);
+  let out = "";
+  cubeRows(W, H).forEach((row, y) => {
+    out += runs(W, y, (px) => {
+      const ch = row[px];
+      if (ch === ".") return "";
+      if (ch === "D") return k.M;
+      if (y < FY0) return ch === "H" ? "#ffffff" : top;     // the top: flat, lit, its edge white
+      return at(px, y);
+    });
+  });
+  let rings = ringsRound(W, H, bright);
   // and the cube's own cut corners, which would show the dark between the places, lit as the first ring
   for (const [x, y] of [[0, 0], [1, 0], [W - 2, 0], [W - 1, 0], [0, 1], [W - 1, 1], [0, H - 1], [W - 1, H - 1]])
-    rings += `<rect x="${x}" y="${y}" width="1" height="1" fill="${g.bright}" fill-opacity="${ALPHA[0]}"/>`;
+    rings += `<rect x="${x}" y="${y}" width="1" height="1" fill="${bright}" fill-opacity="0.9"/>`;
   return `<g class="sc-glow">${rings}</g>` + out;
+}
+/** A key lit as the cubos glow (Marcos, 18 Dec: "the pressed state should copy what we develop for the cubos"): for a
+ * key W × H pixels, its corners cut in stairs of tl, tr, br, bl, its fill inside the outline, as a picture for CSS,
+ * and the rings round its shape, 3 pixels out, so a cut corner glows along its stairs. */
+export function glowKey(W: number, H: number, k: Shades, cut: [number, number, number, number] = [1, 1, 1, 1]) {
+  const { bright, LV } = lightOf(k), fw = W - 2, fh = H - 2, at = lightAt(LV, [0, 0, fw - 1, fh - 1], 3, 2);
+  let fill = "";
+  for (let y = 0; y < fh; y++) fill += runs(fw, y, (x) => at(x, y));
+  const url = (w: number, h: number, body: string, vb = `0 0 ${w} ${h}`) =>
+    `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}' shape-rendering='crispEdges'>${body}</svg>`)}")`;
+  const [a, b, c, d] = cut;
+  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H &&
+    x + y >= a && (W - 1 - x) + y >= b && (W - 1 - x) + (H - 1 - y) >= c && x + (H - 1 - y) >= d;
+  const ALPHA = [0, 0.8, 0.5, 0.25];
+  const ringAt = (x: number, y: number) => {
+    if (inside(x, y)) return 0;
+    let best = 9;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++)
+      if (inside(x + dx, y + dy)) best = Math.min(best, Math.ceil(Math.hypot(dx, dy) - 0.2));
+    return best <= 3 ? best : 0;
+  };
+  let rings = "";
+  for (let y = -3; y < H + 3; y++) for (let x = -3; x < W + 3;) {
+    const r = ringAt(x, y);
+    let n = 1;
+    while (x + n < W + 3 && ringAt(x + n, y) === r) n++;
+    if (r) rings += `<rect x='${x}' y='${y}' width='${n}' height='1' fill='${bright}' fill-opacity='${ALPHA[r]}'/>`;
+    x += n;
+  }
+  return { fill: url(fw, fh, fill), rings: url(W + 6, H + 6, rings, `-3 -3 ${W + 6} ${H + 6}`) };
 }
 // a place across and down, in the look's pixels (the gap between places included)
 const span = (n: number, px: number) => n * px + (n - 1) * 2;

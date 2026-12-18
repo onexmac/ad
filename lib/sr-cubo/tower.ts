@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, crate, emptyOcc, fill, fits, take, TRUCK, type Occ } from "./cargo";
-import { cubeDesk, PEEK } from "./menu";
+import { BACK, cubeDesk, GAP } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -158,10 +158,12 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   const dpr = window.devicePixelRatio || 1;
   function fitsAt(v: number) {
     frame.style.setProperty("--u", `${v}px`);
-    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24 - PEEK * v;
+    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return 0;
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    // (the warehouse, and the truck standing whole above it at its back size, a gap between)
+    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
+    const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     return Math.max(2, Math.floor(fit * dpr) / dpr);

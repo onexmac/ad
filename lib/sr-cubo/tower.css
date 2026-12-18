@@ -58,7 +58,7 @@ html, body { margin: 0; background: #000; }
 
 /* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
    Ship below */
-.sc-b { --key-shadow: var(--honey-sh); --lamp: #6e5218; --lamp-hi: #8a6a26; --lamp-lo: #4e390e; --lamp-ink: #2a2015;
+.sc-b { --key-shadow: var(--honey-sh);
   --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
 .sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
 .sc-time { display: flex; }
@@ -67,14 +67,15 @@ html, body { margin: 0; background: #000; }
 @keyframes sc-blink { 50% { opacity: 0.35; } }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
-/* the two panels: the warehouse in front, low in the stage, the truck behind it, smaller and dimmed, its top seen over
-   the warehouse's; Flip swaps them. Their places are set by menu.ts (--fy in front, --by and --bs behind); the one
-   going back fades out on its way and comes back behind the other, which grows forward over it */
+/* the two panels: the warehouse in front, the truck behind it, smaller and dimmed, standing whole above it (Marcos, 18
+   Dec: "The whole cargo should be visible from above"); Flip swaps them. Their places are set by menu.ts (--fy in
+   front, --by and --bs behind); the one going back fades out on its way and comes back behind the other, which grows
+   forward over it */
 .sc-stage { position: relative; }
 .sc-stage > .sc-panel { position: absolute; left: 50%; top: 0; transform-origin: 50% 0;
   transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
 .sc-wh, .sc-flipped .sc-truck { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
-.sc-truck, .sc-flipped .sc-wh { z-index: 1; transform: translate(-50%, var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.5); pointer-events: none; }
+.sc-truck, .sc-flipped .sc-wh { z-index: 1; transform: translate(-50%, var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
 .sc-recede { animation: sc-recede 0.32s steps(8, end); }
 @keyframes sc-recede { 0% { opacity: 1; } 40% { opacity: 0; } 60% { opacity: 0; } 100% { opacity: 1; } }
 .sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
@@ -99,9 +100,15 @@ html, body { margin: 0; background: #000; }
 @keyframes sc-shine { 50% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); } }
 /* the foot's keys: lamps, dark when off and lit, glowing, when on; Ship shines when the truck is full */
 .sc-b .sc-bar .sc-keyw .sc-key { padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 5); }
-.sc-lamp:not(.sc-on):not(.sc-shine) .sc-key::before { background: linear-gradient(var(--lamp-hi) 0 var(--u), var(--lamp) var(--u) calc(100% - var(--u) * 2), var(--lamp-lo) calc(100% - var(--u) * 2)); }
-.sc-lamp:not(.sc-on):not(.sc-shine) .sc-key .sc-tx { opacity: 0.6; }
-.sc-lamp.sc-on { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); }
+/* off, a lamp is a plain honey key; on, and Ship ready, it glows as a lit cubo does (Marcos, 18 Dec: "the current
+   highlight style it the standard style (minus the glow), and the pressed state should copy what we develop for the
+   cubos"): its outline honey, its fill a rounded block of light dithered out to a honey tint at the rim, three rings
+   round it, breathing; menu.ts draws the light for the key's size (--glow-fill, --glow-rings) */
+.sc-lamp { isolation: isolate; }
+.sc-lamp.sc-on .sc-key, .sc-bar.sc-ready .sc-ship.sc-lamp .sc-key { --box-line: var(--honey); }
+.sc-lamp.sc-on .sc-key::before, .sc-bar.sc-ready .sc-ship.sc-lamp .sc-key::before { background: var(--glow-fill) 0 0 / 100% 100%; }
+.sc-lamp.sc-on::after, .sc-bar.sc-ready .sc-ship.sc-lamp::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: calc(var(--u) * -3); background: var(--glow-rings) 0 0 / 100% 100%; animation: sc-glow 1.2s steps(1, end) infinite; }
 .sc-lamp.sc-shine { animation: sc-shine 0.8s steps(2, end) infinite; }
 /* Ship's slide: the key stretches left along a track laid over the other keys; ready from half way */
 .sc-slot { position: relative; display: block; height: 100%; }
@@ -111,8 +118,6 @@ html, body { margin: 0; background: #000; }
   height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
   opacity: 0; pointer-events: none; transition: opacity 0.12s steps(3, end); }
 .sc-armed .sc-track { opacity: 1; }
-.sc-bar.sc-ready .sc-ship.sc-lamp .sc-key .sc-tx { opacity: 1; }
-.sc-bar.sc-ready .sc-ship.sc-lamp .sc-key::before { background: linear-gradient(var(--white) 0 var(--u), var(--honey-hi) var(--u) calc(100% - var(--u) * 2), var(--honey) calc(100% - var(--u) * 2)); }
 /* Cargo on: the cubos that fit glowing (./skins.ts draws the glow; it breathes here), the ones that don't flashing red; one tapped that won't go shakes */
 .sc-lit .sc-glow { animation: sc-glow 1.2s steps(1, end) infinite; }
 @keyframes sc-glow { 50% { opacity: 0.65; } }

@@ -17,7 +17,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { LOOK, SHADES, type Mood } from "./skins";
+import { glowKey, LOOK, SHADES, type Mood } from "./skins";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -40,9 +40,9 @@ export type Chrome = {
   busy(): boolean;                                        // the title or a pop-up is up: the clock stops
   over(score: number, best: number): void;
 };
-/** How many pixels of the panel behind show over the one in front (Marcos, 18 Dec: "Push warehouse a bit lower so
- * cargo can be seen here"). */
-export const PEEK = 30;
+/** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
+ * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
+export const BACK = 0.6, GAP = 4;
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -87,6 +87,17 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
   foot.append(track, cargo.wrap, flip.wrap, slot);
   page.append(hud, stage, foot);
   frame.append(page);
+  // a lamp lit, and Ship ready, glow as a cubo does: their light drawn for the key's size, in pixels
+  const lit = new Map<string, ReturnType<typeof glowKey>>();
+  const cuts = new Map<HTMLElement, Box4>();               // each lamp's corners, as fit cut them
+  const light = (k: { wrap: HTMLElement; key: HTMLElement }, wpx = k.key.offsetWidth) => {
+    const W = Math.round(wpx / u), H = Math.round(k.key.offsetHeight / u), cut = cuts.get(k.wrap) ?? all(1);
+    const id = `${W}x${H}:${cut.join(",")}`;
+    if (W < 3 || H < 3) return;
+    if (!lit.has(id)) lit.set(id, glowKey(W, H, SHADES.gold, cut));
+    const g = lit.get(id)!;
+    k.wrap.style.setProperty("--glow-fill", g.fill); k.wrap.style.setProperty("--glow-rings", g.rings);
+  };
   const on = { cargo: false, flip: false };
   const lamp = (which: "cargo" | "flip", v: boolean) => {
     on[which] = v;
@@ -121,6 +132,7 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
       const m = reach(), w = snap(K + Math.min(s, m));
       ship.wrap.style.transition = how === "drag" ? "none" : `width ${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
       ship.wrap.style.width = `${w}px`;
+      if (s >= m * 0.5) light(ship, w);
       foot.classList.toggle("sc-ready", s >= m * 0.5);
     };
     const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) foot.classList.remove("sc-armed"); }); };
@@ -358,23 +370,24 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
       // in stairs; the others keep their own; the wells hold the cubes' step and a rim
       const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
       box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
+      cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(flip.wrap, all(1)); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
-      // the two panels' places: in front, in the room under the peek, in the middle of it; behind, smaller on a
-      // whole pixel and dimmed, its top PEEK pixels over the top of the one in front
-      const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, P = PEEK * u;
-      const bs = Math.max(1, Math.floor(u * 0.8 * dpr)) / dpr / u;
-      const front = (e: HTMLElement) => Math.round((P + (S - P - e.offsetHeight) / 2) / u) * u;
+      // the two panels' places: the one behind smaller, on a whole pixel, dimmed, whole above the one in front, the
+      // pair in the middle of the stage
+      const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
+      const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
+      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - f.offsetHeight - G - b.offsetHeight * bs) / 2);
       for (const [e, o] of [[panel, truck], [truck, panel]]) {
-        e.style.setProperty("--fy", `${front(e)}px`);
-        // (and never showing under it either: a taller one behind goes up as far as it must)
-        const fo = front(o);
-        e.style.setProperty("--by", `${Math.round(Math.min(fo - P, fo + o.offsetHeight - e.offsetHeight * bs - 2 * u) / u) * u}px`);
+        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * bs + G)}px`);
+        e.style.setProperty("--by", `${snap(top(o, e))}px`);
         e.style.setProperty("--bs", String(bs));
       }
+      // the lamps' light, drawn for their size
+      light(cargo); light(flip); light(ship);
     },
     score, time, lamp,
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
