@@ -66,19 +66,19 @@ const pixel: Skin = {
 };
 
 // ---- B: Cubes. Read pixel by pixel off the cube Marcos sent (18 Dec: "Do a pixel readout and decide on 4 shades of
-// the same color to paint it"): 16 wide, its four greys 120 / 187 / 215 / 250, so four shades of one hue: dark (the
-// outline, and Sr. Cubo's face), mid (the front), light (the top, the bevels), hi (the edge and the glints). The
-// readout is 18 tall; two plain rows of front come out so it sits on a square place. Rows, left to right, the middle
-// pixel stretched to the cube's width: . nothing, D dark, M mid, L light, H hi.
+// the same color to paint it"): its four greys 120 / 187 / 215 / 250 are four shades of one hue: dark (the outline,
+// and Sr. Cubo's face), mid (the front), light (the top, the bevels), hi (the edge and the glints). The readout is
+// 16 × 18; drawn at that size its pixels came out thin ("Not as thick as your approach"), so it keeps the chunky
+// pixel of 12 a place and folds to 12 × 12: one row of top, five of plain front gone, the order of shades kept.
+// Rows, left to right, the middle pixel stretched to the cube's width: . nothing, D dark, M mid, L light, H hi.
 const ROWS_B = [
   ["..D", "D", "D.."],
   [".DH", "L", "HD."],
-  ["DLL", "L", "LLD"],
   ["DHL", "L", "LHD"],
   ["DHH", "H", "HHD"],   // the edge where the top meets the front
   ["DHL", "M", "LHD"],
   ["DLM", "M", "MLD"],
-  ...Array.from({ length: 7 }, () => ["DMM", "M", "MMD"]),
+  ...Array.from({ length: 4 }, () => ["DMM", "M", "MMD"]),
   ["DDM", "M", "MDD"],
   [".DD", "D", "DD."],
 ];
@@ -107,15 +107,15 @@ function cube(w: number, k: Shades) {
   return out;
 }
 // his face (Cubo's, lib/axis-cube/cubo.js) in his own four shades, low on the front as on the readout: eyes on rows
-// 8 and 9 of 16, centred across his two places
+// 6 and 7 of 12, the mouth under them, centred across his two places
 const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cubo.L, blush: SHADES.cubo.L, tear: SHADES.cubo.H };
 const lowFace = (m: Mood, w: number): R[] =>
-  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + 5, fw, h, c] as R);
+  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + (y < 6 ? 3 : 2), fw, h, c] as R);
 const cubes: Skin = {
-  id: "b", px: 16, gap: 1, pad: 2,
-  square(kind) { return svg(16, 16, cube(16, SHADES[kind]), true); },
+  id: "b", px: 12, gap: 1, pad: 2,
+  square(kind) { return svg(12, 12, cube(12, SHADES[kind]), true); },
   cubo(m) {
-    return svg(33, 16, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
+    return svg(25, 12, cube(25, SHADES.cubo) + rects(lowFace(m, 25), CUBO_FACE), true);
   },
   // an empty socket at every place, a shade up from the dark well
   ground(cols, rows) {
