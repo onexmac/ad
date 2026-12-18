@@ -1403,7 +1403,9 @@ function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children:
       className={`cal-bar ${sheet ? "sheet" : ""}`}
       style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
       onPointerDown={(e) => {
-        if (!(e.target as HTMLElement).closest(".cal-grip")) return;
+        // the handle, or (inverted) anywhere on the black band between the card and the keys, edge to edge
+        const t = e.target as HTMLElement;
+        if (!t.closest(".cal-grip") && !(lift && !sheet && (t === e.currentTarget || t.classList.contains("cal-bar-in")))) return;
         e.currentTarget.setPointerCapture(e.pointerId);
         tgt().stop();
         pull.current = { y0: e.clientY - tgt().get(), s: [[e.timeStamp, e.clientY]] };

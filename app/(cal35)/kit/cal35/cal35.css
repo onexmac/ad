@@ -225,7 +225,7 @@ html, body { background: #000; }
 .inv .cal-card { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--paper); border-radius: 0 0 28px 28px; overflow: hidden; position: relative; z-index: 5; } /* vvt: runs to the screen's top, rounded at its foot like the frame. Above the keypad: pulled, its foot comes down over the keys (a negative margin, from the grip) */
 .inv .cal-board { padding-bottom: 120px; }
 .inv .cal-bar { position: relative; z-index: 4; left: auto; right: auto; bottom: auto; flex: none; margin-bottom: var(--vvv-kb, 0px); background: transparent; border: 0; box-shadow: none; overflow: visible; }
-.inv .cal-bar-in { position: relative; padding: 10px 8px 8px; }
+.inv .cal-bar-in { position: relative; padding: 13px 8px 8px; } /* the black band over the keys is the handle, edge to edge */
 .inv .cal-bar:not(.sheet) {
   --key: #2b2d31; --key-edge: #1d1e21; --ink: #f2f3ef; --panel: #1b1c1f; --line: #2a2c30; --mute: #8f949b; --faint: #5d6269;
   --slate: #59616c; --on-slate: #ffffff; --halo: rgb(255 255 255 / .18);
