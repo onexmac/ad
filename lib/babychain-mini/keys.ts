@@ -1,6 +1,6 @@
 // Who signed it: device keys and the door's key.
 //
-// Every event is signed by the key of the person's device. The browser makes that key with WebCrypto and can't
+// Every key moment is signed by the key of the person's device. The browser makes that key with WebCrypto and can't
 // export it (`extractable: false`), so nobody, not even whoever runs the servers, can lift it and sign as that
 // person; with a passkey it lives in the phone's secure chip. A web app can't hold a key of its own (anything in
 // its code is public), so "which door it came through" is the Babychain service's key, which seals every block;

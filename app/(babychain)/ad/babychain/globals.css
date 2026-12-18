@@ -232,3 +232,10 @@ a { color: inherit; }
 .cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
 .cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
 .cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }
+
+/* a key moment: the device signed it; a light centre on the square */
+.bc-ev.sig, .bc-legend i.sig { background-image: linear-gradient(var(--panel), var(--panel)); background-size: 4px 4px; background-position: center; background-repeat: no-repeat; }
+
+/* features: where each one runs, under its name */
+.bc-tag { display: block; margin-top: 6px; font: 500 8.5px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--signal-deep); }
+.bc-tag.full { color: var(--ink-faint); }
