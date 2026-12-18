@@ -96,16 +96,20 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
 };
-// a square's top is a cardboard box's (Marcos, 18 Dec: "the not sr. Cubo lets have a fold like a car board
-// package"): its two flaps meet down the middle, the left one's edge in shade, the right one's caught by the light,
-// the crease carried on through the edge where the top folds down to the front. Sr. Cubo has no fold.
-const FOLD: Record<number, [string, string]> = { 1: ["M", "H"], 2: ["M", "H"], 3: ["M", "H"], 4: ["L", "H"] };
+// a square's front is a cardboard box's end, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold
+// like a car board package"; then, drawing it: "No the crest stays clean is at the front"): a crease from each corner
+// of the front to the ends of a short seam across its middle, in the cube's dark. The top stays clean; Sr. Cubo has
+// no fold. As drawn for a front 16 across, rows 5 to 16.
+const CREASE: [number, number][] = [
+  [5, 10], [6, 10], [7, 10], [8, 10], [9, 10], [10, 10],               // the seam
+  [2, 6], [3, 7], [4, 8], [4, 9], [13, 6], [12, 7], [11, 8], [11, 9],  // to the top corners
+  [4, 11], [4, 12], [3, 13], [3, 14], [2, 15], [11, 11], [11, 12], [12, 13], [12, 14], [13, 15],   // to the foot's
+];
 function cube(w: number, k: Shades, fold = false) {
   let out = "";
   ROWS_B.forEach(([l, m, r], y) => {
     let row = l + m.repeat(w - 6) + r;
-    const f = fold ? FOLD[y] : undefined, c = w / 2 - 1;
-    if (f) row = row.slice(0, c) + f[0] + f[1] + row.slice(c + 2);
+    if (fold) for (const [cx, cy] of CREASE) if (cy === y) row = row.slice(0, cx) + "D" + row.slice(cx + 1);
     for (let x = 0; x < w;) {
       const c = row[x]; let n = 1;
       while (row[x + n] === c) n++;
