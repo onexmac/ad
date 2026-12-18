@@ -19,6 +19,11 @@ const js = await esbuild.build({
 const css = fs.readFileSync(path.join(ROOT, "lib/sr-cubo/tower.css"), "utf8");
 // C's letters: Cube OS, the face The Cubes draws its screens in, carried in the page
 const cubeOs = `@font-face { font-family: "Cube OS"; src: url("data:font/otf;base64,${fs.readFileSync(path.join(ROOT, "public/kit/axis-cube/cube-os.otf")).toString("base64")}") format("opentype"); }`;
+const SEARCH = {
+  a: "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap a column to clack it down so the bottom square pops on top; swipe a row or column to slide it, like a flat Rubik's cube. Modern bright look, rounded squares, no outlines.",
+  b: "A puzzle toy: a tower of pastel squares with three smiling Sr. Cubo faces among them. Tap a column to clack it down so the bottom square pops on top; swipe a row or column to slide it, like a flat Rubik's cube. Cartoony look with thick black outlines on ruled paper.",
+  c: "A puzzle toy: a tower of pixel-art blocks with three Sr. Cubo faces among them, in an old monochrome computer interface. Tap a column to clack it down so the bottom block pops on top; swipe a row or column to slide it, like a flat Rubik's cube.",
+};
 const NAMES = { a: "Sr. Cubo A", b: "Sr. Cubo B", c: "Sr. Cubo C" };
 for (const skin of SKINS) {
   const page = `<!DOCTYPE html>
@@ -27,6 +32,7 @@ for (const skin of SKINS) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>${NAMES[skin]}</title>
+<meta name="claude:search" content="${SEARCH[skin]}">
 <style>${(skin === "c" ? cubeOs : "") + css}</style>
 <body>
 <script>window.SC_SKIN = ${JSON.stringify(skin)};</script>
