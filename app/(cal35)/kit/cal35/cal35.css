@@ -237,8 +237,9 @@ html, body { background: #000; }
 /* a sheet comes back as a light card under the canvas card */
 .inv .cal-bar.sheet { background: var(--panel); border-radius: 20px; margin: 8px 8px calc(8px + var(--vvv-kb, 0px)); overflow: hidden; } /* 8 in from the frame like the floating bar: its foot takes the frame's curve drawn in (inline) */
 .inv .cal-bar.sheet .cal-bar-in { padding-top: 6px; }
-/* the grip: the plain one, on the black over the keys (its page dots), lit enough to read on black */
-.inv .cal-bar:not(.sheet) .cal-grip, .inv .cal-bar:not(.sheet) .cal-grip i { --key-edge: #4a4e55; }
+/* the grip: one pill on the black over the keys, lit enough to read on black; no page dots here */
+.inv .cal-bar:not(.sheet) .cal-grip { --key-edge: #4a4e55; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
+.inv .cal-bar:not(.sheet) .cal-grip i { display: none; }
 /* the keys by the frame's corners take its curve, drawn inward by their distance (vvv) */
 .inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:nth-last-child(4), .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
 .inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:last-child, .cal-folded > .cal-key:last-child, .cal-tape-foot > :last-child) { border-bottom-right-radius: var(--kc, 11px); }
