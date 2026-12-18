@@ -119,6 +119,12 @@
           "name": "KPI",
           "description": "El tablero de gerencia, las alertas de despacho y los sellos que salen: fotografialos y verificalos con la cámara",
           "code": "app/(kpi)/ad/kpi"
+        },
+        {
+          "slug": "babychain",
+          "name": "Babychain",
+          "description": "Un historial que solo crece, donde cada registro prueba de dónde vino: cómo funciona, con el diagrama del Sr. Cubo, y una cadena viva para intentar engañarla",
+          "code": "app/(babychain)/ad/babychain"
         }
       ]
     }
