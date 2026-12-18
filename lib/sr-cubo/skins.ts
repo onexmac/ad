@@ -4,16 +4,14 @@
 //   A  Pixel: an old desktop's window in one size of chunky pixel, the window and its letters too. A square is 12 of
 //      them; Sr. Cubo is Cubo's own pixel face (21 × 10) in a block of 25 × 12. Empty sockets in the well mark every
 //      place, so a line in the hand shows how far it has gone.
-//   B  Chunks (the Chunks' title screen): jelly cubes with a lid, a dark outline of their own hue and sleepy faces,
-//      standing in golden lanes that spell SR CUBO in big letters, chevrons near their ends, on black.
+//   B  Cubes: each square a little pixel cube (a lighter top face, a white edge, a flat front, an outline of its own
+//      hue), packed as tight as A, on black.
 //
-// A skin only draws: a square of a colour, Sr. Cubo in a mood, and what stands behind the tower (A's sockets, B's
-// lanes), as SVG on its own grid (px a square, gap between, pad round the tower). Moving them is the tower's.
+// A skin only draws: a square of a colour, Sr. Cubo in a mood, and what stands behind the tower (empty sockets), as SVG on its own grid (px a square, gap between, pad round the tower). Moving them is the tower's.
 // Colours: the cubes' hues for Marcos's eyes (no purple, green clear of yellow and orange): orange a tad stronger,
 // green a tad tealish, red a true red, pink a real pink, clear of red on the blue side (Marcos, 18 Dec: "let's try
 // the pink be more pink").
 import { FACES, blockRects } from "../axis-cube/cubo.js";
-import { textRects } from "./pixfont";
 
 export type Mood = "smile" | "blink" | "happy" | "sad";
 export type Kind = "red" | "orange" | "yellow" | "green" | "blue" | "pink" | "cubo";
@@ -26,7 +24,7 @@ export type Skin = {
   px: number; gap: number; pad: number;                  // a square, the gap, the tower's padding, in its pixels
   square(kind: Square): string;
   cubo(m: Mood): string;
-  // what stands behind the tower, reaching `over` pixels above it and `under` below (B's lanes stand taller)
+  // what stands behind the tower, reaching `over` pixels above it and `under` below it
   ground(cols: number, rows: number): { svg: string; over: number; under: number };
 };
 
@@ -67,62 +65,50 @@ const pixel: Skin = {
   },
 };
 
-// ---- B: Chunks, as in the reference: a cube 12 pixels square, its outline its own hue gone dark, its corners two
-// steps round; a lid across its top third, lighter, with a white glint, its lip a shade darker; the body; a shaded
-// foot. A sleepy face in the outline's colour (shut eyes, a small mouth), as the reference's grey chunk has; Sr. Cubo
-// is awake, Cubo's own face, white with his blue ring, two cubes and the gap wide.
-type Jelly = { o: string; b: string; l: string; m: string; d: string; h: string };
-const JELLY: Record<Square | "cubo", Jelly> = {
-  red: { o: "#5e0c1a", b: "#ef3b4d", l: "#ff8590", m: "#d42a3c", d: "#b41f33", h: "#ffe0e3" },
-  orange: { o: "#5e2500", b: "#ff7a14", l: "#ffb066", m: "#e86400", d: "#c95200", h: "#fff0de" },
-  yellow: { o: "#4d4a00", b: "#eaf03a", l: "#f8fb9e", m: "#d4da1c", d: "#b8bd12", h: "#ffffe8" },
-  green: { o: "#073f30", b: "#2ad3a0", l: "#86f0cf", m: "#18ba8a", d: "#12a277", h: "#e4fff6" },
-  blue: { o: "#0f366e", b: "#47a6ff", l: "#a0d3ff", m: "#3290ee", d: "#2274d4", h: "#ecf7ff" },
-  pink: { o: "#5e0b45", b: "#ff4fc4", l: "#ff9fe0", m: "#ec37b0", d: "#cf2a9b", h: "#ffe8f7" },
-  cubo: { o: RING, b: "#f1f1f6", l: "#ffffff", m: "#dfe0e9", d: "#c6c8d5", h: "#ffffff" },
+// ---- B: Cubes. Each square a little cube seen from a touch above, built the way Marcos pointed at (18 Dec: "it's
+// not like it has gradient, it's a cube"): its top face a lighter tint, a pixel narrower each side; a white line
+// where the top meets the front; the front one flat colour; all of it in an outline of its own hue gone dark, the
+// corners a step round. No faces on the squares ("No faces for the other cubes"); Sr. Cubo is the same cube, white,
+// in his blue, with Cubo's face on his front. Packed as tight as A ("more crowded like the other sr. Cubes").
+type Cube = { o: string; top: string; front: string };
+const CUBE: Record<Square | "cubo", Cube> = {
+  red: { o: "#a3172b", top: "#ff97a1", front: "#ee3b4e" },
+  orange: { o: "#a84600", top: "#ffb878", front: "#ff7a14" },
+  yellow: { o: "#7f8400", top: "#fafca8", front: "#e6ec34" },
+  green: { o: "#0b7d59", top: "#93f2d4", front: "#2ad3a0" },
+  blue: { o: "#1c5fc4", top: "#abd8ff", front: "#47a6ff" },
+  pink: { o: "#a8137a", top: "#ffaee5", front: "#ff4fc4" },
+  cubo: { o: RING, top: "#f6f7fc", front: "#dfe3ee" },
 };
-function jelly(w: number, j: Jelly, sleepy: boolean) {
+function cube(w: number, k: Cube) {
   const r: R[] = [
-    [2, 0, w - 4, 1, "o"], [1, 1, 1, 1, "o"], [w - 2, 1, 1, 1, "o"], [0, 2, 1, 8, "o"], [w - 1, 2, 1, 8, "o"],
-    [1, 10, 1, 1, "o"], [w - 2, 10, 1, 1, "o"], [2, 11, w - 4, 1, "o"],
-    [2, 1, w - 4, 1, "l"], [1, 2, w - 2, 2, "l"],           // the lid
-    [1, 4, w - 2, 1, "m"],                                   // its lip
-    [1, 5, w - 2, 4, "b"], [1, 9, w - 2, 1, "d"], [2, 10, w - 4, 1, "d"],   // the body, its foot
-    [3, 1, 3, 1, "h"], [2, 2, 2, 1, "h"],                     // the glint
+    [2, 0, w - 4, 1, "o"],                                   // the top face: a pixel narrower each side
+    [1, 1, 1, 2, "o"], [w - 2, 1, 1, 2, "o"], [2, 1, w - 4, 2, "top"],
+    [2, 1, 1, 1, "w"], [w - 3, 1, 1, 1, "w"],                 // its corners catch the light
+    [0, 3, 1, 7, "o"], [w - 1, 3, 1, 7, "o"], [1, 3, w - 2, 1, "w"],   // the edge where it meets the front
+    [1, 4, w - 2, 6, "front"],                                // the front, one colour
+    [1, 10, 1, 1, "o"], [w - 2, 10, 1, 1, "o"], [2, 10, w - 4, 1, "front"], [2, 11, w - 4, 1, "o"],
   ];
-  if (sleepy) r.push([3, 6, 2, 1, "o"], [w - 5, 6, 2, 1, "o"], [w / 2 - 1, 8, 2, 1, "o"]);
-  return rects(r, j as unknown as Record<string, string>);
+  return rects(r, { o: k.o, top: k.top, front: k.front, w: "#ffffff" });
 }
-const C_FACE = { ink: "#363948", mouth: "#d0605a", tongue: "#ff9aa6", blush: "#ffb0bf", tear: "#8fdcff", face: JELLY.cubo.b };
-// the lanes, gold as in the reference: chevrons near each end, a big letter in the middle a shade lighter with a
-// shade darker under it, a lit top, a thick dark foot
-const LANE = { body: "#efb23c", top: "#f8d684", foot: "#b97d1c", footTop: "#d0922a", chev: "#f8d27a", letter: "#f6cf72", letterShade: "#d8962a" };
-const chunks: Skin = {
-  id: "b", px: 12, gap: 6, pad: 2,                       // (lanes two pixels wider than a cube each side, two apart)
-  square(kind) { return svg(12, 12, jelly(12, JELLY[kind], true), true); },
+const B_INK = { ink: "#2b2d3a", mouth: "#d0605a", tongue: "#ff9aa6", blush: "#ffb0bf", tear: "#8fdcff", face: CUBE.cubo.front };
+const cubes: Skin = {
+  id: "b", px: 12, gap: 1, pad: 2,
+  square(kind) { return svg(12, 12, cube(12, CUBE[kind]), true); },
   cubo(m) {
     const face = pixFace(m).filter(([, , , , c]) => c !== "face");
-    return svg(28, 12, jelly(28, JELLY.cubo, false) + rects(face, C_FACE, 3, 2), true);
+    return svg(25, 12, cube(25, CUBE.cubo) + rects(face, B_INK, 2, 2), true);
   },
+  // an empty socket at every place, a shade up from the dark well
   ground(cols, rows) {
-    const { px, gap, pad } = chunks, OVER = 8, UNDER = 10;
-    const W = 2 * pad + cols * px + (cols - 1) * gap, H = OVER + 2 * pad + rows * px + (rows - 1) * gap + UNDER;
-    const word = "SRCUBO", lw = px + 4;
+    const { px, gap, pad } = cubes, W = 2 * pad + cols * px + (cols - 1) * gap, H = 2 * pad + rows * px + (rows - 1) * gap;
     let out = "";
-    for (let c = 0; c < cols; c++) {
-      const x = pad + c * (px + gap) - 2;
-      out += `<rect x="${x}" y="0" width="${lw}" height="${H}" fill="${LANE.body}"/><rect x="${x}" y="0" width="${lw}" height="1" fill="${LANE.top}"/>` +
-        `<rect x="${x}" y="${H - 4}" width="${lw}" height="1" fill="${LANE.footTop}"/><rect x="${x}" y="${H - 3}" width="${lw}" height="3" fill="${LANE.foot}"/>`;
-      // the chevrons: a wide, shallow V, two near the top and two near the foot
-      for (const y of [3, 8, H - 17, H - 11]) {
-        out += [[1, 0, 3], [lw - 4, 0, 3], [4, 1, 2], [lw - 6, 1, 2], [6, 2, lw - 12]]
-          .map(([vx, vy, vw]) => `<rect x="${x + vx}" y="${y + vy}" width="${vw}" height="1" fill="${LANE.chev}"/>`).join("");
-      }
-      const ch = word[c % word.length], lx = x + Math.floor((lw - 12) / 2), ly = Math.floor((H - UNDER + OVER - 20) / 2);
-      out += textRects(ch, LANE.letterShade, lx, ly + 1, 4) + textRects(ch, LANE.letter, lx, ly, 4);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = pad + c * (px + gap), y = pad + r * (px + gap);
+      out += `<path d="M${x + 1} ${y}h${px - 2}v1h1v${px - 2}h-1v1h-${px - 2}v-1h-1v-${px - 2}h1z" fill="#23242d"/>`;
     }
-    return { svg: svg(W, H, out, true), over: OVER, under: UNDER };
+    return { svg: svg(W, H, out, true), over: 0, under: 0 };
   },
 };
 
-export const SKINS: Record<SkinId, Skin> = { a: pixel, b: chunks };
+export const SKINS: Record<SkinId, Skin> = { a: pixel, b: cubes };

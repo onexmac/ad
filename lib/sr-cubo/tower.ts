@@ -20,7 +20,7 @@
 // speed to them and a clack on top of a clack carries on from where things are.
 //
 // Two looks over one engine (./skins.ts): A a desktop window in chunky pixels, the interface too, one pixel size for
-// all of it; B the Chunks: jelly cubes in golden lanes. Both are pixel art: they move in steps, snapped to their
+// all of it; B little pixel cubes on black. Both are pixel art: they move in steps, snapped to their
 // pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { harmonics } from "../harmonics";
@@ -139,29 +139,29 @@ function pixelDesk(frame: HTMLElement): Chrome {
   };
 }
 
-// ---- B: Chunks. On black, as the reference: a title in white pixel letters with a navy shadow over the golden
-// lanes, a bigger one under them; the keys gold pixel blocks.
-function chunkDesk(frame: HTMLElement): Chrome {
-  const WHITE = "#ffffff", NAVY = "#1e3a6e", BROWN = "#4a2b00";
+// ---- B: Cubes. On black: the name in white pixel letters with Sr. Cubo's blue for a shadow, the tower in a dark well
+// with a socket at every place, light keys on blue shadows; all of it on the tower's pixel.
+function cubeDesk(frame: HTMLElement): Chrome {
+  const WHITE = "#ffffff", BLUE = "#5b8fe6", INK = "#2b2d3a";
   const page = el("div", "sc-page"), head = el("header", "sc-head");
-  head.append(pixLabel("INTRODUCING", WHITE, NAVY));
-  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel"), tower = el("div", "sc-tower");
+  head.append(pixLabel("SR.CUBO", WHITE, BLUE));
+  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-box"), tower = el("div", "sc-tower");
   panel.append(tower); stage.append(panel);
   const foot = el("footer", "sc-bar"), count = el("div", "sc-count");
-  const mix = pixKey("MIX", "sc-key-l", BROWN), reset = pixKey("RESET", "sc-key-r", BROWN);
+  const mix = pixKey("MIX", "sc-key-l", INK), reset = pixKey("RESET", "sc-key-r", INK);
   foot.append(mix.wrap, count, reset.wrap);
-  const sub = el("p", "sc-sub");
-  sub.append(pixLabel("IN THE TOWER", WHITE, NAVY));
-  page.append(head, stage, sub, foot); frame.append(page);
+  page.append(head, stage, foot); frame.append(page);
   return {
     stage, panel, tower, mix: mix.key, reset: reset.key,
-    count: (n) => count.replaceChildren(pixLabel(three(n), WHITE, NAVY)),
-    edge: { u: 0, px: 0 },
+    count: (n) => count.replaceChildren(pixLabel(three(n), WHITE, BLUE)),
+    edge: { u: 1, px: 0 },
     uiW: 70,
-    fit(u) {
-      // the keys sit in the frame's bottom corners: that corner the frame's curve drawn in by their distance, in stairs
-      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u));
+    fit(u, pad) {
+      // the keys sit in the frame's bottom corners: that corner the frame's curve drawn in by their distance, in
+      // stairs; the well's corner holds the cubes' step out past the padding and its own pixel of rim
+      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
       box(mix.wrap, [1, 1, 1, kb], u); box(reset.wrap, [1, 1, kb, 1], u);
+      box(panel, [w, w, w, w], u);
     },
   };
 }
@@ -170,9 +170,9 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const look = SKINS[skin];
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: `sc sc-${skin}` });
   const steps = true;                                     // pixel art: it moves in steps
-  const ui = skin === "a" ? pixelDesk(frame) : chunkDesk(frame);
+  const ui = skin === "a" ? pixelDesk(frame) : cubeDesk(frame);
   const { stage, tower, mix, reset } = ui;
-  // what stands behind the tower: A's sockets, B's lanes (which stand taller than it)
+  // what stands behind the tower: an empty socket at every place
   const back = look.ground(COLS, ROWS), ground = el("div", "sc-ground");
   ground.innerHTML = back.svg; tower.append(ground);
 
@@ -355,7 +355,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
     r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / step()))),
   });
-  // the line in the hand is outlined in light, as the reference's picked chunks are, the rest stays put: the marks
+  // the line in the hand is outlined in light, the rest stays put, and the sockets show how far it has gone
   function held(l: Line, on: boolean) { for (const p of l.cells) p.el.classList.toggle("sc-held", on); }
   // lay the held line at its offset: a piece past an end shrinks out as it goes and grows in at the other end; a Sr.
   // Cubo going round a row's end does it whole, shrinking out at one end before he grows in at the other

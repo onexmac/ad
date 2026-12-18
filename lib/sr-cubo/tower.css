@@ -9,7 +9,7 @@ html, body { margin: 0; background: #000; }
   --ground: #79c96c; --speck: rgba(20, 60, 20, 0.16); --win: #fbf5e4; --ink: #1d1d1b; --well: #efe3c4; --rule: rgba(29, 29, 27, 0.07);
   --dot1: #ffa3da; --key: #eef68a; --key2: #8cc6ff; --mute: #7a7466; --paper: #ffffff;
 }
-.sc-b { --ground: #000000; --gold: #f0cd78; --brown: #4a2b00; --navy: #1e3a6e; }
+.sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --ink: #2b2d3a; --paper: #eceef5; --blue: #5b8fe6; }
 
 .sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
@@ -24,10 +24,10 @@ html, body { margin: 0; background: #000; }
 .sc-key { border: 0; padding: 0; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .sc-count b { font-weight: inherit; }
 
-/* behind the tower: A's sockets, B's lanes (the tower sets how far they stand above and below it) */
+/* behind the tower: an empty socket at every place */
 .sc-ground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .sc-ground svg { display: block; width: 100%; height: 100%; }
-/* the line in the hand: outlined in light a pixel wide, as the reference's picked chunks are */
+/* the line in the hand: outlined in light a pixel wide */
 .sc-held svg { filter: drop-shadow(var(--u) 0 0 var(--held)) drop-shadow(calc(var(--u) * -1) 0 0 var(--held))
   drop-shadow(0 var(--u) 0 var(--held)) drop-shadow(0 calc(var(--u) * -1) 0 var(--held)); }
 
@@ -60,13 +60,12 @@ html, body { margin: 0; background: #000; }
 .sc-a .sc-count { --box-line: var(--ink); --box-fill: var(--paper); padding: calc(var(--u) * 2); }
 .sc-a .sc-count .sc-px { display: block; }
 
-/* ---- B: Chunks. Black, white pixel letters with a navy shadow, the tower in its golden lanes, gold keys. */
-.sc-b { --key-shadow: var(--navy); }
-.sc-b .sc-head { display: flex; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4) calc(var(--u) * 4) 0; }
-.sc-b .sc-sub { display: flex; justify-content: flex-end; margin: 0; padding: 0 calc(var(--u) * 4); }
-.sc-b .sc-sub .sc-px { width: calc(var(--u) * var(--pw) * 2); height: calc(var(--u) * var(--ph) * 2); }
+/* ---- B: Cubes. Black, white pixel letters on Sr. Cubo's blue, a dark well, light keys. */
+.sc-b { --key-shadow: var(--blue); }
+.sc-b .sc-head { display: flex; justify-content: center; padding: calc(var(--u) * 4) calc(var(--u) * 4) 0; }
+.sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { height: calc(var(--u) * 16); padding: 0 calc(var(--u) * 4); }
-.sc-b .sc-key { --box-line: var(--brown); --box-fill: var(--gold); }
+.sc-b .sc-key { --box-line: var(--ink); --box-fill: var(--paper); }
 .sc-b .sc-count .sc-px { display: block; }
 
 /* ---- the labs' A B C switch (a bench tool, lab only): over the frame's top, below the status bar; the page makes

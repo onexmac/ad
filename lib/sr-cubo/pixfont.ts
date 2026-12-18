@@ -1,7 +1,7 @@
 // Sr. Cubo's pixel letters: five pixels tall, three across (M, N, O and W wider, I, dot and colon narrower), a pixel
-// between letters. B draws its whole interface with them on the tower's own pixel (Marcos, 18 Dec: "all pixel (same
-// size pixels (chunky ones)"), so a letter's pixel is a square's pixel; C writes its titles and its lanes' big
-// letters with them. Only the letters the labs use are here.
+// between letters. A draws its whole interface with them on the tower's own pixel (Marcos, 18 Dec: "all pixel (same
+// size pixels (chunky ones)"), so a letter's pixel is a square's pixel; B writes its name and its count with them.
+// Only the letters the labs use are here.
 const G: Record<string, string> = {
   A: ".#.|#.#|###|#.#|#.#", B: "##.|#.#|##.|#.#|##.", C: ".##|#..|#..|#..|.##", D: "##.|#.#|#.#|#.#|##.",
   E: "###|#..|##.|#..|###", F: "###|#..|##.|#..|#..", G: ".##|#..|#.#|#.#|.##", H: "#.#|#.#|###|#.#|#.#",
@@ -42,7 +42,7 @@ export function textRects(text: string, fill: string, x0 = 0, y0 = 0, s = 1) {
 
 /**
  * A label: a span holding the text as SVG, its pixels sized by the page's --u (CSS sets the span's size from --pw and
- * --ph). A shadow colour drops a copy a pixel down and right, as the Chunks' titles have one.
+ * --ph). A shadow colour drops a copy a pixel down and right.
  */
 export function pixLabel(text: string, fill: string, shadow = "", cls = "") {
   const { w } = glyphs(text), sh = shadow ? 1 : 0;
