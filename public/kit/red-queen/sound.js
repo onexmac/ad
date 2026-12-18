@@ -455,9 +455,9 @@ export function down(black = false, delay = 0) {
   if (black) {
     const v = voice.b, m = next(v, t0) + k, dir = -sung.dir || -1;
     lay(at0, [
-      {at: at0, m, vel: .3 * acc, black: true, len: 1},
-      {at: at0 + 2, d: dir, base: m, vel: .2 * acc, black: true, len: .8},
-      {at: at0 + 4, d: 'r', base: m, vel: .2 * acc, black: true, len: 1.6},
+      {at: at0, m, vel: .34 * acc, black: true, len: 1},
+      {at: at0 + 2, d: dir, base: m, vel: .18 * acc, black: true, len: .8},
+      {at: at0 + 4, d: 'r', base: m, vel: .18 * acc, black: true, len: 1.6},
       {at: at0 + 4, d: 'h', vel: .12 * acc, bell: true, len: 1.4},
     ]);
     v.hist.push(v.m); v.m = m - k; v.i++; v.t = t0; hiss(t0, 'bandpass', 900, 1.5, .1, .05); bump(.08);
@@ -468,7 +468,7 @@ export function down(black = false, delay = 0) {
   const m = next(v, t0 + S16) + k, cad = v.i % 8 === 7, notes = [];
   let a = at0;
   if (!jumping) {notes.push({at: a, m: walk(m, 1), vel: .12 * acc, len: .6}); a += 1}
-  notes.push({at: a, m, vel: .32 * acc, len: 1.2, cad, bell: true});
+  notes.push({at: a, m, vel: .34 * acc, len: 1.2, cad, bell: true});   // the move's own note stands out of its line (Marcos, 18 Dec)
   let at = a + 2;
   figure(v, cad, false, at % 16, m).forEach(([d, l], i, f) => {
     notes.push({at, d, base: m, vel: .2 * acc * Math.pow(.88, i) * (at % 4 === 0 ? 1.12 : 1), len: i === f.length - 1 ? 1.4 : .8, bell: i === f.length - 1});
