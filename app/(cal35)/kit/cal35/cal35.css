@@ -259,7 +259,7 @@ html, body { background: #000; }
 .cal-foot { display: none; }
 /* a: the card's foot. Its grip reaches 58 px up into the card, the pill in its lowest 30: covered, the foot lies on
    the frame's foot, where iOS's own swipe up from the bottom edge can take a touch that starts too low */
-.inv .cal-foot { display: grid; place-items: end center; box-sizing: border-box; padding-bottom: 13px; position: relative; flex: none; height: 58px; z-index: 3; touch-action: none; cursor: grab; } /* its own strip under the canvas, never over it: a number at the canvas's foot is a number, not the handle (Marcos, 18 Dec) */
+.inv .cal-foot { display: grid; place-items: center; box-sizing: border-box; position: relative; flex: none; height: 44px; z-index: 3; touch-action: none; cursor: grab; } /* its own strip under the canvas, never over it: a number at the canvas's foot is a number, not the handle; 44, a finger's height, the pill on its middle (Marcos, 18 Dec: "a tad smaller and center the handle on it") */
 .inv .cal-foot::before { content: ""; position: absolute; top: 0; left: 64px; right: 64px; height: 1px; background: var(--line); } /* the canvas is cut here: a line marks it, short of the edges */
 .inv .cal-foot i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
 .inv .cal-bar:not(.sheet) .cal-grip { display: none; }
