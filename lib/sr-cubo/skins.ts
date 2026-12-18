@@ -19,7 +19,7 @@ export type Skin = {
   square(kind: Square): string;
   cubo(m: Mood): string;
   // a cubo Sr. Cubo made: w × h places of one colour, his face on it
-  block(kind: Square, w: number, h: number, m: Mood): string;
+  block(kind: Square, w: number, h: number, m: Mood, glow?: boolean): string;
   // a crate the truck comes with: a place nothing fills
   crate(): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
@@ -115,6 +115,42 @@ const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
   return pixFace(m).filter(([, , , , c]) => c !== "face")
     .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + dy, fw * k, fh * k, c] as R);
 };
+// a cubo glowing (Cargo on, it fits; Marcos, 18 Dec, on an electric blue cube: "a bit of pixel glow outside to make it
+// glow, colors become brighter pixel gradient inside from almost white to the og color but brighter, it gotta feel
+// like it's really glowing"): the outline in its own colour, the top near white, the front in bands from near white
+// down to its colour made brighter, and round it three rings of that colour, fainter outward, round at the corners
+const glowShades = (k: Shades) => {
+  const bright = mix(k.M, "#ffffff", 0.18), white = mix(k.H, "#ffffff", 0.6);
+  return { k: { D: k.M, M: bright, L: white, H: "#ffffff" }, bright, white };
+};
+function glowCube(W: number, H: number, k: Shades) {
+  const g = glowShades(k), BANDS = 5;
+  let out = cube(W, g.k, false, H);
+  // the front, rows 7 to H − 3, in bands
+  const top = 7, bot = H - 3, n = bot - top;
+  for (let b = 0; b < BANDS; b++) {
+    const y0 = top + Math.round((n * b) / BANDS), y1 = top + Math.round((n * (b + 1)) / BANDS);
+    out += `<rect x="3" y="${y0}" width="${W - 6}" height="${y1 - y0}" fill="${mix(g.white, g.bright, (b + 1) / BANDS)}"/>`;
+  }
+  // the rings, a pixel each, fainter outward
+  let rings = "";
+  const ALPHA = [0.9, 0.8, 0.5, 0.25];
+  for (let y = -3; y < H + 3; y++) for (let x = -3; x < W + 3;) {
+    const ring = (px: number) => {
+      const dx = Math.max(0, -px, px - (W - 1)), dy = Math.max(0, -y, y - (H - 1));
+      return dx || dy ? Math.ceil(Math.hypot(dx, dy) - 0.2) : 0;
+    };
+    const d = ring(x);
+    let m = 1;
+    while (x + m < W + 3 && ring(x + m) === d) m++;
+    if (d >= 1 && d <= 3) rings += `<rect x="${x}" y="${y}" width="${m}" height="1" fill="${g.bright}" fill-opacity="${ALPHA[d]}"/>`;
+    x += m;
+  }
+  // and the cube's own cut corners, which would show the dark between the places, lit as the first ring
+  for (const [x, y] of [[0, 0], [1, 0], [W - 2, 0], [W - 1, 0], [0, 1], [W - 1, 1], [0, H - 1], [W - 1, H - 1]])
+    rings += `<rect x="${x}" y="${y}" width="1" height="1" fill="${g.bright}" fill-opacity="${ALPHA[0]}"/>`;
+  return `<g class="sc-glow">${rings}</g>` + out;
+}
 // a place across and down, in the look's pixels (the gap between places included)
 const span = (n: number, px: number) => n * px + (n - 1) * 2;
 const cubes: Skin = {
@@ -123,11 +159,11 @@ const cubes: Skin = {
   cubo(m) {
     return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
-  block(kind, w, h, m) {
+  block(kind, w, h, m, glow = false) {
     // his face on the colour, in its own dark and light; twice the size on a cubo three across and two down or more
     const W = span(w, 16), H = span(h, 18), k = SHADES[kind], big = w >= 3 && h >= 2 ? 2 : 1;
-    const pal = { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H };
-    return svg(W, H, cube(W, k, false, H) + rects(lowFace(m, W, H, big), pal), true);
+    const pal = { ink: k.D, mouth: k.D, tongue: glow ? k.M : k.L, blush: glow ? k.L : k.L, tear: k.H };
+    return svg(W, H, (glow ? glowCube(W, H, k) : cube(W, k, false, H)) + rects(lowFace(m, W, H, big), pal), true);
   },
   crate() { return svg(16, 18, cube(16, SHADES.crate, true), true); },
   // behind the tower: nothing drawn here; the tower lays a belt under each row (tower.css, .sc-belt)

@@ -62,6 +62,7 @@ type Cell = {
   pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
   gone?: { x: number; y: number };                       // leaving: shrinking into this point, then taken out
   mood?: Mood; moodUntil?: number;
+  glow?: boolean;                                        // lit: Cargo on, and it fits
 };
 
 function mulberry(seed: number) {
@@ -96,7 +97,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   function paint(p: Cell, m?: Mood) {
     if (m) p.mood = m;
     if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!);
-    else if (p.built) p.el.innerHTML = look.block(p.kind as Square, p.w, p.h, p.mood!);
+    else if (p.built) p.el.innerHTML = look.block(p.kind as Square, p.w, p.h, p.mood!, !!p.glow);
     else p.el.innerHTML = look.square(p.kind as Square);
   }
   const shape = (p: Cell) => {
@@ -134,15 +135,24 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   // place stands empty and between the squares
   const belts = Array.from({ length: ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; });
   const rolled = Array<number>(ROWS).fill(0);           // how many steps each belt has rolled
+  // which way its arrows point: the way the last slide went, as it set off; a slide that turns back on itself, or a
+  // belt settling after it, doesn't turn them (Marcos, 18 Dec: "They don't change direction from initial slide unless
+  // a new slide happens (mid slide don't count)")
   const beltAt = Array<number>(ROWS).fill(0), heading = Array<number>(ROWS).fill(1);
+  const setOff = Array<number | null>(ROWS).fill(null);   // where the belt stood as the finger took it, till it's set
   const roll = (r: number, extra = 0, held = false) => {
     const b = belts[r];
     b.classList.toggle("sc-belt-held", held);
     const x = Math.round((rolled[r] * step() + extra) / u) * u;
-    if (x !== beltAt[r]) heading[r] = x < beltAt[r] ? -1 : 1;
+    if (held) {
+      if (setOff[r] === null) setOff[r] = beltAt[r];
+      if (setOff[r] !== Infinity && Math.abs(x - setOff[r]!) >= 2 * u) {
+        heading[r] = x < setOff[r]! ? -1 : 1; setOff[r] = Infinity;
+      }
+    } else setOff[r] = null;
     b.classList.toggle("sc-belt-l", heading[r] < 0);
     beltAt[r] = x;
-    b.style.backgroundPositionX = `${x + u}px, ${x}px`;
+    b.style.backgroundPositionX = `${x}px`;
   };
   // the pixel the stage has room for, with the bars round it drawn at pixel v
   const dpr = window.devicePixelRatio || 1;
@@ -227,7 +237,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     }
     return { to, wraps };
   }
-  function rollLine(l: Line, k: number) { if (l.axis === "row") for (const r of l.idx) { rolled[r] += k; roll(r); } }
+  function rollLine(l: Line, k: number) { if (l.axis === "row") for (const r of l.idx) { rolled[r] += k; if (k) heading[r] = Math.sign(k); roll(r); } }
 
   /** One move, as a tap or the mix makes it: the fewest steps that keep every piece whole. */
   function move(axis: Axis, i: number, d: 1 | -1, quiet = false) {
@@ -327,8 +337,9 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   // flash a glow red when cargo button is on so user knows it won't fit")
   function lit() {
     for (const p of live()) {
-      const on = cargoOn && p.built;
-      p.el.classList.toggle("sc-lit", on && fits(occ, p.w, p.h));
+      const on = cargoOn && p.built, glow = on && fits(occ, p.w, p.h);
+      p.el.classList.toggle("sc-lit", glow);
+      if (!!p.glow !== glow) { p.glow = glow; paint(p); }
       p.el.classList.toggle("sc-nofit", on && !fits(occ, p.w, p.h));
     }
   }
