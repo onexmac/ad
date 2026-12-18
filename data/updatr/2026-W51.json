@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T11:02:27.595Z",
+  "updatedAt": "2026-12-18T18:01:54.924Z",
   "isSample": false,
   "items": [
     {
@@ -338,6 +338,82 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-james-bond-will-officially-return-in-007",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "James Bond Will Officially Return in 007 First Light Sequel, IO Interactive Announces",
+      "dek": "James Bond will return in a sequel to this year's action-adventure game 007 First Light , IO Interactive and Amazon MGM Studios…",
+      "body": [
+        "James Bond will return in a sequel to this year's action-adventure game 007 First Light , IO Interactive and Amazon MGM Studios announced Friday. The next Bond game has officially been greenlit and promises to \"expand on everything players loved about Bond’s first adventure: a globe-trotting cinematic story, memorable characters, action set-pieces, gadgets, and creative approach at the heart of the gameplay,\" IO Interactive said in a news release."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/007-first-light-sequel-james-bond-game-io-interactive",
+      "also": [
+        "https://kotaku.com/007-first-light-2-is-officially-in-development-as-amazon-and-io-interactive-reveal-james-bond-sequel-2001010721"
+      ],
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/007firstlight_keyart_clean_16x9_full-res.jpeg",
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.495,
+        "y": 0.202
+      },
+      "nodes": [
+        "games",
+        "adventure",
+        "studios"
+      ]
+    },
+    {
+      "id": "rdr-fate-extra-record-demo-launches-on-ps5-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Fate/Extra Record demo launches on PS5 today",
+      "dek": "Today your quest to emerge victorious in the Moon Holy Grail War begins.",
+      "body": [
+        "Available now at PlayStation Store, the Fate/Extra Record demo is an expansive introduction to the full game, allowing you to play through the full first week of the game’s story with either protagonist and with any of the three Servants. What’s even better, your saves from the demo will carry over to the full game after release, allowing you to continue your quest for the Holy Grail right where you left off.",
+        "Once you begin, you’ll be introduced to the compelling narrative and mysterious forces behind the Moon Holy…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release",
+        "demo"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today",
+      "image": "https://i.ytimg.com/vi/cXjWs5MMA5w/hqdefault.jpg",
+      "video": {
+        "id": "cXjWs5MMA5w",
+        "kind": "video",
+        "title": "Fate/Extra Record - Demo Announcement Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/cXjWs5MMA5w/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "photos": [
+        "https://i.ytimg.com/vi/cXjWs5MMA5w/hqdefault.jpg",
+        "https://blog.playstation.com/tachyon/2026/12/73e5e0c7ddfc0225e3b1ac97e3b8df73fc81c52b.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/1a40c16b0dab3b1ffdc4200b0a67c478da39a9cc.png?resize=3840%2C2160&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/272b4967269e041cabf20e507648092ddb894b57.png?resize=3840%2C2160&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/986bef827cbd2d7ebfeeadf2499f14f683c1f9de.png?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/6491d87213cf12ccbef11f234c45838f72e905ad.png?resize=3840%2C2160&zoom=1",
+        "https://live.staticflickr.com/65535/55710769717_7d94b7bb4b_k.jpg",
+        "https://live.staticflickr.com/65535/55712166405_d18e58d7c4_4k.jpg"
+      ],
+      "nodes": [
+        "games",
+        "fate-extra-record",
+        "demo"
+      ]
+    },
     {
       "id": "rdr-palworld-s-side-by-side-update-officiall",
       "franchise": "radar",
@@ -1897,6 +1973,7 @@
         "x": 0.508,
         "y": 0.246
       },
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -1976,6 +2053,7 @@
       "image": "https://www.gamespot.com/wp-content/uploads/2026/12/KOTOR-Remake.jpg?w=1280",
       "random": true,
       "added": "2026-12-18",
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "game-awards",
@@ -2043,6 +2121,7 @@
         "x": 0.811,
         "y": 0.685
       },
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "marathon",
@@ -2088,6 +2167,7 @@
         "x": 0.407,
         "y": 0.311
       },
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "new-character",
@@ -2121,6 +2201,7 @@
         "https://cdn.mos.cms.futurecdn.net/FpdsiZFKa68DPy3FzxwQK3-1600-80.png",
         "https://cdn.mos.cms.futurecdn.net/XcYnhhBXJZ6q3GQEZ5QNK3-1600-80.png"
       ],
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "season"
@@ -2255,6 +2336,7 @@
         "x": 0.5,
         "y": 0.197
       },
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "avengers-doomsday",
@@ -2333,6 +2415,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/MA3HyzzD8TVT3XPT9qkJ3J-1920-80.jpg",
       "random": true,
       "added": "2026-12-18",
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "robert-downey-jr",
@@ -2421,6 +2504,7 @@
       "image": "https://cdn.mos.cms.futurecdn.net/BApKnvyqfnEfXKfpd6nWnA-1920-80.jpg",
       "random": true,
       "added": "2026-12-18",
+      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games"
       ]
@@ -4136,7 +4220,7 @@
       },
       "focus": {
         "x": 0.454,
-        "y": 0.269
+        "y": 0.271
       },
       "nodes": [
         "culture",
@@ -4283,6 +4367,20 @@
       "image": "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_241.jpg",
       "summary": "Uber Black, its premium service with professional drivers, hosted a one-night holiday dinner for New York creatives at Torrisi, the Michelin-starred Italian restaurant at 275 Mulberry St. i-D covers the evening, with photography by Krista Schlueter and Tyrell Hampton.",
       "added": "2026-12-18",
+      "photos": [
+        "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_241.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Copy-of-_B6A3101-Large.jpeg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_144-scaled.jpeg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_073.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_051.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_087.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_167.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_099.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_063.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_096.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_048.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/121526_UBER_BLACK_ID_EVENT_152.jpg"
+      ],
       "focus": {
         "x": 0.583,
         "y": 0.343
@@ -4699,8 +4797,8 @@
       },
       "added": "2026-12-18",
       "focus": {
-        "x": 0.466,
-        "y": 0.305
+        "x": 0.463,
+        "y": 0.297
       },
       "nodes": [
         "tech",
@@ -12232,7 +12330,7 @@
     "url": "https://store.steampowered.com/app/2715540/",
     "trailer": 257547161
   },
-  "run": "morning",
+  "run": "refresh",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
