@@ -461,15 +461,20 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       // pair in the middle of the stage
       const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
       const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
-      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - f.offsetHeight - G - b.offsetHeight * bs) / 2);
+      // (the truck in front, with its driver beside it, no wider than the stage: smaller if it must, on a whole pixel)
+      const pair = truck.offsetWidth + DRIVER.w * u, room = stage.clientWidth - 8 * u;
+      const fs = pair <= room ? 1 : Math.max(1, Math.floor(u * (room / pair) * dpr)) / dpr / u;
+      const fh = (e: HTMLElement) => e.offsetHeight * (e === truck ? fs : 1);
+      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - fh(f) - G - b.offsetHeight * bs) / 2);
       for (const [e, o] of [[panel, truck], [truck, panel]]) {
+        e.style.setProperty("--fs", String(e === truck ? fs : 1));
         e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * bs + G)}px`);
         e.style.setProperty("--by", `${snap(top(o, e))}px`);
         e.style.setProperty("--bs", String(bs));
       }
       // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver
       stand.style.width = `${truck.offsetWidth}px`; stand.style.height = `${truck.offsetHeight}px`;
-      for (const k of ["--fy", "--by", "--bs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
+      for (const k of ["--fy", "--by", "--bs", "--fs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
       for (const e of [truck, stand]) e.style.setProperty("--gx", `${snap((DRIVER.w * u) / 2)}px`);
       // the lamps' light, drawn for their size
       light(cargo); light(flip); light(ship);

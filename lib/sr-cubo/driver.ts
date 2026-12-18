@@ -7,18 +7,13 @@
 // hops, leans, and his cap rides his top on a spring of its own, lifting off and tipping a beat behind him. Every frame
 // is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
 import { el } from "./pix";
-import { driverSvg, type Cap, type DriverFace } from "./skins";
+import { driverSvg, type DriverFace } from "./skins";
 
 export type Mind = "sleep" | "awake" | "anxious" | "tense";
 // where his eyes go when anxious, a beat each: left, ahead, up, ahead, right, ahead
 const LOOKS: [number, number][] = [[-1, 0], [-1, 0], [-1, 0], [0, 0], [0, -1], [0, -1], [0, -1], [0, 0], [1, 0], [1, 0], [1, 0], [0, 0]];
 type Spring = { x: number; v: number; to: number; k: number; c: number };
 const spring = (k: number, c: number): Spring => ({ x: 0, v: 0, to: 0, k, c });
-
-// the cap he wears: A, B or C (eva01 tries them; the app keeps A)
-let wearing: Cap = "a";
-const wearers = new Set<() => void>();
-export function setCap(c: Cap) { wearing = c; for (const f of wearers) f(); }
 
 export function mountDriver(cab: HTMLElement) {
   const art = el("div", "sc-driver"), zz = el("div", "sc-zz");
@@ -39,13 +34,12 @@ export function mountDriver(cab: HTMLElement) {
   };
   const show = () => {
     const { f, look } = face();
-    const pose = { cap: wearing, face: f, look, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), lean: Math.round(lean.x),
+    const pose = { face: f, look, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), lean: Math.round(lean.x),
       capLift: Math.max(0, Math.round(lift.x)), capRoll: roll.x };
     const key = JSON.stringify({ ...pose, capRoll: Math.round(roll.x / 3) });
     if (key !== shown) { shown = key; art.innerHTML = driverSvg(pose); }
     cab.classList.toggle("sc-asleep", f === "sleep");
   };
-  wearers.add(show);
   // the springs run while anything moves, drawn in steps of 33 ms as the cubes are
   const tick = (t: number) => {
     const dt = Math.min(0.033, (t - last) / 1000 || 0.016);
@@ -107,6 +101,6 @@ export function mountDriver(cab: HTMLElement) {
     cheer() { moment("happy", 1100); },
     /** Ship (or Flip) with nothing in the truck: confused, and a shake of his head. */
     nope() { moment("nope", 1000); },
-    stop() { clearInterval(timer); clearTimeout(nowT); cancelAnimationFrame(raf); wearers.delete(show); },
+    stop() { clearInterval(timer); clearTimeout(nowT); cancelAnimationFrame(raf); },
   };
 }

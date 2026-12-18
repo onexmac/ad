@@ -26,7 +26,7 @@ import { best as bestSpot, crates, emptyOcc, fill, fits, take, TRUCK, type Occ }
 import { BACK, cubeDesk, GAP, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
-import { DRIVER, LOOK, type Kind, type Mood, type Square } from "./skins";
+import { LOOK, type Kind, type Mood, type Square } from "./skins";
 import { clack, wake } from "./sound";
 import { mountTruck } from "./truck";
 
@@ -161,11 +161,10 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   const dpr = window.devicePixelRatio || 1;
   function fitsAt(v: number) {
     frame.style.setProperty("--u", `${v}px`);
-    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
+    const w = Math.min(stage.clientWidth, 460) - 16, h = stage.clientHeight - 12;
     if (w <= 0 || h <= 0) return 0;
-    // (as wide as the warehouse or the truck in front, whichever is wider: the truck, with its gauge)
-    const W = Math.max(COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u,
-      TRUCK.cols * look.px + (TRUCK.cols - 1) * look.gap + 2 * look.pad + 3 + 8 + 4 + 2 + DRIVER.w);
+    // (as wide as the warehouse: the truck, with its driver, shrinks to the stage when it comes forward, menu.ts)
+    const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
     const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
