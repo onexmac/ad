@@ -56,8 +56,10 @@ html, body { background: #000; }
 .cal-bench button { flex: none; font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--key-edge); background: transparent; }
 .cal-snaphead { display: flex; align-items: center; gap: 10px; height: 34px; }
 .cal-back { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; background: var(--key); color: var(--ink); flex: none; }
-.cal-snapname { font: 600 15px/1 var(--ui); flex: none; }
-.cal-versions { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.cal-snapname { font: 600 15px/1.2 var(--ui); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* the name gives way, with an ellipsis, to the version tags */
+.cal-snapname.two { display: flex; flex-direction: column; gap: 3px; line-height: 1.1; flex: none; } /* the model name is short: it keeps its width, the tags scroll */
+.cal-snapname.two small { font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.cal-versions { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; flex: 0 1 auto; min-width: 0; max-width: 70%; padding: 1px 1px 1px 7px; position: relative; border-left: 1px solid var(--line); } /* the strip scrolls under its own edge: a line marks the cut */
 
 /* ----- the canvas ----- */
 .cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; isolation: isolate; } /* what flies on the canvas (a link, its arrow) passes under the bar, never over it */
@@ -227,28 +229,15 @@ html, body { background: #000; }
 /* a presupuesto from AD (a double tap on its number): versions as tags at the upper right, the three dots at the far
    right, its lines under them (Marcos, 18 Dec) */
 .cal-bud { display: flex; flex-direction: column; gap: 10px; }
-.cal-bud-head { display: flex; align-items: center; gap: 8px; padding: 2px 0 0 4px; }
-.cal-bud-title { display: flex; flex-direction: column; gap: 3px; flex: none; }
-.cal-bud-title b { font: 600 15px/1 var(--ui); }
-.cal-bud-title span { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-.cal-bud-tags { flex: 1; min-width: 0; display: flex; justify-content: flex-end; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
-.cal-bud-tags::-webkit-scrollbar { display: none; }
 .cal-chip.def { display: inline-flex; align-items: center; gap: 5px; }
 .cal-chip.def::before { content: ""; width: 5px; height: 5px; border-radius: 3px; background: var(--green); } /* the default: a dot by its name, clear of the corners */
+.cal-chip.arch.on { opacity: 1; }
+.cal-chip svg { width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
+.cal-bud-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-chip.draft { background: transparent; border: 0; outline: 1px dashed var(--slate); outline-offset: -1px; box-shadow: none; color: var(--slate); }
 .cal-chip.arch { opacity: .7; }
 .cal-bud-more { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--ink); }
 .cal-bud-more:active { background: var(--key); }
-.cal-bud-lines { display: flex; flex-direction: column; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-height: 44vh; overflow-y: auto; overscroll-behavior: contain; }
-.cal-bud-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 4px; border-bottom: 1px solid var(--line); font: 500 14px/1.2 var(--ui); }
-.cal-bud-line button, .cal-bud-in { font: 600 15px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
-.cal-bud-line button { padding: 10px 0 10px 12px; }
-.cal-bud-in { width: 46%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--blue); background: var(--paper); outline: none; user-select: text; -webkit-user-select: text; }
-.cal-bud-line.changed button { color: var(--blue); }
-.cal-bud-line.was span::after { content: " ·"; color: var(--green); font-weight: 700; }
-.cal-bud-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
-.cal-bud-foot span { flex: 1; min-width: 0; font: 500 11px/1.3 var(--mono); color: var(--mute); }
-.cal-bud-foot b { font: 650 20px/1 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cal-bud-arch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 4px; }
 .cal-bud-archt { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 8px 6px 8px 0; }
 .cal-bud-menu { display: flex; flex-direction: column; gap: 6px; }

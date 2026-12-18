@@ -31,7 +31,7 @@ import { Flap, setQuiet } from "./Flap";
 import { currencies, depths, draftValue, fmt, fmtCur, inputsOf, results, TC, uid, wantsValue, type Cur, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
-import * as bud from "@/lib/cal35/budgets";
+import * as box from "@/lib/cal35/containers";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
@@ -40,8 +40,13 @@ import { track, type Track } from "@/lib/cal35/track";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
-type Version = Space & { id: string; who: string; t: number; parent?: string };
-type Snap = { id: string; name: string; x: number; y: number; owner: string; versions: Version[]; chain: Chain };
+/** A snap's version. In a container from AD: `tag` ("original", "18 dic", "1. 18 dic"); `sealed` once its maker
+ *  leaves it (an edit after that is a new version); `archived` instead of ever being deleted; `locked`: when its AD
+ *  numbers were held at their value (the sources go on changing in AD). */
+type Version = Space & { id: string; who: string; t: number; parent?: string; tag?: string; sealed?: boolean; archived?: { t: number; why: "archived" | "merged" }; locked?: number };
+/** A snap: a folder on the canvas. `ad`: a container from AD (a presupuesto), opened from its numbers, never drawn
+ *  on the canvas; `current`, the version new work reads from. */
+type Snap = { id: string; name: string; x: number; y: number; owner: string; versions: Version[]; chain: Chain; ad?: { model: string }; current?: string };
 /** The tape: what was closed with =, and what came from AD (the company's system), newest last. `line`: where it lives, while it does. */
 type Tape = { id: string; t: number; expr: string; v: number; cur?: Cur; label?: string; src: "Cal35" | "AD"; line?: string };
 type Doc = Space & { snaps: Snap[]; tape: Tape[] };
@@ -57,7 +62,7 @@ type Sheet =
   | { kind: "search"; cx?: number; cy?: number; text: string }
   | { kind: "log"; node: string; title: string; snap?: string }
   | { kind: "label"; line: string; text: string }
-  | { kind: "budget"; model: string }
+  | { kind: "versions"; snap: string }
   | null;
 
 const STORE = "cal35.doc";
@@ -155,6 +160,18 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
           if (s.id !== open.snap) return s;
           const vid = forks.current.get(`${open.version}/${who}`) ?? open.version;
           const v = s.versions.find((x) => x.id === vid)!;
+          // a container from AD: an edit to a version already sealed (or someone else's) is a new version, dated,
+          // the default from now on; the one it came from stays as it was
+          if (s.ad && (v.sealed || v.who !== who) && !noFork) {
+            const tag = box.tagFor(s.versions.map((x) => x.t));
+            const nv: Version = { ...clone(v), ...fn(clone(v)), id: uid("v"), who, t: Date.now(), parent: v.id, tag, sealed: false, archived: undefined, locked: undefined };
+            forks.current.set(`${open.version}/${who}`, nv.id);
+            window.setTimeout(() => {
+              setOpen({ snap: s.id, version: nv.id });
+              say(`Nueva versión: ${tag}`);
+            });
+            return { ...s, versions: [...s.versions, nv], current: nv.id };
+          }
           if (v.who !== who && !noFork) {
             const fork: Version = { ...clone(v), ...fn(clone(v)), id: uid("v"), who, t: Date.now(), parent: v.id };
             forks.current.set(`${open.version}/${who}`, fork.id);
@@ -257,6 +274,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     tm.start();
     let d = EMPTY;
     try { d = prune(packDoc({ ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) || "null") }, unpack)); } catch {}
+    d = sealDrafts(d); // a version still open when the page went is sealed: the next edit makes a new one
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the canvas lives on the device: read once, on mount
     setDoc(d);
     setLate(sys.lateCount());
@@ -772,7 +790,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       commit();
       setPicked(null);
       // a double tap on a number from AD opens what it comes from: its presupuesto, all its lines, and its versions
-      if (t.k === "cap" && double && space.caps[t.cap]) { setActive(null); tm.log("budget", "open"); setSheet({ kind: "budget", model: sys.modelOf(space.caps[t.cap].q) }); setFolded(false); return; }
+      if (t.k === "cap" && double && space.caps[t.cap]) { tm.log("container", "open"); openContainer(sys.modelOf(space.caps[t.cap].q)); return; }
       if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
       else setActive({ line: line.id });
       return;
@@ -861,6 +879,130 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const v = s.versions[0];
     setOpen({ snap: id, version: v.id });
     window.setTimeout(() => refresh({ snap: id, version: v.id }), 420);
+  };
+
+  // ----- containers from AD: a presupuesto, opened from one of its numbers -----
+  // the version on screen is always in sight in the tag strip: the newest sits at its far end
+  const tagStrip = useRef<HTMLDivElement>(null);
+  const tagCount = snapOpen?.versions.length ?? 0;
+  useLayoutEffect(() => {
+    const el = tagStrip.current, on = el?.querySelector<HTMLElement>(".cal-chip.on");
+    if (!el || !on) return;
+    const r = on.offsetLeft + on.offsetWidth - el.clientWidth, l = on.offsetLeft;
+    if (el.scrollLeft < r) el.scrollTo({ left: r, behavior: "smooth" });
+    else if (el.scrollLeft > l) el.scrollTo({ left: l, behavior: "smooth" });
+  }, [open?.version, tagCount]);
+  /** The presupuesto of a house model as AD has it: one line per partida, typed in by the system, and their total
+   *  as a formula, so it reads like any Cal35 sheet and takes formulas, AD numbers and locks the same way. */
+  const makeContainer = (model: string): Snap => {
+    const rows = box.originalLines(model);
+    const ref = (p: string) => `AD-PRE-${model.toUpperCase()}.0/${p.toUpperCase()}`;
+    const lines: Line[] = [];
+    const chains: Record<string, Chain> = {};
+    rows.forEach((r, i) => {
+      const tok: Tok = { k: "num", id: uid("n"), v: r.v };
+      chains[tok.id] = append([], { t: Date.now(), who: "AD · sincronización", v: r.v, why: "posted", src: "AD", q: `Presupuesto · ${box.modelName(model)} · ${r.name}`, ref: ref(r.id) });
+      lines.push({ id: uid("l"), x: LEFT, y: ry(i), toks: [tok], label: r.name, as: "CRC" });
+    });
+    const toks: Tok[] = lines.flatMap((l, i) => [...(i ? [{ k: "op", id: uid("o"), op: "+" } as Tok] : []), { k: "ref", id: uid("r"), to: l.id } as Tok]);
+    lines.push({ id: uid("l"), x: LEFT, y: ry(rows.length + 1), toks, label: "Total por casa", as: "CRC" });
+    const v: Version = { id: uid("v"), who: "AD · sincronización", t: 0, tag: "original", sealed: true, lines, caps: {}, chains };
+    return { id: uid("s"), name: `Presupuesto · ${box.modelName(model)}`, x: 0, y: 0, owner: "AD", versions: [v], current: v.id, ad: { model }, chain: append([], { t: Date.now(), who: "AD · sincronización", why: "posted", src: "AD", q: `Presupuesto · modelo ${box.modelName(model)}`, ref: `AD-PRE-${model.toUpperCase()}.0` }) };
+  };
+  const leave = () => { setDoc(sealDrafts); forks.current.clear(); };
+  const openContainer = (model: string) => {
+    commit();
+    setActive(null);
+    setPicked(null);
+    setSheet(null);
+    setMenu(null);
+    let s = doc.snaps.find((x) => x.ad?.model === model);
+    if (!s) { s = makeContainer(model); const made = s; setDoc((d) => ({ ...d, snaps: [...d.snaps, made] })); }
+    else leave();
+    const vid = s.current ?? s.versions[0].id;
+    const sid = s.id;
+    setOpen({ snap: sid, version: vid });
+    haptic.select();
+    window.setTimeout(() => refresh({ snap: sid, version: vid }), 420);
+  };
+  /** Shows one version of the open container (archived ones too: they are kept, only out of sight). */
+  const showVersion = (id: string) => {
+    if (!open) return;
+    leave();
+    setActive(null);
+    setPicked(null);
+    setOpen({ snap: open.snap, version: id });
+    window.setTimeout(() => refresh({ snap: open.snap, version: id }), 420);
+  };
+  /** Delete, which only archives: the version leaves the tags and stays, sealed, for whatever reads it. */
+  const archiveVersion = (sid: string, id: string) => {
+    let next: string | undefined;
+    setDoc((d0) => {
+      const d = sealDrafts(d0);
+      return {
+        ...d,
+        snaps: d.snaps.map((s) => {
+          if (s.id !== sid) return s;
+          const live = s.versions.filter((v) => !v.archived);
+          const gone = s.versions.find((v) => v.id === id);
+          if (!gone || live.length < 2 || gone.archived) return s;
+          const versions = s.versions.map((v) => (v.id === id ? { ...v, archived: { t: Date.now(), why: "archived" as const } } : v));
+          const n = box.houses(s.ad!.model, s.versions.map((v) => v.t), gone.t);
+          let chain = append(s.chain, { t: Date.now(), who, why: "archived", src: "Cal35", note: `${gone.tag}: archivada, no borrada${n ? ` · la siguen usando ${n} casas` : ""}` });
+          let current = s.current;
+          if (current === id) {
+            current = [...versions].sort((a, b) => b.t - a.t).find((v) => !v.archived)!.id;
+            chain = append(chain, { t: Date.now(), who, why: "defaulted", src: "Cal35", note: versions.find((v) => v.id === current)!.tag });
+          }
+          next = current;
+          return { ...s, versions, current, chain };
+        }),
+      };
+    });
+    window.setTimeout(() => { if (next && open?.version === id) setOpen({ snap: sid, version: next }); });
+    haptic.select();
+  };
+  /** Merge: the version picked is the default; every other one in sight is archived, named in the entry. */
+  const mergeVersions = (sid: string, keep: string) => {
+    setDoc((d0) => {
+      const d = sealDrafts(d0);
+      return {
+        ...d,
+        snaps: d.snaps.map((s) => {
+          if (s.id !== sid) return s;
+          const kept = s.versions.find((v) => v.id === keep)!;
+          const others = s.versions.filter((v) => !v.archived && v.id !== keep);
+          const versions = s.versions.map((v) => (others.includes(v) ? { ...v, archived: { t: Date.now(), why: "merged" as const } } : v));
+          let chain = append(s.chain, { t: Date.now(), who, why: "merged", src: "Cal35", note: `${others.map((v) => v.tag).join(", ") || "nada"} → ${kept.tag}` });
+          chain = append(chain, { t: Date.now(), who, why: "defaulted", src: "Cal35", note: kept.tag });
+          return { ...s, versions, current: keep, chain };
+        }),
+      };
+    });
+    forks.current.clear();
+    setOpen({ snap: sid, version: keep });
+    setSheet(null);
+    haptic.select();
+  };
+  /** A lock holds the AD numbers inside one version at their value today. Only inside it: the sources go on changing
+   *  in AD, and every other version and the canvas keep reading them live. */
+  const lockVersion = (sid: string, id: string, on: boolean) => {
+    setDoc((d) => ({
+      ...d,
+      snaps: d.snaps.map((s) => {
+        if (s.id !== sid) return s;
+        const v0 = s.versions.find((v) => v.id === id)!;
+        const versions = s.versions.map((v) => {
+          if (v.id !== id) return v;
+          const caps: Caps = {};
+          for (const [k, c] of Object.entries(v.caps)) caps[k] = c.frozen === on ? c : { ...c, frozen: on, drift: on ? c.drift : undefined, chain: append(c.chain, { t: Date.now(), who, v: c.v, why: on ? "frozen" : "unfrozen", src: "Cal35", note: on ? `con la versión ${v.tag}` : undefined }) };
+          return { ...v, caps, locked: on ? Date.now() : undefined };
+        });
+        const n = Object.keys(v0.caps).length;
+        return { ...s, versions, chain: append(s.chain, { t: Date.now(), who, why: on ? "frozen" : "unfrozen", src: "Cal35", note: `${v0.tag}: ${n} ${n === 1 ? "número de AD" : "números de AD"} ${on ? "con su valor de hoy; en AD siguen cambiando" : "vuelven a leer AD"}` }) };
+      }),
+    }));
+    haptic.select();
   };
 
   // ----- search -----
@@ -1154,8 +1296,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   }, []);
   const keep = new Set([active?.line, picked, drag?.line, slider?.line, linking?.line].filter(Boolean) as string[]);
   const shown = lines.filter((l) => keep.has(l.id) || (l.y > view.top - 700 && l.y < view.top + view.h + 700 && l.x > view.left - 900 && l.x < view.left + view.w + 700));
-  const extentW = Math.max(900, ...lines.map((l) => l.x + 640), ...(open ? [] : doc.snaps.map((s) => s.x + 300)));
-  const extentH = Math.max(1400, ...lines.map((l) => l.y + 900), ...(open ? [] : doc.snaps.map((s) => s.y + 900)));
+  const extentW = Math.max(900, ...lines.map((l) => l.x + 640), ...(open ? [] : doc.snaps.filter((s) => !s.ad).map((s) => s.x + 300)));
+  const extentH = Math.max(1400, ...lines.map((l) => l.y + 900), ...(open ? [] : doc.snaps.filter((s) => !s.ad).map((s) => s.y + 900)));
 
   const nodeTitle = (node: string) => {
     for (const l of space.lines) {
@@ -1298,17 +1440,35 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         <header className="cal-top">
           {open && snapOpen ? (
             <div className="cal-snaphead">
-              <button className="cal-back" onClick={() => { setOpen(null); setActive(null); setPicked(null); }} aria-label="Volver al canvas">
+              <button className="cal-back" onClick={() => { leave(); setOpen(null); setActive(null); setPicked(null); setSheet(null); }} aria-label="Volver al canvas">
                 <IcBack />
               </button>
-              <div className="cal-snapname">{snapOpen.name}</div>
+              {snapOpen.ad ? (
+                <div className="cal-snapname two"><small>Presupuesto</small>{box.modelName(snapOpen.ad.model)}</div>
+              ) : (
+                <div className="cal-snapname">{snapOpen.name}</div>
+              )}
+              {snapOpen.ad ? (
+                <>
+                  <div className="cal-versions" ref={tagStrip}>
+                    {[...snapOpen.versions].filter((v) => !v.archived || v.id === open.version).sort((a, b) => a.t - b.t).map((v) => (
+                      <button key={v.id} className={`cal-chip${v.id === open.version ? " on" : ""}${v.id === snapOpen.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== open.version && showVersion(v.id)}>
+                        {v.locked && <IcLockS />}
+                        {v.tag}
+                      </button>
+                    ))}
+                  </div>
+                  <button className="cal-bud-more" aria-label="Versiones" onClick={() => { leave(); setSheet(sheet?.kind === "versions" ? null : { kind: "versions", snap: snapOpen.id }); setFolded(false); haptic.select(); }}><IcDots /></button>
+                </>
+              ) : (
               <div className="cal-versions">
-                {snapOpen.versions.map((v) => (
-                  <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
-                    {v.parent ? "fork" : "principal"} · {v.who}
-                  </button>
-                ))}
-              </div>
+                  {snapOpen.versions.map((v) => (
+                    <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
+                      {v.parent ? "fork" : "principal"} · {v.who}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <div className="cal-label">
@@ -1360,7 +1520,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               </div>
             )}
             {!open &&
-              doc.snaps.map((s) => (
+              doc.snaps.filter((s) => !s.ad).map((s) => (
                 <div key={s.id} className="cal-snap" data-k="snap" data-snap={s.id} style={{ left: s.x, top: s.y }}>
                   <div className="cal-snap-ic"><IcSnap /></div>
                   <div className="cal-snap-tx">
@@ -1462,8 +1622,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
             <LogView sheet={sheet} space={space} doc={doc} />
-          ) : sheet?.kind === "budget" ? (
-            <BudgetView key={sheet.model} model={sheet.model} who={who} />
+          ) : sheet?.kind === "versions" && snapOpen?.ad ? (
+            <VersionsView snap={snapOpen} viewing={open!.version} archive={(id) => archiveVersion(snapOpen.id, id)} merge={(id) => mergeVersions(snapOpen.id, id)} lock={(id, on) => lockVersion(snapOpen.id, id, on)} show={(id) => { setSheet(null); showVersion(id); }} />
           ) : sheet?.kind === "label" ? (
             <LabelEdit
               sheet={sheet}
@@ -1983,89 +2143,38 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
   );
 }
 
-/** A presupuesto from AD, opened from a number on the canvas (a double tap): its lines, and its versions as tags at
- *  the upper right, "original" first, the default marked; the three dots at the far right archive one ("delete") or
- *  merge them (the one picked stays the default, the rest archived). An edit is a new version: it shows as a dashed
- *  tag at once and is sealed when the sheet closes or another tag is picked. Nothing is ever deleted (lib/cal35/budgets). */
-function BudgetView({ model, who }: { model: string; who: string }) {
-  const [b, setB] = useState(() => bud.budget(model));
-  const [view, setView] = useState(b.current);
-  const [draft, setDraft] = useState<Record<string, number> | null>(null);
-  const [editing, setEditing] = useState<{ p: string; text: string } | null>(null);
-  const [mode, setMode] = useState<null | "menu" | "merge" | "log">(null);
-  const [pick, setPick] = useState<string | null>(null);
-  const [showArch, setShowArch] = useState(false);
-  const v = b.versions.find((x) => x.id === view) ?? b.versions[0];
-  const lines = draft ?? v.lines;
-  const live = b.versions.filter((x) => !x.archived);
-  const arch = b.versions.filter((x) => x.archived);
-  // the edit becomes a version when the sheet goes, too: kept in a ref the unmount can read
-  const pending = useRef<{ from: string; lines: Record<string, number> } | null>(null);
-  useEffect(() => { pending.current = draft ? { from: view, lines: draft } : null; }, [draft, view]);
-  useEffect(() => () => { const p = pending.current; if (p) { bud.addVersion(model, p.from, p.lines, who); haptic.select(); } }, [model, who]);
-  /** Seals the edit as a new version, the default from now on. */
-  const seal = (): bud.Budget => {
-    if (!draft || bud.PARTIDA_IDS.every((id) => draft[id] === v.lines[id])) { setDraft(null); return b; }
-    const nb = bud.addVersion(model, view, draft, who);
-    pending.current = null;
-    setDraft(null);
-    setB(nb);
-    setView(nb.current);
-    haptic.select();
-    return nb;
-  };
-  const show = (id: string) => { seal(); setView(id); setMode(null); haptic.select(); };
-  const set = (p: string, text: string) => {
-    setEditing(null);
-    const n = Math.round(Number(text.replace(/[^0-9.]/g, "")));
-    if (!Number.isFinite(n) || n === lines[p]) return;
-    setDraft({ ...lines, [p]: n });
-  };
-  const nextTag = (() => { const today = new Date().toDateString(); const k = b.versions.filter((x) => x.t && new Date(x.t).toDateString() === today).length; const d = new Date().toLocaleDateString("es-CR", { day: "numeric", month: "short" }).replace(".", "").toLowerCase(); return k ? `${k}. ${d}` : d; })();
-  const base = v.from ? b.versions.find((x) => x.id === v.from) : undefined;
+/** A container's versions, from the three dots at the far right of its header: delete (which archives), merge (the
+ *  one picked becomes the default, the rest archived), lock (its AD numbers held at today's value), its history, and
+ *  the archived ones, still there to open. Nothing here deletes anything. */
+function VersionsView({ snap, viewing, archive, merge, lock, show }: { snap: Snap; viewing: string; archive: (id: string) => void; merge: (id: string) => void; lock: (id: string, on: boolean) => void; show: (id: string) => void }) {
+  const [mode, setMode] = useState<null | "merge" | "log">(null);
+  const [pick, setPick] = useState<string>(snap.current ?? viewing);
+  const v = snap.versions.find((x) => x.id === viewing) ?? snap.versions[0];
+  const live = snap.versions.filter((x) => !x.archived).sort((a, b) => a.t - b.t);
+  const arch = snap.versions.filter((x) => x.archived).sort((a, b) => a.t - b.t);
+  const made = snap.versions.map((x) => x.t);
+  const uses = (x: Version) => box.houses(snap.ad!.model, made, x.t);
+  const total = (x: Version) => { const l = x.lines.find((y) => y.label === "Total por casa"); return l ? results(x.lines, (c) => x.caps[c]?.v ?? NaN).get(l.id) ?? NaN : NaN; };
+  const adNums = Object.keys(v.caps).length;
   return (
     <div className="cal-bud">
-      <div className="cal-bud-head">
-        <div className="cal-bud-title">
-          <b>Presupuesto</b>
-          <span>{bud.modelName(model)} · por casa</span>
-        </div>
-        <div className="cal-bud-tags">
-          {live.map((x) => (
-            <button key={x.id} className={`cal-chip${x.id === view && !draft ? " on" : ""}${x.id === b.current ? " def" : ""}`} onClick={() => show(x.id)}>{x.tag}</button>
-          ))}
-          {draft && <span className="cal-chip draft">{nextTag}</span>}
-        </div>
-        <button className="cal-bud-more" aria-label="Más" onClick={() => { seal(); setMode(mode ? null : "menu"); setPick(null); haptic.select(); }}><IcDots /></button>
+      <div className="cal-sheet-title">
+        <span className="cal-bud-name">{snap.name} · {v.tag}</span>
+        {mode && <button className="cal-bud-archt" onClick={() => setMode(null)}>Volver</button>}
       </div>
-      {mode === "menu" ? (
-        <div className="cal-bud-menu">
-          <button onClick={() => { const nb = bud.archive(model, view, who); setB(nb); setView(nb.current); setMode(null); haptic.select(); }} disabled={live.length < 2 || !!v.archived}>
-            <b>Borrar {v.tag}</b>
-            <small>{live.length < 2 ? "Es la única a la vista: queda." : `Se archiva, no se borra${bud.uses(b, v.id) ? `: ${bud.uses(b, v.id)} casas la siguen usando` : ""}.`}</small>
-          </button>
-          <button onClick={() => { setMode("merge"); setPick(b.current); }} disabled={live.length < 2}>
-            <b>Unir versiones</b>
-            <small>Elegís una: queda como la predeterminada, las demás se archivan.</small>
-          </button>
-          <button onClick={() => setMode("log")}>
-            <b>Historial</b>
-            <small>{b.chain.length} entradas en la cadena, ninguna se borra.</small>
-          </button>
-        </div>
-      ) : mode === "merge" ? (
+      {mode === "merge" ? (
         <div className="cal-bud-menu">
           {live.map((x) => (
             <button key={x.id} className={`cal-bud-pick${pick === x.id ? " on" : ""}`} onClick={() => { setPick(x.id); haptic.select(); }}>
-              <b>{x.tag}{x.id === b.current ? " · predeterminada" : ""}</b>
-              <small>{fmt(bud.total(x), true)} · {bud.uses(b, x.id)} casas</small>
+              <b>{x.tag}{x.id === snap.current ? " · predeterminada" : ""}</b>
+              <small>{fmt(total(x), true)} · {uses(x)} casas</small>
             </button>
           ))}
-          <button className="cal-primary" disabled={!pick} onClick={() => { const nb = bud.merge(model, pick!, who); setB(nb); setView(nb.current); setMode(null); haptic.select(); }}>Usar esta</button>
+          <button className="cal-primary" onClick={() => merge(pick)}>Usar {snap.versions.find((x) => x.id === pick)?.tag}</button>
         </div>
       ) : mode === "log" ? (
         <div className="cal-log-list">
-          {[...b.chain].reverse().map((e) => (
+          {[...snap.chain].reverse().map((e) => (
             <div key={e.seal} className="cal-entry">
               <div className="cal-entry-top"><b>{WHY_ES[e.why]}</b><span>{new Date(e.t).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div>
               {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, true)}</div>}
@@ -2076,32 +2185,32 @@ function BudgetView({ model, who }: { model: string; who: string }) {
           ))}
         </div>
       ) : (
-        <>
-          <div className="cal-bud-lines">
-            {sys.PARTIDAS.map((p) => (
-              <div key={p.id} className={`cal-bud-line${draft && draft[p.id] !== v.lines[p.id] ? " changed" : base && base.lines[p.id] !== v.lines[p.id] ? " was" : ""}`}>
-                <span>{p.name}</span>
-                {editing?.p === p.id ? (
-                  <input className="cal-bud-in" inputMode="numeric" autoFocus value={editing.text} onChange={(e) => setEditing({ p: p.id, text: e.target.value })} onBlur={() => set(p.id, editing.text)} onKeyDown={(e) => e.key === "Enter" && set(p.id, editing.text)} />
-                ) : (
-                  <button onClick={() => setEditing({ p: p.id, text: String(lines[p.id]) })}>{fmt(lines[p.id], true)}</button>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="cal-bud-foot">
-            <span>{draft ? `Nueva, ${nextTag} · se guarda al cerrar` : `${v.id === b.current ? "Predeterminada" : v.archived ? "Archivada" : "Versión"} · ${bud.uses(b, v.id)} casas la usan`}</span>
-            <b>{fmt(Object.values(lines).reduce((a, c) => a + c, 0), true)}</b>
-          </div>
+        <div className="cal-bud-menu">
+          <button onClick={() => archive(v.id)} disabled={live.length < 2 || !!v.archived}>
+            <b>Borrar {v.tag}</b>
+            <small>{v.archived ? "Ya está archivada: sigue aquí." : live.length < 2 ? "Es la única a la vista: queda." : `Se archiva, no se borra${uses(v) ? `: ${uses(v)} casas la siguen usando` : ""}.`}</small>
+          </button>
+          <button onClick={() => setMode("merge")} disabled={live.length < 2}>
+            <b>Unir versiones</b>
+            <small>Elegís una: queda como la predeterminada, las demás se archivan.</small>
+          </button>
+          <button onClick={() => lock(v.id, !v.locked)}>
+            <b>{v.locked ? `Desbloquear ${v.tag}` : `Bloquear ${v.tag}`}</b>
+            <small>{v.locked ? `Bloqueada el ${new Date(v.locked).toLocaleDateString("es-CR", { day: "numeric", month: "short" })}: sus números de AD vuelven a leer AD.` : adNums ? `Sus ${adNums} ${adNums === 1 ? "número" : "números"} de AD quedan con su valor de hoy. En AD siguen cambiando.` : "Los números de AD que le pongás quedan con su valor de hoy. En AD siguen cambiando."}</small>
+          </button>
+          <button onClick={() => setMode("log")}>
+            <b>Historial</b>
+            <small>{snap.chain.length} entradas en la cadena. Ninguna se borra.</small>
+          </button>
           {arch.length > 0 && (
             <div className="cal-bud-arch">
-              <button className="cal-bud-archt" onClick={() => setShowArch(!showArch)}>Archivadas ({arch.length})</button>
-              {showArch && arch.map((x) => (
-                <button key={x.id} className={`cal-chip arch${x.id === view ? " on" : ""}`} onClick={() => show(x.id)}>{x.tag} · {bud.uses(b, x.id)} casas</button>
+              <span className="cal-bud-archt">Archivadas</span>
+              {arch.map((x) => (
+                <button key={x.id} className={`cal-chip arch${x.id === viewing ? " on" : ""}`} onClick={() => show(x.id)}>{x.tag} · {uses(x)} casas</button>
               ))}
             </div>
           )}
-        </>
+        </div>
       )}
     </div>
   );
@@ -2149,6 +2258,27 @@ function MenuView({ m, items, close }: { m: Menu; items: Item[]; close: () => vo
 // ----- helpers -----
 
 /** What nothing points at any more goes: chains of removed numbers and lines, captures no line shows. */
+/** Seals the versions being made in containers: from here on, an edit to one of them is a new version. */
+function sealDrafts(d: Doc): Doc {
+  return {
+    ...d,
+    snaps: d.snaps.map((s) => {
+      if (!s.ad || s.versions.every((v) => v.sealed)) return s;
+      let chain = s.chain;
+      const versions = s.versions.map((v) => {
+        if (v.sealed) return v;
+        const total = v.lines.find((l) => l.label === "Total por casa");
+        const r = results(v.lines, (c) => v.caps[c]?.v ?? NaN);
+        const from = s.versions.find((x) => x.id === v.parent);
+        chain = append(chain, { t: Date.now(), who: v.who, v: total ? r.get(total.id) : undefined, why: "versioned", src: "Cal35", note: `${v.tag}, de ${from?.tag ?? "?"}` });
+        if (s.current === v.id) chain = append(chain, { t: Date.now(), who: v.who, why: "defaulted", src: "Cal35", note: v.tag });
+        return { ...v, sealed: true };
+      });
+      return { ...s, versions, chain };
+    }),
+  };
+}
+
 function pruneSpace<T extends Space>(sp: T): T {
   const live = new Set<string>();
   const capsUsed = new Set<string>();
