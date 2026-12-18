@@ -589,6 +589,22 @@ same as a card's).
      clip: in 3.2.4 to 3.2.8 Hunny cut its frame down below the status bar
      for it, and on the iPhone the cut came out far too deep, black to the
      middle of the screen.
+   - **And it never flickers** (Marcos, 18 Dec: "Pulling up the keyboard
+     makes the vvv flicker. It's not the first time"). Three things made it
+     jump. The slide was put back only while typing, but a keyboard going
+     down lets go of the typing first and slides back after: `holdVvv` now
+     puts back any slide (a page not pinched in is never slid otherwise) and
+     reads it every frame while a keyboard is near. A keyboard on its way up
+     or down passes through bar-sized heights: none of it counts as a bar
+     until `KB_SETTLE` (1.2 s) after a field takes or loses the focus
+     (`keyboardNear`). And a slide put back is still a frame late, so the
+     slide is avoided: `calmTaps(area, scroller, room)` takes a tap on words
+     that can be typed in, low enough for the keyboard to cover, sets the
+     caret where the finger landed, scrolls that line up to under halfway to
+     where the keyboard will reach, makes room under the words (`room`) and
+     focuses them without a scroll, so the phone finds the line in sight and
+     slides nothing. Holds, drags, high taps and taps while typing stay the
+     phone's own. A page of its own is never cut (`watchVvvCut` gives 0).
    - In a page framed in another (Claude's artifact viewer), the host slides
      the whole frame and the page can't hold it; there, while it is slid,
      the frame draws its top again below what went out of sight: a gutter of
@@ -596,7 +612,8 @@ same as a card's).
      of the frame the screen still shows (an IntersectionObserver), and
      `vvvClip` is the clip path. `<Vvv>` and `mountVvv` do all of it
      themselves; a page that lays its own frame (Hunny's reader) calls
-     `holdVvv`, `watchVvvCut` and `vvvClip`.
+     `holdVvv`, `watchVvvCut` and `vvvClip`, and `calmTaps` where words can
+     be typed in.
 5. **Everything that reads scroll reads the frame, not the window.**
    - Snap: `<Vvv snap>`, with children marked `snap-start` / `snap-end`.
      Their `scroll-margin` is the gutter.
