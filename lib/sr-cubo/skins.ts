@@ -91,10 +91,11 @@ const cubeRows = (w: number, h: number) =>
   [...ROWS_B.slice(0, 7), ...Array.from({ length: 9 + h - 18 }, () => ROWS_B[7]), ...ROWS_B.slice(16)].map(([l, m, r]) => l + m.repeat(w - 6) + r);
 // a cube w pixels across and h down (18 a place): the readout's rows, its flat front stretched to the height
 const tones = (k: Shades) => ({ ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) });
-// its rows as letters (. D M L H, and the fold's c s h)
+// its rows as letters (. D M L H, and the fold's c s h; on a cube wider than a place, the fold in its middle)
 const cubeChars = (w: number, h: number, fold: boolean) => cubeRows(w, h).map((row0, y) => {
   let row = row0;
-  if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
+  const dx = Math.floor((w - 16) / 2);
+  if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx + dx) + f + row.slice(fx + dx + 1);
   return row;
 });
 function cube(w: number, k: Shades, fold = false, h = 18) {
@@ -257,7 +258,7 @@ export const LOOK = cubes;
 /**
  * Sr. Cubo's app icon (Marcos, 18 Dec: "a sr. Cubo with the 😆 face and the blocks as iOS icon (mind the corners
  * radius that ought to be reflected on the pixels of the corner blocks)"): 64 pixels square, each a sixteenth of the
- * 1024 icon. Three rows of three places on their belts, Sr. Cubo across two of the middle row and a cube beside him,
+ * 1024 icon. Three rows of three places on their belts, Sr. Cubo across two of the middle row and a cube beside him, the two stretched out to a narrower margin,
  * with the face he makes when he's dragged ("I'm talking about the expression it makes when you drag it": happy, ^ ▽
  * ^, blushing), all whole, in the middle of the icon. iOS rounds the icon at about 22.37 % of its side; any block the
  * rounding cuts is drawn whole up to it: its pixels past the curve gone, and its outline running along the curve in
@@ -275,9 +276,14 @@ export function iconSvg() {
   const COLS = [6, 24, 42], ROWS_Y = [3, 23, 43];
   type B = { x: number; y: number; w: number; k: Shades; fold: boolean };
   const S = SHADES, blocks: B[] = [];
-  const kinds: (Square | null)[][] = [["pink", "yellow", "blue"], [null, null, "red"], ["orange", "blue", "green"]];
+  const kinds: (Square | null)[][] = [["pink", "yellow", "blue"], [null, null, null], ["orange", "blue", "green"]];
   ROWS_Y.forEach((y, r) => COLS.forEach((x, c) => { const k = kinds[r][c]; if (k) blocks.push({ x, y, w: 16, k: S[k], fold: true }); }));
-  blocks.push({ x: 6, y: 23, w: 34, k: S.cubo, fold: false });
+  // the middle row cheats out to the sides (Marcos: "push cubo to the left and make the red box longer so it stretches
+  // and extends itself to the same outer margin as cubo"): Sr. Cubo pushed left to the top and bottom rows' margin, the
+  // red cube stretched right to the same margin
+  const M = 3;
+  blocks.push({ x: M, y: 23, w: 34, k: S.cubo, fold: false });
+  blocks.push({ x: M + 34 + 2, y: 23, w: N - 2 * M - 34 - 2, k: S.red, fold: true });
   // the ground: the well, a belt under each row
   let body = `<rect width="${N}" height="${N}" fill="#15161c"/>`;
   for (const y of ROWS_Y) body += `<rect x="0" y="${y - 1}" width="${N}" height="20" fill="#22232b"/><rect x="0" y="${y - 1}" width="${N}" height="1" fill="#34364a"/><rect x="0" y="${y + 18}" width="${N}" height="1" fill="#121318"/>`;
@@ -304,6 +310,6 @@ export function iconSvg() {
     });
   }
   // his face where the game puts it (lowFace, on his 33 across: half a pixel left, as 21 can't centre on 34)
-  body += rects(lowFace("happy", 33), CUBO_FACE, 6, 23);
+  body += rects(lowFace("happy", 33), CUBO_FACE, M, 23);
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
