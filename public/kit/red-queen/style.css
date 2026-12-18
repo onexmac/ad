@@ -518,3 +518,18 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .fx{visibility:hidden}
 .fl{position:relative;display:inline-block;color:transparent;clip-path:inset(-30% 0)}
 .fl i{position:absolute;left:50%;top:0;translate:-50% 0;font-style:inherit;color:var(--fc)}
+
+/* the box of 200 (Marcos, 18 Dec): ten chapters, each a row of four per theme under its name, the mix last. Four
+   tiles a row, so a theme reads as one line; the chapter's number and name open it over the squiggle */
+.box{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 10px;padding-top:6px}
+.chap{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 2px 2px}
+.chap .cn{font:600 11px/1 var(--ui);letter-spacing:.2em;color:var(--mute)}
+.chap b{font:500 24px/1 var(--serif);color:var(--ink)}
+.chap i{flex:1;height:8px;background:var(--wave) repeat-x left center/16px 8px;opacity:.9}
+.th{grid-column:1/-1;margin:8px 2px -2px;font:600 10px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.box .tile{gap:6px}
+.box .tile b{font-size:14px;padding:0 1px}
+.box .tile b small{font-size:8px;letter-spacing:.04em}
+.rs.pre-home #home :is(.chap,.th){opacity:0}
+.rs.to-home #home :is(.chap,.th){animation:label-in .35s .12s both}
+.rs.to-play #home :is(.chap,.th){transition:opacity .25s;opacity:0}

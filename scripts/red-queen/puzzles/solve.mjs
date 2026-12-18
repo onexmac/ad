@@ -33,18 +33,19 @@ export function solve(start, p, MAX = 4e5) {
     }
     succ.push(opts);
   }
-  const N = nodes.length, dist = new Int32Array(N).fill(-1);
-  for (let d = 1; d <= 60; d++) {
-    let ch = 0;
-    for (let i = 0; i < N; i++) {
-      if (dist[i] >= 0) continue;
-      for (const o of succ[i]) {
-        if (o === null) {dist[i] = d; ch++; break}
-        let ok = true; for (const j of o) if (j < 0 || dist[j] < 0 || dist[j] >= d) {ok = false; break}
-        if (ok) {dist[i] = d; ch++; break}
-      }
-    }
-    if (!ch) break;
+  // retrograde: a white move is settled once every black answer to it is, at one more than the longest of them; a
+  // position at its first settled move. Answers settle in order of their count, so the last to settle is the longest.
+  const N = nodes.length, dist = new Int32Array(N).fill(-1), left = [], par = [], rev = Array.from({length: N}, () => []);
+  let buckets = [[]];
+  for (let i = 0; i < N; i++) for (const o of succ[i]) {
+    if (o === null) {(buckets[1] ||= []).push(i); continue}
+    if (o.includes(-1)) continue;
+    const ks = [...new Set(o)], k = left.length; left.push(ks.length); par.push(i);
+    for (const j of ks) rev[j].push(k);
+  }
+  for (let d = 1; d < buckets.length && d <= 80; d++) for (const i of buckets[d] || []) {
+    if (dist[i] >= 0) continue; dist[i] = d;
+    for (const k of rev[i]) if (--left[k] === 0 && dist[par[k]] < 0) (buckets[d + 1] ||= []).push(par[k]);
   }
   return {N, forced: dist[0] >= 0 ? dist[0] : null, dist, nodes, succ, id, key};
 }

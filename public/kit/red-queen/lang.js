@@ -18,8 +18,10 @@ const ES = {
   'Changelog': 'Bitácora', 'Version and changes': 'Versión y cambios', 'Every change, newest first': 'Cada cambio, en inglés',
   // the puzzles
   'Double step': 'Doble paso', 'Clear the lane': 'Carril libre', 'Corner the knight': 'Caballo acorralado',
-  'Poisoned rook': 'Torre envenenada', 'Lurking rook': 'Torre al acecho', 'Rush hour': 'Hora pico', 'Closing time': 'Hora de cierre',
+  'Poisoned rook': 'Torre envenenada', 'Lurking rook': 'Torre al acecho', 'Rush hour': 'Hora pico', 'Closing time': 'Hora de cierre', 'Mix': 'Mezcla',
 };
+// more words, from the puzzles' own list (game.js): the chapters' and themes' names
+export function words(m) {Object.assign(ES, m)}
 export const t = s => LANG === 'es' ? ES[s] ?? s : s;
 // words with numbers in them: the English and the Spanish side by side where they are used
 export const tt = (en, es) => LANG === 'es' ? es : en;

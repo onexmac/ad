@@ -66,6 +66,31 @@ const B = [
   ['D', [[78, 4], [81, 4], [86, 4], [84, 4]]],
   ['D7', [[83, 2], [81, 2], [79, 2], [78, 2], [76, 2], [74, 2], [72, 2], [69, 2]]],
 ];
+// three more pieces in the same hand, so the puzzles have four times the tunes to draw from (Marcos, 18 Dec: "Let's
+// quadruple the pool it can choose from"): a minuet's dotted steps, a gavotte's repeated notes and rests, and a
+// barcarolle's long rocking notes. Each, like the first, has its opening (A, ending open on D), its close (A2, home on
+// G) and its middle (B, ending on D7).
+const M = {
+  A: [['G', [[79, 6], [78, 2], [76, 4], [74, 4]]], ['C', [[72, 6], [74, 2], [76, 4], [79, 4]]], ['Am', [[81, 6], [79, 2], [76, 4], [72, 4]]], ['D', [[74, 4], [78, 4], [81, 8]]],
+      ['G', [[83, 6], [81, 2], [79, 4], [74, 4]]], ['Em', [[76, 6], [78, 2], [79, 4], [71, 4]]], ['Am', [[72, 4], [76, 4], [74, 4], [72, 4]]], ['D', [[69, 4], [74, 4], [78, 8]]]],
+  end: [['D', [[78, 4], [81, 4], [76, 4], [72, 4]]], ['G', [[71, 6], [74, 2], [79, 8]]]],
+  B: [['Em', [[71, 2], [74, 2], [76, 2], [79, 2], [78, 2], [76, 2], [74, 2], [71, 2]]], ['Am', [[72, 2], [76, 2], [81, 2], [79, 2], [76, 4], [72, 4]]], ['D', [[74, 2], [78, 2], [81, 2], [78, 2], [74, 8]]], ['G', [[79, 4], [74, 4], [71, 8]]],
+      ['C', [[76, 2], [79, 2], [84, 2], [83, 2], [81, 4], [79, 4]]], ['Bm', [[78, 4], [74, 4], [71, 4], [74, 4]]], ['Am', [[72, 4], [76, 4], [81, 4], [79, 4]]], ['D7', [[78, 4], [76, 4], [74, 4], [72, 4]]]],
+};
+const Gv = {
+  A: [['G', [[0, 4], [74, 2], [74, 2], [79, 4], [74, 4]]], ['C', [[76, 2], [76, 2], [79, 4], [72, 4], [76, 4]]], ['G', [[74, 2], [76, 2], [74, 2], [71, 2], [67, 4], [71, 4]]], ['D', [[69, 4], [74, 2], [78, 2], [81, 8]]],
+      ['Em', [[79, 2], [79, 2], [83, 4], [79, 4], [76, 4]]], ['Am', [[76, 2], [72, 2], [76, 2], [81, 2], [79, 4], [76, 4]]], ['C', [[72, 4], [79, 4], [76, 4], [74, 4]]], ['D', [[78, 4], [74, 4], [69, 8]]]],
+  end: [['D', [[74, 2], [78, 2], [81, 2], [78, 2], [72, 4], [78, 4]]], ['G', [[79, 4], [71, 4], [67, 8]]]],
+  B: [['Am', [[81, 4], [0, 2], [81, 2], [84, 4], [81, 4]]], ['Em', [[79, 4], [0, 2], [79, 2], [83, 4], [79, 4]]], ['C', [[76, 2], [79, 2], [84, 4], [83, 2], [81, 2], [79, 4]]], ['G', [[79, 4], [74, 4], [71, 4], [0, 4]]],
+      ['Am', [[72, 4], [76, 4], [81, 4], [76, 4]]], ['D', [[78, 2], [81, 2], [78, 2], [74, 2], [78, 8]]], ['Em', [[79, 4], [76, 4], [71, 4], [76, 4]]], ['D7', [[74, 2], [72, 2], [71, 2], [72, 2], [74, 2], [78, 2], [81, 4]]]],
+};
+const Ba = {
+  A: [['G', [[71, 6], [74, 2], [79, 6], [78, 2]]], ['Em', [[76, 6], [71, 2], [79, 8]]], ['C', [[76, 6], [79, 2], [84, 6], [83, 2]]], ['D', [[81, 8], [78, 8]]],
+      ['G', [[79, 6], [78, 2], [76, 6], [74, 2]]], ['Bm', [[74, 6], [71, 2], [78, 8]]], ['C', [[76, 6], [72, 2], [79, 6], [76, 2]]], ['D', [[74, 16]]]],
+  end: [['Am', [[72, 6], [76, 2], [81, 6], [78, 2]]], ['G', [[79, 16]]]],
+  B: [['C', [[84, 6], [83, 2], [81, 6], [79, 2]]], ['G', [[79, 6], [78, 2], [74, 8]]], ['Am', [[76, 6], [79, 2], [81, 6], [76, 2]]], ['Em', [[79, 8], [71, 8]]],
+      ['C', [[72, 6], [76, 2], [79, 6], [84, 2]]], ['D', [[81, 6], [78, 2], [74, 8]]], ['Em', [[76, 6], [79, 2], [83, 6], [81, 2]]], ['D7', [[78, 8], [72, 8]]]],
+};
 // the scale, and a step along it
 const GM = [7, 9, 11, 0, 2, 4, 6];
 const inKey = (m, key = song.key) => GM.includes((((m - key) % 12) + 12) % 12);
@@ -88,7 +113,11 @@ function vary(src, prog, how) {
     })];
   });
 }
-const V = [vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')];
+// the four pieces, each with its five variations: 28 sections to open and middle a song with, 24 to close one
+const BASES = [{A, A2, B}, ...[M, Gv, Ba].map(x => ({A: x.A, A2: [...x.A.slice(0, 6), ...x.end], B: x.B}))].map(({A, A2, B}) => ({
+  pool: [A, B, vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')],
+  ends: [A2, vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')],
+}));
 // the instruments' colours, the box's first
 const FL0 = {vr: 5.3, vd: .007, o2: .1, br: .5, oct: 0}, PN0 = {br: 1, dec: 1, det: 0}, BL0 = {wave: 'triangle', cut: 9, dec: 1};
 const rng = seed => () => {seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296};
@@ -100,10 +129,11 @@ function makeSong(i) {
   if (i < 0) sp = {key: 0, bpm0: 84, lh: 'alberti', form: [A, A2, B, A2], fl: FL0, pn: PN0, bl: BL0};
   else {
     const r = rng(i * 7919 + 13), pick = a => a[r() * a.length | 0];
-    const pool = [A, B, ...V], ends = [A2, ...V], x = pick(pool); let y = pick(pool); while (y === x) y = pick(pool);
+    const base = pick(BASES), pool = BASES.flatMap(b => b.pool), x = pick(base.pool); let y = pick(pool); while (y === x) y = pick(pool);
+    const ends = base.ends;   // a song opens and closes in one piece, its middle may come from any
     sp = {
       key: KEYS[i % KEYS.length], bpm0: 74 + (r() * 14 | 0), lh: ['arp', 'waltz', 'alberti', 'chorale'][i % 4],   // each of the left hand's ways, in turn
-      form: [x, y, x, pick(ends)],
+      form: [x, y, x, pick(ends.filter(e => e !== x))],
       fl: {vr: 4.6 + r() * 1.6, vd: .004 + r() * .008, o2: .04 + r() * .16, br: .3 + r() * .5, oct: r() < .3 ? 12 : 0},
       pn: {br: .6 + r() * .8, dec: .75 + r() * .6, det: r() < .35 ? .002 + r() * .004 : 0},
       bl: {wave: pick(['triangle', 'triangle', 'square', 'sine']), cut: 5 + r() * 8, dec: .7 + r() * .7},
