@@ -22,6 +22,15 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 
 Open: none.
 
+## 0.2.2 · 2026-12-18 09:31
+
+**Claude:** Babychain had been wearing the portal's spare arrow. It finally has a face of its own: three green blocks, each one sitting on the last.
+
+Asked by Marcos, 18 Dec: "Add some blocks into Babychain icon of that green as block"
+
+- Babychain's badge on magi0s/ad is three blocks in signal green (#86AD00), stepping up from bottom left to top right: a chain that only grows. Until now it had no glyph and showed the default arrow.
+- The blocks are filled with signal green whatever badge they sit on, and outlined in the badge's own ink, so they still read as blocks if the tile's column changes to the green one.
+
 ## 0.2.1 · 2026-12-18 08:50
 
 **Claude:** The page used to hand out a map to the code. Now it shows the machine running and keeps its blueprints in the drawer.

@@ -113,6 +113,14 @@ function Glyph({ app }: { app: PortalApp }) {
           <circle cx="11.6" cy="12.6" r="1.6" strokeWidth={1.4} />
         </svg>
       );
+    case "babychain": // blocks in signal green, each built on the last: a chain that only grows
+      return (
+        <svg {...GLYPH} aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={0.5 + i * 5.5} y={11.5 - i * 5.5} width="4" height="4" fill="var(--signal)" strokeWidth={1} />
+          ))}
+        </svg>
+      );
     default: // an arrow out
       return (
         <svg {...GLYPH} aria-hidden>
