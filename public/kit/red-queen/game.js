@@ -570,7 +570,7 @@ function fly(toHome,i){
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
  else{holdGather=true;if(i!==index)open(i);holdGather=false}
  busy=true;tile.classList.add('hold');
- shell.style.transition='none';mini.style.transition='';   // the mini keeps its spring: a pressed tile lets the board out as it springs back
+ shell.style.transition='none';mini.style.transition='none';
  const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
  const dx=B.left+B.width/2-A.left-A.width/2,dy=B.top+B.height/2-A.top-A.height/2;
  // the 3D board tips only once it stands in 3D; before that the flat render flies as it did
@@ -583,8 +583,17 @@ function fly(toHome,i){
    return{p:m,tip:S.tip(u),k:1+pop,op:1-sstep(T/1000-.34,T/1000-.04,t),mop:sstep(T/1000-.4,T/1000-.1,t)}}
   const m=S.move(t);return{p:1-m,tip:1-S.tip(t),k:1,op:sstep(0,.28,t),mop:1-sstep(0,.28,t)};
  };
- const put=t=>{const f=at(t);shell.style.translate=`${dx*f.p}px ${dy*f.p}px`;shell.style.scale=(1+(sc-1)*f.p)*f.k;
-  shell.style.opacity=f.op;mini.style.opacity=f.mop;shell.style.setProperty('--tip',tips?f.tip:0)};
+ // the drawing and the board are one thing in flight (Marcos, 18 Dec: "the board and the drawing has to match in motion
+ // and proportions so it feels like a natural transition"): the tile's drawing rides on the board, the same width, and
+ // it is the tray's top seen from the angle the board is at: in an orthographic view its depth shortens by the sine of
+ // the angle, and it sits above the tray's middle (the point the board turns about, halfway down its thickness) by
+ // that height times the cosine. So wherever one hands over to the other, square lies on square. Its size is taken
+ // unscaled, so a tile still pressed goes on from where it was
+ const Bw=mini.offsetWidth||B.width,E=52*Math.PI/180,TW=4.28,UP=.04+.115;   // the tray 4.28 wide; its top .155 above its middle
+ const put=t=>{const f=at(t),s=(1+(sc-1)*f.p)*f.k,m=A.width*s/Bw,a=E+(tips?f.tip:0)*(Math.PI/2-E),u=A.width*s*.9953/TW;
+  shell.style.translate=`${dx*f.p}px ${dy*f.p}px`;shell.style.scale=s;
+  mini.style.translate=`${-dx*(1-f.p)}px ${-dy*(1-f.p)-UP*Math.cos(a)*u}px`;mini.style.scale=`${m} ${m*Math.sin(a)}`;
+  const o=window.__rqFlyOp;shell.style.opacity=o?o[0]:f.op;mini.style.opacity=o?o[1]:f.mop;shell.style.setProperty('--tip',tips?f.tip:0)};   // __rqFlyOp: a test's fixed share
  let t0=null;
  const clock=now=>window.__rqFlyT??(t0===null?0:Math.max(0,(now-t0)/1000));   // __rqFlyT: a test's clock
  window.__rqTip=tips?now=>at(clock(now)).tip:null;

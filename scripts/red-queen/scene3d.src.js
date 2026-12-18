@@ -184,6 +184,26 @@ const THEMES = {
          sunC: 0xfff1e0, skyC: 0xfff4e6, groundC: 0x3a2a1c},
 };
 let mats = null;
+// the square's light on what stands on it and near it (Marcos, 18 Dec: "it doesn't light properly on the piece"): a light
+// lying flat under a piece reaches only what faces down, the collars' undersides, and a lacquered body facing sideways
+// stays dark. What the eye takes from a lamp under a piece is the piece glowing up from its foot: each piece's own colour
+// takes the square's light by how near the square it stands, how low the point is, and how much it faces down. The
+// area light itself stays, for the lacquer's mirror of the square
+const glowC = {value: new THREE.Color(1, .55, .36)};
+function underlit(m) {
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, glowU, {glowC});
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vUw, vUn;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvUw = (modelMatrix * vec4(transformed, 1.)).xyz; vUn = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vUw, vUn; uniform vec3 gc, glowC; uniform float gg;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float dq = max(abs(vUw.x - gc.x), abs(vUw.z - gc.z)) - .41;
+        float ul = gg * (1. - smoothstep(0., .95, dq)) * exp(-max(vUw.y, 0.) / .5) * mix(.5, 1.25, clamp(.5 - .5 * normalize(vUn).y, 0., 1.));
+        totalEmissiveRadiance += diffuseColor.rgb * glowC * ul * ${q('under', 1.6).toFixed(3)};`);
+  };
+  return m;
+}
+const cloneMat = m => {const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; return c};
 // live shadows only on wood that faces the window: what is turned away from it is already dark in the render, and
 // there the soft shadow map draws a false band (Marcos, 17 Dec, the tray's front edge: "What is this weird line here?")
 function facing(m) {
@@ -201,7 +221,7 @@ function facing(m) {
 function dress() {
   const t = THEMES[dark.matches ? 'dark' : 'light'];
   const m = k => wood(t[k][0], t[k][1], k === 'box' || k === 'ebony' || k === 'crimson' ? {rough: .48, coat: .7, coatRough: .22, relief: .3, env: .4} : {relief: .3});   // the block's grain quieter (Marcos, 17 Dec: "The veta wood is too visible")
-  mats = {block: m('frame'), box: m('box'), ebony: m('ebony'), crimson: m('crimson'),
+  mats = {block: underlit(m('frame')), box: underlit(m('box')), ebony: underlit(m('ebony')), crimson: underlit(m('crimson')),
     catcher: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)})),
     lifted: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)}))};
   sun.color.set(t.sunC); sky.color.set(t.skyC); sky.groundColor.set(t.groundC);
@@ -377,7 +397,7 @@ function fade(p, op) {
   }
   // hidden outright (under a piece landing on its square): nothing to fade, it is simply not drawn
   if (op <= .02 && !p.faded) return;
-  if (!p.faded) {p.faded = []; p.obj.traverse(o => {if (o.isMesh) {const m = o.material.clone(); m.transparent = true; fades.add(m); p.faded.push(m); o.material = m}})}
+  if (!p.faded) {p.faded = []; p.obj.traverse(o => {if (o.isMesh) {const m = cloneMat(o.material); m.transparent = true; fades.add(m); p.faded.push(m); o.material = m}})}
   for (const m of p.faded) m.opacity = op;
   p.obj.traverse(o => {if (o.isMesh) o.castShadow = op > .45});
 }
@@ -392,7 +412,7 @@ function trail(p, blur, op = 1) {
   }
   p.trail ??= Array.from({length: n}, () => {
     const o = p.obj.clone(true), m = [];
-    o.traverse(x => {if (x.isMesh) {x.material = x.material.clone(); x.material.transparent = true; x.castShadow = false; fades.add(x.material); m.push(x.material)}});
+    o.traverse(x => {if (x.isMesh) {x.material = cloneMat(x.material); x.material.transparent = true; x.castShadow = false; fades.add(x.material); m.push(x.material)}});
     scene.add(o); return {o, m};
   });
   p.trail.forEach((t, i) => {
@@ -492,7 +512,7 @@ function tick(now) {
   const rx = 18 * (w.f - w.b) * Math.PI / 180, ry = 24 * (w.r - w.l) * Math.PI / 180;
   scene.environmentRotation.set(rx, q('envRot', 0) * Math.PI / 180, -ry);
   const fl = document.getElementById('flood'), gl = fl?.classList.contains('on') ? parseFloat(getComputedStyle(fl).getPropertyValue('--glow')) || 0 : 0;
-  winLamp.intensity = gl * q('lampA', 9); glowU.gg.value = gl;
+  winLamp.intensity = gl * q('lampA', 14); glowU.gg.value = gl;
   if (gl > 0) {
     const c = board.querySelector('.cell.goal')?.getBoundingClientRect();
     if (c) {const [x, z] = ground(c.left + c.width / 2, c.top + c.height / 2, 0); winLamp.position.set(x, .012, z); winLamp.lookAt(x, 1, z); glowU.gc.value.set(x, 0, z)}
@@ -515,11 +535,63 @@ function tick(now) {
   for (const fig of kicks.querySelectorAll('.figure')) take(fig, 'flying');
   for (const fig of document.querySelectorAll('.lifted .model')) take(fig, 'hand');
   for (const [el, p] of live) if (!seen.has(el)) {drop(p); live.delete(el)}
+  // a test's trace of every piece, every frame (window.__rqTrace = [] to start it)
+  if (window.__rqTrace) window.__rqTrace.push({t: now, hand: lift, ps: [...live.values()].map(p => `${p.key}${p.hand ? '*' : ''}:${p.obj.visible ? 1 : 0}:${p.faded ? p.faded[0]?.opacity.toFixed(2) : 's'}:${p.obj.position.x.toFixed(2)},${p.obj.position.y.toFixed(2)},${p.obj.position.z.toFixed(2)}:${p.obj.scale.x.toFixed(2)}`)});
   if (sig === lastSig && dirty <= 0) return;
   if (sig !== lastSig) dirty = 2; lastSig = sig; dirty--;
   draw();
 }
 let lastSig = '';
+// ---- the glare (Marcos, 18 Dec: "Still the glowing square doesn't feel like light"): a light reads as light by what it
+// does to the eye: it spills past its own edges, over what stands in front of it. The square is drawn alone, bright, in
+// the scene's own depth, with every piece and the rim black in front of it, so what hides it hides its source; that is
+// blurred out at three widths and laid over the board and the pieces as light, on the canvas above the page
+const glare = (() => {
+  const mk = depth => new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, depthBuffer: depth});
+  const src = mk(true), lv = [0, 1, 2].map(() => [mk(false), mk(false)]);
+  const black = new THREE.MeshBasicMaterial({color: 0});
+  const emit = new THREE.Mesh(new THREE.PlaneGeometry(S * .9, S * .9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: 0xffffff, toneMapped: false}));
+  const eScene = new THREE.Scene(); eScene.add(emit);
+  const vs = 'varying vec2 vUv; void main(){vUv = uv; gl_Position = vec4(position.xy, 0., 1.);}';
+  const blur = new THREE.ShaderMaterial({uniforms: {src: {value: null}, dir: {value: new THREE.Vector2()}}, vertexShader: vs, depthTest: false, depthWrite: false,
+    fragmentShader: `uniform sampler2D src; uniform vec2 dir; varying vec2 vUv;
+      void main(){vec3 c = texture2D(src, vUv).rgb * .227;
+        c += (texture2D(src, vUv + dir * 1.385).rgb + texture2D(src, vUv - dir * 1.385).rgb) * .316;
+        c += (texture2D(src, vUv + dir * 3.231).rgb + texture2D(src, vUv - dir * 3.231).rgb) * .070;
+        gl_FragColor = vec4(c, 1.);}`});
+  const comp = new THREE.ShaderMaterial({uniforms: {a: {value: null}, b: {value: null}, c: {value: null}}, vertexShader: vs,
+    transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false,
+    // the light added, rolled off so it never clips hard, and laid on as premultiplied colour: it lightens what is under it
+    fragmentShader: `uniform sampler2D a, b, c; varying vec2 vUv;
+      void main(){vec3 l = texture2D(a, vUv).rgb * .25 + texture2D(b, vUv).rgb * .6 + texture2D(c, vUv).rgb * 1.;
+        vec3 g = pow(1. - exp(-l), vec3(1. / 2.2));
+        gl_FragColor = vec4(g, max(g.r, max(g.g, g.b)));}`});
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blur); quad.frustumCulled = false;
+  const qScene = new THREE.Scene(), qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); qScene.add(quad);
+  const size = new THREE.Vector2(), clear = new THREE.Color();
+  return r => {
+    r.getDrawingBufferSize(size); const w = Math.max(1, size.x >> 1), h = Math.max(1, size.y >> 1);
+    if (src.width !== w || src.height !== h) {src.setSize(w, h); lv.forEach((p, i) => p.forEach(t => t.setSize(Math.max(1, w >> i), Math.max(1, h >> i))))}
+    emit.position.copy(glowU.gc.value).setY(.013);
+    emit.material.color.copy(glowC.value).lerp(new THREE.Color(1, .8, .62), .2).multiplyScalar(q('glare', .8) * glowU.gg.value);
+    const mask = camera.layers.mask, au = r.shadowMap.autoUpdate; camera.layers.enableAll(); r.shadowMap.autoUpdate = false;
+    r.getClearColor(clear); const ca = r.getClearAlpha();
+    r.setRenderTarget(src); r.setClearColor(0, 1); r.clear();
+    scene.overrideMaterial = black; r.render(scene, camera); scene.overrideMaterial = null;
+    r.autoClear = false; r.render(eScene, camera); r.autoClear = true;
+    let from = src;
+    for (const [hp, vp] of lv) {
+      quad.material = blur;
+      blur.uniforms.src.value = from.texture; blur.uniforms.dir.value.set(1.6 / hp.width, 0); r.setRenderTarget(hp); r.render(qScene, qCam);
+      blur.uniforms.src.value = hp.texture; blur.uniforms.dir.value.set(0, 1.6 / vp.height); r.setRenderTarget(vp); r.render(qScene, qCam);
+      from = vp;
+    }
+    r.setRenderTarget(null); r.setClearColor(clear, ca);
+    quad.material = comp; comp.uniforms.a.value = lv[0][1].texture; comp.uniforms.b.value = lv[1][1].texture; comp.uniforms.c.value = lv[2][1].texture;
+    r.autoClear = false; r.render(qScene, qCam); r.autoClear = true;
+    camera.layers.mask = mask; r.shadowMap.autoUpdate = au;
+  };
+})();
 // the tray and its squares under the page's marks, the pieces over them
 function draw() {
   const tw = [mats.catcher], pw = [mats.box, mats.ebony, mats.crimson, mats.block, ...fades];
@@ -553,6 +625,7 @@ function draw() {
   set([...tw, mats.lifted], false); for (const m of pw) {m.colorWrite = true; m.depthWrite = true}
   for (const p of live.values()) p.shadow.visible = false;
   scene.environment = rOver.env; rOver.render(scene, camera);
+  if (glowU.gg.value > .002) glare(rOver);
   for (const m of [...tw, mats.lifted]) m.colorWrite = true;
 }
 

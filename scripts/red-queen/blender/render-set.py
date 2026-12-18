@@ -459,12 +459,16 @@ def lamp(m, th, x, y):
     tint.inputs['B'].default_value = (1, .62, .42, 1)
     if src: nt.links.new(src, tint.inputs['A'])
     else: tint.inputs['A'].default_value = (.55, .08, .05, 1)
-    nt.links.new(tint.outputs['Result'], em.inputs['Color'])
-    k = float(os.environ.get('RS_LAMPE', 4.5 if th == 'light' else 1.6)); em.inputs['Strength'].default_value = k
+    # and a light's core runs hot (Marcos, 18 Dec: "Still the glowing square doesn't feel like light"): a warm white under
+    # the red, so the face burns pale at its brightest and only the light it throws stays red
+    hot = nd.new('ShaderNodeMix'); hot.data_type = 'RGBA'; hot.blend_type = 'ADD'; hot.inputs['Factor'].default_value = 1
+    nt.links.new(tint.outputs['Result'], hot.inputs['A']); hot.inputs['B'].default_value = (.35, .19, .11, 1)
+    nt.links.new(hot.outputs['Result'], em.inputs['Color'])
+    k = float(os.environ.get('RS_LAMPE', 3 if th == 'light' else 2.2)); em.inputs['Strength'].default_value = k
     ad = nd.new('ShaderNodeAddShader'); nt.links.new(bs.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], out.inputs['Surface'])
     d = bpy.data.lights.new('Red square light', 'AREA'); d.shape = 'SQUARE'; d.size = S * .9; d.color = (1, .68, .54)
-    d.energy = float(os.environ.get('RS_LAMPW', 260 if th == 'light' else 110))
+    d.energy = float(os.environ.get('RS_LAMPW', 400 if th == 'light' else 160))
     o = bpy.data.objects.new('Red square light', d); scene.collection.objects.link(o)
     o.location = (x, y, .012); o.rotation_euler = (math.pi, 0, 0)   # an area light shines down its -Z: turned over, up
     WIN_GLOW.append((o, em, k)); return o

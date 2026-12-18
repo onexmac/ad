@@ -85,6 +85,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .three .figure img,.three .lifted img,.three .shade,.three .lifted .spot{visibility:hidden}
 .three .figure.block{background:none}
 .three .lifted .model{filter:none}
+/* in 3D a piece changes hands at once (Marcos, 18 Dec: "Still, pieces flicker when put down for a second"): the piece
+   on its square came back from hidden on a 110 ms fade, so the model, its woods turned see-through, blinked out and
+   in as the piece in hand let go of it. No fade on the hand-off, lifted or put down */
+.three .figure:not(.going):not(.pushed){transition:transform 140ms cubic-bezier(.18,.79,.35,1)}
 .ft,.tp{position:absolute;left:calc(var(--fx)*100%);width:0;height:0;pointer-events:none}
 .ft{top:calc(var(--fy)*100%)}.tp{top:0}
 .board{position:absolute;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);display:grid;grid-auto-rows:minmax(0,1fr);
@@ -251,7 +255,12 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mini-grid i.x{background:var(--rail)}.mini-grid i.g{background:#b4472b}.mini-grid i.w{background:var(--rail-lo);box-shadow:inset 0 0 0 2px var(--rail-hi)}
 .mini-grid i::after{content:"";width:38%;aspect-ratio:1;border-radius:50%}
 .mini-grid i.p::after{background:#f3dfae;box-shadow:0 1px #6d4b28}.mini-grid i.s::after{background:#2b2420}.mini-grid i.h::after{background:#f3dfae;outline:2px solid var(--gold)}
-.tile.current .mini{outline:2px solid var(--gold);outline-offset:3px}
+.tile.current .mini{outline:2px solid var(--gold);outline-offset:3px;transition:outline-color .3s}
+/* in flight the drawing is the board: the ring that marks the current puzzle and the tile's name stay out of it, and
+   come back once it is down in its tile */
+.rs.flying .tile.hold .mini{outline-color:transparent;transition:none}
+.rs.flying .tile.hold b{opacity:0;transition:opacity .12s}
+.tile b{transition:opacity .25s}
 .tile b{font:500 17px/1 var(--serif);display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .tile b small{font:600 10px/1 var(--ui);letter-spacing:.14em;color:var(--mute)}
 .tile b small.done{color:var(--gold)}
