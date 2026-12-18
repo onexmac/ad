@@ -145,8 +145,8 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
 
     <section class="bc-panel">
       <p class="bc-label"><b>Numbers</b> · measured, not promised</p>
-      <div class="bc-reads" style="margin-top:12px">
-        ${NUMBERS.map(([v, u, what]) => `<div class="bc-read"><p class="bc-read-v">${v} <span class="bc-label">${u}</span></p><p class="bc-p" style="font-size:12px;margin-top:6px">${what}</p></div>`).join("")}
+      <div class="bc-reads bc-nums">
+        ${NUMBERS.map(([v, u, what]) => `<div class="bc-read"><p class="bc-big"><b>${v}</b><span>${u}</span></p><p class="bc-note">${what}</p></div>`).join("")}
       </div>
       <div class="bc-foot"><p class="bc-label">magi0s · ad/babychain</p><button class="bc-ver" type="button" aria-label="Changes">${opts.version ? `v${opts.version}` : ""}</button></div>
     </section>`;
