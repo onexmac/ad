@@ -100,7 +100,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
   const ship = honeyKey("SHIP", "Ship (slide left)", "sc-lamp sc-ship sc-key-r");
   const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
-  track.append(pixText("◀ SLIDE TO SHIP", { cls: "sc-t-mute", bold: true }));
+  track.append(pixText("◀ SLIDE", { cls: "sc-t-mute", bold: true }));
   slot.append(ship.wrap);
   foot.append(track, cargo.wrap, flip.wrap, slot);
   page.append(hud, stage, foot);
@@ -128,7 +128,27 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     }
   };
   cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
-  flip.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip); });
+  flip.key.addEventListener("click", () => {
+    wake();
+    if (!on.flip && !game.canShip()) { empty(); return; }
+    buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
+  });
+  // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
+  // is empty and user tries to flip it should indicate on the cargo frame and [say a] message")
+  let sayT = 0;
+  function empty() {
+    buzz.error(); clack(0.6, true);
+    truck.classList.remove("sc-want"); void truck.offsetWidth; truck.classList.add("sc-want");
+    frame.querySelector(".sc-say")?.remove(); clearTimeout(sayT);
+    const say = el("div", "sc-say sc-box");
+    say.append(pixText("NOTHING TO SEE YET", { cls: "sc-t-honey", face: "big" }), pixText("LOAD A CUBO FIRST", { cls: "sc-t-white" }));
+    box(say, all(1), u);
+    frame.append(say);
+    const fr = frame.getBoundingClientRect(), tr = truck.getBoundingClientRect();
+    say.style.left = `${snap(tr.left - fr.left + tr.width / 2)}px`;
+    say.style.top = `${snap(tr.top - fr.top + tr.height / 2)}px`;
+    sayT = later(1500, () => { say.classList.add("sc-out"); later(200, () => say.remove()); });
+  }
   const score = (n: number) => {
     points = n;
     scoreBox.replaceChildren(pixText("SCORE", { cls: "sc-t-mute" }), pixText(pad5(n), { cls: "sc-t-white", bold: true }));
@@ -145,7 +165,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   {
     const TAP = 4, NUDGE = 10, ARMED = 1600, TAPPED = 1100;
     let g: null | { id: number; x: number; s: number; tick: number } = null, K = 0, foldT = 0;
-    const reach = () => Math.max(0, slot.getBoundingClientRect().right - track.getBoundingClientRect().left - K);
+    // it slides as far as Flip, Cargo kept clear (Marcos, 18 Dec: "Ship slider only goes as far as the flip button")
+    const reach = () => Math.max(0, slot.getBoundingClientRect().right - flip.wrap.getBoundingClientRect().left - K);
     const knob = (s: number, how: "drag" | "back" | "slam") => {
       const m = reach(), w = snap(K + Math.min(s, m));
       ship.wrap.style.transition = how === "drag" ? "none" : `width ${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
@@ -430,6 +451,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       box(panel, all(w), u); box(truck, all(w), u);
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
+      track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
       // the two panels' places: the one behind smaller, on a whole pixel, dimmed, whole above the one in front, the
       // pair in the middle of the stage
       const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;

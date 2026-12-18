@@ -115,10 +115,18 @@ html, body { margin: 0; background: #000; }
 .sc-slot { position: relative; display: block; height: 100%; }
 .sc-slot .sc-ship { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; }
 .sc-b .sc-slot .sc-ship .sc-key { width: 100%; box-sizing: border-box; justify-content: flex-end; }
-.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
+.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); /* menu.ts sets it at Flip */ right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
   height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
   opacity: 0; pointer-events: none; transition: opacity 0.12s steps(3, end); }
 .sc-armed .sc-track { opacity: 1; }
+/* Flip with the truck empty: its frame blinks honey and a note says why, over it, then goes */
+.sc-truck.sc-want { animation: sc-want 0.9s steps(1, end); }
+@keyframes sc-want { 0%, 34%, 68% { --box-line: var(--honey); filter: none; } 17%, 51%, 85% { --box-line: var(--rim); filter: brightness(0.7); } }
+.sc-say { position: absolute; z-index: 6; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 4) calc(var(--u) * 5); --box-line: var(--honey); --box-fill: var(--well); pointer-events: none;
+  animation: sc-say-in 0.2s steps(3, end); }
+.sc-say.sc-out { opacity: 0; transition: opacity 0.2s steps(3, end); }
+@keyframes sc-say-in { 0% { scale: 0.6; } 66% { scale: 1.08; } 100% { scale: 1; } }
 /* Cargo on: the cubos that fit glowing (./skins.ts draws the glow; it breathes here), the ones that don't flashing red; one tapped that won't go shakes */
 .sc-lit .sc-glow { animation: sc-glow 1.2s steps(1, end) infinite; }
 @keyframes sc-glow { 50% { opacity: 0.65; } }

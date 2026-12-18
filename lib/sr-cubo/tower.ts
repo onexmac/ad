@@ -94,9 +94,11 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   let grid: (Cell | undefined)[][] = [];
   const spring = (x = 0): Spring => ({ x, v: 0 });
   const face = (p: Cell) => p.kind === "cubo" || p.built;
+  // what Cargo can load: a cubo he made, or Sr. Cubo himself, the smallest cubo, one by two
+  const loadable = (p: Cell) => p.built || p.kind === "cubo";
   function paint(p: Cell, m?: Mood) {
     if (m) p.mood = m;
-    if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!);
+    if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!, !!p.glow);
     else if (p.built) p.el.innerHTML = look.block(p.kind as Square, p.w, p.h, p.mood!, !!p.glow);
     else p.el.innerHTML = look.square(p.kind as Square);
   }
@@ -160,7 +162,9 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     frame.style.setProperty("--u", `${v}px`);
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return 0;
-    const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    // (as wide as the warehouse or the truck in front, whichever is wider: the truck, with its gauge)
+    const W = Math.max(COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u,
+      TRUCK.cols * look.px + (TRUCK.cols - 1) * look.gap + 2 * look.pad + 3 + 8 + 4 + 2);
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
     const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
@@ -339,7 +343,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   // flash a glow red when cargo button is on so user knows it won't fit")
   function lit() {
     for (const p of live()) {
-      const on = cargoOn && p.built, glow = on && fits(occ, p.w, p.h);
+      const on = cargoOn && loadable(p), glow = on && fits(occ, p.w, p.h);
       p.el.classList.toggle("sc-lit", glow);
       if (!!p.glow !== glow) { p.glow = glow; paint(p); }
       p.el.classList.toggle("sc-nofit", on && !fits(occ, p.w, p.h));
@@ -406,7 +410,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     const spot = bestSpot(occ, p.w, p.h);
     if (!spot) { haptic.error(); clack(0.6, steps); p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope"); return; }
     take(occ, spot); placed += spot.w * spot.h;
-    view.add(spot, p.kind as Square);
+    view.add(spot, p.kind === "cubo" ? "cubo" : (p.kind as Square));
     const cx = slotX(p.c) + (p.w * step() - gap) / 2, cy = slotY(p.r) + (p.h * stepY() - gap) / 2;
     p.gone = { x: cx, y: cy - stepY() };
     addPoints(loadPts(p.w * p.h), tx, ty);
@@ -417,8 +421,10 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   function refill(r0: number, c0: number, w: number, h: number) {
     for (let r = r0; r < r0 + h; r++) { rolled[r] += heading[r]; roll(r); }
     const cubos = live().filter((p) => p.kind === "cubo").length;
+    // a fresh Sr. Cubo now and then, a happy accident (Marcos, 18 Dec: "have them pop not as often"); always when none
+    // is left, so the warehouse never runs out of hands
     let cr = -1;
-    if (cubos < 3 && w >= 2) cr = r0 + Math.floor(rnd() * h);
+    if (w >= 2 && (cubos === 0 || (cubos < 3 && rnd() < 0.3))) cr = r0 + Math.floor(rnd() * h);
     for (let r = r0; r < r0 + h; r++) for (let c = c0; c < c0 + w; c++) {
       const wait = 240 + (c - c0) * 40 + (r - r0) * 30;
       if (r === cr && c === c0) { make("cubo", r, c, wait); c++; continue; }
@@ -580,7 +586,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     if (!g) {
       const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
       // Cargo on: a tap on a cubo loads it
-      if (cargoOn && under?.built) { load(under, start.x, start.y); return; }
+      if (cargoOn && under && loadable(under)) { load(under, start.x, start.y); return; }
       // a tap: its line one step toward the nearest edge
       const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height;
       const edge = Math.min(fx, 1 - fx, fy, 1 - fy);

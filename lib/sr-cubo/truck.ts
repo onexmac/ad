@@ -39,7 +39,7 @@ export function mountTruck(panel: HTMLElement) {
       for (const p of pieces) place(p);
     },
     /** A cubo loaded (or a crate dropped) at spot: it pops in where it lies. */
-    add(spot: Spot, kind: Square | "crate") {
+    add(spot: Spot, kind: Square | "cubo" | "crate") {
       const e = el("div", "sc-load");
       e.innerHTML = kind === "crate" ? LOOK.crate() : LOOK.block(kind, spot.w, spot.h, "happy");
       const p = { el: e, spot };

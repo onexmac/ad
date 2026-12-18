@@ -2,13 +2,14 @@
 // now and then a crate it comes with (Marcos, 18 Dec: "Cargo is smaller than warehouse. And sometimes it drops blocks
 // so player is forced to figure that a certain cubo size is needed then").
 //
-// A cubo is any box Sr. Cubo can make: he is two across, so it holds him and one square at least, three places or
-// more; loaded, it may lie turned. So the truck can always be filled while its free places split into boxes of three
-// or more, and that is kept: a crate only drops where what stays free still does ("All cargo should be able to fit
+// A cubo is any box Sr. Cubo can make, and Sr. Cubo himself, one by two, the smallest (Marcos, 18 Dec: "remember with
+// the 1x2 cubos by default you cannot make a unsolvable cubo solution"); loaded, it may lie turned. So the truck can
+// always be filled while its free places split into boxes of two or more, and that is kept: a crate only drops where what stays free still does ("All cargo should be able to fit
 // cubos (so no single cube can make it impossible to create a cubo figure to fit"), and a cubo is laid where it leaves
 // that so whenever it can. The model only: the truck's view is ./truck.ts.
 
-export const TRUCK = { cols: 5, rows: 4 };
+// six places across, always (Marcos, 18 Dec: "Cargo has to be six slots wide. Always."), four deep
+export const TRUCK = { cols: 6, rows: 4 };
 export type Occ = boolean[][];                           // [row][col]: taken
 export type Spot = { r: number; c: number; w: number; h: number };
 
@@ -26,7 +27,7 @@ export function take(o: Occ, s: Spot) {
   for (let r = s.r; r < s.r + s.h; r++) for (let c = s.c; c < s.c + s.w; c++) o[r][c] = true;
 }
 
-/** Can the free places be split into boxes of three places or more? (The first free place, reading the bed row by
+/** Can the free places be split into boxes of two places or more? (The first free place, reading the bed row by
  *  row, is the top left of the box that covers it; try each box from there.) */
 const memo = new Map<string, boolean>();
 export function fillable(o: Occ): boolean {
@@ -40,7 +41,7 @@ export function fillable(o: Occ): boolean {
     for (let w = 1; !ok && c0 + w <= TRUCK.cols; w++) {
       const s = { r: r0, c: c0, w, h };
       if (!free(o, s)) break;
-      if (w * h < 3) continue;
+      if (w * h < 2) continue;
       const n = copy(o); take(n, s);
       ok = fillable(n);
     }

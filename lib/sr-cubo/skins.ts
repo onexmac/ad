@@ -17,9 +17,9 @@ export type Skin = {
   py?: number;                                           // a place's height, when it isn't square
   belt?: boolean;                                        // each row on a belt that rolls with it
   square(kind: Square): string;
-  cubo(m: Mood): string;
+  cubo(m: Mood, glow?: boolean): string;
   // a cubo Sr. Cubo made: w × h places of one colour, his face on it
-  block(kind: Square, w: number, h: number, m: Mood, glow?: boolean): string;
+  block(kind: Square | "cubo", w: number, h: number, m: Mood, glow?: boolean): string;
   // a crate the truck comes with: a place nothing fills
   crate(): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
@@ -118,10 +118,13 @@ const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cub
 // like to sit at 2/3 always lower from it's container cube"); the middle is the smile's (its ink on rows 3 to 7 of
 // its block), so a blink or a grin doesn't move it
 const FACE_MID = 5.5;
+// (on a cube one place across, standing, 21 is wider than its 16: the eyes come in three each side, over the mouth's
+// ends, and the blush goes)
 const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
-  const dy = Math.round((h * 2) / 3 - FACE_MID * k);
-  return pixFace(m).filter(([, , , , c]) => c !== "face")
-    .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + dy, fw * k, fh * k, c] as R);
+  const dy = Math.round((h * 2) / 3 - FACE_MID * k), narrow = w < 21;
+  return pixFace(m).filter(([, , , , c]) => c !== "face" && !(narrow && c === "blush"))
+    .map(([x, y, fw, fh, c]) => [narrow && y < 6 ? (x + fw / 2 < 10.5 ? x + 3 : x - 3) : x, y, fw, fh, c] as R)
+    .map(([x, y, fw, fh, c]) => [x * k + Math.floor((w - 21 * k) / 2), y * k + dy, fw * k, fh * k, c] as R);
 };
 // a cubo glowing (Cargo on, it fits; Marcos, 18 Dec, on an electric blue cube: "a bit of pixel glow outside to make it
 // glow, colors become brighter pixel gradient inside from almost white to the og color but brighter, it gotta feel like
@@ -236,8 +239,9 @@ const span = (n: number, px: number) => n * px + (n - 1) * 2;
 const cubes: Skin = {
   px: 16, py: 18, gap: 2, pad: 2, belt: true,      // (two apart, so the belts show between them)
   square(kind) { return svg(16, 18, cube(16, SHADES[kind], true), true); },
-  cubo(m) {
-    return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
+  cubo(m, glow = false) {
+    // (glowing, Cargo on: he is a cubo too, the smallest, one by two, and loads as one)
+    return svg(33, 18, (glow ? glowCube(33, 18, SHADES.cubo) : cube(33, SHADES.cubo)) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
   block(kind, w, h, m, glow = false) {
     // his face on the colour, in its own dark and light; twice the size on a cubo three across and two down or more
