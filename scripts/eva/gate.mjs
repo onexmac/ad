@@ -51,7 +51,9 @@ if (["Edit", "Write", "MultiEdit", "NotebookEdit"].includes(tool)) {
 if (tool === "Bash") {
   const c = (ti.command || "").replace(/\d?>\s*\/dev\/null|2>&1/g, "");
   const here = (input.cwd || "").startsWith(NERV) || c.includes(NERV) || /(^|[\s"'=:])(\.\/)?nerv\//.test(c) || /git -C \S*nerv/.test(c);
-  const writes = /\bsed\s+-i|[^<>&\d]>{1,2}\s*[^\s&|]|\btee\b|\b(cp|mv|rm|python3?|node|npx|npm)\b|\bgit\s+(add|commit|push|apply)\b/.test(c);
+  // anything that can write a file (the fresh-chat test, 18 Dec, found `touch` slipping past); not git merge,
+  // which /magi0s runs on nerv at boot (step 1) before it reads the checklist (step 6)
+  const writes = /\b(sed|perl)\s+-\w*i|[^<>&\d]>{1,2}\s*[^\s&|]|\b(tee|touch|mkdir|ln|chmod|chown|truncate|dd|install|patch|cp|mv|rm|rsync|unzip|tar|python3?|node|npx|npm|pnpm|yarn|bun|ruby|deno)\b|\bgit\s+(add|commit|push|apply|am|checkout|restore|reset|stash|mv|rm|rebase|cherry-pick)\b/.test(c);
   if (here && writes && !fs.existsSync(read) && !/docs\/checklist\.md/.test(c)) deny(FIRST + " Shell commands that write in nerv wait too.");
 }
 
