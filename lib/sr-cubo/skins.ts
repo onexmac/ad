@@ -67,37 +67,42 @@ const pixel: Skin = {
 
 // ---- B: Cubes. Each square a little cube seen from a touch above, built the way Marcos pointed at (18 Dec: "it's
 // not like it has gradient, it's a cube"): its top face a lighter tint, a pixel narrower each side; a white line
-// where the top meets the front; the front one flat colour; all of it in an outline of its own hue gone dark, the
-// corners a step round. No faces on the squares ("No faces for the other cubes"); Sr. Cubo is the same cube, white,
-// in his blue, with Cubo's face on his front. Packed as tight as A ("more crowded like the other sr. Cubes").
-type Cube = { o: string; top: string; front: string };
+// where the top meets the front; the front one flat colour; all of it in an outline of its own hue gone dark. Sharp,
+// not the reference's blur (18 Dec: "Just because the image is blurry it doesn't mean sr. Cubo has to be … Sharper,
+// not as rounded"): straight sides, only the outline's own corner pixel left out. No faces on the squares ("No faces
+// for the other cubes"); Sr. Cubo is the same cube, white, in his blue, with Cubo's face low on his front, under a
+// top of its own colour ("the upper part isn't part of the front face (it's trying to be a cube)").
+type Cube = { o: string; top: string; edge: string; front: string };
 const CUBE: Record<Square | "cubo", Cube> = {
-  red: { o: "#a3172b", top: "#ff97a1", front: "#ee3b4e" },
-  orange: { o: "#a84600", top: "#ffb878", front: "#ff7a14" },
-  yellow: { o: "#7f8400", top: "#fafca8", front: "#e6ec34" },
-  green: { o: "#0b7d59", top: "#93f2d4", front: "#2ad3a0" },
-  blue: { o: "#1c5fc4", top: "#abd8ff", front: "#47a6ff" },
-  pink: { o: "#a8137a", top: "#ffaee5", front: "#ff4fc4" },
-  cubo: { o: RING, top: "#f6f7fc", front: "#dfe3ee" },
+  red: { o: "#a3172b", top: "#ff97a1", edge: "#ffffff", front: "#ee3b4e" },
+  orange: { o: "#a84600", top: "#ffb878", edge: "#ffffff", front: "#ff7a14" },
+  yellow: { o: "#7f8400", top: "#fafca8", edge: "#ffffff", front: "#e6ec34" },
+  green: { o: "#0b7d59", top: "#93f2d4", edge: "#ffffff", front: "#2ad3a0" },
+  blue: { o: "#1c5fc4", top: "#abd8ff", edge: "#ffffff", front: "#47a6ff" },
+  pink: { o: "#a8137a", top: "#ffaee5", edge: "#ffffff", front: "#ff4fc4" },
+  cubo: { o: RING, top: "#a9c6f7", edge: "#ffffff", front: "#eef1f8" },
 };
 function cube(w: number, k: Cube) {
   const r: R[] = [
-    [2, 0, w - 4, 1, "o"],                                   // the top face: a pixel narrower each side
-    [1, 1, 1, 2, "o"], [w - 2, 1, 1, 2, "o"], [2, 1, w - 4, 2, "top"],
+    [1, 0, w - 2, 1, "o"],                                    // straight sides; only the corner pixel left out
+    [0, 1, 1, 10, "o"], [w - 1, 1, 1, 10, "o"],
+    [1, 1, 1, 2, "o"], [w - 2, 1, 1, 2, "o"], [2, 1, w - 4, 2, "top"],   // the top face: a pixel narrower each side
     [2, 1, 1, 1, "w"], [w - 3, 1, 1, 1, "w"],                 // its corners catch the light
-    [0, 3, 1, 7, "o"], [w - 1, 3, 1, 7, "o"], [1, 3, w - 2, 1, "w"],   // the edge where it meets the front
-    [1, 4, w - 2, 6, "front"],                                // the front, one colour
-    [1, 10, 1, 1, "o"], [w - 2, 10, 1, 1, "o"], [2, 10, w - 4, 1, "front"], [2, 11, w - 4, 1, "o"],
+    [1, 3, w - 2, 1, "edge"],                                 // the edge where it meets the front
+    [1, 4, w - 2, 7, "front"],                                // the front, one colour
+    [1, 11, w - 2, 1, "o"],
   ];
-  return rects(r, { o: k.o, top: k.top, front: k.front, w: "#ffffff" });
+  return rects(r, { o: k.o, top: k.top, edge: k.edge, front: k.front, w: "#ffffff" });
 }
-const B_INK = { ink: "#2b2d3a", mouth: "#d0605a", tongue: "#ff9aa6", blush: "#ffb0bf", tear: "#8fdcff", face: CUBE.cubo.front };
+// his face on the front alone (rows 4 to 10), low: the eyes a row under where A has them, the mouth where it was
+const lowFace = (m: Mood): R[] =>
+  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, w, h, c]) => [x + 2, y + (y < 6 ? 3 : 2), w, h, c] as R);
+const B_INK = { ink: "#2b2d3a", mouth: "#d0605a", tongue: "#ff9aa6", blush: "#ffb0bf", tear: "#8fdcff" };
 const cubes: Skin = {
   id: "b", px: 12, gap: 1, pad: 2,
   square(kind) { return svg(12, 12, cube(12, CUBE[kind]), true); },
   cubo(m) {
-    const face = pixFace(m).filter(([, , , , c]) => c !== "face");
-    return svg(25, 12, cube(25, CUBE.cubo) + rects(face, B_INK, 2, 2), true);
+    return svg(25, 12, cube(25, CUBE.cubo) + rects(lowFace(m), B_INK), true);
   },
   // an empty socket at every place, a shade up from the dark well
   ground(cols, rows) {
