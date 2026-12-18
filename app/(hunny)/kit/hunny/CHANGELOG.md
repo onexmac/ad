@@ -19,6 +19,9 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.4.1** A gesture made for one way of reading is made for all of them: the slide to the side, the box that says where you are and the ribbon lived only in Pages, and Hobbitaciones, moved to Scroll, lost them. When a book changes how it is read, slide it, mark it and leave it in the new way before shipping.
+- **3.3.8** A change is sent before anything is drawn from it: a key that keeps words keeps them first, and whatever is drawn after (highlights over them, the pages laid again) can fail without losing them. A press whose touch never ended is over when the next touch starts, and a key under a finger answers by the pointer when the touch says nothing.
+- **3.3.7** A keyboard's comings and goings never move a vvv frame: no slide is waited for (a tap low on the screen scrolls its line up before the keyboard comes, `calmTaps`), any slide is put back every frame, and nothing measured while a keyboard is on its way counts as a bar. Never hold the frame only "while typing": the keyboard goes on moving after the typing stops.
 - **3.3.3** A turn still on its way is landed before the next one reads the page: a back turn sets its page only as it lands, and a quick second swipe read the old one and went a chapter back. Swipe back fast, several times, through a chapter and into the contents before shipping.
 - **3.3.1** Every push of Hunny brings Marcos's Hobbitaciones edits back into the book first (`build.mjs --ad` runs `sync.mjs` itself), and a change is found by the words it replaced, never only by its place. Before shipping, check that each record in the portal shows on its paragraph.
 - **3.3.0** A keyboard never moves, shrinks or cuts a vvv frame: the phone's slide is put back (`holdVvv`), the keyboard goes over the frame's foot, and the words scroll above it. Never answer the slide with a clip: the one Hunny tried came out black to the middle of the screen.
@@ -59,6 +62,36 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi`) (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `seele` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.4.1 · 2026-12-17 20:27
+
+**Claude:** The ribbon learned to scroll. It used to hang only from the top of a page, which a scroll does not have, so now it drapes over the right edge of the book and falls in beside the paragraph you mean. It also waits where you left off, like a cat on the stairs.
+
+- **Bug fix.** Marcos, 18 Dec: "the app is not letting me slide left to see where I am or to put a bookmark, bookmark should fall from the right side into the page, and in the case of the hobbitaciones edit more it should save my position, if i leave the app the last known viewpoint should have the bookmark so I'm aware of what was my last location. Something like that, mapping the upper most as the bookmark point or where I slide my finger if it was done manually."
+  - Cause: the slide to the side (the box with the page and the time left, then the ribbon) was written for Pages alone. Hobbitaciones reads in Scroll since 3.3.2, so a finger sliding its words did nothing.
+  - Don't: give one way of reading a gesture the others lack.
+- Read as a scroll (Scroll and Snap), a finger sliding the words left opens the box that says where you are, as in Pages, and sliding on draws a ribbon in over the right edge at the paragraph under the finger: hollow until letting go would lay it, then full. Let go and it falls into the page, swinging about where it is held, and settles beside that paragraph, scrolling with the words. On a paragraph that has one, the slide draws it back out over the edge. The ribbon key marks the paragraph at the top, with the same fall.
+- In a book whose words can be changed (Hobbitaciones), leaving the app lays a ribbon at the paragraph at the top of the screen, one a book, moved each time. Coming back, it falls in again where it lies.
+- In Pages nothing changed: the ribbon still hangs from the top of the page. ([#542](https://github.com/onexmac/nerv/pull/542))
+
+## 3.3.8 · 2026-12-17 20:27
+
+**Claude:** Save now saves first and asks questions later. If anything about drawing the page afterwards trips, the words are already on their way to the portal.
+
+- **Bug fix.** Marcos, 18 Dec: "the save check button on hobbitaciones is not letting me save".
+  - Cause: not seen here. On a phone emulator, a tap on the tick kept the words and sent them, before and after this change; the portal has had no new change since 14 Dec, so on the iPhone the tap never got as far as sending. Three ways it could stop there are closed: the words were sent only after their highlights were drawn over them again (a highlight that no longer fit could throw first); a key pressed by a touch whose end never came stayed pressed, and no key answered again until the app was opened anew; and a tap whose touch said nothing pressed nothing.
+  - Don't: send a change after the drawing it causes; wait on a touch's end that may not come.
+- The tick sends the change first and draws after. A press left hanging is let go when the next touch starts. A key's pointer press stands in when its touch says nothing within a moment. ([#542](https://github.com/onexmac/nerv/pull/542))
+
+## 3.3.7 · 2026-12-17 20:27
+
+**Claude:** The frame stopped flinching when the keyboard comes in. Mostly by not letting the phone push the page in the first place: tap low on the page and the line you tapped rises to meet you before the keyboard arrives.
+
+- **Bug fix.** Marcos, 18 Dec: "Pulling up the keyboard makes the vvv flicker. It's not the first time. See if there's an updated vvv that fixes this issue. If not fix the vvv system and then update the app." (There was none: no app had changed vvv since 3.3.0.)
+  - Cause: three moves the frame made for a moment each. The phone slides the page to the line being typed and the frame was put back a frame late; going down, the keyboard lets go of the typing first and slides the page back after, and the frame was put back only while typing, so it jumped up and came down; and the heights the visual viewport passed through on the way counted for a moment as Safari's bar, lifting the frame's foot.
+  - Don't: hold the frame only while typing, read a moving keyboard as a bar, or wait for the phone's slide to put it back.
+- vvv (`components/vvv/measure.ts`, for every app): `calmTaps` sets the caret where a low tap lands, scrolls that line to under halfway to the keyboard's top, makes room under the words and focuses them without a scroll, so the phone slides nothing; `holdVvv` puts any slide back, every frame while a keyboard is near; `keyboardNear` keeps a keyboard on its way from counting as a bar; a page of its own is never cut. Hunny's frame measures the same way.
+- Not tried on an iPhone: a keyboard here is a guess. Tap low in Hobbitaciones, type, put the keyboard away, and watch the frame's top and foot. ([#542](https://github.com/onexmac/nerv/pull/542))
 
 ## 3.3.5 · 2026-12-16 21:59
 
