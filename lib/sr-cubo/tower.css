@@ -7,12 +7,12 @@ html, body { margin: 0; background: #000; }
   --ground: #f1f0eb; --panel: #e4e2db; --ink: #17191e; --mute: #7d7f85; --bar: #17191e; --bar-ink: #f1f0eb;
   --key: #f1f0eb; --key-ink: #17191e; --key2: #2b2e35; --key2-ink: #f1f0eb; --dot: #1e96f0;
   --red: #ef2b45; --orange: #ff7b3d; --yellow: #d9f531; --green: #2ac672; --blue: #1e96f0;
-  --cubo: #ffffff; --cubo-ink: #17191e; --blush: #ffb3c4; --tongue: #ff9aa6; --glint: #ffffff;
+  --cubo: #ffffff; --cubo-ink: #17191e; --cubo-ring: #5b8fe6; --blush: #d0706c; --mouth: #c9716a;
 }
 .sc-b {
   --ground: #f6efe0; --rule: rgba(23, 25, 30, 0.06); --margin: rgba(239, 43, 69, 0.28); --panel: #fffaf0; --ink: #1b1b1b; --line: 3px;
   --red: #ff8194; --orange: #ffb27d; --yellow: #eef78a; --green: #62d49c; --blue: #88c4ff;
-  --cubo: #ffffff; --cubo-ink: #1b1b1b; --blush: #ffb3c4; --tongue: #ff9aa6; --glint: #ffffff;
+  --cubo: #ffffff; --cubo-ink: #1b1b1b; --cubo-ring: #5b8fe6; --blush: #d0706c; --mouth: #c9716a;
   --key: #88c4ff; --key2: #ff8194; --lcd: #121412; --lcd-ink: #7dff6a;
 }
 .sc-c {
@@ -25,7 +25,9 @@ html, body { margin: 0; background: #000; }
 .sc-tower { position: relative; touch-action: none; }
 .sc-cell { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); transform-origin: 50% 50%; will-change: transform; box-sizing: border-box; }
 .sc-cell svg { display: block; width: 100%; height: 100%; }
-.sc-glint { fill: var(--glint); } .sc-blush { fill: var(--blush); } .sc-tongue { fill: var(--tongue); }
+.sc-blush { fill: var(--blush); } .sc-mouth { fill: var(--mouth); }
+/* Sr. Cubo: two squares and the gap between them wide, one tall (Cubo's face block), in his blue ring */
+.sc-cell.sc-cubo { width: calc(var(--cell) * 2 + var(--gap)); }
 .sc-red { background: var(--red); } .sc-orange { background: var(--orange); } .sc-yellow { background: var(--yellow); }
 .sc-green { background: var(--green); } .sc-blue { background: var(--blue); } .sc-cubo { background: var(--cubo); color: var(--cubo-ink); }
 .sc-bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 12px; box-sizing: border-box; }
@@ -40,7 +42,7 @@ html, body { margin: 0; background: #000; }
 .sc-a .sc-sub { margin: 12px 0 0; max-width: 300px; font-size: 15px; line-height: 1.35; color: var(--mute); }
 .sc-a .sc-panel { background: var(--panel); }
 .sc-a .sc-cell { border-radius: var(--cell-r); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 14px -6px rgba(23, 25, 30, 0.35); }
-.sc-a .sc-cubo { box-shadow: 0 8px 18px -6px rgba(30, 150, 240, 0.45); }
+.sc-a .sc-cubo { box-shadow: inset 0 0 0 4px var(--cubo-ring), 0 8px 18px -6px rgba(30, 150, 240, 0.45); }
 .sc-a .sc-bar { background: var(--bar); color: var(--bar-ink); }
 .sc-a .sc-key { border-radius: 22px; font-size: 16px; font-weight: 600; background: var(--key); color: var(--key-ink); transition: transform .12s; }
 .sc-a .sc-key-r { background: var(--key2); color: var(--key2-ink); }
@@ -58,6 +60,7 @@ html, body { margin: 0; background: #000; }
 .sc-b .sc-sub { margin: 8px 0 0; font-size: 15px; font-weight: 700; }
 .sc-b .sc-panel { background: var(--panel); border: var(--line) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
 .sc-b .sc-cell { border: var(--line) solid var(--ink); border-radius: var(--cell-r); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08), inset 4px 4px 0 rgba(255, 255, 255, 0.55); }
+.sc-b .sc-cubo { box-shadow: inset 0 0 0 3px var(--cubo-ring), inset 0 -5px 0 rgba(0, 0, 0, 0.06); }
 .sc-b .sc-bar { height: 71px; border-top: var(--line) solid var(--ink); background: var(--ground); }
 .sc-b .sc-key { min-width: 92px; font-size: 17px; font-weight: 900; color: var(--ink); background: var(--key); border: var(--line) solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink); text-transform: uppercase; letter-spacing: 0.04em; }

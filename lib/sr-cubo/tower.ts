@@ -5,6 +5,15 @@
 // top. A swipe moves a line the way it goes: a column up or down, a row left or right, the square pushed off one end
 // popping back on at the other. The rules of the game come later; this is the toy.
 //
+// Sr. Cubo is two squares wide and one tall, as Cubo's face is (Marcos, 18 Dec: "Sr. Cubo are always 1x2 they block
+// his two columns going down or up"), and he moves as Cubo's face does in The Cubes (lib/axis-cube/cubo.js):
+// - His two columns turn together, and he with them; he never goes round an end himself, a square does. With him in
+//   the bottom row his columns don't go down (nor up from the top): he's in the way, and he says so.
+// - His row turns by his width, two squares, so he stays on his own pair of columns; he crosses the tower and the two
+//   squares on the other side come round the end. The way he has no room to go, he's in the way.
+// - So every Sr. Cubo stands on the same pairs of columns, 1–2 or 3–4, never at odds with another ("They cannot be at
+//   odds with each other or they would block 3 rows in a row"); a row with two of them can't turn.
+//
 // One element per square, carried: the square that goes off the end shrinks out past it, and the same element grows
 // back in at the other end, a touch past full size and back. Every square rides springs (position, size, lean), so
 // a swipe hands its speed to them and a clack on top of a clack carries on from where things are.
@@ -14,7 +23,7 @@
 import { mountVvv } from "../../components/vvv/plain";
 import { harmonics } from "../harmonics";
 import { haptic } from "../histok/haptic";
-import { vectorFace, pixelBlock, PX, type Mood } from "./face";
+import { vectorFace, pixelBlock, pixelCubo, PX, type Mood } from "./face";
 import { clack, wake } from "./sound";
 
 export type Skin = "a" | "b" | "c";
@@ -22,8 +31,8 @@ const COLS = 4, ROWS = 5;
 // the bands, top to bottom, when the tower is made: the cubes' five colours (no white: that's Sr. Cubo's)
 const BANDS = ["red", "orange", "yellow", "green", "blue"] as const;
 type Kind = (typeof BANDS)[number] | "cubo";
-// where the three Sr. Cubos stand in a made tower (row, column); they take those squares' places
-const CUBOS: [number, number][] = [[0, 2], [2, 0], [3, 3]];
+// where the three Sr. Cubos stand in a made tower (row, first column); each takes two squares' places
+const CUBOS: [number, number][] = [[0, 2], [2, 0], [3, 2]];
 
 // C's pixel colours: each square a pastel fill in a ring of its own hue, darker (Cubo's blocks are drawn that way)
 const PIX: Record<Kind, Record<string, string>> = {
@@ -41,9 +50,9 @@ const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], LEAN = [300, 14];
 type Spring = { v: number; x: number };
 type Cell = {
   id: number; kind: Kind; el: HTMLElement; home: [number, number];
-  r: number; c: number;
+  w: 1 | 2; r: number; c: number;                       // (w: how many columns it covers; c: its first)
   x: Spring; y: Spring; s: Spring; rot: Spring;
-  pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number };
+  pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
   mood?: Mood; moodUntil?: number;
 };
 
@@ -121,26 +130,31 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     reset.style.borderRadius = `${KEY_OWN}px ${KEY_OWN}px ${k} ${KEY_OWN}px`;
   }
 
-  // ---- the squares
+  // ---- the squares, and the Sr. Cubos (two slots of the grid each)
   const cells: Cell[] = [];
   let grid: Cell[][] = [];
   const spring = (x = 0): Spring => ({ x, v: 0 });
   function paint(cell: Cell, m?: Mood) {
     if (cell.kind !== "cubo") return;
     if (m) cell.mood = m;
-    cell.el.innerHTML = pixel ? pixelBlock(PIX.cubo, "face", cell.mood) : vectorFace(cell.mood!);
+    cell.el.innerHTML = pixel ? pixelCubo(PIX.cubo, cell.mood!) : vectorFace(cell.mood!);
   }
-  for (let r = 0; r < ROWS; r++) {
-    grid.push([]);
-    for (let c = 0; c < COLS; c++) {
-      const kind: Kind = CUBOS.some(([cr, cc]) => cr === r && cc === c) ? "cubo" : BANDS[r];
-      const e = el("div", `sc-cell sc-${kind}`);
-      const cell: Cell = { id: cells.length, kind, el: e, home: [r, c], r, c, x: spring(), y: spring(), s: spring(1), rot: spring(), pop: null };
-      if (kind === "cubo") paint(cell, "smile");
-      else if (pixel) e.innerHTML = pixelBlock(PIX[kind], kind);
-      cells.push(cell); grid[r].push(cell); tower.append(e);
-    }
+  const make = (kind: Kind, r: number, c: number, w: 1 | 2) => {
+    const e = el("div", `sc-cell sc-${kind}`);
+    const cell: Cell = { id: cells.length, kind, el: e, home: [r, c], w, r, c, x: spring(), y: spring(), s: spring(1), rot: spring(), pop: null };
+    if (kind === "cubo") paint(cell, "smile");
+    else if (pixel) e.innerHTML = pixelBlock(PIX[kind], kind);
+    cells.push(cell); tower.append(e);
+  };
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    if (CUBOS.some(([cr, cc]) => cr === r && cc === c)) make("cubo", r, c, 2);
+    else if (!CUBOS.some(([cr, cc]) => cr === r && cc === c - 1)) make(BANDS[r], r, c, 1);
   }
+  function regrid() {
+    grid = Array.from({ length: ROWS }, () => Array<Cell>(COLS));
+    for (const cell of cells) for (let k = 0; k < cell.w; k++) grid[cell.r][cell.c + k] = cell;
+  }
+  regrid();
 
   // ---- sizes: the biggest square the stage holds, the tower's padding and gaps from it
   let size = 64, gap = 8, pad = 10, u = 3;
@@ -172,6 +186,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
     tower.style.height = `${2 * pad + ROWS * size + (ROWS - 1) * gap}px`;
     tower.style.setProperty("--cell", `${size}px`);
+    tower.style.setProperty("--gap", `${gap}px`);
     for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.x.v = cell.y.v = 0; }
     draw(true);
   }
@@ -183,25 +198,62 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const showCount = () => (count.innerHTML = pixel ? `MOVES <b>${String(moves).padStart(3, "0")}</b>` : `<b>${String(moves).padStart(3, "0")}</b> moves`);
   showCount();
 
-  /** A line slides a square: a column (d +1 down, −1 up) or a row (d +1 right, −1 left). */
-  function move(kind: "col" | "row", i: number, d: 1 | -1, quiet = false) {
-    const line = kind === "col" ? grid.map((row) => row[i]) : grid[i].slice();
-    const n = line.length;
-    const wrap = d === 1 ? line[n - 1] : line[0];
-    const next = line.map((_, k) => line[(k - d + n) % n]);
-    next.forEach((cell, k) => {
-      if (kind === "col") { grid[k][i] = cell; cell.r = k; } else { grid[i][k] = cell; cell.c = k; }
-    });
-    const t = performance.now();
-    // the one pushed off the end goes on out that way, shrinking, and comes back on at the other end
-    wrap.pop = { phase: "out", t0: t, dx: kind === "row" ? d : 0, dy: kind === "col" ? d : 0 };
-    for (const cell of line) if (cell.kind === "cubo") {
-      cell.rot.v += (kind === "row" ? d : -d * 0.6) * 90;       // he leans with the slide
-      if (cell !== wrap) mood(cell, "happy", 700);
+  type Plan = { ok: boolean; line: Cell[]; to: Map<Cell, [number, number]>; wraps: Cell[]; dx: number; dy: number };
+  const uniq = (a: Cell[]) => [...new Set(a.filter(Boolean))];
+  // the columns that turn with column i: his two, if a Sr. Cubo stands on its pair; else just i
+  const colsOf = (i: number) => {
+    const p = i - (i % 2);
+    return grid.some((row) => row[p].kind === "cubo") ? [p, p + 1] : [i];
+  };
+  /** What a move would do: a column (d +1 down, −1 up) or a row (d +1 right, −1 left). Nothing changes yet. */
+  function plan(kind: "col" | "row", i: number, d: 1 | -1): Plan {
+    const to = new Map<Cell, [number, number]>(), wraps: Cell[] = [];
+    if (kind === "col") {
+      const cols = colsOf(i);
+      const line = uniq(grid.flatMap((row) => cols.map((c) => row[c])));
+      const ok = !line.some((p) => p.w === 2 && (p.r + d < 0 || p.r + d >= ROWS));
+      for (const p of line) {
+        const r = p.r + d;
+        if (r < 0 || r >= ROWS) wraps.push(p);
+        to.set(p, [(r + ROWS) % ROWS, p.c]);
+      }
+      return { ok, line, to, wraps, dx: 0, dy: d };
     }
-    if (wrap.kind === "cubo") mood(wrap, "wow", 520);
+    const line = uniq(grid[i]);
+    const cubos = line.filter((p) => p.w === 2);
+    const by = cubos.length ? 2 * d : d;                  // his row turns by his width
+    const ok = cubos.length < 2 && cubos.every((p) => p.c + by >= 0 && p.c + by + 2 <= COLS);
+    for (const p of line) {
+      const c = p.c + by;
+      if (c < 0 || c >= COLS) wraps.push(p);
+      to.set(p, [p.r, (c + COLS) % COLS]);
+    }
+    return { ok, line, to, wraps, dx: d, dy: 0 };
+  }
+
+  function move(kind: "col" | "row", i: number, d: 1 | -1, quiet = false): boolean {
+    const pl = plan(kind, i, d);
+    if (!pl.ok) { if (!quiet) bonk(pl); return false; }
+    const t = performance.now();
+    for (const p of pl.line) {
+      const [r, c] = pl.to.get(p)!;
+      // the ones pushed off the end go on out that way, shrinking, and come back on at the other end
+      if (pl.wraps.includes(p)) p.pop = { phase: "out", t0: t, dx: pl.dx, dy: pl.dy, ox: slotX(p.c), oy: slotY(p.r) };
+      p.r = r; p.c = c;
+      if (p.kind === "cubo") { p.rot.v += (kind === "row" ? d : -d * 0.6) * 90; mood(p, "happy", 700); }   // he leans with it
+    }
+    regrid();
     if (!quiet) { moves++; showCount(); clack(1, pixel); haptic.select(); }
     kick();
+    return true;
+  }
+  // he's in the way: the line nudges that way and back, and he looks sorry about it
+  function bonk(pl: Plan) {
+    for (const p of pl.line) {
+      p.x.v += pl.dx * 260; p.y.v += pl.dy * 260;
+      if (p.kind === "cubo") { mood(p, "sad", 900); p.rot.v -= (pl.dx || pl.dy * 0.6) * 60; }
+    }
+    clack(0.55, pixel); haptic.error(); kick();
   }
   function mood(cell: Cell, m: Mood, ms: number) { paint(cell, m); cell.moodUntil = performance.now() + ms; }
 
@@ -224,8 +276,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
         const p = cell.pop;
         if (p && p.phase === "out") {
           // out past the end it was pushed off: from its old place, a half-square further on
-          tx = slotX((cell.c - p.dx + COLS) % COLS) + p.dx * step() * 0.6;
-          ty = slotY((cell.r - p.dy + ROWS) % ROWS) + p.dy * step() * 0.6;
+          tx = p.ox + p.dx * step() * 0.6; ty = p.oy + p.dy * step() * 0.6;
           ts = 0; sS = OUT;
           if (cell.s.x < 0.025 || now - p.t0 > 220) {
             // gone: the same square, at the other end, a half-square out, small, growing in
@@ -282,25 +333,26 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     if (!dragging && Math.hypot(dx, dy) > 9) {
       const axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
       const i = axis === "col" ? down.c : down.r;
-      dragging = { axis, i, line: axis === "col" ? grid.map((row) => row[i]) : grid[i].slice(), off: 0 };
+      dragging = { axis, i, line: plan(axis, i, 1).line, off: 0 };
       for (const cell of dragging.line) cell.pop = null;
       haptic.drag();
     }
     if (!dragging) return;
-    const d = dragging.axis === "col" ? dy : dx;
+    const g = dragging;
+    const d = g.axis === "col" ? dy : dx;
     const dt = Math.max(1, e.timeStamp - down.lt);
-    down.v = ((dragging.axis === "col" ? p.y - down.ly : p.x - down.lx) / dt) * 1000;
+    down.v = ((g.axis === "col" ? p.y - down.ly : p.x - down.lx) / dt) * 1000;
     down.lx = p.x; down.ly = p.y; down.lt = e.timeStamp;
-    // the line follows, against a little friction, at most a half-square; the square at the leading end shrinks
-    const max = step() * 0.5, off = max * Math.tanh(d / (step() * 0.8));
-    dragging.off = off;
-    const n = dragging.line.length;
-    dragging.line.forEach((cell, k) => {
-      const lead = (off > 0 && k === n - 1) || (off < 0 && k === 0);
-      if (dragging!.axis === "col") { cell.y.x = slotY(cell.r) + off; cell.x.x = slotX(cell.c); cell.y.v = down!.v; }
-      else { cell.x.x = slotX(cell.c) + off; cell.y.x = slotY(cell.r); cell.x.v = down!.v; }
-      cell.s.x = lead ? 1 - 0.7 * Math.abs(off) / max : 1; cell.s.v = 0;
-    });
+    // the line follows, against a little friction, at most a half-square, and the squares that will go round the end
+    // shrink; the way Sr. Cubo is in the way, it hardly gives at all
+    const pl = plan(g.axis, g.i, d >= 0 ? 1 : -1);
+    const max = step() * (pl.ok ? 0.5 : 0.12), off = max * Math.tanh(d / (step() * 0.8));
+    g.off = off;
+    for (const cell of g.line) {
+      if (g.axis === "col") { cell.y.x = slotY(cell.r) + off; cell.x.x = slotX(cell.c); cell.y.v = down.v; }
+      else { cell.x.x = slotX(cell.c) + off; cell.y.x = slotY(cell.r); cell.x.v = down.v; }
+      cell.s.x = pl.ok && pl.wraps.includes(cell) ? 1 - 0.7 * Math.abs(off) / max : 1; cell.s.v = 0;
+    }
     draw(true);
   });
   function up(e: PointerEvent) {
@@ -308,8 +360,8 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     const g = dragging, v = down.v;
     down = null; dragging = null;
     if (!g) { move("col", cellAt(at(e).x, at(e).y).c, 1); return; }   // a tap: the bottom square pops on top
-    const go = Math.abs(g.off) > step() * 0.22 || Math.abs(v) > 500;
-    const dir = (Math.abs(g.off) > step() * 0.08 ? Math.sign(g.off) : Math.sign(v)) as 1 | -1;
+    const go = Math.abs(g.off) > step() * 0.22 || Math.abs(v) > 500 || (Math.abs(g.off) > step() * 0.08 && !plan(g.axis, g.i, g.off > 0 ? 1 : -1).ok);
+    const dir = (Math.abs(g.off) > step() * 0.04 ? Math.sign(g.off) : Math.sign(v)) as 1 | -1;
     if (go && dir) move(g.axis, g.i, dir);
     else kick();                                          // not far enough: back on the springs
   }
@@ -319,8 +371,10 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   // ---- Mix: a run of clacks, clack clack clack; Reset: every square home, the bands as they were made
   const rnd = mulberry(18122026);
   function randomMove(rng = rnd) {
-    const col = rng() < 0.5;
-    move(col ? "col" : "row", Math.floor(rng() * (col ? COLS : ROWS)), rng() < 0.5 ? 1 : -1, true);
+    for (let tries = 0; tries < 20; tries++) {             // (only moves that can be made: Sr. Cubo has his say)
+      const col = rng() < 0.5;
+      if (move(col ? "col" : "row", Math.floor(rng() * (col ? COLS : ROWS)), rng() < 0.5 ? 1 : -1, true)) return;
+    }
   }
   let mixing = 0;
   mix.addEventListener("click", () => {
@@ -333,8 +387,8 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   });
   reset.addEventListener("click", () => {
     wake(); haptic.select(); clearTimeout(mixing);
-    grid = Array.from({ length: ROWS }, () => Array<Cell>(COLS));
-    for (const cell of cells) { [cell.r, cell.c] = cell.home; grid[cell.r][cell.c] = cell; cell.pop = null; cell.s.v -= 4; if (cell.kind === "cubo") mood(cell, "happy", 800); }
+    for (const cell of cells) { [cell.r, cell.c] = cell.home; cell.pop = null; cell.s.v -= 4; if (cell.kind === "cubo") mood(cell, "happy", 800); }
+    regrid();
     moves = 0; showCount(); clack(0.8, pixel); kick();
   });
 
