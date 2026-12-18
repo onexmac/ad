@@ -16,16 +16,23 @@
 const S = 3; // px, a length of the strip
 const W = 9; // px, its width: ribbon.ts's
 const V = 4.5; // px, how deep the V is cut into its foot: hunny.css's .rb.foot
-const PIN = [9, 6, 3, 0, -3, -6, -9]; // px from the page's right edge: the band over the edge, held
-const BAND_Y = 4; // px below the mark's top
+// The band over the edge, held: px from the page's right edge, and down from the mark's top. It comes over the edge
+// already rounding down, so the cloth leaves the hand curving, never at a corner (Marcos, 18 Dec: "Too stiff, strong
+// angle").
+const PIN = [9, 6, 3, 0, -3, -5.7, -8, -9.7];
+const PIN_Y = [2, 2, 2, 2, 2.3, 3.4, 5.1, 7.4];
 const FREE = 20; // lengths below the band: sixty px of cloth
 const N = PIN.length + FREE;
-const D = 78; // px off to the right it comes from, all of it out of sight
-const G = 4000; // px a second, each second: its weight
-const AIR = 0.955; // of its speed kept each step: the air (most of the swing gone in a second)
+const D = 82; // px off to the right it comes from, all of it out of sight
+const G = 1300; // px a second, each second: its weight
+// The air, as it takes cloth: of its speed kept each step, across the strip and along it. Broadside the air holds it,
+// so it floats down and does not swing; edgeways it slips through, so the cloth runs on along itself and its foot
+// trails. Together they make the fall a glide.
+const AIR_N = 0.958;
+const AIR_T = 0.997;
 const HZ = 240; // steps a second
-const BEND = 1.9 * S; // two lengths apart at least: it bends round, it does not fold flat
-const IN_T = 0.62; // s: the slide in, easing off
+const BEND = 1.55 * S; // two lengths apart at least: it bends softly, it does not fold flat
+const IN_T = 0.7; // s: the slide in, easing off
 const OUT_T = 0.4; // s: drawn out, gathering speed
 const LET_GO = 0.5; // of the slide in: where the hand starts to let it go (all of it by the end)
 
@@ -48,7 +55,8 @@ class Cloth {
   pin() {
     for (let i = 0; i < PIN.length; i++) {
       this.p[i * 2] = PIN[i] + this.off * D;
-      this.p[i * 2 + 1] = BAND_Y;
+      // held flat by the hand that slides it in; let go, it rounds over the edge
+      this.p[i * 2 + 1] = PIN_Y[0] + (PIN_Y[i] - PIN_Y[0]) * this.free;
     }
   }
   /** How much its weight and the air have it, 0 to 1: carried in flat by the hand that slides it, nothing has it;
@@ -62,11 +70,23 @@ class Cloth {
     const prev0 = p[(k - 1) * 2];
     this.pin();
     most = Math.abs(p[(k - 1) * 2] - prev0);
+    const an = 1 - (1 - AIR_N) * this.free;
+    const at = 1 - (1 - AIR_T) * this.free;
     for (let i = k; i < N; i++) {
       const x = i * 2;
-      const air = 1 - (1 - AIR) * this.free;
-      const vx = (p[x] - q[x]) * air;
-      const vy = (p[x + 1] - q[x + 1]) * air;
+      // along the strip here
+      const a = (i - 1) * 2;
+      const b = Math.min(N - 1, i + 1) * 2;
+      let tx = p[b] - p[a];
+      let ty = p[b + 1] - p[a + 1];
+      const tl = Math.hypot(tx, ty) || 1;
+      tx /= tl;
+      ty /= tl;
+      const ux = p[x] - q[x];
+      const uy = p[x + 1] - q[x + 1];
+      const along = ux * tx + uy * ty;
+      const vx = along * tx * at + (ux - along * tx) * an;
+      const vy = along * ty * at + (uy - along * ty) * an;
       q[x] = p[x];
       q[x + 1] = p[x + 1];
       p[x] += vx;
@@ -100,7 +120,7 @@ class Cloth {
     this.flatNow = true;
     for (let i = 0; i < N; i++) {
       this.p[i * 2] = PIN[0] - i * S + D;
-      this.p[i * 2 + 1] = BAND_Y;
+      this.p[i * 2 + 1] = PIN_Y[0];
     }
     this.q.set(this.p);
   }
@@ -159,7 +179,7 @@ function rest() {
   const c = new Cloth(null as unknown as HTMLElement, null);
   for (let i = 0; i < N; i++) {
     const x = i < PIN.length ? PIN[i] : PIN[PIN.length - 1] - 2;
-    const y = i < PIN.length ? BAND_Y : BAND_Y + (i - PIN.length + 1) * S;
+    const y = i < PIN.length ? PIN_Y[i] : PIN_Y[PIN.length - 1] + (i - PIN.length + 1) * S;
     c.p[i * 2] = x;
     c.p[i * 2 + 1] = y;
   }
