@@ -200,9 +200,15 @@ export class Reader {
       case TAG.map: {
         const n = this.uvar();
         const out: { [k: string]: Value } = {};
+        let last: Uint8Array | null = null;
         for (let i = 0; i < n; i++) {
           const k = this.str();
-          out[k] = this.value();
+          // canonical means one way to write a map: keys strictly increasing by their UTF-8 bytes (SPEC §1.3)
+          const kb = enc.encode(k);
+          if (last && compareBytes(last, kb) >= 0) throw new Error("babychain: map keys out of order or repeated");
+          last = kb;
+          // defined, not assigned: a key named __proto__ must stay a key, not reach the prototype's setter
+          Object.defineProperty(out, k, { value: this.value(), enumerable: true, writable: true, configurable: true });
         }
         return out;
       }

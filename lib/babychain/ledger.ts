@@ -21,7 +21,7 @@
 // doesn't verify to that head, so it isn't this Babychain: it's a fork, a new element.
 
 import { deriver } from "./blake3";
-import { Value, Writer, Reader, hex, equal, concat } from "./bytes";
+import { Value, Writer, Reader, hex, equal, concat, encodeValue, decodeValue } from "./bytes";
 import { createSigner, idOf, verifySignature, type Signer } from "./keys";
 import { LtHash } from "./lthash";
 import * as merkle from "./merkle";
@@ -281,9 +281,11 @@ export class Babychain {
       if (seen && seen.draft === asked) return seen.receipt;
       if (seen) throw new Error(`babychain: idempotency key ${d.idempotencyKey} was used for a different event`);
     }
-    const moves = d.moves ?? [];
+    // copies, not the caller's own objects: a draft reused or changed after append() must not reach history
+    const moves = (d.moves ?? []).map((m) => ({ from: m.from, to: m.to, amount: m.amount, unit: m.unit }));
     moves.forEach(checkMove);
-    const links = d.links ?? [];
+    const links = (d.links ?? []).map((l) => l.slice());
+    const body = d.body ? (decodeValue(encodeValue(d.body)) as { [key: string]: Value }) : {};
     for (const l of links) if (!this.byFp.has(hex(l))) throw new Error(`babychain: link ${hex(l)} is not in this chain`);
     const stream = this.streams.get(d.stream) ?? [];
     const seq = stream.length;
@@ -295,7 +297,7 @@ export class Babychain {
       actor: signer.id,
       kind: d.kind,
       v: d.v ?? 1,
-      body: d.body ?? {},
+      body,
       moves,
       links,
       prev: seq ? stream[seq - 1].fp : ZERO,
@@ -474,10 +476,15 @@ export class Babychain {
     const books = new Books();
     let signatures = 0;
     let doorKey: Uint8Array | null = null;
+    // a snapshot: blocks keep sealing while the signatures are checked (each one awaits), and the replay must see
+    // the chain as it was when it started
     const byBlock = this.byBlock();
+    const blocks = this.blocks.slice();
+    const head = this.head;
+    const events = [...byBlock.values()].reduce((n, es) => n + es.length, 0);
 
-    for (let h = 0; h < this.blocks.length; h++) {
-      const b = this.blocks[h];
+    for (let h = 0; h < blocks.length; h++) {
+      const b = blocks[h];
       const members = byBlock.get(h) ?? [];
       for (const e of members) {
         const ref = `${e.stream}#${e.seq}`;
@@ -504,7 +511,7 @@ export class Babychain {
         last.set(e.stream, e);
         seen.add(hex(e.fp));
       }
-      const header: BlockHeader = { ...b, root: merkle.root(members.map(leafOf)), count: members.length, prev: h ? this.blocks[h - 1].fp : ZERO, state: books.print.digest() };
+      const header: BlockHeader = { ...b, root: merkle.root(members.map(leafOf)), count: members.length, prev: h ? blocks[h - 1].fp : ZERO, state: books.print.digest() };
       if (!equal(header.root, b.root) || header.count !== b.count) breaks.push({ where: "block", height: h, ref: `block ${h}`, what: "its events no longer match its root" });
       if (!equal(header.prev, b.prev)) breaks.push({ where: "block", height: h, ref: `block ${h}`, what: "it doesn't link to the block before it" });
       if (!equal(header.state, b.state)) breaks.push({ where: "state", height: h, ref: `block ${h}`, what: "the balances after it don't match the state print it committed to" });
@@ -516,9 +523,9 @@ export class Babychain {
       const anchor = anchors.get(h);
       if (anchor && anchor !== hex(b.fp)) breaks.push({ where: "anchor", height: h, ref: `block ${h}`, what: "it isn't the block the anchor names: this is a different Babychain" });
     }
-    for (const [h, a] of anchors) if (h >= this.blocks.length) breaks.push({ where: "anchor", height: h, ref: `block ${h}`, what: `the anchor names block ${h} (${a.slice(0, 8)}…), which this copy doesn't have` });
+    for (const [h, a] of anchors) if (h >= blocks.length) breaks.push({ where: "anchor", height: h, ref: `block ${h}`, what: `the anchor names block ${h} (${a.slice(0, 8)}…), which this copy doesn't have` });
     breaks.sort((a, b) => a.height - b.height);
-    return { ok: breaks.length === 0, head: this.head, events: this.log.length - this.open.length, blocks: this.blocks.length, signatures, breaks };
+    return { ok: breaks.length === 0, head, events, blocks: blocks.length, signatures, breaks };
   }
 
   // ---- packing: the whole chain as bytes, without what can be worked out again
@@ -637,10 +644,13 @@ export class Babychain {
  */
 export async function verifyProof(p: Proof, doorKey: Uint8Array): Promise<{ ok: boolean; steps: { step: string; ok: boolean }[] }> {
   const fp = eventFingerprint(p.event);
+  // the tree's shape comes from the sealed header, not from the proof: a size the block didn't commit to could move
+  // a real leaf to another place and still reach the root
+  const placed = p.size === p.block.count && Number.isInteger(p.index) && p.index >= 0 && p.index < p.size;
   const steps = [
     { step: "the event's contents give its fingerprint", ok: equal(fp, p.event.fp) },
     { step: "the device that signed it is the one it names", ok: idOf(p.key) === p.event.actor && (await verifySignature(p.key, fp, p.event.sig)) },
-    { step: "its leaf climbs to the block's root", ok: merkle.verifyPath(leafOf({ fp, sig: p.event.sig }), p.index, p.size, p.siblings, p.block.root) },
+    { step: "its leaf climbs to the block's root", ok: placed && merkle.verifyPath(leafOf({ fp, sig: p.event.sig }), p.index, p.size, p.siblings, p.block.root) },
     { step: "the block's header gives its fingerprint", ok: equal(blockFingerprint(p.block), p.block.fp) },
     { step: "the door sealed that block", ok: await verifySignature(doorKey, p.block.fp, p.block.seal) },
   ];

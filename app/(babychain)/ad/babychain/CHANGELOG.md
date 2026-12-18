@@ -6,9 +6,43 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 ## Bugs Marcos reported
 
-None yet.
+None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't repeat them:
+
+- **0.1.1** Copy what a caller hands in before it becomes history: an object they still hold can change it afterwards.
+- **0.1.1** A proof's shape comes from what the block sealed (its count), never from the proof itself.
+- **0.1.1** Anything that awaits while reading the chain reads a snapshot: blocks keep sealing meanwhile.
+- **0.1.1** Decode maps by defining keys, not assigning them (`__proto__`), and refuse any second way to write the same bytes.
+- **0.1.1** Cache keys by the whole key, not by a short id two keys can share.
+- **0.1.2** Every async step of a restartable flow checks it still belongs to the current run before it starts anything.
 
 Open: none.
+
+## 0.1.2 · 2026-12-17 22:45
+
+**Claude:** Starting over mid-boot no longer leaves a ghost chain ticking in the background. And the numbers panel now shows ranges, measured again, instead of one flattering run.
+
+Asked by Marcos, 17 Dec: "Once you finish review the code. Audit. And Hasshin."
+
+Shipped in the same push as 0.1.1.
+
+- "Start over" (or leaving the page) while the last device key was being enrolled let the old run start its clock anyway: it kept appending with the old devices into the new strip, and on a page that had gone it ran on until 420 events. The run now checks it is still the current one before it starts.
+- The changelog sheet read "Marcos, 25 Nov 21:50: …" wrong. The time's colon cut the date short, so his words dropped out of any entry with a time in it. It reads the date up to the colon before the quote now, and the Spanish marks ("Lo pidió Marcos", "Bicho arreglado") too.
+- The numbers, measured again on 5,000 events, old code against new: 4.5k to 5.6k appends a second and 1.1 to 1.25 s to verify, depending on the machine's load; 86 to 101 bytes an event, depending on how much the bodies hold. The panel and the README show the ranges. ([#546](https://github.com/onexmac/nerv/pull/546))
+
+## 0.1.1 · 2026-12-17 22:45
+
+**Claude:** A code review went through the library line by line and found five ways a perfectly honest chain could look tampered, or a forged proof could look fine. All five are fixed, each with a test that fails on the old code.
+
+Asked by Marcos, 17 Dec: "Once you finish review the code. Audit. And Hasshin."
+
+Shipped in the same push as 0.1.2.
+
+- **Proofs.** A proof brought its own tree size, and nothing checked it against the block. In a block of three, the third event could claim to be the second (size 2, index 1) and still reach the root. The size must now equal the count the block sealed, and the index must fall inside it. SPEC §8 says so.
+- **Drafts.** append() kept the caller's own body, moves and links objects. An app that reused a draft as a template for the next order rewrote the first event after the fact, and the chain stopped verifying with no attacker involved. They are copied now.
+- **verify() while sealing.** verify() awaits each signature check, and a block that sealed in the meantime was checked with no events, so a healthy chain read BROKEN. In the demo that could happen on "Edit a row"; in production, sealing every 100 ms, on almost every verify. It now replays a snapshot taken when it starts.
+- **Decoding.** A body with a key named `__proto__` (JSON.parse makes one) lost that key when a packed copy was read back, so an untouched chain looked tampered. Map keys are now defined rather than assigned, and maps whose keys are out of order or repeated are refused, as SPEC §1.3 requires.
+- **The key cache.** Imported public keys were cached by their 8-byte id, and two keys sharing an id (about 2³² tries to find) would have been checked against each other. The cache now uses the whole key.
+- Tests: 19, all passing; the 4 new ones fail on 0.1.0's code. ([#546](https://github.com/onexmac/nerv/pull/546))
 
 ## 0.1.0 · 2026-12-17 22:27
 

@@ -138,8 +138,8 @@ right to deletion (Costa Rica's Ley 8968, GDPR) can both hold.
 
 `pack()` writes the chain without anything that can be worked out again: no fingerprints, prevs, sequence
 numbers, roots or counts (all recomputed and checked on load), strings once in a table, times as deltas, links as
-(block, index) instead of 16 bytes. Measured on 5,000 events: **86 bytes per event** against 456 as JSON. 64 of
-those 86 are the device's signature, the price of knowing who.
+(block, index) instead of 16 bytes. Measured on 5,000 events: **86 to 101 bytes per event**, depending on how much
+the bodies hold, against 456 as JSON. 64 of those are the device's signature, the price of knowing who.
 
 ## Identity, forks and anchors
 

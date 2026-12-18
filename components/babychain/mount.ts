@@ -31,10 +31,10 @@ const THREATS: [string, string, boolean?][] = [
   ["A dishonest operator signing false events from now on", "Not stopped: narrowed by clearing and key-use logs read outside the team", true],
 ];
 const NUMBERS: [string, string, string][] = [
-  ["86", "B / event", "packed, against 456 as JSON; 64 of them are the signature"],
+  ["86–101", "B / event", "packed, by how much the bodies hold; JSON takes 456. 64 bytes are the signature"],
   ["1.07M", "hashes / s", "BLAKE3 on 100-byte events, plain JavaScript, one core"],
-  ["5.6k", "appends / s", "each one signed by its device and checked"],
-  ["1.05", "s", "to replay and verify 5,000 events, every signature included"],
+  ["4.5–5.6k", "appends / s", "each one signed by its device and checked, one core"],
+  ["1.1–1.25", "s", "to replay and verify 5,000 events, every signature included"],
   ["10", "siblings", "prove one event in a 1,000-event block: 160 bytes"],
   ["16", "bytes", "for a fingerprint, and for the state of every balance"],
 ];
