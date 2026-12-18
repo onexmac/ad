@@ -59,11 +59,16 @@ A line that doesn't apply says so. The detail behind every line is in
 18. (eye) No characters iOS turns into emoji (↘ ← →): drawn as SVG.
 19. (eye) LCL: every odd shape, and every shape inside another, centred by
     volume (ink and the space around it), not by its box (`lib/lcl.ts`).
-20. (eye) Wherever a scroll is cut, a line marks the cut.
-21. (eye) The vvv fit as chosen; a keyboard never moves the frame.
+20. (eye) Wherever a scroll meets chrome on its own ground (a fixed bar, a
+    footer), a line marks the cut.
+21. (script) Strips: whatever scrolls sideways runs to the edges of the surface
+    that clips it (card, frame, screen), its first item on the gutter by
+    padding inside the scroller. That edge is the only cut: never a strip
+    boxed in mid-layout, cut by a line, a fade or a mask.
+22. (eye) The vvv fit as chosen; a keyboard never moves the frame.
 
 ## Release
-22. (script) A live app (in `lib/apps.json`) keeps `CHANGELOG.md` and shows its
+23. (script) A live app (in `lib/apps.json`) keeps `CHANGELOG.md` and shows its
     version.
-23. (eye) Tested in Chromium only? Say what still needs a real phone.
-24. (eye) Motion changed? Checked frame by frame in a recording.
+24. (eye) Tested in Chromium only? Say what still needs a real phone.
+25. (eye) Motion changed? Checked frame by frame in a recording.

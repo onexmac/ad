@@ -425,6 +425,19 @@ matched; when they differ, Updatr is the newer and better-tested one.
   content to visually disappear into the nothing". (The Cubes:
   `.log-foot`, the line above CLOSE. Its title bar scrolls with the list: a
   header that stays put was not asked for, and Marcos turned it down.)
+- **Don't box a strip.** Whatever scrolls sideways runs to the edges of the
+  surface that clips it (a card, the frame, the screen) and slides off under
+  that edge; the layout's gutter is padding inside the scroller, so the first
+  item lines up with everything above it at rest and the strip still bleeds.
+  Never a strip that stops in mid-layout, cut by a hairline, a fade or a mask
+  (the line for a cut scroll is for chrome on the same ground, not for
+  strips). A strip that can't reach the edges where it sits gets its own row.
+  Safari drops a scroller's end padding: close it with a `::after` as wide as
+  the gutter less the gap. Marcos, 18 Dec, on Cal35's version tags boxed
+  beside the name, cut by a line: "Don't mask scrolls like that. Look how I
+  like to do it on other apps." (KPI: `.chips`, `.chipbar-in`; Cal35:
+  `.cal-strip`.) Preflight finds them: `STRIPS` in
+  `scripts/harmonics/audit.mjs`, in every state.
 - **Don't put a navigation bar at the top.** And don't leave a full-width
   transparent wrapper fixed at the bottom either: Safari tints its toolbar
   from it.

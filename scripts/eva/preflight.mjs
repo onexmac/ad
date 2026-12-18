@@ -3,7 +3,7 @@
 //
 //   node scripts/eva/preflight.mjs <slug> <artifact.html>
 //
-// Checks: the app's source for haptics, icon strokes and inline colours; harmonics on the built page, first screen
+// Checks: the app's source for haptics, icon strokes and inline colours; harmonics and strips on the built page, first screen
 // and every state in scripts/harmonics/states/<slug>.mjs; a changelog once the app is live. Then it prints the
 // (eye) lines for Claude to answer in the turn. Exit 0 and a stamp when every check passes.
 import fs from "node:fs";
@@ -72,7 +72,7 @@ const audit = await new Promise((resolve) => {
 });
 server.close();
 console.log(audit.out.trim());
-if (audit.code !== 0) fails.push("harmonics: the corners above miss (CLAUDE.md, harmonics; lib/harmonics.ts)");
+if (audit.code !== 0) fails.push("harmonics or strips: the corners or strips above miss (CLAUDE.md, harmonics and Strips)");
 
 // ----- changelog, once the app is live -----
 const apps = JSON.parse(fs.readFileSync(path.join(NERV, "lib/apps.json"), "utf8"));

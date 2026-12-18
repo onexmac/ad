@@ -51,7 +51,7 @@ html, body { background: #000; }
 .cal-demo, .cal-eva { font: 600 9.5px/1 var(--mono); letter-spacing: .16em; padding: 5px 8px; border-radius: 9px; }
 .cal-demo { background: var(--amber-soft); color: var(--amber); }
 .cal-eva { border: 1px solid var(--line); color: var(--mute); }
-.cal-bench { display: flex; gap: 6px; align-items: center; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.cal-bench { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
 .cal-bench span { font: 600 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--faint); flex: none; }
 .cal-bench button { flex: none; font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--key-edge); background: transparent; }
 .cal-snaphead { display: flex; align-items: center; gap: 10px; height: 34px; }
@@ -59,7 +59,12 @@ html, body { background: #000; }
 .cal-snapname { font: 600 15px/1.2 var(--ui); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* the name gives way, with an ellipsis, to the version tags */
 .cal-snapname.two { display: flex; flex-direction: column; gap: 3px; line-height: 1.1; flex: none; } /* the model name is short: it keeps its width, the tags scroll */
 .cal-snapname.two small { font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-.cal-versions { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; flex: 0 1 auto; min-width: 0; max-width: 70%; padding: 1px 1px 1px 7px; position: relative; border-left: 1px solid var(--line); } /* the strip scrolls under its own edge: a line marks the cut */
+/* a sideways strip runs to the card's edges, its first chip on the header's gutter by padding inside the scroller: the card's edge is the only cut, never a line or a box in mid-layout (CLAUDE.md, Strips) */
+.cal-strip { margin-inline: -18px; padding-inline: 18px 0; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 18px; overscroll-behavior-x: contain; }
+.cal-strip::-webkit-scrollbar { display: none; }
+.cal-strip::after { content: ""; flex: none; width: 12px; } /* the end gutter (12 + the 6 gap): Safari drops a scroller's end padding */
+.cal-versions { display: flex; gap: 6px; margin-top: 8px; padding-block: 1px; }
+.cal-versions > :first-child { margin-left: auto; } /* few tags sit at the right, under the dots; more scroll from there */
 
 /* ----- the canvas ----- */
 .cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; isolation: isolate; } /* what flies on the canvas (a link, its arrow) passes under the bar, never over it */
@@ -236,7 +241,7 @@ html, body { background: #000; }
 .cal-bud-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-chip.draft { background: transparent; border: 0; outline: 1px dashed var(--slate); outline-offset: -1px; box-shadow: none; color: var(--slate); }
 .cal-chip.arch { opacity: .7; }
-.cal-bud-more { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--ink); }
+.cal-bud-more { margin-left: auto; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--ink); }
 .cal-bud-more:active { background: var(--key); }
 .cal-bud-arch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 4px; }
 .cal-bud-archt { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 8px 6px 8px 0; }

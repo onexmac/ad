@@ -1448,29 +1448,29 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               ) : (
                 <div className="cal-snapname">{snapOpen.name}</div>
               )}
-              {snapOpen.ad ? (
-                <>
-                  <div className="cal-versions" ref={tagStrip}>
-                    {[...snapOpen.versions].filter((v) => !v.archived || v.id === open.version).sort((a, b) => a.t - b.t).map((v) => (
-                      <button key={v.id} className={`cal-chip${v.id === open.version ? " on" : ""}${v.id === snapOpen.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== open.version && showVersion(v.id)}>
-                        {v.locked && <IcLockS />}
-                        {v.tag}
-                      </button>
-                    ))}
-                  </div>
-                  <button className="cal-bud-more" aria-label="Versiones" onClick={() => { leave(); setSheet(sheet?.kind === "versions" ? null : { kind: "versions", snap: snapOpen.id }); setFolded(false); haptic.select(); }}><IcDots /></button>
-                </>
-              ) : (
-              <div className="cal-versions">
-                  {snapOpen.versions.map((v) => (
+              {snapOpen.ad && (
+                <button className="cal-bud-more" aria-label="Versiones" onClick={() => { leave(); setSheet(sheet?.kind === "versions" ? null : { kind: "versions", snap: snapOpen.id }); setFolded(false); haptic.select(); }}><IcDots /></button>
+              )}
+            </div>
+          ) : null}
+          {open && snapOpen && (
+            // the tags run to the card's edges and slide off under them: the card's edge is the only cut (CLAUDE.md, Strips)
+            <div className="cal-versions cal-strip" ref={tagStrip}>
+              {snapOpen.ad
+                ? [...snapOpen.versions].filter((v) => !v.archived || v.id === open.version).sort((a, b) => a.t - b.t).map((v) => (
+                    <button key={v.id} className={`cal-chip${v.id === open.version ? " on" : ""}${v.id === snapOpen.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== open.version && showVersion(v.id)}>
+                      {v.locked && <IcLockS />}
+                      {v.tag}
+                    </button>
+                  ))
+                : snapOpen.versions.map((v) => (
                     <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
                       {v.parent ? "fork" : "principal"} · {v.who}
                     </button>
                   ))}
-                </div>
-              )}
             </div>
-          ) : (
+          )}
+          {open && snapOpen ? null : (
             <div className="cal-label">
               <Brick />
               <span>Cal35</span>
@@ -1480,7 +1480,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             </div>
           )}
           {bench && (
-            <div className="cal-bench">
+            <div className="cal-bench cal-strip">
               <span>Banco</span>
               <button onClick={postLate}>+ movimiento AD{late ? ` · ${late}` : ""}</button>
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>

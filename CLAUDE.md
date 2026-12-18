@@ -228,6 +228,14 @@
   is cut (a footer with a button, a fixed bar), a line marks the cut,
   so the content reads as sliding under it. It need not reach the edges
   (playbook, "Layout and chrome").
+- **Strips** (Marcos, 18 Dec: "Don't mask scrolls like that. Look how I like
+  to do it on other apps"): whatever scrolls sideways runs to the edges of the
+  surface it sits on (the card, the frame, the screen), with its first item on
+  the layout's gutter by padding inside the scroller, so it slides off under
+  that edge. Never a strip boxed in mid-layout, cut by a line, a fade or a
+  mask; the line above is for chrome, not for strips. If a strip can't reach
+  the edges where it is, it gets its own row. Preflight checks it (playbook,
+  "Layout and chrome"; KPI's chips and Cal35's version tags).
 - Outlines and zoom: a key's ring or drop shadow sits outside its box, so an
   `overflow: hidden` ancestor clips it into an uneven stroke; give the wrapper
   a padded rim, taken back with a negative margin. Check edges and corners in

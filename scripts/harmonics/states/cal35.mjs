@@ -1,6 +1,6 @@
 // Cal35's states for the harmonics audit (scripts/harmonics/audit.mjs): a line being written, a result picked,
 // the long-press menu, the link banner, Calcbot's pages (more keys, the tape), the search sheet with its hits, the history,
-// and a snap folder.
+// a snap folder, and an AD presupuesto with three versions (its tag strip).
 export default async function states(page, check) {
   const board = page.locator(".cal-board");
   const b = await board.boundingBox();
@@ -57,11 +57,42 @@ export default async function states(page, check) {
   await check("the tape, nothing found");
   await page.locator(".cal-tape-find input").fill("");
   await swipe(-200);
-  await page.locator(".cal-keys button[aria-label='Buscar en BC'], .cal-key.find").first().click().catch(() => {});
+  await page.locator(".cal-keys button[aria-label='Buscar en AD'], .cal-key.find").first().click().catch(() => {});
   await page.waitForTimeout(600);
   await check("search sheet");
   const put = page.locator(".cal-primary").first();
   if (await put.count()) { await put.click(); await page.waitForTimeout(900); await check("captures on the canvas"); }
   const cap = page.locator(".cal-cap").first();
   if (await cap.count()) { await hold(".cal-cap"); await check("menu on a capture"); await page.mouse.click(5, 5); }
+  // an AD presupuesto opened from one of its numbers, then three versions of it, so its tag strip runs past the screen
+  const dbl = async () => {
+    await page.locator(".cal-cap").first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const r = await page.locator(".cal-cap").first().boundingBox();
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await page.waitForTimeout(110);
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await page.waitForTimeout(1000);
+  };
+  if (!(await cap.count())) return;
+  await page.waitForTimeout(400);
+  await dbl();
+  if (!(await page.locator(".cal-versions").count())) return;
+  await check("a presupuesto");
+  for (const n of [0, 1, 2]) {
+    await page.locator(".cal-num").nth(n).click();
+    await page.waitForTimeout(300);
+    await key(String(n + 7));
+    await page.waitForTimeout(700);
+    if (n < 2) {
+      await page.locator(".cal-back").click();
+      await page.waitForTimeout(1500);
+      await dbl();
+      if (!(await page.locator(".cal-back").count())) return console.log("states: the presupuesto didn't open again");
+    }
+  }
+  await check("a presupuesto, three versions");
+  await page.locator(".cal-bud-more").click();
+  await page.waitForTimeout(700);
+  await check("versions menu");
 }
