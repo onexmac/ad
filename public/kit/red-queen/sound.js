@@ -31,7 +31,7 @@ let sfxOn = P(KS), musOn = P(KM);
 export const soundOn = () => sfxOn, musicOn = () => musOn;
 export function setSound(v) {sfxOn = v; try {localStorage.setItem(KS, v ? 'on' : 'off')} catch {} if (v) wake()}
 export function setMusic(v) {musOn = v; try {localStorage.setItem(KM, v ? 'on' : 'off')} catch {} if (wake()) musBus.gain.setTargetAtTime(v ? LEVEL.music : 0, ctx.currentTime, .3)}
-export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0), away, tense, chord: ctx ? chordAt(ctx.currentTime) : null});   // for the bench
+export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0), away, tense, queen, chord: ctx ? chordAt(ctx.currentTime) : null});   // for the bench
 
 const LEVEL = {music: .30, fx: .85, verb: .22};
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -245,8 +245,12 @@ const chordAt = t => {const F = song.form; return tint(F[t < barT ? prev % F.len
 // piece's eye, or a block cracking to burst, the song turns to its minor (the third and the sixth of the key go down a
 // half step, the leading tone stays, so the chords darken and the dominant still pulls home), the tune a little softer
 // over a quiet heartbeat in the bass. Mild suspense: the same song, a cloud over it. Each comes in on the next beat.
-let away = false, tense = false, wantAway = false, wantTense = false;
-export function mood({tense: t = false, away: a = false} = {}) {wantTense = !!t; wantAway = !!a}
+// Once the pawn is the red queen the song relaxes into its own reprise (Marcos, 18 Dec: "mood should feel calmer, slower
+// joyful version of the main puzzle melody after we have a red queen"): the tempo eases down a fifth over a few
+// seconds, the clouds go (no wandering, no minor), the left hand keeps its gait but never gets busy, the tune is
+// sung longer and the celesta rings its beats an octave up, softly. She has made it; the song knows.
+let away = false, tense = false, queen = false, wantAway = false, wantTense = false, wantQueen = false;
+export function mood({tense: t = false, away: a = false, queen: q = false} = {}) {wantTense = !!t && !q; wantAway = !!a && !q; wantQueen = !!q}
 // the key's tonic is G (7) moved by the song's key: B is its third (4 over it) and E its sixth (9)
 const tint = c => tense ? c.map(m => {const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m}) : c;
 const dark = m => {if (!tense) return m; const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m};
@@ -257,12 +261,12 @@ function pump() {
   if (!ctx || ctx.state !== 'running') return;
   const now = ctx.currentTime, dt = Math.min(.25, Math.max(0, now - last)); last = now;
   const f = floor(); E = f + (E - f) * Math.exp(-dt / 6); Ev += (E - Ev) * (1 - Math.exp(-dt / .7));
-  const want = song.bpm0 + 8 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
+  const want = queen ? song.bpm0 * .8 : song.bpm0 + 8 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
   while (stepT < now + .12) {
     let s = step % 16;
     if (pending && s % 4 === 0) {song = pending; pending = null; step += (16 - s) % 16; s = 0; bar = -1; jump = 0; homeAll()}
     if (s === 0 && (step > 0 || bar < 0)) {prev = Math.max(0, bar); bar = jump >= 0 ? jump % song.form.length : (bar + 1) % song.form.length; jump = -1; barT = stepT}
-    if (s % 4 === 0) {away = scene === 'play' && wantAway; tense = scene === 'play' && wantTense}
+    if (s % 4 === 0) {away = scene === 'play' && wantAway; tense = scene === 'play' && wantTense; queen = scene === 'play' && wantQueen}
     if (musOn) play(song.form[bar], s, stepT);
     while (line.length && line[0].at <= step) {const n = line.shift(); if (n.at === step) sing(n, s, stepT)}
     if (drag.on && sfxOn) shushStep(s, stepT);
@@ -270,7 +274,7 @@ function pump() {
   }
 }
 function play(b, s, t) {
-  const c = tint(b.c), r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .65;   // root G2..F#3
+  const c = tint(b.c), r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * (queen ? Math.min(Ev, .4) : Ev), busy = Ev > .65 && !queen;   // root G2..F#3
   const lh = tones(c, root, root + 16), L = song.lh;
   if (s === 0) piano(t, root - 12 < 31 ? root : root - 12, .22 * lv, 1.8, musBus);
   if (Ev < .25) {
@@ -310,8 +314,8 @@ function play(b, s, t) {
     if (Ev < .2 && l < 4 && s % 4) return;
     const vel = .2 * lv * (t > duck0 && t < duck1 ? .3 : 1) * (tense ? .8 : 1);
     if (scene === 'home') piano(t, m - 12, vel, Math.max(.6, l * S16 * 1.6), musBus);
-    else flute(t, m + song.fl.oct, l * S16 * .96, vel * (song.fl.oct ? .8 : 1), musBus);
-    if (Ev > .8 && !tense) celesta(t, m + 12, .045, .6, musBus);
+    else flute(t, m + song.fl.oct, l * S16 * (queen ? 1.25 : .96), vel * (song.fl.oct ? .8 : 1) * (queen ? .85 : 1), musBus);
+    if (queen ? s % 4 === 0 : Ev > .8 && !tense) celesta(t, m + 12, queen ? .035 : .045, queen ? 1.2 : .6, musBus);
   }
 }
 // The voice's line after its note (Marcos, 17 Dec: "the after tune always seems to just go down after a move no melody

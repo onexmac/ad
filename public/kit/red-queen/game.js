@@ -110,6 +110,7 @@ function way(b){
 }
 function feel(){
  if(view!=='play'||!p||solved(state,p)||lost(state)){snd.mood();return}
+ if(state.includes('@')){snd.mood({queen:true});return}
  const path=way(state),seen=new Set();for(const l of attackLines(state,p))for(const q of l.squares)seen.add(q);
  const tense=path.some(q=>seen.has(q))||(p.rise||[]).some(([sq,at])=>at===count+1&&state[sq]!=='#');
  snd.mood({tense,away:!!lastAct&&!lastAct.some(q=>path.includes(q))});
