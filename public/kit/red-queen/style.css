@@ -232,15 +232,20 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* home: the puzzle box, laid as Hunny's shelf */
 .box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
 .tile{display:flex;flex-direction:column;gap:9px;text-align:left}
-/* a puzzle's board in the box is the 3D tray in small, measured off its render (sprites.js): its shape, its rails, its
-   front face and its corner, so the flight between them is a scale and nothing else (Marcos, 17 Dec: "Make the boards
-   on the menu a bit shorter so the transform looks more seamless into the 3d board"). Padding is a share of the width:
-   top 8.13% of the height, sides 8.14%, foot 11.44% of the height with the face's 6.9% in it */
-.mini{aspect-ratio:var(--tray-ar,.975);border-radius:4.2%/4.1%;padding:8.33% 8.14% 11.72%;
- background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));
- box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent)}
-.mini.crown{background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(#b4472b,#b4472b) calc(11.52% + 25.66%*var(--cc)) 0 / 18.42% 8.13% no-repeat,linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo))}
-.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:1px;overflow:hidden} /* harmonics: the rail (~8 px) is past twice the tray's corner (~4 px), so its own */
+/* a puzzle's board in the box is the tray seen from straight above, in its true proportions (Marcos, 18 Dec: "make the
+   3d board come from a top view and into the angle it's going to be played, so it matches the preview when tapped"):
+   the flight starts from this very view and the 3D board tips down from it (scene3d.js). The tray is 4.28 wide and
+   5.18 deep (four squares of .9 and the ledge's row, a rail of .34 all round): the rail is 7.94% of the width on every
+   side (padding is a share of the width), the corner .22 (5.1% across, 4.25% down). No front face: from above it is
+   not seen. Pressed, it gives under the finger and springs back when let go */
+.mini{aspect-ratio:.8263;border-radius:5.1%/4.25%;padding:7.94%;
+ background:linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));
+ box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent);
+ transition:scale .62s linear(0,0.075,0.26,0.496,0.734,0.941,1.095,1.19,1.231,1.226,1.191,1.139,1.082,1.031,0.99,0.962,0.948,0.946,0.952,0.963,0.976,0.989,0.999,1.007,1.011,1.013,1.012,1.01,1.007,1.004,1.001)}
+.tile.press .mini{scale:.94;transition:scale .14s cubic-bezier(.3,0,.4,1)}
+/* the crown's edge on the far rail, over its column: 88% of a square wide, the rail's depth (6.56% of the height) */
+.mini.crown{background:linear-gradient(#b4472b,#b4472b) calc(11.3% + 25.8%*var(--cc)) 0 / 18.5% 6.56% no-repeat,linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo))}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:1px;overflow:hidden} /* harmonics: the tray's corner (~5.6 px) drawn in by its rail (~8.7 px) asks no more than its own 1 px */
 .mini-grid i{display:grid;place-items:center;background:var(--sq-a1)}
 .mini-grid i:nth-child(8n+2),.mini-grid i:nth-child(8n+4),.mini-grid i:nth-child(8n+5),.mini-grid i:nth-child(8n+7){background:var(--sq-b2)}
 .mini-grid i.x{background:var(--rail)}.mini-grid i.g{background:#b4472b}.mini-grid i.w{background:var(--rail-lo);box-shadow:inset 0 0 0 2px var(--rail-hi)}
@@ -386,6 +391,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rs.to-home #home .tile:not(.hold){animation:tile-in .42s both}
 .rs.to-play #home .tile:not(.hold),.rs.to-play #home .label{transition:opacity .25s;opacity:0}
 @keyframes tile-in{from{opacity:0;scale:.94}}
+/* while the board tips (game.js fly, scene3d.js), what the page lays on its squares, laid out for the angle it is played
+   at, steps aside, and is back as it comes down to it */
+.rs.flying .board,.rs.flying .flood,.rs.flying .crown-edge{filter:opacity(clamp(0,1 - 4*var(--tip,0),1))}
 .board-shell{transform-origin:50% 50%}
 
 /* rising blocks (game.js raise; Marcos, 17 Dec: "a special square that has the block indented and it starts to glow

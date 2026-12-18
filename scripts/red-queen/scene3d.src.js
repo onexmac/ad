@@ -15,6 +15,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
+import {RectAreaLightUniformsLib} from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 
 // ---- loading: every asset is counted, and the loading screen lifts only on a board that is all there (Marcos, 17
 // Dec: "Assets must be in place after loading"): the models, every scan of wood, the room, each tray's renders
@@ -58,10 +59,15 @@ const sky = new THREE.HemisphereLight(0xfff4e6, 0x3a2a1c, .05); scene.add(sky);
 // the render's two others: a cool fill from the front right, a rim from behind on the right
 const fill = new THREE.DirectionalLight(0xe8efff, .45); fill.position.set(2, 4, 9);
 const rim = new THREE.DirectionalLight(0xfff4e6, .7); rim.position.set(4, 4.5, -6.5); scene.add(fill, rim);
-// the red square turned to light when the puzzle is won (game.js celebrate): a lamp at its foot, in front of the queen,
-// lighting her from below; its strength is the flood layer's --glow. In the scene from the start, off, so lighting it
-// compiles nothing new
-const winLamp = new THREE.PointLight(0xffd0bc, 0, 0, 1.2); scene.add(winLamp);
+// the red square turned to light when the puzzle is won (game.js celebrate). Marcos, 18 Dec: "The shining light from the
+// square still has a cheap 2d gradient fix ... render that properly in 3d, it's a queen piece and a lighted square".
+// The square itself is a panel of light: an area light its own size lying on it, facing up, so the queen standing on
+// it and the pieces near it are lit from below as a lamp under them would, evenly, with no hot spot. Its strength is
+// the flood layer's --glow. In the scene from the start, off, so lighting it compiles nothing new.
+RectAreaLightUniformsLib.init();
+const winLamp = new THREE.RectAreaLight(0xff8a64, 0, S * .9, S * .9); scene.add(winLamp);
+// where the square's light is, for the shadow catcher: the window's shadow never falls on a light, and fades near it
+const glowU = {gc: {value: new THREE.Vector3()}, gg: {value: 0}};
 const Q = new URLSearchParams(location.search), q = (k, d) => Q.has(k) ? +Q.get(k) : d;
 
 // ---- the tilt (Marcos, 17 Dec: "I would like the lighting to change based on accelerometer"). Tipping the phone tips
@@ -116,6 +122,9 @@ function windowAt(w) {
   return new THREE.Vector3(v.x, v.z, -v.y);
 }
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 60);
+// the render's own camera, where the board is played from; `camera` is it, or it turned up toward overhead while the
+// board flies between its tile and its place (tip, below)
+const playCam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 60);
 
 function renderer(canvas) {
   const r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
@@ -179,11 +188,13 @@ let mats = null;
 // there the soft shadow map draws a false band (Marcos, 17 Dec, the tray's front edge: "What is this weird line here?")
 function facing(m) {
   m.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN;')
-      .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\nvFaceN = normalize(transformedNormal);');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN;')
+    Object.assign(sh.uniforms, glowU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN, vWp;')
+      .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\nvFaceN = normalize(transformedNormal);')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN, vWp; uniform vec3 gc; uniform float gg;')
       .replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );',
-        '#if NUM_DIR_LIGHTS > 0\n float face = smoothstep(.02, .2, dot(normalize(vFaceN), directionalLights[0].direction));\n#else\n float face = 1.;\n#endif\n gl_FragColor = vec4(color, opacity * face * (1.0 - getShadowMask()));');
+        '#if NUM_DIR_LIGHTS > 0\n float face = smoothstep(.02, .2, dot(normalize(vFaceN), directionalLights[0].direction));\n#else\n float face = 1.;\n#endif\n float lamp = gg * (1. - smoothstep(.414, .914, max(abs(vWp.x - gc.x), abs(vWp.z - gc.z))));\n gl_FragColor = vec4(color, opacity * face * (1. - clamp(lamp, 0., 1.)) * (1.0 - getShadowMask()));');
   };
   return m;
 }
@@ -258,6 +269,26 @@ const trayMat = new THREE.ShaderMaterial({
 });
 const trayScene = new THREE.Scene(), trayCam = new THREE.OrthographicCamera(0, 1, 0, -1, -1, 1);
 const trayQuad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), trayMat); trayScene.add(trayQuad);
+// the tray tipped (frameCamera): the same renders and the same won flap-in, read where the render's camera saw each point
+const projMat = new THREE.ShaderMaterial({
+  uniforms: {...trayMat.uniforms, play: {value: new THREE.Matrix4()}},
+  vertexShader: 'uniform mat4 play; varying vec2 vUv; void main(){vec4 w = modelMatrix * vec4(position, 1.); vUv = (play * w).xy; gl_Position = projectionMatrix * viewMatrix * w;}',
+  // past the render's edge there is nothing it saw: the felt beyond it stays the page's own
+  fragmentShader: trayMat.fragmentShader.replace('void main(){', 'void main(){\n      if (any(lessThan(vUv, vec2(0.))) || any(greaterThan(vUv, vec2(1.)))) discard;'),
+  transparent: true, toneMapped: false, depthTest: true, depthWrite: true,
+});
+const projScene = new THREE.Scene(), projOf = {};
+// the felt under the tray, at its foot: the render's shadow of the tray on it comes along
+const projFloor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), projMat); projScene.add(projFloor);
+function projTray(key, g) {
+  const grp = projOf[key] ??= (() => {
+    const o = new THREE.Group(); g.updateMatrixWorld(true);
+    g.traverse(m => {if (m.isMesh) {const n = new THREE.Mesh(m.geometry, projMat); n.matrixAutoUpdate = false; n.matrix.copy(m.matrixWorld); n.renderOrder = 1; o.add(n)}});
+    return o;
+  })();
+  for (const k in projOf) projScene.remove(projOf[k]); projScene.add(grp);
+  const box = new THREE.Box3().setFromObject(g); box.getCenter(pivot); projFloor.position.y = box.min.y - .002;
+}
 let relitKey = '', relit = false;
 // each tray's renders, fetched once and kept: the trays the puzzles use (a pawn's pocket and the red square's)
 const TRAYS = ['01', '02', '10'], relits = {};
@@ -300,7 +331,7 @@ async function setTray(key) {
     return s;
   });
   if (trayKey !== key) return;
-  if (tray) scene.remove(tray); tray = g; scene.add(tray); paint(); dirty = 6; await relight();
+  if (tray) scene.remove(tray); tray = g; scene.add(tray); projTray(key, g); paint(); dirty = 6; await relight();
 }
 function paint() {
   tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
@@ -375,18 +406,37 @@ const keyOf = fig => fig.classList.contains('block') ? 'block' : (fig.querySelec
 // ---- the camera: the render's own (52° up, straight down the board, no perspective), laid so the squares fall exactly
 // on the page's squares
 let scale = 1, origin = [0, 0];
-function frameCamera() {
+let tip = 0; const pivot = new THREE.Vector3(), turn = new THREE.Quaternion(), AX = new THREE.Vector3(1, 0, 0);
+function frameCamera(now) {
   const b = board.getBoundingClientRect(), c = under.getBoundingClientRect();
   if (!b.width || !c.width) return false;
   scale = b.width / FIELD; origin = [b.left + b.width / 2, b.top + b.height / 2];
   const cx = c.left + c.width / 2, cy = c.top + c.height / 2, tx = (cx - origin[0]) / scale, tz = (cy - origin[1]) / (scale * sinE);
-  Object.assign(camera, {left: -c.width / 2 / scale, right: c.width / 2 / scale, top: c.height / 2 / scale, bottom: -c.height / 2 / scale});
-  camera.position.set(tx, 20 * sinE, tz + 20 * cosE); camera.lookAt(tx, 0, tz); camera.updateProjectionMatrix();
+  Object.assign(playCam, {left: -c.width / 2 / scale, right: c.width / 2 / scale, top: c.height / 2 / scale, bottom: -c.height / 2 / scale});
+  playCam.position.set(tx, 20 * sinE, tz + 20 * cosE); playCam.lookAt(tx, 0, tz); playCam.updateProjectionMatrix(); playCam.updateMatrixWorld();
+  // the board tipping (Marcos, 18 Dec: "make the 3d board come from a top view and into the angle it's going to be
+  // played, so it matches the preview when tapped"): game.js flies the board between its tile and its place and says
+  // how far it is tipped, 0 as played to 1 straight down, the same clock as its flight (window.__rqTip). The camera
+  // swings up over the tray about the tray's own middle, so the tray stays where the flight puts it; the pieces and
+  // their shadows are drawn through it as always
+  tip = relit && window.__rqTip ? window.__rqTip(now) : 0;
+  camera.copy(playCam);
+  if (Math.abs(tip) > 1e-4) {
+    turn.setFromAxisAngle(AX, -tip * (Math.PI / 2 - E));
+    camera.position.sub(pivot).applyQuaternion(turn).add(pivot); camera.quaternion.premultiply(turn);
+  } else tip = 0;
+  camera.updateMatrixWorld();
   // the buffer at the canvas's own size, not its drawn one: a board flying to its tile is scaled, never reallocated
   for (const r of [rUnder, rOver]) {const w = under.offsetWidth, h = under.offsetHeight; if (r.domElement.width !== Math.round(w * r.getPixelRatio())) r.setSize(w, h, false)}
   const sh = shell.getBoundingClientRect();
   Object.assign(trayCam, {left: 0, right: c.width, top: 0, bottom: -c.height}); trayCam.updateProjectionMatrix();
   trayQuad.position.set(sh.left - c.left + sh.width / 2, -(sh.top - c.top + sh.height / 2), 0); trayQuad.scale.set(sh.width, sh.height, 1);
+  // tipped, the tray is its 3D model with the renders laid back on it from the render's own camera: a point of the
+  // tray takes the colour the render gave it, so at the angle it is played it is the render, pixel for pixel, and on
+  // the way up the same wood, lit the same, turns with the model
+  const ox = sh.left - c.left, oy = sh.top - c.top;
+  projMat.uniforms.play.value.set(c.width / (2 * sh.width), 0, 0, (c.width / 2 - ox) / sh.width, 0, c.height / (2 * sh.height), 0, 1 - (c.height / 2 - oy) / sh.height, 0, 0, 1, 0, 0, 0, 0, 1)
+    .multiply(playCam.projectionMatrix).multiply(playCam.matrixWorldInverse);
   return true;
 }
 // a point on the page, and how high above the wood it stands, to the place on the board beneath it
@@ -433,17 +483,20 @@ let booted = false;
 function tick(now) {
   requestAnimationFrame(tick);
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (!booted || !tray || !frameCamera()) return;
+  if (!booted || !tray || !frameCamera(now)) return;
   lean(dt);
-  sig = `${scale.toFixed(3)},${origin[0].toFixed(1)},${origin[1].toFixed(1)},${Math.round(tilt.x * 160)},${Math.round(tilt.y * 160)};`;   // a sensor's tremor below a step redraws nothing
+  sig = `${scale.toFixed(3)},${origin[0].toFixed(1)},${origin[1].toFixed(1)},${Math.round(tilt.x * 160)},${Math.round(tilt.y * 160)},${tip.toFixed(4)};`;   // a sensor's tremor below a step redraws nothing
   const w = weights(tilt.x, tilt.y);
   trayMat.uniforms.w.value.set(w.l, w.r, w.f, w.b); trayMat.uniforms.wc.value = w.c;
   sun.position.copy(windowAt(w));
   const rx = 18 * (w.f - w.b) * Math.PI / 180, ry = 24 * (w.r - w.l) * Math.PI / 180;
   scene.environmentRotation.set(rx, q('envRot', 0) * Math.PI / 180, -ry);
   const fl = document.getElementById('flood'), gl = fl?.classList.contains('on') ? parseFloat(getComputedStyle(fl).getPropertyValue('--glow')) || 0 : 0;
-  winLamp.intensity = gl * q('lampI', 2.2);
-  if (gl > 0) {const c = board.querySelector('.cell.goal')?.getBoundingClientRect(); if (c) {const [x, z] = ground(c.left + c.width / 2, c.top + c.height / 2, 0); winLamp.position.set(x, .14, z + S * .42)}}
+  winLamp.intensity = gl * q('lampA', 9); glowU.gg.value = gl;
+  if (gl > 0) {
+    const c = board.querySelector('.cell.goal')?.getBoundingClientRect();
+    if (c) {const [x, z] = ground(c.left + c.width / 2, c.top + c.height / 2, 0); winLamp.position.set(x, .012, z); winLamp.lookAt(x, 1, z); glowU.gc.value.set(x, 0, z)}
+  }
   sig += `${gl.toFixed(2)};`;
   // the won tray coming in: drawn every frame while its squares flap in, then held
   const t0 = fl?.classList.contains('on') && document.documentElement.classList.contains('relit-win') ? +fl.dataset.t0 : NaN;
@@ -473,7 +526,7 @@ function draw() {
   const set = (list, on) => {for (const m of list) {m.colorWrite = on; m.depthWrite = true}};
   set(tw, true); for (const m of pw) {m.colorWrite = false; m.depthWrite = false}
   scene.environment = rUnder.env;
-  rUnder.autoClear = true; if (relit) {rUnder.render(trayScene, trayCam); rUnder.autoClear = false}
+  rUnder.autoClear = true; if (relit) {if (tip) {rUnder.render(projScene, camera); rUnder.clearDepth()} else rUnder.render(trayScene, trayCam); rUnder.autoClear = false}
   const hands = [...live.values()].filter(p => p.hand);
   const layer = m => {for (const p of hands) p.obj.traverse(o => o.layers.mask = m)};
   camera.layers.enable(1);

@@ -443,19 +443,30 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
 # rails, the squares around it and the frame catch its light as they would. Its light is the room's: it is on in the
 # room's render only, so the tilt layers add the window over it.
 WIN = os.environ.get('RS_WIN') == '1'
-WIN_SCAN = {'light': dict(frame=('teak_veneer', (.84, .17, .14)), a=('cherry_veneer', (.95, .19, .16)), b=('rosewood_veneer1', (.6, .1, .1), .24, 90)),
+WIN_SCAN = {'light': dict(frame=('teak_veneer', (.84, .17, .14)), a=('cherry_veneer', (.66, .13, .11)), b=('rosewood_veneer1', (.6, .1, .1), .24, 90)),
             'dark':  dict(frame=('teak_veneer', (.1, .01, .01), .4, 0, True), a=('cherry_veneer', (.3, .025, .025), .4, 0, True),
                           b=('rosewood_veneer1', (.15, .012, .014), .24, 90, True))}
 WIN_GLOW = []   # (light, emission node, strength): put out for the window's renders
 def lamp(m, th, x, y):
+    """the red square as a light panel (Marcos, 18 Dec: "The shining light from the square still has a cheap 2d gradient
+    ... render that properly in 3d"): its face glows evenly, and an area light the size of the square lies on it facing
+    up, so its light spreads as a panel's does, over the pocket's walls, the rails and the frame, with no hot spot"""
     nt = m.node_tree; nd = nt.nodes; out = nd.get('Material Output'); bs = nd.get('Principled BSDF')
-    em = nd.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, .58, .44, 1)
-    k = float(os.environ.get('RS_LAMPE', 1.5 if th == 'light' else .9)); em.inputs['Strength'].default_value = k
+    em = nd.new('ShaderNodeEmission')
+    # lit from within, as veneer over a lamp: the glow is the red wood's own colour, grain and all, warmed
+    src = bs.inputs['Base Color'].links[0].from_socket if bs.inputs['Base Color'].links else None
+    tint = nd.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1
+    tint.inputs['B'].default_value = (1, .62, .42, 1)
+    if src: nt.links.new(src, tint.inputs['A'])
+    else: tint.inputs['A'].default_value = (.55, .08, .05, 1)
+    nt.links.new(tint.outputs['Result'], em.inputs['Color'])
+    k = float(os.environ.get('RS_LAMPE', 4.5 if th == 'light' else 1.6)); em.inputs['Strength'].default_value = k
     ad = nd.new('ShaderNodeAddShader'); nt.links.new(bs.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], out.inputs['Surface'])
-    d = bpy.data.lights.new('Red square light', 'POINT'); d.color = (1, .62, .5); d.shadow_soft_size = .45
-    d.energy = float(os.environ.get('RS_LAMPW', 26 if th == 'light' else 9))
-    o = bpy.data.objects.new('Red square light', d); scene.collection.objects.link(o); o.location = (x, y, float(os.environ.get('RS_LAMPZ', .55)))
+    d = bpy.data.lights.new('Red square light', 'AREA'); d.shape = 'SQUARE'; d.size = S * .9; d.color = (1, .68, .54)
+    d.energy = float(os.environ.get('RS_LAMPW', 260 if th == 'light' else 110))
+    o = bpy.data.objects.new('Red square light', d); scene.collection.objects.link(o)
+    o.location = (x, y, .012); o.rotation_euler = (math.pi, 0, 0)   # an area light shines down its -Z: turned over, up
     WIN_GLOW.append((o, em, k)); return o
 
 def build_board(th, pawn_col, goal_col):

@@ -549,7 +549,16 @@ function show(v){
 // Smoother (Marcos, 17 Dec: "Transition ought to be smoother. Between screens"): the heavy part (building the puzzle,
 // shelving the pieces) is done first and the flight waits two frames for it to paint, so its first frames are never the
 // ones that drop; a longer, softer ease, the same both ways; and the two boards cross for longer, one fading into the other.
-const FLY=+new URLSearchParams(location.search).get('fly')||640,EASE='cubic-bezier(.22,.75,.2,1)',X=Math.round(FLY*.45);
+const FLY=+new URLSearchParams(location.search).get('fly')||640;
+// springs (Marcos, 18 Dec: "let's add a springy tap interaction (on tap and while going back, not when it gets put on
+// the felt)"): out of its tile the board flies on an underdamped spring, past its place a touch and back, and tips
+// down from overhead to the angle it is played at, past it a little and back (scene3d.js turns the camera by
+// window.__rqTip, read on the same clock). Going back it is lifted first, a small pop up off the tray's place, then
+// flies home and tips up on a critically damped spring: it comes down onto the felt and stays, no bounce.
+const under=(w,z)=>{const d=w*Math.sqrt(1-z*z);return t=>1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
+const crit=w=>t=>1-(1+w*t)*Math.exp(-w*t);
+const sstep=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
+const OUT={move:under(14,.7),tip:under(12,.62),end:.8},HOME={pop:.13,move:crit(13),tip:crit(12),end:.79};
 function fly(toHome,i){
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
@@ -561,26 +570,43 @@ function fly(toHome,i){
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
  else{holdGather=true;if(i!==index)open(i);holdGather=false}
  busy=true;tile.classList.add('hold');
- shell.style.transition='none';mini.style.transition='none';
+ shell.style.transition='none';mini.style.transition='';   // the mini keeps its spring: a pressed tile lets the board out as it springs back
  const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
- const at=`${B.left+B.width/2-A.left-A.width/2}px ${B.top+B.height/2-A.top-A.height/2}px`;
- if(toHome){shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0'}
- else{shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
- rs.classList.add('flying');
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  rs.classList.add(toHome?'to-home':'to-play');
-  shell.style.transition=`translate ${FLY}ms ${EASE},scale ${FLY}ms ${EASE},opacity ${X}ms ease ${toHome?FLY-X:0}ms`;
-  mini.style.transition=`opacity ${X}ms ease ${toHome?FLY-X-60:0}ms`;
+ const dx=B.left+B.width/2-A.left-A.width/2,dy=B.top+B.height/2-A.top-A.height/2;
+ // the 3D board tips only once it stands in 3D; before that the flat render flies as it did
+ const tips=document.documentElement.classList.contains('relit');
+ const S=toHome?HOME:OUT,T=S.end*1000;
+ // where the board is at a time t (s) since the flight began: how far along its way (0 at its place, 1 in its tile), its
+ // tip, its pop, and the two boards' share of the picture
+ const at=t=>{
+  if(toHome){const u=Math.max(0,t-S.pop),m=S.move(u),pop=.035*Math.sin(Math.PI*Math.min(1,t/(S.pop*2)))*(1-sstep(0,S.pop*2,u));
+   return{p:m,tip:S.tip(u),k:1+pop,op:1-sstep(T/1000-.34,T/1000-.04,t),mop:sstep(T/1000-.4,T/1000-.1,t)}}
+  const m=S.move(t);return{p:1-m,tip:1-S.tip(t),k:1,op:sstep(0,.28,t),mop:1-sstep(0,.28,t)};
+ };
+ const put=t=>{const f=at(t);shell.style.translate=`${dx*f.p}px ${dy*f.p}px`;shell.style.scale=(1+(sc-1)*f.p)*f.k;
+  shell.style.opacity=f.op;mini.style.opacity=f.mop;shell.style.setProperty('--tip',tips?f.tip:0)};
+ let t0=null;
+ const clock=now=>window.__rqFlyT??(t0===null?0:Math.max(0,(now-t0)/1000));   // __rqFlyT: a test's clock
+ window.__rqTip=tips?now=>at(clock(now)).tip:null;
+ put(0);rs.classList.add('flying');
+ requestAnimationFrame(()=>requestAnimationFrame(now0=>{
+  t0=now0;rs.classList.add(toHome?'to-home':'to-play');
   top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
-  if(toHome){shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
-  else{shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0';gather(FLY*.5)}
-  setTimeout(()=>{
+  if(!toHome)gather(FLY*.5);
+  const step=now=>{const t=clock(now);put(t);if(t*1000<T||window.__rqFlyT!=null)requestAnimationFrame(step);else done()};
+  requestAnimationFrame(step);
+  const done=()=>{
+   window.__rqTip=null;
    (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
-   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}
+   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}shell.style.removeProperty('--tip');
    view=toHome?'home':'play';if(toHome)busy=false;tally();
-  },FLY+40);
+  };
  }));
 }
+// a tile pressed gives under the finger and springs back when let go (Marcos, 18 Dec: "a springy tap interaction")
+$('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(t)t.classList.add('press')});
+for(const ev of ['pointerup','pointercancel','pointerleave'])$('box').addEventListener(ev,e=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')});
+$('box').addEventListener('scroll',()=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')},{passive:true});
 $('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;fly(false,+t.dataset.l)});
 $('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='home')fly(false,index);else fly(true,index)};
 // reset (Marcos, 17 Dec): always a slide to confirm ("Reset requires slide always, even when going back to the menu");
