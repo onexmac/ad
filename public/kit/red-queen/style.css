@@ -453,6 +453,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bar.menu #menuKey .b3{translate:0 -4.5px;rotate:-45deg}
 .prefs{height:0;overflow:hidden;transition:height .36s cubic-bezier(.4,0,.2,1)}
 .bar.menu .prefs{transition:height .55s cubic-bezier(.3,1.45,.5,1)}
+.bar.dragging .prefs,.bar.dragging{transition:none!important}
+.bar{transition:transform .45s cubic-bezier(.3,1.35,.5,1);-webkit-touch-callout:none}
 .prefs-in{display:flex;flex-direction:column;padding:4px 0 10px}
 .pref{display:flex;align-items:center;gap:12px;min-height:62px;padding:0 6px 0 10px;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);font:inherit}
 .pref[hidden]{display:none}

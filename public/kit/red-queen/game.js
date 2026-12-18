@@ -5,6 +5,7 @@ import {landing,liftFor,squareAt,setTouch} from './drop.js';
 import sprite from './sprites.js';
 import {t,tt,paint as paintWords} from './lang.js';
 import * as snd from './sound.js';
+import {haptic} from './haptic.js';
 
 const $=id=>document.getElementById(id), board=$('board'), rs=$('rs');
 // the render's numbers (sprites.js, written by setprep.py): where the squares sit on the tray picture, and how a sprite hangs from its foot
@@ -78,7 +79,7 @@ function open(i){
 }
 function tally(){
  const done=solved(state,p);
- rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');
+ rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');snd.setScene(view==='home'?'home':'play');
  if(view==='home'){
   const solvedN=puzzles.filter((_,i)=>saved.best[i]).length;
   $('big').textContent=t('Puzzle box');$('small').textContent=tt(`${solvedN} of ${puzzles.length} solved`,`${solvedN} de ${puzzles.length} resueltos`);
@@ -130,7 +131,8 @@ function render(){
 const PROMOTE=1300;
 function promote(i){
  const c=board.children[i],fig=c?.querySelector('.figure'),img=fig?.querySelector('img'),sh=c?.querySelector('.shade img');if(!fig)return;
- if(reduce.matches){img.src=art('red-q');snd.crown();if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
+ snd.promote(PROMOTE*.6/1000);
+ if(reduce.matches){img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
  // it starts once the pawn has landed: until then the square's own pawn is hidden under the one coming down onto it,
  // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
  // before the red queen transformation happens")
@@ -156,7 +158,7 @@ function promote(i){
 // and wiggles on it. The stain lives in a layer of its own under the board, so a redraw of the board leaves it be.
 const CELEBRATE=1400;
 function celebrate(){
- snd.win(.25);
+ snd.fanfare();
  const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
  fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
  fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
@@ -201,7 +203,7 @@ function attempt(from,to){
   if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+260:300)}
   else{if(wait)busy=true;whenReady(answer)}
  }
- render();kick(ghost,dx,dy,.06);if(isBlack(victim))snd.take(.1);else snd.knock(1,1,.1);if(!busy)deadEnd();return true;
+ render();kick(ghost,dx,dy,.06);snd.down();if(isBlack(victim))snd.kick(.12);if(!busy)deadEnd();return true;
 }
 // black's answer: the sentry slides onto the piece it takes, or, with nothing to take, to where it does the most harm.
 // Whatever is taken, by either side, is knocked off the board the way it was hit, tumbling out past the rail
@@ -210,8 +212,8 @@ function eat(r,then){
  const a=board.children[r.from],v=board.children[r.to],ms=reduce.matches?0:300;
  const dx=v.offsetLeft-a.offsetLeft,dy=v.offsetTop-a.offsetTop;
  for(const el of a.querySelectorAll('.figure,.shade')){el.style.setProperty('--mx',dx+'px');el.style.setProperty('--my',dy+'px');el.classList.add('going')}
- if(!r.quiet){if(r.hero)taken=state[r.to];else gave++;kick(lift(r.to),dx,dy,.2);if(r.hero)navigator.vibrate?.(25)}
- r.quiet?snd.knock(.85,.9,ms/1000):snd.take(ms/1000);
+ if(!r.quiet){if(r.hero)taken=state[r.to];else gave++;kick(lift(r.to),dx,dy,.2);if(r.hero)haptic(25)}
+ snd.brush(ms/1000);snd.down(true,ms/1000);if(!r.quiet)snd.kick(ms/1000+.1);
  // a quiet move is a threat: once it lands, its line to your piece lights up
  eatTimer=setTimeout(()=>{state=r.b;if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
 }
@@ -236,7 +238,7 @@ function raise(up){
  const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@')taken=t+'k';else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
  state=up.b;render();
  for(const g of out)kick(g,(Math.random()-.5)*.6,-1,.04);
- navigator.vibrate?.(out.length?25:12);snd.thud();if(out.length)snd.take(.06);
+ haptic(out.length?25:12);snd.rise();if(out.length)snd.kick(.1);
  for(const [sq,at] of p.rise)if(at===count){
   const c=board.children[sq];if(!c||reduce.matches)continue;c.classList.add('rising');const t0=performance.now();
   // up past its height and back, as it bursts out of the slot
@@ -250,7 +252,7 @@ function raise(up){
 // A pawn knocked off the board goes straight to the setting up.
 function deadEnd(){
  if(solved(state,p)||!stuck(state,p))return;
- busy=ending=true;tally();snd.knock(.55,.8);log.end(lost(state)?'pawn taken':'no moves');
+ busy=ending=true;tally();snd.resign();log.end(lost(state)?'pawn taken':'no moves');
  const hero=Math.max(state.indexOf('*'),state.indexOf('@')),c=hero>=0?board.children[hero]:null;
  if(c)c.classList.add('resign');
  eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
@@ -264,6 +266,7 @@ function reload(){
 // the pieces come in from beyond the rim and set the puzzle up: on a reset, and as a puzzle starts, the first one
 // once the loading screen lifts (Marcos, 17 Dec: "pieces come from outside to form the puzzle once it starts")
 function gather(after=0){
+ snd.gather();
  if(reduce.matches){busy=false;return}
  busy=true;
  const bw=board.offsetWidth,bh=board.offsetHeight;let k=0;
@@ -281,10 +284,10 @@ function tap(i){
  if(busy||solved(state,p))return;
  const t=state[i];
  if(t==='#'||t==='_')return;
- if(isBlack(t)){if(selected>=0&&moves(state,p,selected).includes(i))attempt(selected,i);else showThreat(i);return}
+ if(isBlack(t)){if(selected>=0&&moves(state,p,selected).includes(i)){snd.brush(.22);attempt(selected,i)}else showThreat(i);return}
  if(i===selected){selected=-1;render();return}
  if(t!=='.'){selected=i;render()}
- else if(selected>=0)attempt(selected,i);
+ else if(selected>=0){if(moves(state,p,selected).includes(i))snd.brush(.22);attempt(selected,i)}
 }
 let threatTimer;
 function showThreat(i){
@@ -301,7 +304,7 @@ function marks(){for(const c of board.children){c.classList.remove('drop-target'
 function drag(g,x,y){
  const b=g.bounds,lift=liftFor(b,p.n),res=landing(b,p.n,rows(),state,g.legal,x,y,g.from,g.x,g.y),fy=y-lift;
  const v=Math.max(-14,Math.min(14,(x-(g.lastX??x))*1.2));g.bank=(g.bank||0)*.62+v*.38;g.lastX=x;
- place(g,x,fy,g.bank);g.lx=x;g.ly=y;g.lift=lift;
+ place(g,x,fy,g.bank);{const n=performance.now();if(g.lt)snd.slide(Math.hypot(x-(g.lx??x),y-(g.ly??y))/Math.max(8,n-g.lt));g.lt=n}g.lx=x;g.ly=y;g.lift=lift;
  const face=g.bank>3.7?'right':g.bank<-3.7?'left':'front';
  if(g.face!==face&&!g.key.startsWith('black')){g.face=face;g.el.querySelector('img').src=art(g.key,face)}
  marks();board.children[g.from]?.classList.add('lift-origin');
@@ -450,7 +453,7 @@ function hand(g,r){
 }
 function give(g){
  if(gest!==g||!g.crew||g.give)return;
- g.give=true;navigator.vibrate?.(12);const r=g.ride;r.tense=null;r.w=W_GIVE;r.goal=g.lx==null?1:along(g,g.lx,g.ly)[0];
+ g.give=true;haptic(12);const r=g.ride;r.tense=null;r.w=W_GIVE;r.goal=g.lx==null?1:along(g,g.lx,g.ly)[0];
  showCrew(g);
 }
 // how far along its push the finger has gone since it took the piece: 0 where it took it, 1 a whole push on
@@ -503,7 +506,7 @@ function settle(g,to,back=false){
  const done=()=>{el.remove();board.children[to]?.classList.remove('landing-piece')};
  ms?setTimeout(done,ms+24):done();
 }
-function cancelDrag(animate=true){const g=gest;gest=null;clearTimeout(g?.hold);if(g?.crew)disband(g);marks();if(g?.el){animate?settle(g,g.from,true):g.el.remove()}}
+function cancelDrag(animate=true){const g=gest;snd.slideEnd();gest=null;clearTimeout(g?.hold);if(g?.crew)disband(g);marks();if(g?.el){animate?settle(g,g.from,true):g.el.remove()}}
 // The drop goes where the highlight was (Marcos, 16 Dec: "the square ... is highlighted but when i let go it doesn't
 // go there"): a finger leaving the glass reports a point a few px off its last move, and reading the drop again from
 // that point could tip it to another square or none. What you see lit is where it lands, even when the system
@@ -512,12 +515,13 @@ function drop(g){
  const target=g.shown??-1;clearTimeout(g.hold);
  if(target>=0&&g.crew&&g.give&&g.armedAt===target&&!busy){commit(g);return}
  if(g.crew)disband(g);
+ snd.slideEnd();
  if(target>=0&&attempt(g.from,target))settle(g,target);
- else{selected=-1;render();settle(g,g.from,true)}
+ else{selected=-1;render();settle(g,g.from,true);snd.down()}
 }
 board.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||gest||busy||view!=='play')return;const c=e.target.closest('.cell');if(!c)return;
- e.preventDefault();setTouch(e.pointerType!=='mouse');gest={id:e.pointerId,from:+c.dataset.i,x:e.clientX,y:e.clientY,dragging:false,bounds:board.getBoundingClientRect()};
+ e.preventDefault();setTouch(e.pointerType!=='mouse');if(movable(state[+c.dataset.i])&&!solved(state,p)){snd.pick();haptic(4)}gest={id:e.pointerId,from:+c.dataset.i,x:e.clientX,y:e.clientY,dragging:false,bounds:board.getBoundingClientRect()};
  board.setPointerCapture(e.pointerId);
 });
 board.addEventListener('pointermove',e=>{
@@ -529,7 +533,7 @@ board.addEventListener('pointermove',e=>{
   g.el=document.createElement('div');g.el.className='lifted';g.el.setAttribute('aria-hidden','true');
   g.el.style.setProperty('--cell',g.bounds.width/p.n+'px');for(const k of ['sw','sr','fx','fy'])g.el.style.setProperty('--'+k,sprite.css[k]);
   g.el.innerHTML=`<div class="spot"></div><div class="model"><img src="${art(g.key)}" alt="" draggable="false"><i class="ft"></i><i class="tp"></i></div>`;
-  document.body.append(g.el);
+  document.body.append(g.el);snd.hold();haptic(6);
  }
  if(g.dragging){e.preventDefault();drag(g,e.clientX,e.clientY)}
 });
@@ -603,6 +607,7 @@ const crit=w=>t=>1-(1+w*t)*Math.exp(-w*t);
 const sstep=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
 const OUT={move:under(14,.7),tip:under(12,.62),end:.8},HOME={pop:.13,move:crit(13),tip:crit(12),end:.79};
 function fly(toHome,i){
+ snd.fly();snd.setScene(toHome?'home':'play');
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
  undock();
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
@@ -674,7 +679,7 @@ $('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='h
 // at the start, where there is nothing to reset, the slide goes back a puzzle (the menu from the first). A keyboard press, or Repeat on the win card, acts straight away.
 function atStart(){return !history.length&&!count&&!ending}
 function back(){if(index>0)open(index-1);else fly(true,index)}
-$('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.contains('open'))return reload();if(e.detail===0)atStart()?back():reload()};
+$('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.contains('open')){snd.key('close');return reload()}if(e.detail===0)atStart()?back():reload()};
 {
  // Adelante's SolicitarSlider, in plain DOM: the key stretches (width = 48 + pull) and never past the well: pulled on,
  // it squishes; ticks at each quarter; red from half way, where letting go resets (Marcos: "around half way is enough")
@@ -715,14 +720,14 @@ $('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.con
   if($('bar').classList.contains('open')||view!=='play'||ending||key.disabled||!e.isPrimary||slide.classList.contains('done'))return;
   e.preventDefault();
   measure();slide.querySelector('.track span').textContent=t(atStart()?(index?'‹ Previous':'‹ Menu'):'‹ Reset');
-  key.setPointerCapture(e.pointerId);Object.assign(g,{on:true,id:e.pointerId,x:e.clientX,s:0,tick:0});arm();knob(0,'drag');navigator.vibrate?.(4);
+  key.setPointerCapture(e.pointerId);Object.assign(g,{on:true,id:e.pointerId,x:e.clientX,s:0,tick:0});arm();knob(0,'drag');haptic(4);snd.key('tap');
  });
  key.addEventListener('pointermove',e=>{if(!g.on||e.pointerId!==g.id)return;g.s=Math.max(0,g.x-e.clientX);knob(g.s,'drag');
-  const t=Math.floor(Math.min(1,g.s/reach())*4);if(t!==g.tick&&t>0){navigator.vibrate?.(t===4?10:3);g.tick=t}});
+  const t=Math.floor(Math.min(1,g.s/reach())*4);if(t!==g.tick&&t>0){haptic(t===4?10:3);if(t>g.tick)snd.notch(t);g.tick=t}});
  const up=e=>{
   if(!g.on||e.pointerId!==g.id)return;g.on=false;
   if(g.s<TAP){knob(NUDGE,'pop');setTimeout(()=>{if(!g.on)knob(0,'back')},180);foldT=setTimeout(disarm,TAPPED)}   // a tap arms it, with the hint
-  else if(g.s>=reach()*.5){g.armed=false;knob(reach(),'slam');slide.classList.add('ready','done');navigator.vibrate?.(12);const home=atStart();setTimeout(()=>{home?back():reload();fold(420)},480)}
+  else if(g.s>=reach()*.5){g.armed=false;knob(reach(),'slam');slide.classList.add('ready','done');haptic(12);snd.slam();const home=atStart();setTimeout(()=>{home?back():reload();fold(420)},480)}
   else{knob(0,'back');slide.classList.remove('ready');foldT=setTimeout(disarm,ARMED)}
  };
  key.addEventListener('pointerup',up);key.addEventListener('pointercancel',up);
@@ -754,7 +759,7 @@ function onLine(at){
  return null;
 }
 $('eva').onclick=async()=>{
- if(view!=='play'||busy||ending||solved(state,p)||$('eva').classList.contains('busy'))return;
+ if(view!=='play'||busy||ending||solved(state,p)||$('eva').classList.contains('busy'))return;snd.eva();
  const at=state,puzzle=index;$('eva').classList.add('busy');evaText=t('Eva is looking…');tally();
  // on the puzzle's own best line the answer is already known: no waiting
  const known=onLine(at);
@@ -773,10 +778,10 @@ $('eva').onclick=async()=>{
  render();board.children[f]?.classList.add('hint-from');board.children[to]?.classList.add('hint-to');busy=true;
  evaTimer=setTimeout(()=>{busy=false;board.querySelectorAll('.hint-from,.hint-to').forEach(c=>c.classList.remove('hint-from','hint-to'));if(state===at&&index===puzzle)attempt(f,to);evaText='';tally()},reduce.matches?0:420);
 };
-$('next').onclick=()=>{open((index+1)%puzzles.length)};
+$('next').onclick=()=>{snd.key('open');open((index+1)%puzzles.length)};
 // back one move: yours and black's answer to it (Marcos, 17 Dec)
 $('undo').onclick=()=>{
- if(view!=='play'||busy||ending||!history.length||solved(state,p))return;
+ if(view!=='play'||busy||ending||!history.length||solved(state,p))return;snd.undo();
  const h=history.pop();state=h.state;count=h.count;took=h.took;gave=h.gave;selected=-1;crowned=false;
  log.turn({n:count+1,undo:true,board:state});render();
 };
