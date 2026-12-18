@@ -26,6 +26,7 @@ export type Game = {
   start(): void; restart(): void; quit(): void;
   cargo(on: boolean): void; flip(on: boolean): void;
   ship(): void; canShip(): boolean;
+  refused(): void;                                        // Ship or Flip tried with nothing in the truck
 };
 export type Chrome = {
   stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement;
@@ -137,7 +138,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // is empty and user tries to flip it should indicate on the cargo frame and [say a] message")
   let sayT = 0;
   function empty() {
-    buzz.error(); clack(0.6, true);
+    buzz.error(); clack(0.6, true); game.refused();
     truck.classList.remove("sc-want"); void truck.offsetWidth; truck.classList.add("sc-want");
     frame.querySelector(".sc-say")?.remove(); clearTimeout(sayT);
     const say = el("div", "sc-say sc-box");
@@ -178,7 +179,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     ship.key.addEventListener("pointerdown", (e) => {
       if (!e.isPrimary || g) return;
       wake();
-      if (!game.canShip()) { buzz.error(); clack(0.6, true); return; }
+      if (!game.canShip()) { buzz.error(); clack(0.6, true); game.refused(); return; }
       e.preventDefault();
       clearTimeout(foldT);
       K = K || ship.wrap.offsetWidth;

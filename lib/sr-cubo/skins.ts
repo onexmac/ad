@@ -120,9 +120,10 @@ const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cub
 const FACE_MID = 5.5;
 // (on a cube one place across, standing, 21 is wider than its 16: the eyes come in three each side, over the mouth's
 // ends, and the blush goes)
-const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
+const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => placeFace(pixFace(m), w, h, k);
+const placeFace = (face: R[], w: number, h = 18, k = 1): R[] => {
   const dy = Math.round((h * 2) / 3 - FACE_MID * k), narrow = w < 21;
-  return pixFace(m).filter(([, , , , c]) => c !== "face" && !(narrow && c === "blush"))
+  return face.filter(([, , , , c]) => c !== "face" && !(narrow && c === "blush"))
     .map(([x, y, fw, fh, c]) => [narrow && y < 6 ? (x + fw / 2 < 10.5 ? x + 3 : x - 3) : x, y, fw, fh, c] as R)
     .map(([x, y, fw, fh, c]) => [x * k + Math.floor((w - 21 * k) / 2), y * k + dy, fw * k, fh * k, c] as R);
 };
@@ -316,4 +317,61 @@ export function iconSvg() {
   // his face where the game puts it (lowFace, on his 33 across: half a pixel left, as 21 can't centre on 34)
   body += rects(lowFace("happy", 33), CUBO_FACE, M, 23);
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
+}
+
+// ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat (red with front white not the visor that one
+// red)"): a cubo two places by two in Sr. Cubo's white, his cap on top, red with a white front and a red visor, and
+// his face low on his front as every cubo's. He sleeps while all goes as it should, wakes when Cargo is on, is happy
+// when a cubo comes in, confused and shaking his head at a ship with nothing in it, anxious as time gets short,
+// looking left, up and right, and 😬 when it's nearly gone (./driver.ts runs him).
+export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
+export const DRIVER = { w: 34, h: 46, cube: 8 };          // his picture; the cube under the cap from row 8
+const SWEAT = "#93caff";
+const sweat: R[] = [[20, 0, 1, 1, "sweat"], [19, 1, 2, 2, "sweat"]];
+const DRIVER_FACES: Record<Exclude<DriverFace, "anxious">, R[]> = {
+  // asleep: eyes shut in two little curves, his mouth a little open
+  sleep: [ink(3, 4), ink(4, 5, 2, 1), ink(6, 4), ink(14, 4), ink(15, 5, 2, 1), ink(17, 4), ink(9, 7, 3, 1)],
+  smile: pixFace("smile"), blink: pixFace("blink"), happy: pixFace("happy"),
+  // confused: one eye wide under a raised brow, the other squinting, his mouth a wiggle
+  confused: [ink(3, 0, 3, 1), ink(4, 2, 2, 2), ink(15, 3, 2, 1), ink(8, 7), ink(9, 6), ink(10, 7), ink(11, 6), ink(12, 7)],
+  // 😬: eyes wide, brows up, his teeth clenched in a wide box, a drop of sweat
+  tense: [ink(3, 0, 3, 1), ink(15, 0, 3, 1), ink(4, 2, 2, 2), ink(15, 2, 2, 2),
+    ink(6, 5, 9, 1), ink(6, 9, 9, 1), ink(5, 6, 1, 3), ink(15, 6, 1, 3),
+    [6, 6, 9, 1, "tooth"], [6, 8, 9, 1, "tooth"], ink(6, 7, 9, 1), ink(9, 6), ink(12, 6), ink(9, 8), ink(12, 8), ...sweat],
+};
+// anxious: worried brows, a tight little mouth, a drop of sweat, his eyes on where he looks (−1 0 left, 0 −1 up, 1 0
+// right, 0 0 ahead)
+const anxious = (dx: number, dy: number): R[] => [ink(3, 1, 2, 1), ink(5, 0), ink(15, 0), ink(16, 1, 2, 1),
+  ink(4 + dx, 3 + dy, 2, 2), ink(15 + dx, 3 + dy, 2, 2), ink(9, 7, 3, 1), ...sweat];
+// his cap, row by row on his 34 across: a domed crown, its outline dark red, its front a white panel, a light on its
+// left; the visor under it, wider, bowed down in its middle, lit along its top and dark along its foot
+function cap() {
+  const R0 = SHADES.red, W = DRIVER.w;
+  const CROWN = [[11, 22], [8, 25], [7, 26], [6, 27], [5, 28], [5, 28], [5, 28], [5, 28], [5, 28], [5, 28]];
+  const PANEL = [null, [13, 20], [11, 22], [10, 23], [9, 24], [9, 24], [9, 24], [9, 24], [9, 24], [9, 24]];
+  const VISOR = [[3, 30], [2, 31], [2, 31], [6, 27]];       // rows 10 to 13
+  const crown = (x: number, y: number) => y >= 0 && y < CROWN.length && x >= CROWN[y][0] && x <= CROWN[y][1];
+  const at = (x: number, y: number): string => {
+    if (y >= 10) {
+      const [x0, x1] = VISOR[y - 10];
+      if (x < x0 || x > x1) return "";
+      if (y === 13 || y === 12 && (x < 6 || x > 27) || x === x0 || x === x1) return R0.D;
+      return y === 10 ? R0.L : R0.M;
+    }
+    if (!crown(x, y)) return "";
+    if ([[1, 0], [-1, 0], [0, -1]].some(([dx, dy]) => !crown(x + dx, y + dy))) return R0.D;
+    const pn = PANEL[y];
+    if (pn && x >= pn[0] && x <= pn[1]) return y === 9 ? SHADES.cubo.L : "#ffffff";
+    if ((y === 1 && x <= 11) || (y === 2 && x <= 9) || (y === 3 && x === 7)) return R0.L;
+    return R0.M;
+  };
+  let out = "";
+  for (let y = 0; y <= 13; y++) out += runs(W, y, (x) => at(x, y));
+  return out;
+}
+export function driverSvg(f: DriverFace, look: [number, number] = [0, 0]) {
+  const { w, h, cube: top } = DRIVER, ch = h - top;
+  const face = f === "anxious" ? anxious(look[0], look[1]) : DRIVER_FACES[f];
+  const pal = { ...CUBO_FACE, tooth: "#ffffff", sweat: SWEAT };
+  return svg(w, h, `<g transform="translate(0 ${top})">${cube(w, SHADES.cubo, false, ch)}${rects(placeFace(face, w, ch), pal)}</g>` + cap(), true);
 }

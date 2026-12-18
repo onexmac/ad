@@ -82,6 +82,23 @@ html, body { margin: 0; background: #000; }
 .sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
+/* the cab: the driver standing on the bed's floor at its left (./driver.ts); asleep, z's rise from his cap; a cubo in,
+   a hop; nothing to ship, a shake of his head; tense, a shiver */
+.sc-cab { position: relative; flex: none; align-self: flex-end; }
+.sc-driver, .sc-driver svg { display: block; width: 100%; height: 100%; }
+.sc-driver.sc-hop { animation: sc-hop 0.5s steps(1, end); }
+@keyframes sc-hop { 0% { translate: 0 calc(var(--u) * -2); } 20% { translate: 0 calc(var(--u) * -4); } 40% { translate: 0 calc(var(--u) * -2); } 60% { translate: 0 0; } }
+.sc-driver.sc-no { animation: sc-no 0.6s steps(1, end); }
+@keyframes sc-no { 0% { translate: calc(var(--u) * -2) 0; } 16% { translate: calc(var(--u) * 2) 0; } 33% { translate: calc(var(--u) * -2) 0; }
+  50% { translate: calc(var(--u) * 2) 0; } 66% { translate: calc(var(--u) * -1) 0; } 83% { translate: 0 0; } }
+.sc-tense .sc-driver:not(.sc-no):not(.sc-hop) { animation: sc-shiver 0.16s steps(1, end) infinite; }
+@keyframes sc-shiver { 50% { translate: var(--u) 0; } }
+.sc-zz { position: absolute; right: calc(var(--u) * -4); top: calc(var(--u) * -2); width: calc(var(--u) * 10); height: calc(var(--u) * 14); pointer-events: none; }
+.sc-z { position: absolute; left: 0; bottom: 0; width: calc(var(--u) * 4); height: calc(var(--u) * 4); opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges' fill='%23e0e7f4'%3E%3Crect width='4' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect y='3' width='4' height='1'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.sc-asleep .sc-z:nth-child(2) { animation-delay: 0.8s; }
+.sc-asleep .sc-z:nth-child(3) { animation-delay: 1.6s; }
+@keyframes sc-z { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; translate: calc(var(--u) * 6) calc(var(--u) * -10); } }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
 .sc-load { position: absolute; transform-origin: 50% 100%; }
 .sc-load svg { display: block; width: 100%; height: 100%; }
