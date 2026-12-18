@@ -645,9 +645,12 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     ended.current = s;
     if (drag) {
       tm.end(`drag-${drag.kind}`);
-      edgeEnd(e.clientY);
-      if (drag.kind === "result") link(drag.src, drag.line, e.clientX, e.clientY);
-      else { const c = toCanvas(e.clientX, e.clientY); land(drag.line, c.x + drag.ox, c.y + drag.oy); reveal(drag.line); }
+      if (drag.kind === "result") { link(drag.src, drag.line, e.clientX, e.clientY); edgeEnd(e.clientY, null); }
+      else {
+        const c = toCanvas(e.clientX, e.clientY);
+        land(drag.line, c.x + drag.ox, c.y + drag.oy);
+        if (!edgeEnd(e.clientY, ry(rowOf(Math.max(8, c.y + drag.oy))))) reveal(drag.line);
+      }
       setDrag(null);
       return;
     }
@@ -1010,14 +1013,19 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   };
 
   // ----- a drag at the edge: it pushes the frame on (Marcos, 18 Dec: "Dragging down an element should push the
-  // frame down as well to make it easier to place") -----
-  // Inverted, the card's foot is in the way: what is dragged toward it shoves it down over the keys, one to one with
-  // the finger. With nothing left to push (folded, or the keypad's top in eva01) the canvas scrolls under the finger,
-  // faster the deeper it goes into the edge; the top edge scrolls back up. Let go below where the foot would come
-  // back to, or with the foot more than half down, the keys stay folded so what was placed stays in sight.
-  const PUSH = 56; // the foot starts to give when the finger is this close
-  const EDGE = 56; // the band at either edge that scrolls
-  const edge = useRef<{ raf: number; pt: { x: number; y: number } | null; d: { kind: "result" | "move"; ox: number; oy: number; line: string } | null; base: number; pushed: boolean; full: boolean }>({ raf: 0, pt: null, d: null, base: 0, pushed: false, full: false });
+  // frame down as well to make it easier to place"; then: "Once I let go the drop point should be taken up with the
+  // whole frame and make room for the numpad again. The same drag and scroll should happen when going up or when
+  // going down after the bottom most of the stretched frame") -----
+  // What counts is the dragged thing's own edges (a moved line, or the number riding above the finger), never the
+  // finger alone. Inverted, the card's foot is in the way: the dragged thing shoves it down over the keys, and back up
+  // with it. Once the foot is all the way down (the frame stretched), or with no foot to push (eva01), the canvas
+  // scrolls under it, faster the deeper it goes into the edge; at the top edge it scrolls back up the same way.
+  // Let go, and the keys come back: the foot rises on a spring and the canvas rises with it, so the drop point is
+  // carried up by the frame and stays just above the keys.
+  const NUDGE = 16; // the foot gives when the dragged thing comes this close
+  const EDGE = 52; // the band at either edge that scrolls
+  type EdgeDrag = { kind: "result" | "move"; ox: number; oy: number; line: string };
+  const edge = useRef<{ raf: number; pt: { x: number; y: number } | null; d: EdgeDrag | null; h: number; base: number; pushed: boolean; full: boolean }>({ raf: 0, pt: null, d: null, h: 0, base: 0, pushed: false, full: false });
   /** Puts what is dragged under the finger: the arrow's tip, or the moved line itself. */
   const follow = (cx: number, cy: number) => {
     const d = edge.current.d;
@@ -1030,25 +1038,36 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       mv?.y.set(Math.max(8, c.y + d.oy));
     }
   };
+  /** The dragged thing's top and bottom on screen: a moved line from its offset to the finger, the number from the
+   *  ghost that rides 58 px above it. The finger counts too: it can be lower than what it carries. */
+  const reach = (y: number) => {
+    const E = edge.current, d = E.d!;
+    const top = d.kind === "move" ? y + d.oy : y - 58;
+    return { hi: Math.min(y, top), lo: Math.max(y, top + E.h) };
+  };
+  /** What the canvas keeps clear above its foot: the A grip lies over the canvas's last 58 px, and a line under it
+   *  can't be grabbed. */
+  const clearance = () => Math.max(20, (scroller.current?.parentElement?.querySelector<HTMLElement>(".cal-foot")?.offsetHeight ?? 0) + 8);
   const edgeStep = () => {
     const E = edge.current, sc = scroller.current, p = E.pt;
     if (!E.d || !sc) { E.raf = 0; return; }
     if (p) {
+      const { hi, lo } = reach(p.y);
       if (inverted && !sheet) {
         const max = footMax(), open = sc.getBoundingClientRect().bottom - lift.get();
-        const want = Math.min(max, Math.max(E.base, p.y + PUSH - open));
+        const want = Math.min(max, Math.max(E.base, lo + NUDGE - open));
         if (Math.abs(want - lift.get()) > 0.25) {
-          if (!E.pushed) { E.pushed = true; lift.stop(); tm.log("push", Math.round(p.y)); }
-          lift.set(want);
+          if (!E.pushed && want > E.base) { E.pushed = true; lift.stop(); tm.log("push", Math.round(p.y)); }
+          if (E.pushed) lift.set(want);
         }
-        const full = want >= max - 0.5;
+        const full = lift.get() >= max - 0.5;
         if (full && !E.full) haptic.select();
         E.full = full;
       }
       const r = sc.getBoundingClientRect();
       const free = !inverted || !!sheet || E.full;
-      const speed = (d: number) => (d <= 0 ? 0 : Math.min(1, d / EDGE) ** 2 * 16);
-      const v = (free ? speed(p.y - (r.bottom - EDGE)) : 0) - speed(r.top + EDGE - p.y);
+      const speed = (d: number) => (d <= 0 ? 0 : Math.min(1.4, d / EDGE) ** 2 * 14);
+      const v = (free ? speed(lo - (r.bottom - EDGE)) : 0) - speed(r.top + EDGE - hi);
       if (v) {
         const before = sc.scrollTop;
         sc.scrollTop = before + v;
@@ -1057,41 +1076,55 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     }
     E.raf = requestAnimationFrame(edgeStep);
   };
-  const edgeStart = (d: { kind: "result" | "move"; ox: number; oy: number; line: string }, cx: number, cy: number) => {
+  const edgeStart = (d: EdgeDrag, cx: number, cy: number) => {
     const E = edge.current;
     E.d = d;
     E.pt = { x: cx, y: cy };
+    const el = d.kind === "move" ? scroller.current?.querySelector<HTMLElement>(`.cal-line[data-line="${d.line}"]`) : null;
+    E.h = el ? el.getBoundingClientRect().height : 38;
     E.base = inverted && !sheet && folded ? footMax() : 0;
     E.pushed = false;
     E.full = E.base > 0;
     if (!E.raf) E.raf = requestAnimationFrame(edgeStep);
   };
-  /** A line let go at the edge may land on a row past the card's foot: the canvas scrolls on, gently, just enough to
-   *  show it whole, once it has settled. Never a jump to put it at the top. */
-  const reveal = (id: string) => {
-    window.setTimeout(() => {
-      const sc = scroller.current, el = sc?.querySelector<HTMLElement>(`.cal-line[data-line="${id}"]`);
-      if (!sc || !el) return;
-      const r = el.getBoundingClientRect(), v = sc.getBoundingClientRect();
-      const over = r.bottom + 24 - v.bottom, under = v.top + 24 - r.top;
-      if (over > 0) sc.scrollBy({ top: over, behavior: "smooth" });
-      else if (under > 0) sc.scrollBy({ top: -under, behavior: "smooth" });
-    }, 260);
-  };
-  /** The drag is over: the loop stops, and a pushed foot settles, folded or back. `cy` null: cancelled. */
-  const edgeEnd = (cy: number | null) => {
+  /** The drag is over: the loop stops. A foot it pushed goes back up over the keys' place on a spring, and the canvas
+   *  rises with it, carrying what was let go (`row`: a moved line's top on the canvas, the row it lands on; else
+   *  the drop point) to just above the keys.
+   *  Says whether it moved the canvas. `cy` null: cancelled, the foot just goes back. */
+  const edgeEnd = (cy: number | null, row: number | null): boolean => {
     const E = edge.current;
     cancelAnimationFrame(E.raf);
     E.raf = 0;
     E.d = null;
     E.pt = null;
-    if (!E.pushed || !inverted || sheet) return;
+    if (!E.pushed || !inverted || sheet) return false;
     E.pushed = false;
-    const max = footMax(), sc = scroller.current;
-    const open = sc ? sc.getBoundingClientRect().bottom - lift.get() : Infinity;
-    const down = folded || (cy !== null && (lift.get() > max / 2 || cy > open - 24));
-    if (down !== folded) { footSkip.current = true; setFolded(down); }
-    animate(lift, down ? max : 0, springs.snappy);
+    E.full = false;
+    const sc = scroller.current, h = E.h;
+    if (!sc || cy === null) { animate(lift, 0, springs.snappy); return false; }
+    // how far the canvas must rise to keep what was let go whole above the keys: the row it lands on, not where its
+    // spring has it this frame
+    requestAnimationFrame(() => {
+      const L0 = lift.get(), open = sc.getBoundingClientRect().bottom - L0;
+      const bottom = row !== null && board.current ? board.current.getBoundingClientRect().top + row + h : cy + 30;
+      const rise = Math.max(0, Math.min(bottom + clearance() - open, sc.scrollHeight - (sc.clientHeight - L0) - sc.scrollTop));
+      const s0 = sc.scrollTop;
+      tm.busy("card-foot");
+      animate(lift, 0, { ...springs.snappy, onUpdate: (v) => { sc.scrollTop = s0 + rise * (L0 > 0 ? 1 - v / L0 : 1); } });
+    });
+    return true;
+  };
+  /** A line let go with no foot pushed may land on a row past the edge: the canvas scrolls on, gently, just enough
+   *  to show it whole, once it has settled. Never a jump to put it at the top. */
+  const reveal = (id: string) => {
+    window.setTimeout(() => {
+      const sc = scroller.current, el = sc?.querySelector<HTMLElement>(`.cal-line[data-line="${id}"]`);
+      if (!sc || !el) return;
+      const r = el.getBoundingClientRect(), v = sc.getBoundingClientRect();
+      const over = r.bottom + clearance() - v.bottom, under = v.top + 24 - r.top;
+      if (over > 0) sc.scrollBy({ top: over, behavior: "smooth" });
+      else if (under > 0) sc.scrollBy({ top: -under, behavior: "smooth" });
+    }, 260);
   };
 
   // ----- render -----
@@ -1312,7 +1345,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             onPointerMove={onMove}
             onPointerUp={onUp}
             onClick={onClick}
-            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; if (drag) { tm.end(`drag-${drag.kind}`, "cancel"); edgeEnd(null); if (drag.kind === "move") land(drag.line, places.current.get(drag.line)?.x.get() ?? 0, places.current.get(drag.line)?.y.get() ?? 0); } setDrag(null); }}
+            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; if (drag) { tm.end(`drag-${drag.kind}`, "cancel"); edgeEnd(null, null); if (drag.kind === "move") land(drag.line, places.current.get(drag.line)?.x.get() ?? 0, places.current.get(drag.line)?.y.get() ?? 0); } setDrag(null); }}
             onContextMenu={(e) => e.preventDefault()}
           >
             {!lines.length && !(doc.snaps.length && !open) && (
