@@ -46,9 +46,11 @@ scene.add(sun, sun.target);
 // its shadow should blur a tiny bit and lose strength"; "lifted is closer to the source so it should be casting a
 // bigger shadow and blurrier one"). On the wood, the lamp's shadow is the window's. Layer 1 is the piece in hand; layer
 // 31 holds nothing, a shadow switched off.
-const handSun = new THREE.SpotLight(0xffffff, 0, 0, .4, 0, 0); handSun.castShadow = true;
+// its cone wide enough to hold the shadow of a piece held high, thrown well off its square (Marcos, 18 Dec: "the shadow of
+// the queen looks cropped here": at .4 the lamp's shadow camera cut it square)
+const handSun = new THREE.SpotLight(0xffffff, 0, 0, 1, 0, 0); handSun.castShadow = true;
 handSun.shadow.camera.near = .3; handSun.shadow.camera.far = 20;
-handSun.shadow.mapSize.set(1024, 1024); handSun.shadow.blurSamples = 16; handSun.shadow.bias = -.0004; handSun.shadow.normalBias = .015;
+handSun.shadow.mapSize.set(2048, 2048); handSun.shadow.blurSamples = 16; handSun.shadow.bias = -.0004; handSun.shadow.normalBias = .015;
 handSun.shadow.camera.layers.set(31); scene.add(handSun, handSun.target);
 let lift = -1; const handAt = new THREE.Vector3();
 // (a shadow camera that sees layer 0 alone takes the view's layers instead: layer 30, empty, keeps the window's to its own)   // how high the piece in hand is, 0 on the wood to 1 at full lift; -1 none
