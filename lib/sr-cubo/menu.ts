@@ -145,9 +145,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     say.append(pixText("NOTHING TO SEE YET", { cls: "sc-t-honey", face: "big" }), pixText("LOAD A CUBO FIRST", { cls: "sc-t-white" }));
     box(say, all(1), u);
     frame.append(say);
-    const fr = frame.getBoundingClientRect(), tr = truck.getBoundingClientRect();
+    // (just over the truck, so the truck and its driver stay in sight; kept inside the frame)
+    const fr = frame.getBoundingClientRect(), tr = truck.getBoundingClientRect(), hh = say.offsetHeight / 2;
     say.style.left = `${snap(tr.left - fr.left + tr.width / 2)}px`;
-    say.style.top = `${snap(tr.top - fr.top + tr.height / 2)}px`;
+    say.style.top = `${snap(Math.max(hh + 2 * u, tr.top - fr.top - hh - 3 * u))}px`;
     sayT = later(1500, () => { say.classList.add("sc-out"); later(200, () => say.remove()); });
   }
   const score = (n: number) => {

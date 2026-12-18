@@ -77,23 +77,19 @@ html, body { margin: 0; background: #000; }
   transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
 .sc-wh, .sc-flipped .sc-truck { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
 .sc-truck, .sc-flipped .sc-wh { z-index: 1; transform: translate(-50%, var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
+/* (behind, the truck dims all but its driver: he stays in his own white) */
+.sc-stage:not(.sc-flipped) .sc-truck { filter: none; }
+.sc-stage:not(.sc-flipped) .sc-truck > :not(.sc-cab) { filter: brightness(0.7); }
 .sc-recede { animation: sc-recede 0.32s steps(8, end); }
 @keyframes sc-recede { 0% { opacity: 1; } 40% { opacity: 0; } 60% { opacity: 0; } 100% { opacity: 1; } }
 .sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
-/* the cab: the driver standing on the bed's floor at its left (./driver.ts); asleep, z's rise from his cap; a cubo in,
-   a hop; nothing to ship, a shake of his head; tense, a shiver */
+/* the cab: the driver standing on the bed's floor at its left (./driver.ts); asleep, z's rise from his cap; his moves
+   are his own springs, drawn in pixels (./driver.ts) */
 .sc-cab { position: relative; flex: none; align-self: flex-end; }
 .sc-driver, .sc-driver svg { display: block; width: 100%; height: 100%; }
-.sc-driver.sc-hop { animation: sc-hop 0.5s steps(1, end); }
-@keyframes sc-hop { 0% { translate: 0 calc(var(--u) * -2); } 20% { translate: 0 calc(var(--u) * -4); } 40% { translate: 0 calc(var(--u) * -2); } 60% { translate: 0 0; } }
-.sc-driver.sc-no { animation: sc-no 0.6s steps(1, end); }
-@keyframes sc-no { 0% { translate: calc(var(--u) * -2) 0; } 16% { translate: calc(var(--u) * 2) 0; } 33% { translate: calc(var(--u) * -2) 0; }
-  50% { translate: calc(var(--u) * 2) 0; } 66% { translate: calc(var(--u) * -1) 0; } 83% { translate: 0 0; } }
-.sc-tense .sc-driver:not(.sc-no):not(.sc-hop) { animation: sc-shiver 0.16s steps(1, end) infinite; }
-@keyframes sc-shiver { 50% { translate: var(--u) 0; } }
-.sc-zz { position: absolute; right: calc(var(--u) * -4); top: calc(var(--u) * -2); width: calc(var(--u) * 10); height: calc(var(--u) * 14); pointer-events: none; }
+.sc-zz { position: absolute; right: calc(var(--u) * 2); top: calc(var(--u) * 4); width: calc(var(--u) * 10); height: calc(var(--u) * 14); pointer-events: none; }
 .sc-z { position: absolute; left: 0; bottom: 0; width: calc(var(--u) * 4); height: calc(var(--u) * 4); opacity: 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges' fill='%23e0e7f4'%3E%3Crect width='4' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect y='3' width='4' height='1'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
 .sc-asleep .sc-z:nth-child(2) { animation-delay: 0.8s; }
@@ -138,7 +134,7 @@ html, body { margin: 0; background: #000; }
 .sc-armed .sc-track { opacity: 1; }
 /* Flip with the truck empty: its frame blinks honey and a note says why, over it, then goes */
 .sc-truck.sc-want { animation: sc-want 0.9s steps(1, end); }
-@keyframes sc-want { 0%, 34%, 68% { --box-line: var(--honey); filter: none; } 17%, 51%, 85% { --box-line: var(--rim); filter: brightness(0.7); } }
+@keyframes sc-want { 0%, 34%, 68% { --box-line: var(--honey); } 17%, 51%, 85% { --box-line: var(--rim); } }
 .sc-say { position: absolute; z-index: 6; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2);
   padding: calc(var(--u) * 4) calc(var(--u) * 5); --box-line: var(--honey); --box-fill: var(--well); pointer-events: none;
   animation: sc-say-in 0.2s steps(3, end); }

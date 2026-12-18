@@ -1,0 +1,11 @@
+import { build } from "esbuild";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const b = await build({ entryPoints: ["lib/sr-cubo/skins.ts"], bundle: true, format: "esm", write: false, platform: "node" });
+const { driverSvg, DRIVER } = await import("data:text/javascript;base64," + Buffer.from(b.outputFiles[0].text).toString("base64"));
+const poses = JSON.parse(process.argv[3]);
+const Z = 4;
+const html = `<body style="margin:0;background:#15161c;display:flex;flex-wrap:wrap;gap:12px;padding:12px">${poses.map((p) => `<div style="width:${DRIVER.w * Z}px;height:${DRIVER.h * Z}px">${driverSvg(p).replace("<svg", "<svg width='100%' height='100%'")}</div>`).join("")}</body>`;
+const { chromium } = require("playwright");
+const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1000, height: 600 } });
+await pg.setContent(html); await pg.screenshot({ path: process.argv[2], fullPage: true }); await br.close();

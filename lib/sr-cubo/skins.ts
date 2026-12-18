@@ -320,58 +320,147 @@ export function iconSvg() {
 }
 
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat (red with front white not the visor that one
-// red)"): a cubo two places by two in Sr. Cubo's white, his cap on top, red with a white front and a red visor, and
-// his face low on his front as every cubo's. He sleeps while all goes as it should, wakes when Cargo is on, is happy
-// when a cubo comes in, confused and shaking his head at a ship with nothing in it, anxious as time gets short,
-// looking left, up and right, and 😬 when it's nearly gone (./driver.ts runs him).
+// red)"; then "Remember he is trying to be 3d that was you main mistake when drawing the hat"): a cube two places by
+// two in Sr. Cubo's white, seen as every cube is, a little from above, its top a face of its own; his cap sits on that
+// top in the same view. So the cap is modelled, not drawn: a crown, half an ellipsoid on the cube's top, its front a
+// white panel, its back a red mesh; the visor a curved sheet coming forward off the crown's foot and bending down over
+// the cube's front edge. Seen from the cube's angle, lit from above and a little left and front, in the red's own four
+// shades and the white's, outlined dark where it meets what's behind; under the visor a shadow falls on his front.
+// Modelled, it turns: cocked to a side, bounced up, rolled, and every pose is pixels of its own, never a blurred
+// rotation. His faces are redrawn from the Weave sheet (18 Dec): eyes as rings that look about, clenched teeth.
 export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
-export const DRIVER = { w: 34, h: 46, cube: 8 };          // his picture; the cube under the cap from row 8
-const SWEAT = "#93caff";
-const sweat: R[] = [[20, 0, 1, 1, "sweat"], [19, 1, 2, 2, "sweat"]];
-const DRIVER_FACES: Record<Exclude<DriverFace, "anxious">, R[]> = {
-  // asleep: eyes shut in two little curves, his mouth a little open
-  sleep: [ink(3, 4), ink(4, 5, 2, 1), ink(6, 4), ink(14, 4), ink(15, 5, 2, 1), ink(17, 4), ink(9, 7, 3, 1)],
-  smile: pixFace("smile"), blink: pixFace("blink"), happy: pixFace("happy"),
-  // confused: one eye wide under a raised brow, the other squinting, his mouth a wiggle
-  confused: [ink(3, 0, 3, 1), ink(4, 2, 2, 2), ink(15, 3, 2, 1), ink(8, 7), ink(9, 6), ink(10, 7), ink(11, 6), ink(12, 7)],
-  // 😬: eyes wide, brows up, his teeth clenched in a wide box, a drop of sweat
-  tense: [ink(3, 0, 3, 1), ink(15, 0, 3, 1), ink(4, 2, 2, 2), ink(15, 2, 2, 2),
-    ink(6, 5, 9, 1), ink(6, 9, 9, 1), ink(5, 6, 1, 3), ink(15, 6, 1, 3),
-    [6, 6, 9, 1, "tooth"], [6, 8, 9, 1, "tooth"], ink(6, 7, 9, 1), ink(9, 6), ink(12, 6), ink(9, 8), ink(12, 8), ...sweat],
+export type Cap = "a" | "b" | "c";
+// his picture: room round the cube for the visor and the cap's bounce; the cube's foot on the bottom row
+export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38 };
+const ELEV = (9 * Math.PI) / 180;                       // how far from above we see him (the cube's top: 5 rows of 34)
+const LIGHT = (() => { const v = [-0.35, 0.85, 0.4], n = Math.hypot(...v); return v.map((x) => x / n); })();
+// the caps: A cocked to his right, the visor turned that way; B straight, pushed back a touch; C on backwards, the
+// visor out over his back left (trucker style)
+const CAPS: Record<Cap, { yaw: number; roll: number; tx: number; tz: number }> = {
+  a: { yaw: 28, roll: -13, tx: 3, tz: -1 },
+  b: { yaw: 0, roll: 0, tx: 0, tz: -3 },
+  c: { yaw: 155, roll: 8, tx: -1, tz: 0 },
 };
-// anxious: worried brows, a tight little mouth, a drop of sweat, his eyes on where he looks (−1 0 left, 0 −1 up, 1 0
-// right, 0 0 ahead)
-const anxious = (dx: number, dy: number): R[] => [ink(3, 1, 2, 1), ink(5, 0), ink(15, 0), ink(16, 1, 2, 1),
-  ink(4 + dx, 3 + dy, 2, 2), ink(15 + dx, 3 + dy, 2, 2), ink(9, 7, 3, 1), ...sweat];
-// his cap, row by row on his 34 across: a domed crown, its outline dark red, its front a white panel, a light on its
-// left; the visor under it, wider, bowed down in its middle, lit along its top and dark along its foot
-function cap() {
-  const R0 = SHADES.red, W = DRIVER.w;
-  const CROWN = [[11, 22], [8, 25], [7, 26], [6, 27], [5, 28], [5, 28], [5, 28], [5, 28], [5, 28], [5, 28]];
-  const PANEL = [null, [13, 20], [11, 22], [10, 23], [9, 24], [9, 24], [9, 24], [9, 24], [9, 24], [9, 24]];
-  const VISOR = [[3, 30], [2, 31], [2, 31], [6, 27]];       // rows 10 to 13
-  const crown = (x: number, y: number) => y >= 0 && y < CROWN.length && x >= CROWN[y][0] && x <= CROWN[y][1];
-  const at = (x: number, y: number): string => {
-    if (y >= 10) {
-      const [x0, x1] = VISOR[y - 10];
-      if (x < x0 || x > x1) return "";
-      if (y === 13 || y === 12 && (x < 6 || x > 27) || x === x0 || x === x1) return R0.D;
-      return y === 10 ? R0.L : R0.M;
-    }
-    if (!crown(x, y)) return "";
-    if ([[1, 0], [-1, 0], [0, -1]].some(([dx, dy]) => !crown(x + dx, y + dy))) return R0.D;
-    const pn = PANEL[y];
-    if (pn && x >= pn[0] && x <= pn[1]) return y === 9 ? SHADES.cubo.L : "#ffffff";
-    if ((y === 1 && x <= 11) || (y === 2 && x <= 9) || (y === 3 && x === 7)) return R0.L;
-    return R0.M;
+type CapPx = { x: number; y: number; c: string }[];
+const capCache = new Map<string, CapPx>();
+/** The cap's pixels for a pose, relative to the middle of the cube's top (x right, y down). */
+function capPixels(kind: Cap, rollExtra: number): CapPx {
+  const key = kind + rollExtra;
+  const hit = capCache.get(key);
+  if (hit) return hit;
+  const P = CAPS[kind], A = 11.5, B = 11, C = 10, R = SHADES.red;
+  const yaw = (P.yaw * Math.PI) / 180, roll = ((P.roll + rollExtra) * Math.PI) / 180;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cr = Math.cos(roll), sr = Math.sin(roll), ce = Math.cos(ELEV), se = Math.sin(ELEV);
+  // local → world: turned about the upright (yaw), tipped sideways (roll, about the line of sight), set on the top
+  const world = (x: number, y: number, z: number): [number, number, number] => {
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    return [x1 * cr - y * sr + P.tx, x1 * sr + y * cr, z1 + P.tz];
   };
-  let out = "";
-  for (let y = 0; y <= 13; y++) out += runs(W, y, (x) => at(x, y));
+  const W = 64, H = 40, OX = 32, OY = 30;                  // a scratch grid round the top's middle
+  const depth = new Float32Array(W * H).fill(-1e9), part = new Int8Array(W * H).fill(0), tone = new Array<string>(W * H);
+  const red = (l: number) => (l > 0.86 ? R.L : l > 0.58 ? R.M : l > 0.34 ? mix(R.M, R.D, 0.38) : R.D);
+  const white = (l: number) => (l > 0.7 ? "#ffffff" : l > 0.46 ? SHADES.cubo.L : "#d5dcea");
+  const splat = (lx: number, ly: number, lz: number, nl: [number, number, number], id: number, mat: (px: number, py: number, l: number) => string) => {
+    const [X, Y, Z] = world(lx, ly, lz), [nx0, ny, nz0] = nl;
+    const nx1 = nx0 * cy + nz0 * sy, nz = -nx0 * sy + nz0 * cy, nx = nx1 * cr - ny * sr, ny2 = nx1 * sr + ny * cr;
+    const sx = Math.round(OX + X), syy = Math.round(OY - (Y * ce - Z * se)), d = Z * ce + Y * se;
+    if (sx < 0 || syy < 0 || sx >= W || syy >= H) return;
+    const i = syy * W + sx;
+    if (d <= depth[i]) return;
+    const nn = Math.hypot(nx, ny2, nz) || 1, l = 0.22 + 0.78 * Math.max(0, (nx * LIGHT[0] + ny2 * LIGHT[1] + nz * LIGHT[2]) / nn);
+    depth[i] = d; part[i] = id; tone[i] = mat(sx, syy, l);
+  };
+  // the crown: half an ellipsoid; its front a white panel, its back a mesh, a button on top
+  for (let t = 0; t < 420; t++) for (let f = 0; f <= 110; f++) {
+    const th = (t / 420) * 2 * Math.PI, ph = (f / 110) * (Math.PI / 2);
+    const x = A * Math.sin(ph) * Math.cos(th), z = B * Math.sin(ph) * Math.sin(th), y = C * Math.cos(ph);
+    splat(x, y, z, [x / (A * A), y / (C * C), z / (B * B)], 1, (px, py, l) => {
+      if (y > C * 0.94) return R.D;
+      if (z > B * 0.2 && Math.abs(x) < A * 0.62 && y > C * 0.08) return white(l);
+      if (z < -B * 0.15 && px % 3 === 0 && py % 2 === 0) return mix(R.M, R.D, 0.4);
+      return red(l);
+    });
+  }
+  // the visor: a sheet from the crown's front foot, forward and bending down over the edge, curved at its sides
+  const VA = A + 1.5, VL = B + 9, BEND = B * 0.55, DROP = Math.tan((24 * Math.PI) / 180);
+  for (let i = -VA * 5; i <= VA * 5; i++) for (let j = 0; j <= VL * 5; j++) {
+    const x = i / 5, z = j / 5;
+    if ((x / VA) ** 2 + (z / VL) ** 2 > 1) continue;
+    const y = 0.4 - Math.max(0, z - BEND) * DROP - 1.6 * (x / VA) ** 2;
+    const dydx = -3.2 * x / (VA * VA), dydz = z > BEND ? -DROP : 0;
+    splat(x, y, z, [-dydx, 1, -dydz], 2, (_px, _py, l) => red(l));
+  }
+  const out: CapPx = [];
+  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : part[y * W + x]);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = at(x, y);
+    if (!p) continue;
+    let c = tone[y * W + x];
+    // the outline: dark where the cap meets what's behind it; the crown shadowed just over the visor
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !at(x + dx, y + dy))) c = R.D;
+    else if (p === 1 && at(x, y + 1) === 2 && depth[(y + 1) * W + x] > depth[y * W + x] + 1) c = c === "#ffffff" || c === SHADES.cubo.L || c === "#d5dcea" ? "#b9c3d8" : R.D;
+    out.push({ x: x - OX, y: y - OY, c });
+  }
+  capCache.set(key, out);
   return out;
 }
-export function driverSvg(f: DriverFace, look: [number, number] = [0, 0]) {
-  const { w, h, cube: top } = DRIVER, ch = h - top;
-  const face = f === "anxious" ? anxious(look[0], look[1]) : DRIVER_FACES[f];
-  const pal = { ...CUBO_FACE, tooth: "#ffffff", sweat: SWEAT };
-  return svg(w, h, `<g transform="translate(0 ${top})">${cube(w, SHADES.cubo, false, ch)}${rects(placeFace(face, w, ch), pal)}</g>` + cap(), true);
+// his faces, on a box 24 across centred on his front (Weave, 18 Dec, redrawn): ink is his dark, as Sr. Cubo's
+const BLUSH = "#ffb3cf";
+const ringEye = (x: number, y: number): R[] => [ink(x + 1, y, 3, 1), ink(x + 1, y + 4, 3, 1), ink(x, y + 1, 1, 3), ink(x + 4, y + 1, 1, 3)];
+const pupils = (dx: number, dy: number): R[] => [ink(4 + (dx > 0 ? 1 : dx < 0 ? 0 : 1), 3 + (dy < 0 ? -1 : 0), 2, 2), ink(18 + (dx > 0 ? 1 : dx < 0 ? 0 : 0), 3 + (dy < 0 ? -1 : 0), 2, 2)];
+const SWEAT: R[] = [[22, 0, 1, 1, "sweat"], [21, 1, 2, 2, "sweat"], [22, 3, 1, 1, "sweat"]];
+const driverFace = (f: DriverFace, look: [number, number]): R[] => {
+  switch (f) {
+    case "sleep": return [ink(3, 4), ink(4, 5, 2, 1), ink(6, 4), ink(17, 4), ink(18, 5, 2, 1), ink(20, 4), ink(11, 7, 2, 1), ink(10, 8, 4, 1)];
+    case "smile": return [ink(4, 3, 2, 2), ink(18, 3, 2, 2), ink(9, 6), ink(14, 6), ink(10, 7, 4, 1)];
+    case "blink": return [ink(4, 4, 2, 1), ink(18, 4, 2, 1), ink(9, 6), ink(14, 6), ink(10, 7, 4, 1)];
+    case "happy": return [ink(3, 4), ink(4, 3, 2, 1), ink(6, 4), ink(17, 4), ink(18, 3, 2, 1), ink(20, 4),
+      ink(9, 6, 6, 1), ink(10, 7, 4, 1), [11, 7, 2, 1, "tongue"], [0, 6, 2, 1, "blush"], [22, 6, 2, 1, "blush"]];
+    case "confused": return [ink(3, 1), ink(4, 0, 2, 1), ink(6, 1), ink(4, 3, 2, 3), ink(17, 2, 2, 1), ink(19, 3, 2, 1), ink(17, 4, 4, 1),
+      ink(8, 9), ink(9, 8), ink(10, 9), ink(11, 8), ink(12, 9), ink(13, 8), ink(14, 9), ink(15, 8)];
+    case "anxious": return [ink(3, 1, 2, 1), ink(5, 0, 2, 1), ink(17, 0, 2, 1), ink(19, 1, 2, 1),
+      ...ringEye(3, 2), ...ringEye(17, 2), ...pupils(look[0], look[1]).map(([x, y, w, h, c]) => [x, y + 1, w, h, c] as R),
+      ink(10, 8, 4, 1), ink(9, 9), ink(14, 9), ink(10, 10, 4, 1), [10, 9, 4, 1, "tooth"], ...SWEAT];
+    case "tense": return [ink(3, 0, 4, 1), ink(17, 0, 4, 1), ...ringEye(3, 2), ...ringEye(17, 2), ink(5, 4), ink(19, 4),
+      ink(6, 8, 12, 1), ink(6, 12, 12, 1), ink(5, 9, 1, 3), ink(18, 9, 1, 3), [6, 9, 12, 1, "tooth"], [6, 11, 12, 1, "tooth"], ink(6, 10, 12, 1),
+      ink(9, 9), ink(12, 9), ink(15, 9), ink(9, 11), ink(12, 11), ink(15, 11), ...SWEAT];
+  }
+};
+export type DriverPose = {
+  cap: Cap; face: DriverFace; look?: [number, number];
+  squash?: number;                                      // + wider and shorter, − taller and narrower, in pixels a side
+  hop?: number;                                         // up off the floor, pixels
+  lean?: number;                                        // his face and cap over to a side, pixels
+  capLift?: number; capRoll?: number;                   // the cap off his top, and tipped, as it bounces
+};
+/** The driver in a pose, as one picture of DRIVER.w × DRIVER.h. */
+export function driverSvg(p: DriverPose) {
+  const { w: W, h: H } = DRIVER, sq = Math.round(p.squash ?? 0), cw = DRIVER.cube + 2 * sq, ch = DRIVER.cubeH - 2 * sq;
+  const hop = Math.round(p.hop ?? 0), lean = Math.round(p.lean ?? 0);
+  const left = Math.round((W - cw) / 2), top = H - ch - hop;
+  const grid: string[] = new Array(W * H).fill(""), cubeAt = new Uint8Array(W * H);
+  const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < W && y < H) grid[y * W + x] = c; };
+  const tone = tones(SHADES.cubo) as Record<string, string>;
+  cubeChars(cw, ch, false).forEach((row, y) => { for (let x = 0; x < cw; x++) if (row[x] !== ".") { put(left + x, top + y, tone[row[x]]); if (top + y >= 0 && top + y < H) cubeAt[(top + y) * W + left + x] = 1; } });
+  // his face: its box 24 across in the middle of his front, its middle two thirds of the way down, leaning with him
+  const pal: Record<string, string> = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: BLUSH, blush: BLUSH, tooth: "#ffffff", sweat: SWEAT_C };
+  const fx = left + Math.floor((cw - 24) / 2) + lean, fy = top + Math.round((ch * 2) / 3) - 5;
+  for (const [x, y, w, h, c] of driverFace(p.face, p.look ?? [0, 0])) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(fx + x + i, fy + y + j, pal[c] ?? c);
+  // the cap on the middle of his top (the top's middle row is its third), and its shadow on him
+  const cx = left + cw / 2 + lean, ty = top + 2 - Math.round(p.capLift ?? 0);
+  const cap = capPixels(p.cap, Math.round((p.capRoll ?? 0) / 3) * 3), low = new Map<number, number>();
+  for (const q of cap) {
+    const x = Math.round(cx + q.x), y = ty + q.y;
+    put(x, y, q.c);
+    if (x >= 0 && x < W && y >= 0 && y < H) cubeAt[y * W + x] = 0;
+    low.set(x, Math.max(low.get(x) ?? -1, y));
+  }
+  for (const [x, y] of low) for (const [k, t] of [[1, 0.3], [2, 0.15]] as const) {
+    const yy = y + k;
+    if (x >= 0 && x < W && yy >= 0 && yy < H && cubeAt[yy * W + x]) grid[yy * W + x] = mix(grid[yy * W + x], SHADES.cubo.D, t);
+  }
+  let body = "";
+  for (let y = 0; y < H; y++) body += runs(W, y, (x) => grid[y * W + x]);
+  return svg(W, H, body, true);
 }
+const SWEAT_C = "#93caff";
