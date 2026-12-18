@@ -146,6 +146,8 @@ export class Reader {
       const b = this.u8();
       n += (b & 0x7f) * scale;
       if (b < 0x80) {
+        // one way to write each number: a final zero byte after the first would be a longer spelling of the same one
+        if (b === 0 && i > 0) throw new Error("babychain: a varint written longer than it needs to be");
         safe(n, "an unsigned integer");
         return n;
       }
@@ -156,7 +158,9 @@ export class Reader {
 
   svar() {
     const z = this.uvar();
-    return z % 2 === 0 ? z / 2 : -(z + 1) / 2;
+    const n = z % 2 === 0 ? z / 2 : -(z + 1) / 2;
+    if (Math.abs(n) > MAX_SIGNED) throw new Error(`babychain: a signed integer's magnitude stays under 2^52, got ${n}`);
+    return n;
   }
 
   raw(n: number) {
