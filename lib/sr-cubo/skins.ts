@@ -7,7 +7,7 @@
 // the pink be more pink").
 import { FACES } from "../axis-cube/cubo.js";
 
-export type Mood = "smile" | "blink" | "happy" | "sad";
+export type Mood = "smile" | "blink" | "happy" | "sad" | "laugh";
 export type Kind = "red" | "orange" | "yellow" | "green" | "blue" | "pink" | "cubo";
 export type Square = Exclude<Kind, "cubo">;
 type R = [number, number, number, number, string];
@@ -35,7 +35,13 @@ const rects = (rs: R[], pal: Record<string, string>, dx = 0, dy = 0) =>
 const ink = (x: number, y: number, w = 1, h = 1): R => [x, y, w, h, "ink"];
 const SAD: R[] = [ink(3, 4, 3, 1), ink(4, 5), ink(15, 4, 3, 1), ink(16, 5), ink(9, 6, 3, 1), ink(8, 7), ink(12, 7),
   [1, 6, 2, 2, "blush"], [18, 6, 2, 2, "blush"]];
-const pixFace = (m: Mood): R[] => (m === "sad" ? SAD : ((FACES as unknown as Record<string, R[]>)[m] ?? []));
+// 😆: eyes squeezed shut, > and <, the mouth wide open, laughing, its tongue showing, blushing (Marcos, 18 Dec, for
+// the icon: "a sr. Cubo with the 😆 face")
+const LAUGH: R[] = [ink(3, 2, 2, 1), ink(5, 3), ink(3, 4, 2, 1), ink(16, 2, 2, 1), ink(15, 3), ink(16, 4, 2, 1),
+  ink(6, 5, 9, 1), ink(6, 6), [7, 6, 7, 1, "mouth"], ink(14, 6), ink(7, 7), [8, 7, 5, 1, "mouth"], ink(13, 7),
+  ink(8, 8), [9, 8, 3, 1, "tongue"], ink(12, 8), ink(9, 9, 3, 1), [1, 5, 2, 1, "blush"], [18, 5, 2, 1, "blush"]];
+const pixFace = (m: Mood): R[] =>
+  (m === "sad" ? SAD : m === "laugh" ? LAUGH : ((FACES as unknown as Record<string, R[]>)[m] ?? []));
 
 // ---- B: Cubes. Read pixel by pixel off the cube Marcos sent (18 Dec: "Do a pixel readout and decide on 4 shades of
 // the same color to paint it"): its four greys 120 / 187 / 215 / 250 are four shades of one hue: dark (the outline,
@@ -90,12 +96,17 @@ const mix = (a: string, b: string, t: number) => "#" + [1, 3, 5].map((i) => {
 const cubeRows = (w: number, h: number) =>
   [...ROWS_B.slice(0, 7), ...Array.from({ length: 9 + h - 18 }, () => ROWS_B[7]), ...ROWS_B.slice(16)].map(([l, m, r]) => l + m.repeat(w - 6) + r);
 // a cube w pixels across and h down (18 a place): the readout's rows, its flat front stretched to the height
+const tones = (k: Shades) => ({ ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) });
+// its rows as letters (. D M L H, and the fold's c s h)
+const cubeChars = (w: number, h: number, fold: boolean) => cubeRows(w, h).map((row0, y) => {
+  let row = row0;
+  if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
+  return row;
+});
 function cube(w: number, k: Shades, fold = false, h = 18) {
-  const tone = { ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) };
+  const tone = tones(k);
   let out = "";
-  cubeRows(w, h).forEach((row0, y) => {
-    let row = row0;
-    if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
+  cubeChars(w, h, fold).forEach((row, y) => {
     for (let x = 0; x < w;) {
       const ch = row[x]; let n = 1;
       while (row[x + n] === ch) n++;
@@ -248,3 +259,56 @@ const cubes: Skin = {
 };
 
 export const LOOK = cubes;
+
+/**
+ * Sr. Cubo's app icon (Marcos, 18 Dec: "a sr. Cubo with the 😆 face and the blocks as iOS icon (mind the corners radius
+ * that ought to be reflected on the pixels of the corner blocks)"): 64 pixels square, each a sixteenth of the 1024
+ * icon. Three rows of the cubes on their belts, Sr. Cubo laughing across the middle two places of the middle row, the
+ * columns at the edges cut by the icon's sides. iOS rounds the icon at about 22.37 % of its side; every block the
+ * rounding or a side cuts is drawn whole up to it: its pixels past the curve gone, and its outline running along the
+ * curve in stairs, so the corner blocks wear the icon's own corner.
+ */
+export function iconSvg() {
+  const N = 64, R = N * 0.2237 + 0.6;                   // (a touch inside iOS's own curve, so it never cuts the outline)
+  const inMask = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= N || y >= N) return false;
+    const cx = Math.min(Math.max(x + 0.5, R), N - R), cy = Math.min(Math.max(y + 0.5, R), N - R);
+    return Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= R - 0.5;
+  };
+  const COLS = [-3, 15, 33, 51], ROWS_Y = [3, 23, 43];
+  type B = { x: number; y: number; w: number; k: Shades; fold: boolean };
+  const S = SHADES, blocks: B[] = [];
+  const kinds: (Square | null)[][] = [["pink", "yellow", "blue", "red"], ["blue", null, null, "pink"], ["orange", "blue", "green", "red"]];
+  ROWS_Y.forEach((y, r) => COLS.forEach((x, c) => { const k = kinds[r][c]; if (k) blocks.push({ x, y, w: 16, k: S[k], fold: true }); }));
+  blocks.push({ x: 15, y: 23, w: 34, k: S.cubo, fold: false });
+  // the ground: the well, a belt under each row
+  let body = `<rect width="${N}" height="${N}" fill="#15161c"/>`;
+  for (const y of ROWS_Y) body += `<rect x="0" y="${y - 1}" width="${N}" height="20" fill="#22232b"/><rect x="0" y="${y - 1}" width="${N}" height="1" fill="#34364a"/><rect x="0" y="${y + 18}" width="${N}" height="1" fill="#121318"/>`;
+  for (const b of blocks) {
+    const rows = cubeChars(b.w, 18, b.fold), tone = tones(b.k) as Record<string, string>;
+    const own = (x: number, y: number) => y >= 0 && y < 18 && x >= 0 && x < b.w && rows[y][x] !== "." && inMask(b.x + x, b.y + y);
+    rows.forEach((row, y) => {
+      let line = "";
+      for (let x = 0; x < b.w; x++) {
+        if (!own(x, y)) { line += "."; continue; }
+        // a pixel on the cut (one of its sides gone to the curve or the icon's edge) is the outline
+        const cut = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+          const nx = x + dx, ny = y + dy;
+          return ny >= 0 && ny < 18 && nx >= 0 && nx < b.w && rows[ny][nx] !== "." && !inMask(b.x + nx, b.y + ny);
+        });
+        line += cut ? "D" : row[x];
+      }
+      for (let x = 0; x < b.w;) {
+        const ch = line[x]; let n = 1;
+        while (line[x + n] === ch) n++;
+        if (ch !== ".") body += `<rect x="${b.x + x}" y="${b.y + y}" width="${n}" height="1" fill="${tone[ch]}"/>`;
+        x += n;
+      }
+    });
+  }
+  // his face low on his front, as in the game; laughing it runs two rows deeper than a smile, so it sits a row up to
+  // stay clear of his foot (and half a pixel left: 21 across can't centre on 34)
+  const laugh = pixFace("laugh").filter(([, , , , c]) => c !== "face");
+  body += rects(laugh, { ...CUBO_FACE, tongue: S.red.L, blush: S.pink.L }, 15 + 6, 23 + 6);
+  return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
+}
