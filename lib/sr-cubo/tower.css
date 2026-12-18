@@ -63,11 +63,17 @@ html, body { margin: 0; background: #000; }
 .sc-b .sc-bar { height: calc(var(--u) * 16); padding: 0 calc(var(--u) * 4); }
 
 /* the belts under the rows: rugged rubber, raised treads in staggered pairs (a lit pixel, its shadow under it), in
-   stairs at the ends where it turns round; it rolls in steps as its row lands */
+   stairs at the ends where it turns round; it rolls in steps as its row lands. Over the treads, a column of
+   chevrons a place apart, resting in the gaps between the squares, pointing the way the belt last went (.sc-belt-l:
+   left) */
 .sc-belt { position: absolute; clip-path: var(--out); background-color: var(--belt);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='2' height='1' fill='%233d3f4c'/%3E%3Crect y='1' width='2' height='1' fill='%23121318'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%233d3f4c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23121318'/%3E%3C/svg%3E");
-  background-size: calc(var(--u) * 4) calc(var(--u) * 4); box-shadow: inset 0 var(--u) 0 var(--belt-rim), inset 0 calc(var(--u) * -1) 0 var(--belt-lo);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 5' shape-rendering='crispEdges'%3E%3Crect width='2' height='5' fill='%2322232b'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%237a7f96'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='2' height='1' fill='%233d3f4c'/%3E%3Crect y='1' width='2' height='1' fill='%23121318'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%233d3f4c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23121318'/%3E%3C/svg%3E");
+  background-size: calc(var(--u) * 18) calc(var(--u) * 5), calc(var(--u) * 4) calc(var(--u) * 4);
+  box-shadow: inset 0 var(--u) 0 var(--belt-rim), inset 0 calc(var(--u) * -1) 0 var(--belt-lo);
   transition: background-position-x 0.24s steps(7, end); }
+.sc-belt.sc-belt-l { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 5' shape-rendering='crispEdges'%3E%3Crect width='2' height='5' fill='%2322232b'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%237a7f96'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='2' height='1' fill='%233d3f4c'/%3E%3Crect y='1' width='2' height='1' fill='%23121318'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%233d3f4c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23121318'/%3E%3C/svg%3E"); }
 .sc-belt.sc-belt-held { transition: none; }
 /* honey keys: an ink line, lit a pixel along the top, shaded two along the foot */
 .sc-hk .sc-key { --box-line: var(--hp-ink); align-items: center; justify-content: center; }
@@ -82,7 +88,7 @@ html, body { margin: 0; background: #000; }
 .sc-titles[hidden] { display: none; }
 .sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); }
 .sc-hero svg { display: block; width: 100%; height: 100%; }
-.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 5); }
+.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 9); }
 .sc-item { display: flex; align-items: flex-start; gap: calc(var(--u) * 3); border: 0; padding: 0; background: none; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .sc-item .sc-ptr { visibility: hidden; }

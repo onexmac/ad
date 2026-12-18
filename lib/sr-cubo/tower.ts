@@ -113,29 +113,39 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   // rugged kinda conveyor belt"): under the finger it follows the drag, and it rolls on to where the row lands
   const belts = look.belt ? Array.from({ length: ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; }) : [];
   const rolled = Array<number>(ROWS).fill(0);           // how many steps each belt has rolled
+  // its chevrons point the way it last went (Marcos, 18 Dec: "Conveyor should have like arrows where it is going"):
+  // a column of them a place apart, resting in the gaps between the squares, the treads under them
+  const beltAt = Array<number>(ROWS).fill(0);
   const roll = (r: number, extra = 0, held = false) => {
     const b = belts[r];
     if (!b) return;
     b.classList.toggle("sc-belt-held", held);
-    b.style.backgroundPositionX = `${Math.round((rolled[r] * step() + extra) / u) * u}px`;
+    const x = Math.round((rolled[r] * step() + extra) / u) * u;
+    if (x !== beltAt[r]) b.classList.toggle("sc-belt-l", x < beltAt[r]);
+    beltAt[r] = x;
+    b.style.backgroundPositionX = `${x + u + size}px, ${x}px`;
   };
-  let laidFor = "";
-  function layout() {
+  // the pixel the stage has room for, with the bars round it drawn at pixel v
+  const dpr = window.devicePixelRatio || 1;
+  function fits(v: number) {
+    frame.style.setProperty("--u", `${v}px`);
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
-    if (w <= 0 || h <= 0) return;
+    if (w <= 0 || h <= 0) return 0;
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + back.over + back.under;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, ui.uiW ? frame.clientWidth / ui.uiW : 99);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
-    const dpr = window.devicePixelRatio || 1;
-    // the bars round the tower grow with the pixel, so a bigger pixel leaves less room for the tower, which asks for a
-    // smaller one, which leaves room for a bigger one: on some screens it flipped every frame (Marcos, 18 Dec: "Artifact
-    // is shaking the screen"). While the frame keeps its size the pixel only ever goes down, so it settles on the
-    // biggest that fits with its own bars.
-    const room = `${frame.clientWidth}x${frame.clientHeight}`, next = Math.max(2, Math.floor(fit * dpr) / dpr);
-    if (room === laidFor && next >= u) return;
-    laidFor = room;
-    u = next;
+    return Math.max(2, Math.floor(fit * dpr) / dpr);
+  }
+  function layout() {
+    // the bars round the tower grow with the pixel, so a bigger pixel leaves less room for the tower: asked from where
+    // it stood, it flipped between two sizes every frame on some screens (Marcos, 18 Dec: "Artifact is shaking the
+    // screen"). So it is asked fresh each time: the room with the smallest bars says the most it could be, and it steps
+    // down from there until a pixel fits with its own bars. The same frame always gives the same pixel.
+    let v = fits(2);
+    if (!v) { frame.style.setProperty("--u", `${u}px`); return; }
+    for (let n = fits(v); n < v; n = fits(v)) v = n;
+    u = v;
     size = look.px * u; sizeY = py * u; gap = look.gap * u; pad = look.pad * u;
     tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
     tower.style.height = `${2 * pad + ROWS * sizeY + (ROWS - 1) * gap}px`;
