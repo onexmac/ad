@@ -19,10 +19,12 @@
   --fault: #c8432b;          /* what broke: a fork, an open pipe */
   --dim: rgba(0, 0, 0, 0.56);
   --gutter: 6px;
-  --frame: 28px;             /* panel radius + gutter (harmonics: 22 + 6) */
-  --cell: 22px;              /* panel radius */
+  --frame: 28px;             /* the vvv frame's radius */
+  --cell: 28px;              /* a panel's radius: the frame's, since panels run to its edges (Marcos, 18 Dec: "all the
+                                way to the edges so they don't look cropped by vvv"); its curve and theirs are one */
+  --sheet: 22px;             /* the list of changes, 6 px in from the frame: 28 − 6 */
   --pad: 22px;               /* a panel's padding: room to breathe */
-  --inner: 11px;             /* a box inside a panel, 22 px in: harmonics(22, 22) = 11 (never below half) */
+  --inner: 14px;             /* a box inside a panel, 22 px in: harmonics(28, 22) = 14 (never below half) */
   --measure: 34em;           /* Hunny's reading measure */
   /* the faces: next/font sets these on <html> (lib/tech-fonts.ts); the artifact loads the same three by name */
   --font-inter: "Inter"; --font-mono-face: "JetBrains Mono"; --font-tech: "Chakra Petch";
@@ -54,7 +56,9 @@ a { color: inherit; }
 /* ---------- the frame and the page ---------- */
 .bc-frame { background: var(--deck); scrollbar-width: none; }
 .bc-frame::-webkit-scrollbar { display: none; }
-.bc { max-width: 640px; margin: 0 auto; padding: var(--gutter) max(var(--gutter), env(safe-area-inset-right)) var(--gutter) max(var(--gutter), env(safe-area-inset-left)); display: flex; flex-direction: column; gap: var(--gutter); }
+.bc { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gutter); }
+/* panels run to the frame's edges, top to bottom too: a gutter only between two. At an edge of the frame a panel
+   shrinks into a fade once only a sliver of it shows, and grows back on a spring (mount.ts, edgeFade) */
 .bc-panel { position: relative; background: var(--panel); border-radius: var(--cell); padding: var(--pad); overflow: hidden; }
 .bc-label { font: 500 10px/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
 .bc-label b { color: var(--ink); font-weight: 600; }
@@ -202,7 +206,7 @@ a { color: inherit; }
 .bc-log-dim { position: absolute; inset: 0; background: var(--dim); opacity: 0; transition: opacity .34s ease; }
 .bc-log.on .bc-log-dim { opacity: 1; }
 /* the sheet sits 6 px in from the frame (28 − 6 = 22) */
-.bc-log-sheet { position: absolute; left: 6px; right: 6px; bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px)); top: max(64px, calc(env(safe-area-inset-top) + 40px)); margin: 0 auto; max-width: 560px; background: var(--panel); border-radius: var(--cell); display: flex; flex-direction: column; overflow: hidden; transform: translateY(105%); transition: transform .5s var(--spring); }
+.bc-log-sheet { position: absolute; left: 6px; right: 6px; bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px)); top: max(64px, calc(env(safe-area-inset-top) + 40px)); margin: 0 auto; max-width: 560px; background: var(--panel); border-radius: var(--sheet); display: flex; flex-direction: column; overflow: hidden; transform: translateY(105%); transition: transform .5s var(--spring); }
 .bc-log.on .bc-log-sheet { transform: none; }
 .bc-log-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--pad) 16px; -webkit-overflow-scrolling: touch; border-bottom: 1px solid var(--hair); }
 .bc-log-h { margin-bottom: 14px; }

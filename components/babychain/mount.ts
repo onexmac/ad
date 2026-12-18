@@ -216,6 +216,10 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
   // the page arrives with the diagram open: Sr. Cubo opens it as the page builds
   openDiagram(false);
 
+  // ---- the frame's edges: a panel leaving past the top or the bottom shrinks into a fade once only a sliver of it
+  // shows, and grows back out of one when it shows again (Marcos, 18 Dec)
+  const stopEdges = edgeFade(frame, [...page.querySelectorAll<HTMLElement>(".bc-panel")]);
+
   // ---- the live chain
   const stopDemo = mountDemo(page.querySelector(".bc-live") as HTMLElement);
 
@@ -228,10 +232,74 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
 
   return () => {
     anim?.stop();
+    stopEdges();
     stopDemo();
     cubo.dispose();
     log.dispose();
     stopVvv();
     host.replaceChildren();
+  };
+}
+
+/** Below this much of a panel showing at an edge of the frame, it goes; above SHOW, it comes back. The gap between
+ *  the two keeps a slow scroll from flickering it. */
+const HIDE = 56;
+const SHOW = 84;
+/** Leaving: a quick shrink, a touch springy, under a short fade. Coming back: the portal tiles' spring, a touch past
+ *  and back, out of a fade. */
+const OUT = { type: "spring", stiffness: 420, damping: 26, mass: 0.7 } as const;
+const IN = { type: "spring", stiffness: 360, damping: 21, mass: 0.9 } as const;
+
+function edgeFade(frame: HTMLElement, panels: HTMLElement[]): () => void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  const state = new Map<HTMLElement, { gone: boolean; anim?: { stop: () => void } }>();
+  panels.forEach((p) => state.set(p, { gone: false }));
+  let raf = 0;
+
+  function check() {
+    raf = 0;
+    // measured from layout, never from the panel's drawn box: a tall panel shrunk toward one edge pulls its other
+    // edge far in, and would read as gone when it's back on screen
+    const fh = frame.clientHeight;
+    for (const p of panels) {
+      const s = state.get(p)!;
+      const top = p.offsetTop - frame.scrollTop;
+      const bottom = top + p.offsetHeight;
+      // how much of it shows, and at which edge it is cut (a panel cut at neither shows whole)
+      const atTop = top < 0 && bottom > 0;
+      const atFoot = bottom > fh && top < fh;
+      const shown = Math.max(0, Math.min(bottom, fh) - Math.max(top, 0));
+      if (!s.gone && (atTop || atFoot || shown === 0) && shown < HIDE) {
+        s.gone = true;
+        // it shrinks toward the sliver that still shows: its foot at the top edge, its head at the bottom one
+        p.style.transformOrigin = atFoot ? "50% 0" : "50% 100%";
+        s.anim?.stop();
+        s.anim = animate(p, { scale: 0.86, opacity: 0 }, { scale: OUT, opacity: { duration: 0.22, ease: "easeIn" } });
+      } else if (s.gone && shown > SHOW) {
+        s.gone = false;
+        p.style.transformOrigin = atFoot ? "50% 0" : "50% 100%";
+        s.anim?.stop();
+        s.anim = animate(p, { scale: 1, opacity: 1 }, { scale: IN, opacity: { duration: 0.28, ease: "easeOut" } });
+      }
+    }
+  }
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(check);
+  };
+  frame.addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  // the page changes height under a still scroll too (the diagram opening and folding, the live chain growing)
+  const ro = new ResizeObserver(onScroll);
+  panels.forEach((p) => ro.observe(p));
+  check();
+  return () => {
+    cancelAnimationFrame(raf);
+    frame.removeEventListener("scroll", onScroll);
+    removeEventListener("resize", onScroll);
+    ro.disconnect();
+    state.forEach((s, p) => {
+      s.anim?.stop();
+      p.style.transform = p.style.opacity = p.style.transformOrigin = "";
+    });
   };
 }
