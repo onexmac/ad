@@ -304,7 +304,7 @@ function marks(){for(const c of board.children){c.classList.remove('drop-target'
 function drag(g,x,y){
  const b=g.bounds,lift=liftFor(b,p.n),res=landing(b,p.n,rows(),state,g.legal,x,y,g.from,g.x,g.y),fy=y-lift;
  const v=Math.max(-14,Math.min(14,(x-(g.lastX??x))*1.2));g.bank=(g.bank||0)*.62+v*.38;g.lastX=x;
- place(g,x,fy,g.bank);{const n=performance.now();if(g.lt)snd.slide(Math.hypot(x-(g.lx??x),y-(g.ly??y))/Math.max(8,n-g.lt));g.lt=n}g.lx=x;g.ly=y;g.lift=lift;
+ place(g,x,fy,g.bank);{const n=performance.now();if(g.lt)snd.slide(Math.hypot(x-(g.lx??x),y-(g.ly??y))/Math.max(8,n-g.lt),Math.sign((g.ly??y)-y));g.lt=n}g.lx=x;g.ly=y;g.lift=lift;
  const face=g.bank>3.7?'right':g.bank<-3.7?'left':'front';
  if(g.face!==face&&!g.key.startsWith('black')){g.face=face;g.el.querySelector('img').src=art(g.key,face)}
  marks();board.children[g.from]?.classList.add('lift-origin');
@@ -517,7 +517,7 @@ function drop(g){
  if(g.crew)disband(g);
  snd.slideEnd();
  if(target>=0&&attempt(g.from,target))settle(g,target);
- else{selected=-1;render();settle(g,g.from,true);snd.down()}
+ else{selected=-1;render();settle(g,g.from,true);snd.back()}
 }
 board.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||gest||busy||view!=='play')return;const c=e.target.closest('.cell');if(!c)return;
