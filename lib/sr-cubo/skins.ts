@@ -128,9 +128,12 @@ const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
 // rings of that colour, fainter outward, round at the corners
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 function glowCube(W: number, H: number, k: Shades) {
-  const bright = mix(k.M, "#ffffff", 0.18), white = mix(k.H, "#ffffff", 0.7);
-  // more light than colour: three of the steps lean to white
-  const LV = [white, mix(white, bright, 0.2), mix(white, bright, 0.45), mix(white, bright, 0.75), bright];
+  const bright = mix(k.M, "#ffffff", 0.18);
+  // the light white with a hint of its colour, out to the top face's own tint at the rim, no deeper (Marcos, 18 Dec:
+  // "a better hue of the light so it stays white but with a hint of the color … the farthest point of color should
+  // be the same as the top face")
+  const light = mix("#ffffff", k.M, 0.08), top = mix("#ffffff", k.M, 0.32);
+  const LV = [0, 0.25, 0.5, 0.75, 1].map((t) => mix(light, top, t));
   // the light: a block of it, rounded, inset EDGE pixels from every side; outside it the steps run EDGE pixels to the
   // rim, the same on every side and every cubo, so a bigger cubo holds more light and looks brighter
   const EDGE = 5, RC = 3;
@@ -148,7 +151,7 @@ function glowCube(W: number, H: number, k: Shades) {
         const ch = row[px];
         if (ch === ".") return "";
         if (ch === "D") return k.M;
-        if (y < FY0) return ch === "H" ? "#ffffff" : LV[1];   // the top: flat, lit, its edge white
+        if (y < FY0) return ch === "H" ? "#ffffff" : top;     // the top: flat, lit, its edge white
         const t = Math.min(1, away(px, y));
         const L = Math.max(0, t) * (LV.length - 1), base = Math.min(LV.length - 2, Math.floor(L));
         return LV[(L - base) * 16 > BAYER[y % 4][px % 4] + 0.5 ? base + 1 : base];
