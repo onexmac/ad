@@ -240,9 +240,16 @@ html, body { background: #000; }
 /* the handle is the card's own foot: one pill in it, the strip around it the hold, edge to edge. It sits over the
    canvas (no background), so lines pass under it and nothing is cut. The keypad's grip goes. */
 .cal-foot { display: none; }
-.inv .cal-foot { display: grid; place-items: center; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; z-index: 3; touch-action: none; cursor: grab; }
+/* a: the card's foot. Its grip reaches 58 px up into the card, the pill in its lowest 30: covered, the foot lies on
+   the frame's foot, where iOS's own swipe up from the bottom edge can take a touch that starts too low */
+.inv .cal-foot { display: grid; place-items: end center; box-sizing: border-box; padding-bottom: 13px; position: absolute; left: 0; right: 0; bottom: 0; height: 58px; z-index: 3; touch-action: none; cursor: grab; }
 .inv .cal-foot i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
 .inv .cal-bar:not(.sheet) .cal-grip { display: none; }
+/* b: the keypad's band, its top 28 px (BAND in Cal35.tsx) over the bar's own padding: the keys slide down out of the
+   frame, all but this, and it stays to be grabbed back */
+.cal-kgrip { display: none; }
+.inv .cal-kgrip { display: grid; place-items: center; height: 28px; margin: -10px -8px 0; touch-action: none; cursor: grab; }
+.inv .cal-kgrip i { width: 40px; height: 5px; border-radius: 3px; background: var(--faint); }
 /* the keys by the frame's corners take its curve, drawn inward by their distance (vvv) */
 .inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:nth-last-child(4), .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
 .inv .cal-bar:not(.sheet) :is(.cal-keys > .cal-key:last-child, .cal-folded > .cal-key:last-child, .cal-tape-foot > :last-child) { border-bottom-right-radius: var(--kc, 11px); }

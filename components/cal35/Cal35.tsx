@@ -59,6 +59,8 @@ type Sheet =
   | null;
 
 const STORE = "cal35.doc";
+/** eva04 b: the keypad's band, what stays in the frame when the keys go down (cal35.css .cal-kgrip). */
+const BAND = 28;
 const H = 68; // a line's pitch on the canvas
 const EMPTY: Doc = { lines: [], caps: {}, chains: {}, snaps: [], tape: [] };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -100,6 +102,18 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   const keysScale = useTransform(recede, (p) => 1 - 0.08 * p);
   const keysFade = useTransform(recede, (p) => 1 - 0.5 * p);
   const footSkip = useRef(false);
+  // eva04's two handles, side by side on the bench (Marcos, 18 Dec: "an abc and b has the inverted handle approach"):
+  //   a: the card's foot is the handle; it comes down over the keys, which lie still and recede.
+  //   b: inverted, the handle is the keypad's: a band on its top. The keys slide down out of the frame, all but that
+  //      band, and the card's foot rides down on them; the band stays to be grabbed back.
+  const [handle, setHandle] = useState<"a" | "b">(() => {
+    try { return typeof window !== "undefined" && localStorage.getItem("cal35.handle") === "b" ? "b" : "a"; } catch { return "a"; }
+  });
+  const swapHandle = () => {
+    const h = handle === "a" ? "b" : "a";
+    try { localStorage.setItem("cal35.handle", h); } catch {}
+    setHandle(h);
+  };
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
@@ -947,22 +961,26 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   };
 
   // ----- inverted: the card's foot over the keypad -----
-  const footMax = () => barH.current + 2; // down this far, the foot reaches the frame's foot: the keys are covered
+  // a: down this far, the foot reaches the frame's foot and the keys are covered. b: the keys go down this far,
+  // leaving their band in the frame
+  const footMax = () => (handle === "b" ? barH.current + 2 - BAND : barH.current + 2);
   // folded or not (a tap on the canvas opens the keys; a sheet needs them open) moves the foot on a spring; a
   // release of the foot has already set its own spring going, carrying the finger's speed
   useEffect(() => {
     if (!inverted) return;
     if (footSkip.current) { footSkip.current = false; return; }
     tm.busy("card-foot");
-    const c = animate(lift, folded && !sheet ? footMax() : 0, springs.expanding);
+    const max = handle === "b" ? barH.current + 2 - BAND : barH.current + 2; // footMax(), for this handle
+    const c = animate(lift, folded && !sheet ? max : 0, springs.expanding);
     return () => c.stop();
-  }, [folded, sheet, inverted, lift]);
+  }, [folded, sheet, inverted, lift, handle]);
   const footDown = (e: React.PointerEvent) => {
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
     lift.stop();
     footG.current = { y0: e.clientY, l0: lift.get(), tr: track(), moved: false };
     footG.current.tr.add(e);
+    tm.log("foot-down", handle, folded ? 1 : 0, Math.round(e.clientY), Math.round(window.innerHeight), e.pointerType);
     tm.begin("card-foot");
   };
   const footMove = (e: React.PointerEvent) => {
@@ -1183,6 +1201,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               <button onClick={postLate}>+ movimiento BC{late ? ` · ${late}` : ""}</button>
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
               <button onClick={reset}>Reiniciar</button>
+              {inverted && <button onClick={swapHandle}>Manija: {handle.toUpperCase()}</button>}
               <button
                 onClick={() => {
                   const st = tm.stats;
@@ -1265,7 +1284,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             )}
           </div>
         </div>
-        {inverted && (
+        {inverted && handle === "a" && (
           <div className="cal-foot" onPointerDown={footDown} onPointerMove={footMove} onPointerUp={(e) => footUp(e)} onPointerCancel={(e) => footUp(e, true)} onClick={(e) => e.stopPropagation()} aria-label="Teclado: arrastrá o tocá">
             <i />
           </div>
@@ -1294,7 +1313,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar recede={inverted ? { scale: keysScale, opacity: keysFade } : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
+        <Bar recede={inverted && handle === "a" ? { scale: keysScale, opacity: keysFade } : undefined} drop={inverted && handle === "b" ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
@@ -1314,11 +1333,18 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               <button className="cal-key find" onClick={() => openSearch()} aria-label="Buscar en BC"><IcSearch /></button>
             </div>
           ) : (
+            <>
+            {inverted && handle === "b" && (
+              <div className="cal-kgrip" onPointerDown={footDown} onPointerMove={footMove} onPointerUp={(e) => footUp(e)} onPointerCancel={(e) => footUp(e, true)} onClick={(e) => e.stopPropagation()} aria-label="Teclado: arrastrá o tocá">
+                <i />
+              </div>
+            )}
             <Pad page={page} setPage={setPage}>
               <TapeView tape={doc.tape ?? []} lives={(id) => space.lines.some((l) => l.id === id)} pick={fromTape} findBC={(q) => openSearch(undefined, undefined, q)} />
               <Keys rows={MAIN} press={press} />
               <Keys rows={MORE} press={press} />
             </Pad>
+            </>
           )}
         </Bar>
         </Profiler>
@@ -1407,7 +1433,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, page, close, fold, onHeight, recede }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; recede?: { scale: MotionValue<number>; opacity: MotionValue<number> } }) {
+function Bar({ children, sheet, page, close, fold, onHeight, recede, drop }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; recede?: { scale: MotionValue<number>; opacity: MotionValue<number> }; drop?: MotionValue<number> }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1454,7 +1480,7 @@ function Bar({ children, sheet, page, close, fold, onHeight, recede }: { childre
     <motion.div
       ref={outer}
       className={`cal-bar ${sheet ? "sheet" : ""}`}
-      style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
+      style={{ y: drop && !sheet ? drop : y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
       onPointerDown={(e) => {
         if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
