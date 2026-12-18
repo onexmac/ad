@@ -404,6 +404,16 @@ function timpani(t, m, vel) {
   env(g, t, .004, vel, 1.3); o.connect(g).connect(fxBus); o.start(t); o.stop(t + 1.4);
   hiss(t, 'lowpass', 380, .8, vel * .7, .16);
 }
+// wood on wood: a tuned knock that dies at once, an off partial for the block's body and a click of its grain
+function clack(t, m, vel) {
+  const f = mtof(m), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(f * 1.06, t); o.frequency.exponentialRampToValueAtTime(f, t + .012);
+  o2.type = 'sine'; o2.frequency.value = f * 2.76;
+  env(g, t, .001, vel, .085); env(g2, t, .001, vel * .45, .03);
+  o.connect(g).connect(fxBus); o2.connect(g2).connect(fxBus);
+  for (const x of [o, o2]) {x.start(t); x.stop(t + .12)}
+  hiss(t, 'bandpass', Math.min(6000, f * 3), 2.5, vel * .7, .02);
+}
 function hiss(t, kind, f, q, vel, dec, bus = fxBus) {
   const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
   n.buffer = noise(); fl.type = kind; fl.frequency.value = f; fl.Q.value = q; env(g, t, .002, vel, dec);
@@ -480,11 +490,23 @@ export function down(black = false, delay = 0) {
 }
 // a piece let go where it was: no step for the voice, its note again, softly, if the line is quiet
 export function back() {if (!go()) return; const t = grid(); if (!line.length) mv(t, voice.w.m + song.key, .1, false, .5); hiss(t, 'bandpass', 900, 1.5, .07, .05)}
-// knocked off the board: tukutootoo from above the voice, down the scale, then its shushes falling away
+// knocked off the board (Marcos, 18 Dec: "Defeated piece percussion wood on wood clack and swoosh should also add to the
+// tune"): a fill in the bar, every sound on the grid and on the chord. The hit, wood on wood, a clack tuned to the
+// chord's top; tukutootoo, the flute running down from above the voice; then the piece tumbling off, its clacks a
+// chord tone lower each bounce and closer together (an eighth, then sixteenths), a pitched swoosh between them
+// falling with it.
 export function kick(delay = 0) {
-  if (!go()) return; const t = grid(1, delay), d = S16 / 2, k = song.key; let m = nearest(chordAt(t), voice.w.m + k + 12, 79 + k, 98 + k);
-  for (let i = 0; i < 4; i++) {flute(t + i * d, m, d * .7, .14, fxBus); m = walk(m, i === 1 ? -2 : -1)}
-  shushRun(t + 4 * d, m, 4, -1, d, .12, .16); bump(.2);
+  if (!go()) return; const t = grid(1, delay), k = song.key, c = chordAt(t);
+  let top = nearest(c, voice.w.m + k + 12, 79 + k, 96 + k);
+  clack(t, top, .42);
+  let m = top, d = S16 / 2;
+  for (let i = 0; i < 4; i++) {flute(t + S16 + i * d, m, d * .7, .13, fxBus); m = walk(m, i === 1 ? -2 : -1)}
+  // the tumble: clacks at 3, 5, 6 and 7 sixteenths after the hit, a swoosh on the sixteenths between and after
+  const cs = tones(chordAt(t + 3 * S16), top - 26, top - 2).reverse();
+  [[3, .26], [5, .2], [6, .15], [7, .11]].forEach(([at, v], i) => clack(t + at * S16, cs[i] ?? cs[cs.length - 1], v));
+  let w = nearest(chordAt(t + 4 * S16), m, 72 + k, 96 + k);
+  for (const at of [4, 8, 9]) {shush(t + at * S16, w, .1 - (at - 4) * .012, .18); w = nearest(chordAt(t + (at + 1) * S16), walk(w, -2), 64 + k, 96 + k)}
+  bump(.2);
 }
 // a block bursting up: the timpani, with a roll into it
 export function rise() {
