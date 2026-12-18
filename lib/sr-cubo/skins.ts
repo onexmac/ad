@@ -23,6 +23,7 @@ export type Skin = {
   id: SkinId;
   px: number; gap: number; pad: number;                  // a square, the gap, the tower's padding, in its pixels
   py?: number;                                           // a place's height, when it isn't square
+  belt?: boolean;                                        // each row on a belt that rolls with it (B)
   square(kind: Square): string;
   cubo(m: Mood): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
@@ -95,10 +96,16 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
 };
-function cube(w: number, k: Shades) {
+// a square's top is a cardboard box's (Marcos, 18 Dec: "the not sr. Cubo lets have a fold like a car board
+// package"): its two flaps meet down the middle, the left one's edge in shade, the right one's caught by the light,
+// the crease carried on through the edge where the top folds down to the front. Sr. Cubo has no fold.
+const FOLD: Record<number, [string, string]> = { 1: ["M", "H"], 2: ["M", "H"], 3: ["M", "H"], 4: ["L", "H"] };
+function cube(w: number, k: Shades, fold = false) {
   let out = "";
   ROWS_B.forEach(([l, m, r], y) => {
-    const row = l + m.repeat(w - 6) + r;
+    let row = l + m.repeat(w - 6) + r;
+    const f = fold ? FOLD[y] : undefined, c = w / 2 - 1;
+    if (f) row = row.slice(0, c) + f[0] + f[1] + row.slice(c + 2);
     for (let x = 0; x < w;) {
       const c = row[x]; let n = 1;
       while (row[x + n] === c) n++;
@@ -114,20 +121,15 @@ const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cub
 const lowFace = (m: Mood, w: number): R[] =>
   pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + 6, fw, h, c] as R);
 const cubes: Skin = {
-  id: "b", px: 16, py: 18, gap: 1, pad: 2,
-  square(kind) { return svg(16, 18, cube(16, SHADES[kind]), true); },
+  id: "b", px: 16, py: 18, gap: 2, pad: 2, belt: true,      // (two apart, so the belts show between them)
+  square(kind) { return svg(16, 18, cube(16, SHADES[kind], true), true); },
   cubo(m) {
     return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
-  // an empty socket at every place, a shade up from the dark well
+  // behind the tower: nothing drawn here; the tower lays a belt under each row (tower.css, .sc-belt)
   ground(cols, rows) {
     const { px, gap, pad } = cubes, py = cubes.py!, W = 2 * pad + cols * px + (cols - 1) * gap, H = 2 * pad + rows * py + (rows - 1) * gap;
-    let out = "";
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = pad + c * (px + gap), y = pad + r * (py + gap);
-      out += `<path d="M${x + 1} ${y}h${px - 2}v1h1v${py - 2}h-1v1h-${px - 2}v-1h-1v-${py - 2}h1z" fill="#23242d"/>`;
-    }
-    return { svg: svg(W, H, out, true), over: 0, under: 0 };
+    return { svg: svg(W, H, "", true), over: 0, under: 0 };
   },
 };
 

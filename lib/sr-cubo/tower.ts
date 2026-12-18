@@ -1,6 +1,6 @@
 // Sr. Cubo's tower (Marcos, 18 Dec: "The puzzle tower thing will move like a 2d Rubik's cube I can clack and the
 // bottom most square pops on top, same for the sides, let's put three Sr. Cubos scattered among normal squares on a
-// multicolor column"). A tower of squares, six by six, in the cubes' colours and pink, with three Sr.
+// multicolor column"). A tower of squares, six across and eight tall, in the cubes' colours and pink, with three Sr.
 // Cubos among them. A tap moves its line a step toward the edge nearest the finger, the piece pushed off one end
 // popping back on at the other; a swipe takes hold of a line and moves it as far as the finger goes. The rules of the
 // game come later; this is the toy.
@@ -32,17 +32,19 @@ import { SKINS, type Kind, type Mood, type SkinId } from "./skins";
 import { clack, wake } from "./sound";
 
 export type Skin = SkinId;
-const COLS = 6, ROWS = 6;
+const COLS = 6, ROWS = 8;
 // the tower as it's made, top to bottom: the cubes' five colours and pink (Marcos, 18 Dec: "we could add a figure
 // color pink to see if we can have more"; no white: that's Sr. Cubo's), and the three Sr. Cubos (two squares'
 // places each)
-const MADE: Kind[][] = [                                 // (six by six, Marcos, 18 Dec: "have more blocks let's try a 6x6";
-  ["red", "red", "red", "red", "cubo", "cubo"],          // five of each colour)
-  ["orange", "orange", "orange", "orange", "orange", "red"],
+const MADE: Kind[][] = [                                 // (six across and eight tall, Marcos, 18 Dec: "let's make it 8x6";
+  ["red", "red", "red", "red", "cubo", "cubo"],          // seven of each colour)
+  ["red", "red", "red", "orange", "orange", "orange"],
+  ["orange", "orange", "orange", "orange", "yellow", "yellow"],
   ["cubo", "cubo", "yellow", "yellow", "yellow", "yellow"],
-  ["green", "green", "green", "green", "green", "yellow"],
-  ["blue", "blue", "cubo", "cubo", "blue", "blue"],
-  ["pink", "pink", "pink", "pink", "pink", "blue"],
+  ["yellow", "green", "green", "green", "green", "green"],
+  ["green", "green", "blue", "blue", "blue", "blue"],
+  ["blue", "blue", "cubo", "cubo", "blue", "pink"],
+  ["pink", "pink", "pink", "pink", "pink", "pink"],
 ];
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
@@ -151,6 +153,16 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const stepOf = (col: boolean) => (col ? stepY() : step());
   const slotX = (c: number) => pad + c * step();
   const slotY = (r: number) => pad + r * stepY();
+  // B: a belt under each row, rolling with it as the row goes (Marcos, 18 Dec: "behind the blocks there should be a
+  // rugged kinda conveyor belt"): under the finger it follows the drag, and it rolls on to where the row lands
+  const belts = look.belt ? Array.from({ length: ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; }) : [];
+  const rolled = Array<number>(ROWS).fill(0);           // how many steps each belt has rolled
+  const roll = (r: number, extra = 0, held = false) => {
+    const b = belts[r];
+    if (!b) return;
+    b.classList.toggle("sc-belt-held", held);
+    b.style.backgroundPositionX = `${Math.round((rolled[r] * step() + extra) / u) * u}px`;
+  };
   function layout() {
     const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
     if (w <= 0 || h <= 0) return;
@@ -169,6 +181,12 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     tower.style.setProperty("--gap", `${gap}px`);
     ground.style.top = `${-back.over * u}px`; ground.style.bottom = `${-back.under * u}px`;
     tower.style.margin = `${back.over * u}px 0 ${back.under * u}px`;
+    belts.forEach((b, r) => {
+      // each belt as tall as its row and half the gap above and below, so the belts meet rim to rim
+      b.style.left = `${pad - u}px`; b.style.top = `${slotY(r) - gap / 2}px`;
+      b.style.width = `${COLS * size + (COLS - 1) * gap + 2 * u}px`; b.style.height = `${sizeY + gap}px`;
+      box(b, [2, 2, 2, 2], u); roll(r);
+    });
     ui.fit(u, pad);
     for (const cell of cells) { cell.x.x = slotX(cell.c); cell.y.x = slotY(cell.r); cell.x.v = cell.y.v = 0; }
     draw(true);
@@ -224,6 +242,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       if (p.kind === "cubo") mood(p, "happy", 700);
     }
     regrid();
+    if (axis === "row") { rolled[i] += k; roll(i); }
     if (!quiet) { moves += Math.abs(k); showCount(); clack(1, steps); haptic.select(); }
     kick();
   }
@@ -318,6 +337,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       if (col) { p.y.x = pad + rel; p.x.x = slotX(p.c); } else { p.x.x = pad + rel; p.y.x = slotY(p.r); }
       p.s.x = s; p.s.v = 0;
     }
+    if (!col) roll(l.i, off, true);
   }
   tower.addEventListener("pointerdown", (e) => {
     if (down) return;
@@ -383,6 +403,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
       regrid();
       moves += Math.abs(k); showCount();
     }
+    if (g.l.axis === "row") { rolled[g.l.i] += k; roll(g.l.i); }
     // each piece carries on from where the finger left it, on the springs; one that's further from its place than
     // most of a step is round the wrong end: it goes on out that end and pops back on at the other
     for (const p of g.l.cells) {
@@ -404,6 +425,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     if (!down || e.pointerId !== down.id) return;
     down = null;
     if (dragging) held(dragging.l, false);
+    if (dragging?.l.axis === "row") roll(dragging.l.i);
     if (dragging) for (const p of dragging.l.cells) if (Math.abs((dragging.disp.get(p)?.rel ?? 0) + pad - (dragging.l.axis === "col" ? slotY(p.r) : slotX(p.c))) > stepOf(dragging.l.axis === "col") * 0.75) p.s.x = 0;
     dragging = null; kick();
   });
@@ -427,6 +449,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     wake(); haptic.select(); clearTimeout(mixing);
     for (const cell of cells) { [cell.r, cell.c] = cell.home; cell.pop = null; cell.s.v -= 4; if (cell.kind === "cubo") mood(cell, "happy", 800); }
     regrid();
+    rolled.fill(0); belts.forEach((_, r) => roll(r));
     moves = 0; showCount(); clack(0.8, steps); kick();
   });
 
