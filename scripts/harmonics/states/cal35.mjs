@@ -1,5 +1,6 @@
 // Cal35's states for the harmonics audit (scripts/harmonics/audit.mjs): a line being written, a result picked,
-// the long-press menu, the link banner, the search sheet with its hits, the history, and a snap folder.
+// the long-press menu, the link banner, Calcbot's pages (more keys, the tape), the search sheet with its hits, the history,
+// and a snap folder.
 export default async function states(page, check) {
   const board = page.locator(".cal-board");
   const b = await board.boundingBox();
@@ -33,6 +34,26 @@ export default async function states(page, check) {
   await check("menu on a result");
   const link = page.locator(".cal-mi[aria-label='Vincular']");
   if (await link.count()) { await link.click(); await page.waitForTimeout(300); await check("link banner"); await page.locator(".cal-banner button").click(); }
+  // Calcbot's keypad: slide left for more keys, right (twice) for the tape and its search bar
+  const pad = await page.locator(".cal-pad").boundingBox();
+  const swipe = async (dx) => {
+    const y = pad.y + pad.height / 2, x0 = pad.x + pad.width / 2;
+    await page.mouse.move(x0, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) { await page.mouse.move(x0 + (dx * i) / 10, y); await page.waitForTimeout(16); }
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+  };
+  await swipe(-200);
+  await check("more keys");
+  await swipe(200);
+  await swipe(200);
+  await check("the tape");
+  await page.locator(".cal-tape-find input").fill("zz");
+  await page.waitForTimeout(200);
+  await check("the tape, nothing found");
+  await page.locator(".cal-tape-find input").fill("");
+  await swipe(-200);
   await page.locator(".cal-keys button[aria-label='Buscar en BC'], .cal-key.find").first().click().catch(() => {});
   await page.waitForTimeout(600);
   await check("search sheet");
