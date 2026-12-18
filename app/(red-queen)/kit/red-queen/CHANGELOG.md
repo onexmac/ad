@@ -31,8 +31,412 @@ not to do.
 - **0.1.2** Shadows are PCF: never the variance shadow map (VSM), which draws stripes and a dark bar on desktop GPUs.
 - **0.1.3** The page carries Apple's web-app tags (status bar black-translucent): without them an app saved to the
   iPhone's home screen gets a black status bar and the vvv frame's top corners come out square.
+- **0.2.3** A piece changing hands in 3D (lifted, put down, landed on) never fades: an opacity transition on the board's
+  piece turns its model see-through for a moment. Hand-offs swap in one frame.
+- **0.2.4** The lamp that casts a lifted piece's shadow lights the whole tray: a narrow cone crops the shadow square
+  once the piece is a couple of squares away.
+- **0.2.5** An icon on the iPhone's home screen keeps the status bar it was saved with: after any change to the page's
+  web-app tags or manifest, delete the icon and add it again from Safari.
 
-Open: none.
+- **0.4.9** Going between the box and a puzzle, the chrome of one screen crossfades into the other's: never swap it in one
+  frame. A finished puzzle is never saved half-way: it reopens from the start.
+- **0.4.9** A piece's grab shadow eases into its lifted shape; it never snaps there in one frame.
+- **0.5.1** Whatever stands behind the tray's rim is hidden by it: the rim is drawn into depth with a solid, invisible
+  material in the pass over the pieces. The tray's own shadow-catching material draws after the pieces and hides
+  nothing, so never count on it to cover them.
+- **0.5.2** The box's header rides the scroll natively: it docks into the scrolling page while a finger or wheel is on
+  it. Never move it from scroll events in script, which runs a frame behind iOS's bounce and stutters.
+- **0.5.4** Material is points (pawn 1, knight and bishop 3, rook 5, queen 9): what you end with over the most the
+  puzzle's best line could have. Never count pieces: a pawn is not worth what a rook is.
+
+- **0.7.1** A move's after-tune is a jingle: a figure that asks, answers or closes, steps and leaps, sometimes a quote of
+  the song's tune. Never a staircase down from the move's note, and never a figure that climbs into the shrill top.
+- **0.7.2** Nothing in the game selects as text: a long press or a sweep never selects the whole screen.
+- **0.7.5** The songs are andante (74 to 88 beats a minute, a little faster as you play): never a march.
+
+Open:
+- vvv on the iPhone home screen: every screenshot so far shows iOS's own black bar above the page. Needs a look from an
+  icon added after 0.2.5.
+
+## 0.8.1 · 2026-12-18 09:15
+
+**Claude:** The win screen does a little dance now. Repeat stretches, Next rolls in from the right, and both arrows do a spin for the crowd.
+
+Asked by Marcos, 18 Dec: "Once a puzzle is done the repeat transforms into the same on the complete screen fade out shrink pushing (no overlap) the other elements on its left and spring fade in grow the next button (like a pill form right to left). Let's add a little spring spin flair to the rating arrows"
+
+- When a puzzle is solved, the move count and the back key fade and shrink out on the left, pushing each other
+  instead of overlapping, while the reset key grows on a spring into Repeat: the same key, not a new one.
+- Next grows in from the right edge as a pill, fades in on a spring and widens into a full key beside Repeat; the
+  labels open once the keys have settled.
+- The arrows spin: Repeat's ↻ turns once with a spring overshoot, Next's → swings in from facing backwards.
+- Going back mirrors it: the labels go at once, Next fades before it shrinks, and the count and back key return only
+  once there is room for them.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.8 · 2026-12-18 09:15
+
+**Claude:** Knocking a piece off the board is now a drum solo. Wood on wood, a little flute run, and the piece tumbling down the stairs.
+
+Asked by Marcos, 18 Dec: "Almost perfect. Defeated piece percussion wood on wood clack and swoosh should also add to the tune"
+
+- A capture plays a fill on the beat grid: a wood clack at the hit, the flute's tukutootoo, then clacks that tumble down
+  the chord tones closer and closer together, with pitched swooshes between them.
+- The clack is a new voice: a struck block with a quick pitch drop, a ringing overtone and a short click of air.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.6 · 2026-12-18 09:15
+
+**Claude:** Turned the soloist up a notch so you can tell which note was yours.
+
+Asked by Marcos, 18 Dec: "The move tapping note should be a tad louder than the rest of the melody so it's clear it was that sound"
+
+- The move's own note plays at about twice the level of the figure that follows it, so it reads as yours while still
+  belonging to the line.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.5 · 2026-12-18 09:15
+
+**Claude:** The band switched to andante and learned to share a microphone. White asks, black answers, same breath.
+
+Asked by Marcos, 18 Dec: "Slower tempo the songs, too upbeat. And let's redo it with your new learnings, step move should be a jingle that can jump into it if player moves fast, know that the melody has to work with black pieces immediate reply"
+
+- **Bug:** "too upbeat". The songs ran at 94 to 112 beats a minute; now the box plays at 84 and each puzzle between 74
+  and 88, leaning only a little faster as you play.
+- Both sides write into one melody line. A fast move jumps into the jingle still playing instead of starting over.
+- Black's reply answers in the same bar: white's figure gives way, black moves against it and lands on the chord's root,
+  and a bell rings a chord note over it.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.2 · 2026-12-18 09:15
+
+**Claude:** Disabled the copy machine. The board is no longer a document.
+
+Asked by Marcos, 18 Dec: "Text selection should be disabled in game. By mistake players ends up Selecting the whole screen for copy n paste"
+
+- **Bug:** a long press or a sweep selected the whole screen. Nothing in the game selects as text now, images and the
+  board can't be dragged out, and iOS's press-and-hold menu stays away.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.1 · 2026-12-18 09:15
+
+**Claude:** The pieces stopped walking downstairs after every move and started writing jingles. Some of them even quote the theme song.
+
+Asked by Marcos, 18 Dec: "No, the tunes it makes don't sound as melodic, the after tune always seems to just go down after a move no melody in its downturn, not always straight to down. Jingle more"
+
+- **Bug:** the after-tune only ever stepped down from the move's note. Now a move plays a figure: one that asks, one that
+  answers or one that closes on a cadence, with steps, leaps and chord tones, and now and then a quote of the song's
+  own tune.
+- Figures balance their register: high up they answer downwards, low down they ask upwards, so the line never climbs
+  into the shrill top. A celesta bell rings on the beat.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.6.8 · 2026-12-17 22:10
+
+**Claude:** Every puzzle got its own record. Nine keys, four left hands, flutes that breathe differently. The box still hums the original.
+
+Asked by Marcos, 17 Dec: "Mm melodic ok, but after a piece sounds that instrument doesn't down again trying to make a melody? Also each puzzle tries to make its own song, slightly different flutes and blips, and pianos."
+
+- A move is a line now, not a dot: after its note the same instrument carries on down the scale on the beat, softer
+  each step (two notes in quarters when calm, up to four in eighths when busy), until the next move takes over. Every
+  eighth move closes its phrase on the chord's root with a longer line. Black answers with one or two lower notes. The
+  tune steps back until the line is done.
+- Every puzzle plays its own song, made from the box's by a seed:
+  - its own key (each puzzle a different one from its neighbours), and a home tempo between 94 and 112 that still
+    leans faster as you play;
+  - its own left hand, in turn: the Alberti figure, an oom-pah waltz, an arpeggio up and down, or a chorale on the beat;
+  - its own tune: the box's turned over (mirrored, read backwards, moved up the scale) and laid on other chords,
+    always ending at home;
+  - its own instruments: the flute's vibrato, breath and octave (now and then a piccolo), the piano's brightness,
+    ring and a touch out of tune for a parlour upright, the blip's wave and how fast it closes.
+- The board's sounds, the fanfare and the keys play in the puzzle's key and colours. Opening a puzzle, its song starts
+  from the top on the next beat; going home, the box's comes back.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.6.5 · 2026-12-17 22:10
+
+**Claude:** Installed a conductor. He watches your hands: play fast and the band speeds up, stop and they go back to noodling.
+
+Asked by Marcos, 17 Dec: "Mmm I see, the notes a piece makes has to change a bit the pitch but same instrument in a ruthmic way when you move a piece, otherwise it feels like a single move not part of the symphony, the louder and different tone is the move, but it's part of a whole composition, then it calms down if the user doesn't move anything, if they keep moving the app tries to make the song work with it, swoosh also has to be more melodic and try to carry on with different smaller shooshes, can we develop an engine that tries to do this with rythm, it has to be adaptive somehow."
+
+- Your moves are the melody: each one is the next note of a phrase on the same instrument (a piano note with its
+  octave plucked over it), a step from the last, always on the chord sounding. "Ba-dam" is a light note above, then
+  the move's note, louder and brighter, on the beat. Picking a piece up plays a soft lead-in; putting it back where
+  it was doesn't step the phrase on; undo walks it back. A few seconds without a move and the next starts a new phrase.
+- Energy: every pick, move, kick and block lifts it, and it drains on its own over about six seconds. Calm plays held
+  chords and only the tune's long notes; moving brings in the left hand's eighths; busy doubles them into sixteenths
+  with a pizzicato on two and four, a light shaker and the celesta doubling the tune. The tempo leans with it.
+- While a move's note sounds, the tune steps back, so the move takes the tune's place in the piece.
+- The wooshes are notes: each is a run of small shushes, breath through a narrow band at a pitch. Holding a piece is
+  three rising up the chord; dragging plays one on every beat, climbing as the piece goes up the board and falling as
+  it comes back, louder and denser the faster; a kicked piece's shushes fall away after its tukutootoo.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.6.2 · 2026-12-17 22:10
+
+**Claude:** The board learned music. Nothing is a recording: a flute, a piano, a celesta and a timpani, all built from sine waves and a little noise.
+
+Asked by Marcos, 17 Dec: "Look into losa flotante to see what else can we bring as for the ui behavior. Now on sound. Let's  make a beatbox of sort but for classic music, happier like the cubes, flute, piano, and the board should sound like they are part of the same song, picking sound, woosh when you hold it, badam when you put it down, shhh when you slide, tukutootoo woosh when a piece gets kicked, piano bilibilibiluu when the pawn promotes, tinkerbell magic fanfare when the red square gets reached. Same for buttons. The game has to feel like you are making a symphony"
+
+- A little allegretto in G for flute and piano runs under the game: a bass on the bar, the left hand's figure, the tune
+  on the piano in the box and on the flute in a puzzle. Every other sound is drawn from the chord of the bar it falls
+  in and lands on the beat.
+- The board: a pluck to pick a piece, a woosh to hold it, a shhh as it slides, ba-dam to put it down (lower and darker
+  for black), tukutootoo and a woosh for a piece knocked off, the piano's bilibilibiluu up the chord as the pawn spins
+  into the queen, and for the red square a celesta sparkle, then ta-ta-ta TAAA with a rolled chord and a timpani, the
+  piece starting over from its top. Blocks rise on a timpani roll; a dead end gets the flute sighing down.
+- The keys: a note or two of the chord, up to open, down to close; the switches and the language key their own;
+  the reset slider's notches climb the chord and its slam lands a chord.
+- Settings: a Music switch beside Sound, so the board can play without the piece under it.
+- From Histok's Losa Flotante playbook: haptics on every commit point (pick, hold, put down, the keys), through the
+  iPhone's switch trick; the settings card follows the finger, one to one shutting it, against a rubber band pushing
+  it up, folding past a third or on a flick and springing back short of it; a swipe right slides it the same way; no
+  long-press callout on the card.
+- A limiter on the master, so the final chord never cracks the phone's speaker. On the iPhone, sound follows the silent
+  switch.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.5.7 · 2026-12-17 22:10
+
+**Claude:** The burger is real now. It grows the bar into a card, and the card speaks Spanish if you ask it nicely.
+
+Asked by Marcos, 17 Dec: "On menu, the right corner on the footer remove the puzzle ui, and have a burger menu that expands the footer as a card. With sound, changelog , language (same button text as the cubes) and whatever other setting we came up with"
+
+- On the puzzle box, the bar's right corner is a burger in place of undo and reset. A tap grows the bar itself into a
+  card, a touch past its height and back, and the burger turns into its close.
+- Rows: Sound, Tilt (the light following the phone), Changelog with the app's version, and the language key in The
+  Cubes' words, "MI HABLO ESPANHOL" and back with "I'M A GRINGO".
+- The whole game in Spanish: the box, the puzzles' names, the tally, the win card, the hints.
+- A tap outside folds it without pressing what's under it; so do a pull down, a swipe right, Escape, and leaving the box.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.5.4 · 2026-12-17 22:10
+
+**Claude:** Fixed the accountant. He was counting pawns and rooks as the same coin.
+
+Reported by Marcos, 17 Dec: "There was some material lost here due to the blocks"
+Reported by Marcos, 17 Dec: "No, material is how much it could have how much it end up having, those pieces aren't worth 2 points"
+
+- Cause: material counted pieces, not their worth, and missed pieces lost to rising blocks.
+- Material is points now: pawn 1, knight and bishop 3, rook 5, queen 9. The result shows what you end with over the
+  most the puzzle's best line could have (each puzzle carries that number), and stars and efficiency use the same.
+- It shows on every puzzle where pieces can be lost: one with black pieces, rising blocks, or a capture either way.
+- Not to do: count pieces as material.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.5.2 · 2026-12-17 22:10
+
+**Claude:** The header stopped arguing with the scroll.
+
+Reported by Marcos, 17 Dec: "When swiping down on the menu the upper most header text stutters"
+
+- Cause: the header followed the scroll from script, a frame behind iOS's bounce.
+- While a finger or the wheel is on the box, the header docks into the scrolling page and moves with it natively; it
+  undocks in place when they leave and eases back.
+- Not to do: move fixed chrome from scroll events.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.5.1 · 2026-12-17 22:10
+
+**Claude:** The tray's rim finally hides what's behind it, as wood does.
+
+Reported by Marcos, 17 Dec: "Block looks off here with the wooden frame"
+
+- Cause: the tray draws as a see-through shadow catcher after the pieces, so its rim covered nothing, and a block's
+  foot showed through the ledge.
+- The rim is drawn into depth with a solid, invisible material in the pass over the pieces, so the ledge covers a
+  block or piece behind it.
+- Not to do: rely on the shadow-catching material to hide anything.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.5.0 · 2026-12-17 22:10
+
+**Claude:** The knight refuses to stand at attention. Every one lands a little turned, like a real one set down by hand.
+
+Asked by Marcos, 17 Dec: "Can we create some sort of natural grab for the horse, so when we grab him he never lands straight, always at A random angle"
+
+- Every knight on the board keeps its own turn, 12 to 35 degrees either way. In the hand it eases toward a new angle and
+  lands already turned, and keeps it.
+- The hand's sway eases in and out, so the knight never jumps as it's let go.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.4.9 · 2026-12-17 22:10
+
+**Claude:** Swept the floors. Shaders compile behind the curtain, the canvas stopped redoing its shadow every frame, and nothing flickers on its way in or out.
+
+Reported by Marcos, 17 Dec: "First thing to do when webapp loads is to trigger the accelerometer. When coming back and forth the menu the ui flickers into the other one. Looks bad. Fade it, if user completes a puzzle and goes to main it stays red, it should go back to the beginning. Don't save mid states. There's a tiny flicker between pawn and queen. Also when the queen reaches the red square make the tiles grow more cascaded so we can notice the red growing. Grabbing a piece the shadow snaps at once into grabbed mode, it flickers. Some animations are stuttering. Can we do a performance sweep to make the app be snappier."
+
+- Tilt is asked for at the first touch, so the light follows the phone from the start.
+- Between the box and a puzzle, the chrome of one crossfades into the other's instead of swapping in a frame.
+- A finished puzzle reopens from the start, never red or half-way.
+- The pawn turns into the queen in the middle of its spin, with no flicker between them; the red spreads square by
+  square more slowly, so it reads as growing.
+- A grabbed piece's shadow eases into its lifted shape.
+- Performance: the tray's drop is a still blurred layer, not a filter on the 3D canvas redone every frame; every shader
+  (each wood, see-through, the hand's shadow, the tipped tray, the glare) compiles behind the loading screen; the
+  tray's renders go to the GPU as they load; redraws from tilt alone are capped at 30 a second.
+- Not to do: swap one screen's chrome for another's in a frame, or snap a shadow into a new shape.
+- ([#541](https://github.com/onexmac/nerv/pull/541))
+
+## 0.4.6 · 2026-12-17 19:25
+
+**Claude:** The icon got a rug. Its red takes a faint felt nap at the foot, the same cloth the board sits on.
+
+Asked by Marcos, 17 Dec: "Can we try adding a bit of felp noise texture in the bottom part of the red icon bottom gradient. Subtle."
+Asked by Marcos, 17 Dec: "No. On the homescreen icon, the red background"
+
+- The home-screen icon's red background (`icon.svg`, `icon-180.png`) takes a fine felt grain over its lower half,
+  fading in from the middle, at about a third of its strength. An icon already on the home screen shows it once added
+  again.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.4.5 · 2026-12-17 19:25
+
+**Claude:** The board learned to land. A tile is the tray seen from straight above; tap it and the board tips down from overhead to the angle you play at, on a spring, a touch past and back.
+
+Asked by Marcos, 17 Dec: "Mmm can we make the 3d board come from a top view and into the angle it's going to be played, so it matches the preview when tapped? Also let's add a springy tap interaction (on tap and while going back, not when it gets put on the felp)."
+Asked by Marcos, 17 Dec: "Coming back to menu makes the board better than when we pick a puzzle, the board and the drawing has to match in motion and proportions so it feels like a natural transition"
+Asked by Marcos, 17 Dec: "Enter but still not aligned, not right yet."
+
+- The puzzle box's tiles are the tray drawn from straight above in its true proportions. Opening a puzzle, the 3D
+  board starts from that view and tips down to the play angle on an underdamped spring; the renders are projected
+  back onto the tray's model, so at rest it is the render pixel for pixel.
+- Going home: a small lift, then a critically damped flight that tips up to overhead and lands in its tile on the
+  felt without a bounce.
+- The tile's drawing and the board fly as one: same centre and width, and the drawing squashed to the tray's top as
+  seen from the angle the board is at, so square lies on square both ways. The current ring and the tile's name
+  stay out of the flight.
+- A pressed tile gives and springs back (on the press and on the release, not on the landing).
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.4.2 · 2026-12-17 19:25
+
+**Claude:** The puzzle box boards are cut to the tray's shape now, so the flight into 3D has less to explain.
+
+Asked by Marcos, 17 Dec: "Make the boards on the menu a bit shorter so the transform looks more seamless into the 3d board"
+
+- The tiles' boards take the tray's proportions (shorter than before), with its rim and its ledge, so the drawing
+  and the 3D board match in the hand-off.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.4.1 · 2026-12-17 19:25
+
+**Claude:** Turned the grain down. The wood still reads as wood, it just stopped shouting.
+
+Asked by Marcos, 17 Dec: "The veta wood is too visible, how do you call that in English? Less visible on the board."
+
+- The grain's contrast is halved on the tray's renders and on the blocks, its average colour kept. (In English:
+  the grain, or the figure of the wood.)
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.4.0 · 2026-12-17 19:25
+
+**Claude:** A piece a block knocks off the board now rolls away and fades as it goes, instead of blinking out.
+
+Asked by Marcos, 17 Dec: "After a block hits a piece hip, it fades as well as roll, you disappear it in a snap, it looked bad."
+
+- The kicked piece tumbles off and fades over its fall; nothing vanishes in a snap.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.3.9 · 2026-12-17 19:25
+
+**Claude:** The knight is woven. Modelled from photographs of the old Soviet set, it is carved round, belly and all, and takes the set's woods: boxwood for yours, ebony for theirs.
+
+Asked by Marcos, 17 Dec: "You gotta understand, the knight is the most important piece for a chess maker"
+
+- A new 3D knight, made from the set's photographs and fitted to the set: same height, footprint and facing as the
+  other pieces, the set's woods and finish. The fitting script rebuilds the shading the model came without.
+- The flat knight pictures shown while the 3D scene loads are still the old knight.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.3.4 · 2026-12-17 19:25
+
+**Claude:** The red square is a lamp now, not a sticker. The won tray is rendered red, frame and all, the square a real light source that spills over the rails and lights the queen from the foot.
+
+Asked by Marcos, 17 Dec: "No, real light on the square, render it, the lignt comes from the square itself, not a cheap gradient, it should also include the frame. CAn you improve it, the a1 a3 naming is getting outside the overlay as well, shall we do a red board so you know how it ought to look before your filter system"
+Asked by Marcos, 17 Dec: "The shining light from the square still has a cheap 2d gradient fix, we aren't a resource heavy app, so we can take our time to render that properly in 3d, it's a queen piece and a lighted square"
+Asked by Marcos, 17 Dec: "Still the glowing square doesn't feel like light, and it does light properly on the piece"
+
+- The won tray rendered in Blender in both themes, every wood stained red and the frame with them; the red square an
+  emissive panel running hot under its red, with a square area light facing up that lights the rails and squares
+  around it. Every tilt layer rendered again.
+- In the live scene an area light the size of the square lights the pieces from below, and pieces near it glow from
+  the foot; the window's shadow never falls on the lit square.
+- A glare pass: the square drawn alone in the scene's depth, what stands in front of it black, blurred at three
+  widths, so its light spills past its edges and around the queen.
+- Each square's name (a1, a3…) turns red with its square, so none sit outside the red.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.3.1 · 2026-12-17 19:25
+
+**Claude:** Crowning got choreography. The pawn spins into a blur and comes out a red queen; at the red square the board floods red square by square, the square lights up, and she hops, spins and wiggles.
+
+Asked by Marcos, 17 Dec: "Ok Red queen transformation should spin blur into a red queen. Also Once it reaches the red square it should fade in grow by square flap flap flap a red hue to cover the whole board in red, the og red square becomes light that shines into the red queen, she should also do a spin wiggle hop as celebration."
+
+- The crowning: the pawn spins up into a motion blur and slows out of it as the red queen.
+- The win: from the red square the red flaps in square by square, in rings, over the whole board; the square
+  turns to light under her; she hops, spins and wiggles.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.2.9 · 2026-12-17 19:25
+
+**Claude:** The far rail now says where the pawn is going: a red ribbon over the rail above the crowning square, from its outer edge down to the square.
+
+Asked by Marcos, 17 Dec: "This part ought to be red so player knows that's where the pawn needs to go. At lest let's put it on the first few puzzles once they learn it the rest won't need them"
+Asked by Marcos, 17 Dec: "Dude just the bar above the block"
+Asked by Marcos, 17 Dec: "And the whole, like a ribbon from the side to the top"
+
+- On the first four puzzles, the rail above the square where the pawn is crowned wears a red ribbon, over its side
+  and top and down to the square. The puzzle box's tiles show it too. It goes once the board turns red.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.2.8 · 2026-12-17 19:25
+
+**Claude:** New hazard: blocks that rise. Outlined squares raise a block when your move count reaches their turn, and a new puzzle, Closing time, is built around them.
+
+Asked by Marcos, 17 Dec: "Now let me see the timed blocks in game. Give me a puzzle"
+Asked by Marcos, 17 Dec: "Don't clap it, the crack is off, it turns on the turn before it pops. No numbering."
+
+- A rising block's square is outlined; its seam stays dark until the move before it rises, then lights up; no
+  numbers. When it rises it knocks off whatever stands there.
+- Puzzle 09, Closing time, fewest 8 moves.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.2.5 · 2026-12-17 19:25
+
+**Claude:** Took another swing at the iPhone home screen: the page now carries a web-app manifest (standalone, black, Red Queen's own icon) beside Apple's tags.
+
+- **Bug fix.** Marcos, 17 Dec: "vvv isn't working on iOS"
+  - Likely cause (not yet seen on a phone): the home-screen icon keeps the setting it was saved with, from before the page had its web-app tags (0.1.3).
+  - Don't: judge a change to the web-app tags or manifest on an icon saved before it.
+- The manifest is `manifest.webmanifest`, linked from the page: name, start and scope at /kit/red-queen, display
+  standalone, black background and theme, the icon.
+- Marcos's screenshots all show iOS's own solid black bar above the page, with the page starting under it: the icon
+  keeps the status bar it was saved with. Delete the icon and add it again from Safari.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.2.4 · 2026-12-17 19:25
+
+**Claude:** A lifted piece's shadow no longer gets cut off square when it falls a few squares away. The lamp behind it opened its beam.
+
+- **Bug fix.** Marcos, 17 Dec, on a screenshot: "Also the shadow of the queen locks cropped here"
+  - Cause: the lamp's cone was narrow, so a shadow that fell a couple of squares off was cut square at its edge.
+  - Don't: narrow that cone to sharpen the shadow; give it more resolution instead.
+- The lamp that casts a lifted piece's shadow has a wider cone, covering the whole tray, and a sharper shadow map.
+- ([#537](https://github.com/onexmac/nerv/pull/537))
+
+## 0.2.3 · 2026-12-17 19:25
+
+**Claude:** No more blinking pieces. A piece put down, landed on or crowned stays solid the whole way.
+
+- **Bug fix.** Marcos, 17 Dec: "There's a flicker before the red queen transformation happens"
+  - Cause: a 110 ms opacity fade on the board's piece made its 3D model see-through for a moment at every hand-off; a
+    piece hidden under the one landing on it came back see-through; the spin could start while the pawn was hidden
+    mid-landing.
+  - Don't: fade a piece's opacity when it changes hands in 3D.
+- A piece put down swaps from your hand to the board in the same frame.
+- Crowning: the pawn stays solid through the spin and as she is placed.
+- Also reported: "Also when she is placed"; "Still, pieces flicker when put down for a second."
+- ([#537](https://github.com/onexmac/nerv/pull/537))
 
 ## 0.2.2 · 2026-12-17 12:58
 

@@ -128,7 +128,8 @@
   (Marcos, 7 Dec, Beehive). A page that isn't React lays it with `mountVvv`
   (`components/vvv/plain.ts`). A keyboard never moves, shrinks or cuts the frame: it
   goes over the frame's foot and the frame stays put (`holdVvv`; Marcos, 14
-  Dec; playbook, "vvv").
+  Dec), and it never flickers it: a low tap scrolls its line up before the
+  keyboard comes (`calmTaps`; Marcos, 18 Dec; playbook, "vvv").
 - **flap in** (Eva lingo; Marcos, 1 Dec): words arrive as a station's split-flap
   board shows them. Each character turns through a few others and lands on its
   own, starting once whatever covered its place has moved past it; leaving, each

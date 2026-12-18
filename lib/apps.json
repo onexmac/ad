@@ -79,6 +79,12 @@
       "tagline": "Adelante",
       "apps": [
         {
+          "slug": "cal35",
+          "name": "Cal35",
+          "description": "Prueba de 120 Hz: cuántos cuadros le da el iPhone a una página web, antes de que llegue la calculadora",
+          "code": "app/(cal35hz)/ad/cal35"
+        },
+        {
           "slug": "puncheo",
           "name": "Puncheo",
           "description": "Puncheo de formaleta N1: pre-armado y pre-chorrea",
@@ -113,6 +119,12 @@
           "name": "KPI",
           "description": "El tablero de gerencia, las alertas de despacho y los sellos que salen: fotografialos y verificalos con la cámara",
           "code": "app/(kpi)/ad/kpi"
+        },
+        {
+          "slug": "babychain",
+          "name": "Babychain",
+          "description": "Un historial que solo crece, donde cada registro prueba de dónde vino: cómo funciona, con el diagrama del Sr. Cubo, y una cadena viva para intentar engañarla",
+          "code": "app/(babychain)/ad/babychain"
         }
       ]
     }
