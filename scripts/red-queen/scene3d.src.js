@@ -475,6 +475,12 @@ addEventListener('pointermove', e => {finger = [e.clientX, e.clientY]}, {passive
 addEventListener('pointerdown', e => {finger = [e.clientX, e.clientY]}, {passive: true});
 
 let dirty = 6, last = performance.now(), sig = '';
+// the knight is set down by hand, never square to the board (Marcos, 18 Dec: "some sort of natural grab for the horse, so
+// when we grab him he never lands straight, always at a random angle"): each square holding a knight keeps its turn
+// (yawAt, by square, since the board's figures are rebuilt every move); in the hand he turns, eased, from the turn he had
+// toward a new one, so he comes down already turned and keeps it; a knight that shows up anywhere else gets one of its own
+const yawAt = new Map(), knights = new Set(), isKnight = k => k === 'n';
+const askew = () => (Math.random() < .5 ? -1 : 1) * (12 + Math.random() * 23) * Math.PI / 180;
 function place(fig, p, dt, mode) {
   const ft = fig.querySelector('.ft')?.getBoundingClientRect(), tp = fig.querySelector('.tp')?.getBoundingClientRect();
   if (!ft || !tp) return;
@@ -487,7 +493,17 @@ function place(fig, p, dt, mode) {
     // it rises to the finger over a few frames, not in one (Marcos, 18 Dec: "Grabbing a piece the shadow snaps at once into
     // grabbed mode, it flickers")
     p.h += (want - p.h) * (down ? 1 - Math.exp(-dt / .07) : 1 - Math.exp(-dt / .09)); h = p.h;
-    yaw = -(parseFloat(lifted.style.getPropertyValue('--sway')) || 0) * Math.PI / 180 * 2.2; roll = 0; sc = 1;
+    // the sway follows the finger eased, and lets go of it the same way, so a piece let go of mid-swing comes down without
+    // a snap
+    const sw = -(parseFloat(lifted.style.getPropertyValue('--sway')) || 0) * Math.PI / 180 * 2.2;
+    p.sw = (p.sw ?? 0) + (sw - (p.sw ?? 0)) * (1 - Math.exp(-dt / (down ? .04 : .08)));
+    yaw = p.sw; roll = 0; sc = 1;
+    if (isKnight(p.k)) {
+      if (p.land == null) {const from = board.querySelector('.cell.selected'); p.turn = yawAt.get(+from?.dataset.i)?.yaw ?? 0; p.land = askew()}
+      p.turn += (p.land - p.turn) * (1 - Math.exp(-dt / (down ? .05 : .22))); yaw += p.turn;
+      // where he is coming down (back home too) takes the turn he lands with
+      const at = board.querySelector('.cell.landing-piece'); if (at) yawAt.set(+at.dataset.i, {k: p.key, yaw: p.land});
+    }
   } else if (cell?.classList.contains('promoting') || cell?.classList.contains('celebrate')) {
     const r = cell.getBoundingClientRect(); h = Math.max(0, (r.top + r.height / 2 - fy)) / (scale * cosE);
     // the crowning spin and the winner's hop turn her about her own axis (--spin, in turns); fast, she leaves a trail
@@ -495,6 +511,10 @@ function place(fig, p, dt, mode) {
   } else if (mode === 'flying' || cell?.classList.contains('arrive')) {
     const r = cell.getBoundingClientRect(), d = Math.hypot(fx - (r.left + r.width / 2), fy - (r.top + r.height / 2));
     h = Math.min(1.1, d / scale * .55);
+  }
+  if (mode !== 'hand' && isKnight(p.k) && cell?.dataset.i != null) {
+    const i = +cell.dataset.i; let y = yawAt.get(i); if (!y || y.k !== p.key) yawAt.set(i, y = {k: p.key, yaw: askew()});
+    yaw += y.yaw; knights.add(i);
   }
   const [x, z] = ground(fx, fy, h), op = +getComputedStyle(fig).opacity * (mode === 'flying' ? +getComputedStyle(fig.parentElement).opacity : 1);
   p.obj.position.set(x, h, z); p.obj.rotation.set(0, yaw, -roll); p.obj.scale.setScalar(sc);
@@ -535,7 +555,7 @@ function tick(now) {
   trayMat.uniforms.wo.value = wt >= 0 && Number.isFinite(won) ? won : 1;
   if (wt >= 0) trayMat.uniforms.goal.value.set(+fl.dataset.gc, +fl.dataset.gr);
   sig += `${wt.toFixed(3)},${trayMat.uniforms.wo.value.toFixed(3)};`;
-  const seen = new Set(); lift = -1;
+  const seen = new Set(); lift = -1; knights.clear();
   const take = (fig, mode) => {
     const key = keyOf(fig); if (!key) return;
     let p = live.get(fig); if (p && p.key !== key) {drop(p); p = null}
@@ -546,11 +566,12 @@ function tick(now) {
   for (const fig of kicks.querySelectorAll('.figure')) take(fig, 'flying');
   for (const fig of document.querySelectorAll('.lifted .model')) take(fig, 'hand');
   for (const [el, p] of live) if (!seen.has(el)) {drop(p); live.delete(el)}
+  for (const i of yawAt.keys()) if (!knights.has(i) && !board.children[i]?.classList.contains('landing-piece')) yawAt.delete(i);
   // the hand's shadow eases into its lifted look, and back out quicker, so it is home by the time the piece is down
   sLift = lift < 0 ? 0 : sLift + (lift - sLift) * (1 - Math.exp(-dt / (lift > sLift ? .14 : .06)));
   sig += `${sLift.toFixed(3)};`;
   // a test's trace of every piece, every frame (window.__rqTrace = [] to start it)
-  if (window.__rqTrace) window.__rqTrace.push({t: now, hand: lift, ps: [...live.values()].map(p => `${p.key}${p.hand ? '*' : ''}:${p.obj.visible ? 1 : 0}:${p.faded ? p.faded[0]?.opacity.toFixed(2) : 's'}:${p.obj.position.x.toFixed(2)},${p.obj.position.y.toFixed(2)},${p.obj.position.z.toFixed(2)}:${p.obj.scale.x.toFixed(2)}`)});
+  if (window.__rqTrace) window.__rqTrace.push({t: now, hand: lift, ps: [...live.values()].map(p => `${p.key}${p.hand ? '*' : ''}:${p.obj.visible ? 1 : 0}:${p.faded ? p.faded[0]?.opacity.toFixed(2) : 's'}:${p.obj.position.x.toFixed(2)},${p.obj.position.y.toFixed(2)},${p.obj.position.z.toFixed(2)}:${p.obj.scale.x.toFixed(2)}:${p.obj.rotation.y.toFixed(2)}`)});
   if (sig === lastSig && dirty <= 0) return;
   // a phone is never still: the light following the hand, with nothing else moving, redraws at most 30 times a second,
   // so the hand's tremor never keeps the whole scene drawing every frame (Marcos, 18 Dec: "Some animations are stuttering")
@@ -611,6 +632,7 @@ const glare = (() => {
   };
 })();
 // the tray and its squares under the page's marks, the pieces over them
+const rimDepth = new THREE.MeshBasicMaterial({colorWrite: false});
 function draw() {
   const tw = [mats.catcher], pw = [mats.box, mats.ebony, mats.crimson, mats.block, ...fades];
   const set = (list, on) => {for (const m of list) {m.colorWrite = on; m.depthWrite = true}};
@@ -642,7 +664,12 @@ function draw() {
   layer(3);   // over the page, the piece in hand shades what stands below it as any other
   set([...tw, mats.lifted], false); for (const m of pw) {m.colorWrite = true; m.depthWrite = true}
   for (const p of live.values()) p.shadow.visible = false;
+  // the rim stands in front of what is behind it (Marcos, 18 Dec: "Block looks off here with the wooden frame": a stone on
+  // the square behind the ledge showed its foot over the ledge's wood): over the page the tray is drawn into depth alone,
+  // solid, so it goes down before the pieces; as the see-through shadow catcher it went down after them and hid nothing
+  tray?.traverse(o => {if (o.isMesh) o.material = rimDepth});
   scene.environment = rOver.env; rOver.render(scene, camera);
+  tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
   if (glowU.gg.value > .002) glare(rOver);
   for (const m of [...tw, mats.lifted]) m.colorWrite = true;
 }
@@ -664,7 +691,7 @@ function warm() {
   try {
     scene.environment = rUnder.env; rUnder.compile(scene, camera); rUnder.compile(projScene, camera); rUnder.compile(trayScene, trayCam);
     tray?.traverse(o => {if (o.isMesh) o.material = mats.lifted}); rUnder.compile(scene, camera); tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
-    scene.environment = rOver.env; rOver.compile(scene, camera);
+    scene.environment = rOver.env; tray?.traverse(o => {if (o.isMesh) o.material = rimDepth}); rOver.compile(scene, camera); tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
     glowU.gg.value = .01; glare(rOver); glowU.gg.value = 0; rOver.clear();
   } catch (e) {console.warn('warm', e)}
   for (const p of ps) {
