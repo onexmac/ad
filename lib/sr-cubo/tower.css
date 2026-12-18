@@ -1,0 +1,187 @@
+/* Sr. Cubo's tower (./skins.ts draws the squares and Sr. Cubo; this lays the rest). Its colours are tokens here, on
+   .sc-b, and the rules below read only those. Beyond the vvt frame it is always black (html, body); the frame's
+   surface is the ground. --u is the pixel, set by the tower once it knows its size. */
+html, body { margin: 0; background: #000; }
+.sc { --held: #6ff3ff; }
+
+/* B: black for play and the title; pop-ups in Hunny's light colours (its paper and hunny themes: paper, hunny, line,
+   ink, accent) and keys in honey */
+.sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --white: #ffffff; --white-sh: #3a3d4e; --mute: #8a8ea0; --mute-sh: #22232b;
+  --hp-paper: #fbf8f1; --hp-grey: #9a8f7c; --hp-hunny: #f4e8ca; --hp-line: #e0cfa4; --hp-rule: #e7e0d3; --hp-ink: #2a2015; --hp-accent: #b9621d; --hp-card: #ffffff;
+  --belt: #22232b; --belt-hi: #3d3f4c; --belt-lo: #121318; --belt-rim: #34364a;
+  --honey: #f6c453; --honey-hi: #fde6a6; --honey-lo: #d08a1c; --honey-sh: #7a4b0c; --dim: rgba(0, 0, 0, 0.62); }
+
+.sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+/* vvt: the frame runs to the screen's top and pads itself below the status bar, so the page already starts under it;
+   the title, laid over the whole frame, pads itself (the page padding too put the bar twice as far down: Marcos, 18
+   Dec, drawing the time and the score up where they belong) */
+.sc-titles { padding-top: env(safe-area-inset-top); }
+.sc-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.sc-panel { position: relative; }
+.sc-tower { position: relative; touch-action: none; }
+.sc-cell { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell-h, var(--cell)); transform-origin: 50% 50%; will-change: transform; }
+.sc-cell svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Sr. Cubo: two squares and the gap between them wide, one tall (Cubo's face block) */
+.sc-cell.sc-cubo { width: calc(var(--cell) * 2 + var(--gap)); }
+.sc-bar { flex: none; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
+.sc-key { border: 0; padding: 0; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* behind the tower: an empty socket at every place */
+.sc-ground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.sc-ground svg { display: block; width: 100%; height: 100%; }
+/* the line in the hand: outlined in light a pixel wide */
+.sc-held svg { filter: drop-shadow(var(--u) 0 0 var(--held)) drop-shadow(calc(var(--u) * -1) 0 0 var(--held))
+  drop-shadow(0 var(--u) 0 var(--held)) drop-shadow(0 calc(var(--u) * -1) 0 var(--held)); }
+
+/* pixel letters (./font.ts) and pixel boxes: an outline a pixel wide in stairs (--out), the fill inside (--in) */
+.sc-px { display: inline-block; flex: none; width: calc(var(--u) * var(--pw)); height: calc(var(--u) * var(--ph)); }
+.sc-px svg { display: block; width: 100%; height: 100%; }
+.sc-box { position: relative; isolation: isolate; background: var(--box-line); clip-path: var(--out); }
+.sc-box::before { content: ""; position: absolute; inset: var(--u); background: var(--box-fill); clip-path: var(--in); z-index: -1; }
+/* a pixel key: its shadow a pixel down and right, the same stairs; pressed, the key goes down onto it */
+.sc-keyw { position: relative; display: inline-flex; }
+.sc-keyw::before { content: ""; position: absolute; inset: 0; transform: translate(var(--u), var(--u)); background: var(--key-shadow); clip-path: var(--out); }
+.sc-keyw .sc-key { display: flex; padding: calc(var(--u) * 2) calc(var(--u) * 3); }
+.sc-keyw:active .sc-key { transform: translate(var(--u), var(--u)); }
+
+/* ---- the interface (./menu.ts). Text: a letter in .f, its shadow in .s, the colour from the span's class. */
+.sc-tx .f { fill: var(--tf); }
+.sc-tx .s { fill: var(--ts); }
+.sc-t-white { --tf: var(--white); --ts: var(--white-sh); }
+.sc-t-mute { --tf: var(--mute); --ts: var(--mute-sh); }
+.sc-t-honey { --tf: var(--honey); --ts: var(--honey-sh); }
+.sc-t-key { --tf: var(--hp-ink); --ts: transparent; }
+.sc-t-head { --tf: var(--hp-ink); --ts: var(--hp-line); }
+.sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
+.sc-t-ink { --tf: var(--hp-ink); --ts: var(--hp-rule); }
+.sc-t-grey { --tf: var(--hp-grey); --ts: transparent; }
+
+/* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
+   Ship below */
+.sc-b { --key-shadow: var(--honey-sh);
+  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
+.sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
+.sc-time { display: flex; }
+.sc-time.sc-low { animation: sc-blink 0.5s steps(1, end) infinite; }
+.sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
+@keyframes sc-blink { 50% { opacity: 0.35; } }
+.sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
+.sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
+/* the two panels: the warehouse in front, the truck behind it, smaller and dimmed, standing whole above it (Marcos, 18
+   Dec: "The whole cargo should be visible from above"); Flip swaps them. Their places are set by menu.ts (--fy in
+   front, --by and --bs behind); the one going back fades out on its way and comes back behind the other, which grows
+   forward over it */
+.sc-stage { position: relative; }
+.sc-stage > .sc-panel { position: absolute; left: 50%; top: 0; transform-origin: 50% 0;
+  transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
+.sc-wh, .sc-flipped .sc-truck { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
+.sc-truck, .sc-flipped .sc-wh { z-index: 1; transform: translate(-50%, var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
+.sc-recede { animation: sc-recede 0.32s steps(8, end); }
+@keyframes sc-recede { 0% { opacity: 1; } 40% { opacity: 0; } 60% { opacity: 0; } 100% { opacity: 1; } }
+.sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
+/* the truck's bed: an empty socket at every free place, its loads over them */
+.sc-bed { position: relative; }
+.sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
+.sc-load { position: absolute; transform-origin: 50% 100%; }
+.sc-load svg { display: block; width: 100%; height: 100%; }
+.sc-pop-in { animation: sc-pop-in 0.36s steps(6, end); }
+.sc-drop { animation: sc-drop 0.42s steps(7, end); }
+.sc-away { transition: transform 0.4s steps(8, end), opacity 0.4s steps(4, end); transform: translateX(calc(var(--u) * 60)); opacity: 0; }
+@keyframes sc-pop-in { 0% { transform: scale(0.3); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+@keyframes sc-drop { 0% { transform: translateY(calc(var(--u) * -30)); opacity: 0; } 60% { transform: translateY(calc(var(--u) * 2)); opacity: 1; } 100% { transform: none; } }
+/* the gauge: ten segments in an outline, lit from the foot up, the empty ones dotted; full, it shines */
+.sc-gauge { flex: none; width: calc(var(--u) * 8); display: flex; flex-direction: column; gap: var(--u); padding: var(--u); box-sizing: border-box;
+  box-shadow: inset 0 0 0 var(--u) var(--seg); }
+.sc-seg { flex: 1; display: block; margin: 0 var(--u);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%235a5e72'/%3E%3C/svg%3E") 0 0 / calc(var(--u) * 2) calc(var(--u) * 2); }
+.sc-seg.sc-on { background: var(--seg); }
+.sc-gauge.sc-full { animation: sc-shine 0.8s steps(2, end) infinite; }
+.sc-gauge.sc-full .sc-seg.sc-on { background: var(--honey); }
+@keyframes sc-shine { 50% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); } }
+/* the foot's keys: lamps, dark when off and lit, glowing, when on; Ship shines when the truck is full */
+.sc-b .sc-bar .sc-keyw .sc-key { padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 5); }
+/* off, a lamp is a plain honey key; on, and Ship ready, it glows as a lit cubo does (Marcos, 18 Dec: "the current
+   highlight style it the standard style (minus the glow), and the pressed state should copy what we develop for the
+   cubos"): its outline honey, its fill a rounded block of light dithered out to a honey tint at the rim, three rings
+   round it, breathing; menu.ts draws the light for the key's size (--glow-fill, --glow-rings) */
+.sc-lamp { isolation: isolate; }
+.sc-lamp.sc-on .sc-key, .sc-bar.sc-ready .sc-ship.sc-lamp .sc-key { --box-line: var(--honey); }
+.sc-lamp.sc-on .sc-key::before, .sc-bar.sc-ready .sc-ship.sc-lamp .sc-key::before { background: var(--glow-fill) 0 0 / 100% 100%; }
+.sc-lamp.sc-on::after, .sc-bar.sc-ready .sc-ship.sc-lamp::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: calc(var(--u) * -3); background: var(--glow-rings) 0 0 / 100% 100%; animation: sc-glow 1.2s steps(1, end) infinite; }
+.sc-lamp.sc-shine { animation: sc-shine 0.8s steps(2, end) infinite; }
+/* Ship's slide: the key stretches left along a track laid over the other keys; ready from half way */
+.sc-slot { position: relative; display: block; height: 100%; }
+.sc-slot .sc-ship { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; }
+.sc-b .sc-slot .sc-ship .sc-key { width: 100%; box-sizing: border-box; justify-content: flex-end; }
+.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
+  height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
+  opacity: 0; pointer-events: none; transition: opacity 0.12s steps(3, end); }
+.sc-armed .sc-track { opacity: 1; }
+/* Cargo on: the cubos that fit glowing (./skins.ts draws the glow; it breathes here), the ones that don't flashing red; one tapped that won't go shakes */
+.sc-lit .sc-glow { animation: sc-glow 1.2s steps(1, end) infinite; }
+@keyframes sc-glow { 50% { opacity: 0.65; } }
+.sc-nofit svg { animation: sc-nofit 0.6s steps(1, end) infinite; }
+@keyframes sc-nofit { 0% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--red-glow)) drop-shadow(var(--u) 0 0 var(--red)) drop-shadow(calc(var(--u) * -1) 0 0 var(--red)); } 50% { filter: none; } }
+.sc-nope { animation: sc-nope 0.3s steps(6, end); }
+@keyframes sc-nope { 25% { translate: calc(var(--u) * -2) 0; } 75% { translate: calc(var(--u) * 2) 0; } }
+/* points over the finger: gold, glowing, white hot for their first two frames */
+.sc-float { position: absolute; z-index: 7; pointer-events: none; transform: translate(-50%, 0) scale(0.4); transform-origin: 50% 100%;
+  display: flex; flex-direction: column; align-items: center; gap: var(--u); filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); }
+.sc-float.sc-flash { filter: brightness(1.8) drop-shadow(0 0 calc(var(--u) * 3) var(--glow)); }
+
+/* the belts under the rows: dark rubber, in stairs at the ends where it turns round; it rolls in steps as its row
+   lands. On it, chevrons two a place, raised (lit along their top edges, shaded under), pointing the way the last
+   slide set off (.sc-belt-l: left); no treads (Marcos, 18 Dec: "Arrows on the conveyor closer together and with some
+   bevel. No dots.") */
+.sc-belt { position: absolute; clip-path: var(--out); background-color: var(--belt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 20' shape-rendering='crispEdges'%3E%3Crect x='2' y='4' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='2' y='13' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%23121318'/%3E%3Crect x='2' y='15' width='1' height='1' fill='%23121318'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23121318'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%23121318'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23121318'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%23121318'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23121318'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23121318'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23121318'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23121318'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='2' y='14' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='14' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%234a4e62'/%3E%3C/svg%3E");
+  background-size: calc(var(--u) * 9) calc(var(--u) * 20);
+  box-shadow: inset 0 var(--u) 0 var(--belt-rim), inset 0 calc(var(--u) * -1) 0 var(--belt-lo);
+  transition: background-position-x 0.24s steps(7, end); }
+.sc-belt.sc-belt-l { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 20' shape-rendering='crispEdges'%3E%3Crect x='6' y='4' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%236a6f86'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23121318'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%23121318'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23121318'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%23121318'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23121318'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%23121318'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23121318'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%23121318'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%23121318'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%23121318'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%234a4e62'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%234a4e62'/%3E%3C/svg%3E"); }
+.sc-belt.sc-belt-held { transition: none; }
+/* honey keys: an ink line, lit a pixel along the top, shaded two along the foot */
+.sc-hk .sc-key { --box-line: var(--hp-ink); align-items: center; justify-content: center; }
+.sc-hk .sc-key::before { background: linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) var(--u) calc(100% - var(--u) * 2), var(--honey-lo) calc(100% - var(--u) * 2)); }
+.sc-hk.sc-dim .sc-key::before { background: linear-gradient(var(--hp-card) 0 var(--u), var(--hp-paper) var(--u) calc(100% - var(--u) * 2), var(--hp-line) calc(100% - var(--u) * 2)); }
+.sc-hk.sc-dim .sc-key .sc-tx { opacity: 0.45; }
+.sc-b .sc-keyw .sc-key { padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 4); }
+
+/* the title screen: on black, over the play */
+.sc-titles { position: absolute; inset: 0; z-index: 5; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 10); background: var(--ground); }
+.sc-titles[hidden] { display: none; }
+/* Sr. Cubo and his name stand well apart from the menu (Marcos, 18 Dec: "way more margin between him and the menu") */
+.sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); margin-bottom: calc(var(--u) * 24); }
+.sc-hero svg { display: block; width: 100%; height: 100%; }
+.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 14); }
+.sc-item { display: flex; align-items: flex-start; gap: calc(var(--u) * 3); border: 0; padding: 0; background: none; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sc-item .sc-ptr { visibility: hidden; }
+.sc-item.sc-on .sc-ptr { visibility: visible; }
+.sc-blink .sc-item.sc-on .sc-ptr { visibility: hidden; }
+
+/* pop-ups */
+.sc-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.sc-layer.sc-up { pointer-events: auto; }
+.sc-back { position: absolute; inset: 0; background: var(--dim); }
+.sc-pop { position: absolute; left: 0; top: 0; --box-line: var(--hp-ink); --box-fill: var(--hp-paper); touch-action: none; }
+.sc-pop-in { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: var(--u); clip-path: var(--in); }
+.sc-pop-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 4);
+  background: var(--hp-hunny); border-bottom: var(--u) solid var(--hp-line); }
+.sc-pop-head .sc-keyw .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
+.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+/* a pop-up longer than the screen (the list of changes) scrolls inside its body */
+.sc-pop-body.sc-pop-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-sizing: border-box; }
+.sc-pop-scroll > * { flex: none; }
+.sc-fold { cursor: pointer; }
+/* the version, quiet at the title's foot */
+.sc-ver { position: absolute; right: calc(var(--u) * 8); bottom: calc(var(--u) * 8 + env(safe-area-inset-bottom)); border: 0; padding: calc(var(--u) * 2);
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
+.sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
+.sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
+.sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }

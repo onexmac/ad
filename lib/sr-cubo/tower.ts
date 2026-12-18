@@ -1,0 +1,653 @@
+// Sr. Cubo: the warehouse and the game played on it.
+//
+// The warehouse (Marcos, 18 Dec: "The puzzle tower thing will move like a 2d Rubik's cube I can clack and the bottom
+// most square pops on top, same for the sides"): six across and eight tall, squares in the cubes' colours and pink,
+// and three Sr. Cubos among them, each two squares wide. A tap moves its line a step toward the edge nearest the
+// finger, the piece pushed off one end popping back on at the other; a swipe takes hold of a line and moves it as far
+// as the finger goes. A piece wider or taller than a square goes round the ends whole, never split ("no half sr.
+// Cubos"): its lines turn together, and the step that would cut it is as many steps as keep it whole.
+//
+// The game (Marcos, 18 Dec: "user has to make rectangles, a quick long press in sr. Cubo drags whatever color can
+// become a new cubo (usually bigger if there's more than one then use the one closer to the touchpoint if they are the
+// same size)"):
+// - Hold Sr. Cubo a moment and he pulls in the biggest box of one colour round him (the nearest of the biggest), the
+//   squares flying into him as he grows into a cubo of that colour. Bigger, more points.
+// - Cargo on lights every cubo that fits in the truck and flashes red the ones that don't; a tap on a lit one loads it
+//   (points), and the belts bring fresh squares into its places, a new Sr. Cubo among them while there are fewer than
+//   three.
+// - Flip brings the truck up from under the warehouse; Ship, on a slide, sends it: points, a bonus for how full it
+//   was, and more time. The clock runs down; at nought the round is over.
+//
+// One element per piece, carried: one that goes off an end shrinks out past it and grows back in at the other; Sr.
+// Cubo's own element becomes the cubo. Every piece rides springs (position, size). Pixel art: it moves in steps,
+// snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
+import { mountVvv } from "../../components/vvv/plain";
+import { best as bestSpot, crate, emptyOcc, fill, fits, take, TRUCK, type Occ } from "./cargo";
+import { BACK, cubeDesk, GAP, type Release } from "./menu";
+import { box, el, RADIUS } from "./pix";
+import { buzz as haptic } from "./prefs";
+import { LOOK, type Kind, type Mood, type Square } from "./skins";
+import { clack, wake } from "./sound";
+import { mountTruck } from "./truck";
+
+const COLS = 6, ROWS = 8;
+// the warehouse as it's made, top to bottom (seven of each colour), before it's mixed: the cubes' five colours and pink
+// (no white: that's Sr. Cubo's), and the three Sr. Cubos (two places each)
+const MADE: Kind[][] = [
+  ["red", "red", "red", "red", "cubo", "cubo"],
+  ["red", "red", "red", "orange", "orange", "orange"],
+  ["orange", "orange", "orange", "orange", "yellow", "yellow"],
+  ["cubo", "cubo", "yellow", "yellow", "yellow", "yellow"],
+  ["yellow", "green", "green", "green", "green", "green"],
+  ["green", "green", "blue", "blue", "blue", "blue"],
+  ["blue", "blue", "cubo", "cubo", "blue", "pink"],
+  ["pink", "pink", "pink", "pink", "pink", "pink"],
+];
+const SQUARES: Square[] = ["red", "orange", "yellow", "green", "blue", "pink"];
+const LONG = 380;                                        // a quick long press, ms
+const TIME = 90;                                         // a round's clock, s
+// points: a cubo made, 5 a place squared; loaded, 10 a place; shipped, 15 a place loaded and a bonus for how full
+const madePts = (a: number) => 5 * a * a, loadPts = (a: number) => 10 * a;
+const shipPts = (placed: number, f: number) => 15 * placed + Math.round(400 * f * f) + (f >= 1 ? 100 : 0);
+const shipTime = (f: number) => Math.round(6 + 24 * f);
+
+// springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
+const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19];
+
+type Spring = { v: number; x: number };
+type Cell = {
+  kind: Kind; built: boolean; el: HTMLElement;
+  w: number; h: number; r: number; c: number;           // (how many places across and down it covers; its top left)
+  x: Spring; y: Spring; s: Spring;
+  pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
+  gone?: { x: number; y: number };                       // leaving: shrinking into this point, then taken out
+  mood?: Mood; moodUntil?: number;
+  glow?: boolean;                                        // lit: Cargo on, and it fits
+};
+
+function mulberry(seed: number) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function mountTower(host: HTMLElement, release?: Release): { stop(): void } {
+  const look = LOOK;
+  const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
+  const steps = true;                                     // pixel art: it moves in steps
+  const ui = cubeDesk(frame, {
+    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; },
+    cargo: (v) => { cargoOn = v; lit(); },
+    flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
+    ship, canShip: () => state === "play" && fill(occ) > 0,
+  }, release);
+  const { stage, tower } = ui;
+  const ground = el("div", "sc-ground");
+  tower.append(ground);
+  const view = mountTruck(ui.truck);
+
+  // ---- the pieces
+  let cells: Cell[] = [];
+  let grid: (Cell | undefined)[][] = [];
+  const spring = (x = 0): Spring => ({ x, v: 0 });
+  const face = (p: Cell) => p.kind === "cubo" || p.built;
+  function paint(p: Cell, m?: Mood) {
+    if (m) p.mood = m;
+    if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!);
+    else if (p.built) p.el.innerHTML = look.block(p.kind as Square, p.w, p.h, p.mood!, !!p.glow);
+    else p.el.innerHTML = look.square(p.kind as Square);
+  }
+  const shape = (p: Cell) => {
+    p.el.style.width = `${p.w * size + (p.w - 1) * gap}px`;
+    p.el.style.height = `${p.h * sizeY + (p.h - 1) * gap}px`;
+  };
+  function make(kind: Kind, r: number, c: number, wait = -1) {
+    const e = el("div", `sc-cell${kind === "cubo" ? " sc-cubo" : ""}`);
+    const p: Cell = { kind, built: false, el: e, w: kind === "cubo" ? 2 : 1, h: 1, r, c, x: spring(slotX(c)), y: spring(slotY(r)), s: spring(1), pop: null };
+    if (face(p)) p.mood = "smile";
+    paint(p); shape(p);
+    // (one that arrives later: hidden in its place until then, then it grows in)
+    if (wait >= 0) { p.s.x = 0; p.pop = { phase: "in", t0: performance.now() + wait, dx: 0, dy: 0, ox: 0, oy: 0 }; }
+    cells.push(p); tower.append(e);
+    return p;
+  }
+  const live = () => cells.filter((p) => !p.gone);
+  function regrid() {
+    grid = Array.from({ length: ROWS }, () => Array<Cell | undefined>(COLS));
+    for (const p of live()) for (let r = 0; r < p.h; r++) for (let c = 0; c < p.w; c++) grid[p.r + r][p.c + c] = p;
+  }
+
+  // ---- sizes: everything on the look's grid (u px to its unit), as big as the stage holds, a square at most 84 px;
+  // pixel art in whole pixels of the display, the same pixel for the interface as for the warehouse
+  // (a place is taller than wide: the cubes are 16 × 18, as Marcos's block is; step is across, stepY down)
+  let size = 64, sizeY = 64, gap = 8, pad = 10, u = 3;
+  const py = look.py ?? look.px;
+  const step = () => size + gap, stepY = () => sizeY + gap;
+  const stepOf = (col: boolean) => (col ? stepY() : step());
+  const slotX = (c: number) => pad + c * step();
+  const slotY = (r: number) => pad + r * stepY();
+  // a belt under each row, rolling with it as the row goes (Marcos, 18 Dec: "behind the blocks there should be a
+  // rugged kinda conveyor belt"), its arrows pointing the way it last went ("Conveyor should have like arrows where it
+  // is going"; then "big in single line of them"): one big chevron a place, in the middle of the place, seen where a
+  // place stands empty and between the squares
+  const belts = Array.from({ length: ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; });
+  const rolled = Array<number>(ROWS).fill(0);           // how many steps each belt has rolled
+  // which way its arrows point: the way the last slide went, as it set off; a slide that turns back on itself, or a
+  // belt settling after it, doesn't turn them (Marcos, 18 Dec: "They don't change direction from initial slide unless
+  // a new slide happens (mid slide don't count)")
+  const beltAt = Array<number>(ROWS).fill(0), heading = Array<number>(ROWS).fill(1);
+  const setOff = Array<number | null>(ROWS).fill(null);   // where the belt stood as the finger took it, till it's set
+  const roll = (r: number, extra = 0, held = false) => {
+    const b = belts[r];
+    b.classList.toggle("sc-belt-held", held);
+    const x = Math.round((rolled[r] * step() + extra) / u) * u;
+    if (held) {
+      if (setOff[r] === null) setOff[r] = beltAt[r];
+      if (setOff[r] !== Infinity && Math.abs(x - setOff[r]!) >= 2 * u) {
+        heading[r] = x < setOff[r]! ? -1 : 1; setOff[r] = Infinity;
+      }
+    } else setOff[r] = null;
+    b.classList.toggle("sc-belt-l", heading[r] < 0);
+    beltAt[r] = x;
+    b.style.backgroundPositionX = `${x}px`;
+  };
+  // the pixel the stage has room for, with the bars round it drawn at pixel v
+  const dpr = window.devicePixelRatio || 1;
+  function fitsAt(v: number) {
+    frame.style.setProperty("--u", `${v}px`);
+    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
+    if (w <= 0 || h <= 0) return 0;
+    const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    // (the warehouse, and the truck standing whole above it at its back size, a gap between)
+    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
+    const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
+    const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
+    // a pixel is a whole number of the display's pixels, so every one of them is the same size
+    return Math.max(2, Math.floor(fit * dpr) / dpr);
+  }
+  function layout() {
+    // the bars round the warehouse grow with the pixel, so a bigger pixel leaves less room for it: asked from where it
+    // stood, it flipped between two sizes every frame on some screens (Marcos, 18 Dec: "Artifact is shaking the
+    // screen"). So it is asked fresh each time: the room with the smallest bars says the most it could be, and it
+    // steps down from there until a pixel fits with its own bars. The same frame always gives the same pixel.
+    let v = fitsAt(2);
+    if (!v) { frame.style.setProperty("--u", `${u}px`); return; }
+    for (let n = fitsAt(v); n < v; n = fitsAt(v)) v = n;
+    u = v;
+    size = look.px * u; sizeY = py * u; gap = look.gap * u; pad = look.pad * u;
+    tower.style.width = `${2 * pad + COLS * size + (COLS - 1) * gap}px`;
+    tower.style.height = `${2 * pad + ROWS * sizeY + (ROWS - 1) * gap}px`;
+    frame.style.setProperty("--u", `${u}px`);
+    tower.style.setProperty("--cell", `${size}px`);
+    tower.style.setProperty("--cell-h", `${sizeY}px`);
+    tower.style.setProperty("--gap", `${gap}px`);
+    belts.forEach((b, r) => {
+      // each belt as tall as its row and half the gap above and below, so the belts meet rim to rim
+      b.style.left = `${pad - u}px`; b.style.top = `${slotY(r) - gap / 2}px`;
+      b.style.width = `${COLS * size + (COLS - 1) * gap + 2 * u}px`; b.style.height = `${sizeY + gap}px`;
+      box(b, [2, 2, 2, 2], u); roll(r);
+    });
+    view.layout(size, sizeY, gap, pad);
+    ui.fit(u, pad);
+    for (const p of cells) { shape(p); if (!p.gone) { p.x.x = slotX(p.c); p.y.x = slotY(p.r); p.x.v = p.y.v = 0; } }
+    draw(true);
+  }
+  const sizes = new ResizeObserver(layout);
+  sizes.observe(stage);
+
+  // ---- lines: a row or column, and every line a piece across them takes with it
+  type Axis = "col" | "row";
+  type Line = { axis: Axis; idx: number[]; cells: Cell[]; n: number };
+  const uniq = (a: (Cell | undefined)[]) => [...new Set(a.filter(Boolean) as Cell[])];
+  const mod = (a: number, n: number) => ((a % n) + n) % n;
+  // the lines that turn with line i: it, and all of every piece standing partly on one of them, and so on (two Sr.
+  // Cubos at odds, one on columns 1–2 and one on 2–3, take three columns with them)
+  function linesOf(axis: Axis, i: number) {
+    const set = new Set([i]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const p of live()) {
+        const a = axis === "col" ? p.c : p.r, e = axis === "col" ? p.w : p.h;
+        const span = Array.from({ length: e }, (_, k) => a + k);
+        if (e > 1 && span.some((k) => set.has(k)) && !span.every((k) => set.has(k))) { span.forEach((k) => set.add(k)); grew = true; }
+      }
+    }
+    return [...set].sort((a, b) => a - b);
+  }
+  function lineOf(axis: Axis, i: number): Line {
+    const idx = linesOf(axis, i);
+    if (axis === "col") return { axis, idx, cells: uniq(grid.flatMap((row) => idx.map((c) => row[c]))), n: ROWS };
+    return { axis, idx, cells: uniq(idx.flatMap((r) => grid[r])), n: COLS };
+  }
+  const posOf = (l: Line, p: Cell) => (l.axis === "col" ? p.r : p.c);
+  const extOf = (l: Line, p: Cell) => (l.axis === "col" ? p.h : p.w);
+  // a turn of k steps leaves every piece whole: none of it past the last place with the rest at the first
+  const whole = (l: Line, k: number) => l.cells.every((p) => mod(posOf(l, p) + k, l.n) <= l.n - extOf(l, p));
+  // the fewest steps one way that leave every piece whole (none: it can't turn)
+  const stepFor = (l: Line, d: number) => { for (let m = 1; m < l.n; m++) if (whole(l, d * m)) return d * m; return 0; };
+  // where k steps take each piece (round the end if it goes past it)
+  function shift(l: Line, k: number) {
+    const to = new Map<Cell, [number, number]>(), wraps: Cell[] = [];
+    for (const p of l.cells) {
+      const raw = posOf(l, p) + k;
+      if (raw < 0 || raw + extOf(l, p) - 1 >= l.n) wraps.push(p);
+      const at = mod(raw, l.n);
+      to.set(p, l.axis === "col" ? [at, p.c] : [p.r, at]);
+    }
+    return { to, wraps };
+  }
+  function rollLine(l: Line, k: number) { if (l.axis === "row") for (const r of l.idx) { rolled[r] += k; if (k) heading[r] = Math.sign(k); roll(r); } }
+
+  /** One move, as a tap or the mix makes it: the fewest steps that keep every piece whole. */
+  function move(axis: Axis, i: number, d: 1 | -1, quiet = false) {
+    const l = lineOf(axis, i), k = stepFor(l, d);
+    if (!k) { if (!quiet) { haptic.error(); clack(0.6, steps); } return; }
+    const { to, wraps } = shift(l, k), t = performance.now(), dx = axis === "row" ? d : 0, dy = axis === "col" ? d : 0;
+    for (const p of l.cells) {
+      if (wraps.includes(p)) p.pop = { phase: "out", t0: t, dx, dy, ox: slotX(p.c), oy: slotY(p.r) };
+      [p.r, p.c] = to.get(p)!;
+      if (face(p) && !quiet) mood(p, "happy", 700);
+    }
+    regrid();
+    rollLine(l, k);
+    if (!quiet) { clack(1, steps); haptic.select(); }
+    kick();
+  }
+  function mood(p: Cell, m: Mood, ms: number) { paint(p, m); p.moodUntil = performance.now() + ms; }
+
+  // ---- the springs, every frame while anything moves
+  let raf = 0, last = 0, lastDraw = 0;
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frameTick); } }
+  function sp(s: Spring, to: number, [k, c]: number[], dt: number) { s.v += (-k * (s.x - to) - c * s.v) * dt; s.x += s.v * dt; }
+  function frameTick(now: number) {
+    raf = 0;
+    // (a frame's time can come before the clack that woke it: then nothing has moved yet, so nothing has settled)
+    let dt = Math.min(0.05, (now - last) / 1000);
+    if (dt <= 0) { raf = requestAnimationFrame(frameTick); return; }
+    last = now;
+    let busy = false;
+    const out: Cell[] = [];
+    while (dt > 0) {
+      const h = Math.min(dt, 1 / 240); dt -= h;
+      for (const p of cells) {
+        if (dragging && dragging.l.cells.includes(p)) continue;
+        let tx = slotX(p.c), ty = slotY(p.r), ts = 1, sS = SLIDE, sP = SLIDE;
+        const q = p.pop;
+        if (p.gone) {
+          // leaving: into its point, shrinking; taken out once it's gone
+          tx = p.gone.x - (p.w * step() - gap) / 2; ty = p.gone.y - (p.h * stepY() - gap) / 2; ts = 0; sS = OUT;
+          if (p.s.x < 0.04 && !out.includes(p)) out.push(p);
+        } else if (q && q.phase === "out") {
+          // out past the end it was pushed off: from its old place, a half-square further on
+          tx = q.ox + q.dx * step() * 0.6; ty = q.oy + q.dy * stepY() * 0.6;
+          ts = 0; sS = OUT;
+          if (p.s.x < 0.025 || now - q.t0 > 220) {
+            // gone: the same square, at the other end, a half-square out, small, growing in
+            p.x.x = slotX(p.c) - q.dx * step() * 0.6; p.y.x = slotY(p.r) - q.dy * stepY() * 0.6;
+            p.x.v = p.y.v = 0; p.s.x = 0; p.s.v = 0;
+            q.phase = "in"; q.t0 = now;
+            clack(1.5, steps);
+          }
+        } else if (q && q.phase === "in") {
+          if (now < q.t0) { ts = 0; p.s.x = 0; p.s.v = 0; p.x.x = tx; p.y.x = ty; }   // (not here yet)
+          else { sS = POP; sP = POP; if (now - q.t0 > 700) p.pop = null; }
+        }
+        sp(p.x, tx, sP, h); sp(p.y, ty, sP, h); sp(p.s, ts, sS, h);
+        if (face(p) && p.moodUntil && now > p.moodUntil) { p.moodUntil = 0; paint(p, "smile"); }
+        if (p.pop || p.gone || Math.abs(p.x.x - tx) > 0.3 || Math.abs(p.y.x - ty) > 0.3 || Math.abs(p.s.x - ts) > 0.003 ||
+          Math.abs(p.x.v) + Math.abs(p.y.v) > 2 || Math.abs(p.s.v) > 0.02) busy = true;
+      }
+    }
+    for (const p of out) { p.el.remove(); cells = cells.filter((q) => q !== p); }
+    // (settled: everything to its place, but the line in the hand, which the finger holds where it is)
+    if (!busy) for (const p of cells) if (!dragging?.l.cells.includes(p)) { p.x.x = slotX(p.c); p.y.x = slotY(p.r); p.s.x = 1; p.x.v = p.y.v = p.s.v = 0; }
+    draw(!busy, now);
+    if (busy || dragging || cells.some((c) => c.moodUntil)) raf = requestAnimationFrame(frameTick);
+  }
+  function draw(force = false, now = performance.now()) {
+    // pixel art changes its picture in steps, every 33 ms, snapped to its dots (and its size in quarters), as Cubo moves
+    if (steps && !force && now - lastDraw < 33) return;
+    lastDraw = now;
+    for (const p of cells) {
+      let x = p.x.x, y = p.y.x, s = Math.max(0, p.s.x);
+      if (steps) { x = Math.round(x / u) * u; y = Math.round(y / u) * u; s = Math.round(s * 4) / 4; }
+      p.el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+      p.el.style.visibility = s <= 0.03 ? "hidden" : "";
+      p.el.style.zIndex = p.gone ? "3" : p.pop ? "2" : face(p) ? "1" : "";
+    }
+  }
+
+  // ---- the game: score, clock, the truck
+  let state: "title" | "play" | "over" = "title";
+  let points = 0, left = TIME, cargoOn = false, flipped = false, occ: Occ = emptyOcc(), placed = 0, shipped = 0;
+  let rnd = mulberry(18122026);
+  const best = () => Number(localStorage.getItem("sr-cubo-best") || 0);
+  function addPoints(n: number, x: number, y: number) {
+    points += n; ui.score(points);
+    // the points pop up over the finger, in the frame's terms
+    const fr = frame.getBoundingClientRect(), tr = tower.getBoundingClientRect();
+    ui.float([`+${n}`], tr.left - fr.left + x, tr.top - fr.top + y);
+  }
+  function truckChanged() {
+    const f = fill(occ);
+    view.gauge(f); ui.full(f >= 1); lit();
+  }
+  // Cargo on: the cubos that fit in the truck lit, the ones that don't in red (Marcos: "Bigger cubos that don't fit
+  // flash a glow red when cargo button is on so user knows it won't fit")
+  function lit() {
+    for (const p of live()) {
+      const on = cargoOn && p.built, glow = on && fits(occ, p.w, p.h);
+      p.el.classList.toggle("sc-lit", glow);
+      if (!!p.glow !== glow) { p.glow = glow; paint(p); }
+      p.el.classList.toggle("sc-nofit", on && !fits(occ, p.w, p.h));
+    }
+  }
+
+  // a hold on Sr. Cubo, or on a square that could go into a cubo with him, makes one: every box of squares all one
+  // colour round a Sr. Cubo that takes in what the finger is on (no bigger than the truck, turned or not). One box,
+  // it; several, the one whose middle is nearest the finger; if others come near as close (within MARGIN of a place),
+  // the biggest of those; the same size, the nearest of them (Marcos, 18 Dec: "Only when there are many mergeable
+  // cubos look for the one closer to the touchpoint, if margin is too small then look for the biggest one, if same
+  // size then go to the marginal difference to merge")
+  const MARGIN = 0.35;
+  type Box = { cubo: Cell; r: number; c: number; w: number; h: number; kind: Square; squares: Cell[]; a: number; d: number };
+  function boxesOf(cubo: Cell, touched: Cell, tx: number, ty: number) {
+    const out: Box[] = [];
+    for (let r0 = 0; r0 <= cubo.r; r0++) for (let r1 = cubo.r; r1 < ROWS; r1++) {
+      for (let c0 = 0; c0 <= cubo.c; c0++) for (let c1 = cubo.c + 1; c1 < COLS; c1++) {
+        const w = c1 - c0 + 1, h = r1 - r0 + 1;
+        if (!((w <= TRUCK.cols && h <= TRUCK.rows) || (h <= TRUCK.cols && w <= TRUCK.rows))) continue;
+        let kind: Kind | null = null, ok = true;
+        const squares: Cell[] = [];
+        for (let r = r0; ok && r <= r1; r++) for (let c = c0; ok && c <= c1; c++) {
+          const p = grid[r][c];
+          if (p === cubo) continue;
+          if (!p || p.kind === "cubo" || p.built || (kind && p.kind !== kind)) { ok = false; break; }
+          kind = p.kind;
+          if (!squares.includes(p)) squares.push(p);
+        }
+        if (!ok || !squares.length || (touched !== cubo && !squares.includes(touched))) continue;
+        const d = Math.hypot(slotX(c0) + (w * step() - gap) / 2 - tx, slotY(r0) + (h * stepY() - gap) / 2 - ty);
+        out.push({ cubo, r: r0, c: c0, w, h, kind: kind as Square, squares, a: w * h, d });
+      }
+    }
+    return out;
+  }
+  function boxFor(touched: Cell, tx: number, ty: number) {
+    const cubos = touched.kind === "cubo" ? [touched] : live().filter((p) => p.kind === "cubo");
+    const all = cubos.flatMap((q) => boxesOf(q, touched, tx, ty)).sort((a, b) => a.d - b.d);
+    if (!all.length) return null;
+    const near = all.filter((b) => b.d - all[0].d < MARGIN * step());
+    return near.reduce((best, b) => (b.a > best.a || (b.a === best.a && b.d < best.d) ? b : best));
+  }
+  function merge(touched: Cell, tx: number, ty: number) {
+    const b = boxFor(touched, tx, ty);
+    if (!b) { if (touched.kind === "cubo") { mood(touched, "sad", 700); haptic.error(); clack(0.6, steps); kick(); } return false; }
+    const cubo = b.cubo;
+    const cx = slotX(b.c) + (b.w * step() - gap) / 2, cy = slotY(b.r) + (b.h * stepY() - gap) / 2;
+    // the squares fly into him, and he grows into the cubo: his own element, the colour's
+    for (const p of b.squares) p.gone = { x: cx, y: cy };
+    Object.assign(cubo, { kind: b.kind, built: true, w: b.w, h: b.h, r: b.r, c: b.c });
+    cubo.el.classList.remove("sc-cubo");
+    shape(cubo); mood(cubo, "happy", 900);
+    cubo.s.x = 0.5; cubo.s.v = 0;
+    cubo.pop = { phase: "in", t0: performance.now(), dx: 0, dy: 0, ox: 0, oy: 0 };
+    regrid(); lit();
+    clack(1.4, steps); haptic.select();
+    addPoints(madePts(b.w * b.h), tx, ty);
+    kick();
+    return true;
+  }
+  // a lit cubo tapped: into the truck; the belts under it roll on, and bring fresh squares into its places
+  function load(p: Cell, tx: number, ty: number) {
+    const spot = bestSpot(occ, p.w, p.h);
+    if (!spot) { haptic.error(); clack(0.6, steps); p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope"); return; }
+    take(occ, spot); placed += spot.w * spot.h;
+    view.add(spot, p.kind as Square);
+    const cx = slotX(p.c) + (p.w * step() - gap) / 2, cy = slotY(p.r) + (p.h * stepY() - gap) / 2;
+    p.gone = { x: cx, y: cy - stepY() };
+    addPoints(loadPts(p.w * p.h), tx, ty);
+    clack(1.7, steps); haptic.select();
+    refill(p.r, p.c, p.w, p.h);
+    regrid(); truckChanged(); kick();
+  }
+  function refill(r0: number, c0: number, w: number, h: number) {
+    for (let r = r0; r < r0 + h; r++) { rolled[r] += heading[r]; roll(r); }
+    const cubos = live().filter((p) => p.kind === "cubo").length;
+    let cr = -1;
+    if (cubos < 3 && w >= 2) cr = r0 + Math.floor(rnd() * h);
+    for (let r = r0; r < r0 + h; r++) for (let c = c0; c < c0 + w; c++) {
+      const wait = 240 + (c - c0) * 40 + (r - r0) * 30;
+      if (r === cr && c === c0) { make("cubo", r, c, wait); c++; continue; }
+      make(SQUARES[Math.floor(rnd() * SQUARES.length)], r, c, wait);
+    }
+  }
+  function ship() {
+    const f = fill(occ);
+    if (state !== "play" || f <= 0) return;
+    shipped++;
+    const pts = shipPts(placed, f), more = shipTime(f);
+    left += more;
+    points += pts; ui.score(points);
+    const fr = frame.getBoundingClientRect(), tr = ui.truck.getBoundingClientRect();
+    ui.float([`+${pts}`, `+${more}s`], tr.left - fr.left + tr.width / 2, tr.top - fr.top + tr.height / 2);
+    ui.time(left);
+    view.leave(() => newTruck());
+    occ = emptyOcc(); placed = 0;
+    clack(0.8, steps); haptic.select();
+    truckChanged();
+  }
+  // a fresh truck, now and then with a crate or two already in it, never where the rest can't be filled
+  function newTruck() {
+    const n = shipped && rnd() < 0.6 ? 1 + (rnd() < 0.35 ? 1 : 0) : 0;
+    for (let k = 0; k < n; k++) dropCrate();
+  }
+  function dropCrate() {
+    const s = crate(occ, rnd);
+    if (!s) return;
+    take(occ, s); view.add(s, "crate");
+    clack(0.7, steps); truckChanged();
+  }
+  // the clock, only while the round is in play and nothing is up over it; a crate drops in now and then
+  let clockT = 0, tickAt = performance.now(), crateIn = 20 + rnd() * 12;
+  function tickClock() {
+    const now = performance.now(), dt = (now - tickAt) / 1000;
+    tickAt = now;
+    if (state === "play" && !ui.busy()) {
+      left -= dt; crateIn -= dt;
+      if (crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
+      ui.time(left);
+      if (left <= 0) {
+        state = "over";
+        const b = Math.max(best(), points);
+        try { localStorage.setItem("sr-cubo-best", String(b)); } catch { /* (a private window keeps none) */ }
+        haptic.error(); clack(0.5, steps);
+        ui.over(points, b);
+      }
+    }
+    clockT = window.setTimeout(tickClock, 200);
+  }
+  // a round: a fresh warehouse when asked (Restart, Play again), the score at nought, the full clock, an empty truck
+  function begin(fresh: boolean) {
+    if (fresh) build(Math.floor(Math.random() * 1e9));
+    points = 0; left = TIME; occ = emptyOcc(); placed = 0; shipped = 0; crateIn = 20 + rnd() * 12;
+    view.leave(); truckChanged();
+    cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
+    ui.score(0); ui.time(left);
+    tickAt = performance.now();
+    state = "play";
+  }
+  // the warehouse made and mixed: sixty moves from the bands, the same mix for the same seed
+  function build(seed: number) {
+    for (const p of cells) p.el.remove();
+    cells = [];
+    rnd = mulberry(seed);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (MADE[r][c] !== "cubo") make(MADE[r][c], r, c);
+      else if (MADE[r][c - 1] !== "cubo" || (c > 1 && MADE[r][c - 2] === "cubo")) make("cubo", r, c);
+    }
+    regrid();
+    for (let k = 0; k < 60; k++) {
+      const col = rnd() < 0.5;
+      move(col ? "col" : "row", Math.floor(rnd() * (col ? COLS : ROWS)), rnd() < 0.5 ? 1 : -1, true);
+    }
+    for (const p of cells) { p.pop = null; p.x.x = slotX(p.c); p.y.x = slotY(p.r); if (face(p)) { p.moodUntil = 0; paint(p, "smile"); } }
+    rolled.fill(0); belts.forEach((_, r) => roll(r));
+    draw(true);
+  }
+
+  // ---- touch (Marcos, 18 Dec: "tapping from the left moves one step to the left, tapping to the right … you get the
+  // idea, and swiping should allow the user to keep dragging until he let it go to move more than one at the time").
+  // A tap moves its line one step toward the warehouse's edge nearest the finger; a swipe takes hold of its line and
+  // the line follows the finger, pieces wrapping round the ends as they pass, a clack at every step; let go and it
+  // lands on the nearest step that leaves every piece whole (a flick carries it on to the next one). Sr. Cubo held a
+  // moment makes a cubo; with Cargo on, a tap on a cubo loads it.
+  type Held = { l: Line; base: Map<Cell, number>; off: number; at: number; disp: Map<Cell, { rel: number; s: number }> };
+  let dragging: null | Held = null;
+  let down: null | { x: number; y: number; id: number; lx: number; ly: number; lt: number; v: number; hold: number; used: boolean } = null;
+  const at = (e: PointerEvent) => { const b = tower.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const cellAt = (x: number, y: number) => ({
+    c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
+    r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / stepY()))),
+  });
+  // the line in the hand is outlined in light, the rest stays put
+  function held(l: Line, on: boolean) { for (const p of l.cells) p.el.classList.toggle("sc-held", on); }
+  // lay the held line at its offset: a piece past an end shrinks out as it goes and grows in at the other end, whole
+  function lay(g: Held) {
+    const { l, base, off } = g, col = l.axis === "col", S = stepOf(col), L = l.n * S;
+    for (const p of l.cells) {
+      const e = extOf(l, p), half = (e * S) / 2;
+      let rel = base.get(p)! + off - pad;
+      rel = mod(rel + half, L) - half;
+      const s = Math.max(0, 1 - Math.max(0, -rel, rel - (l.n - e) * S) / half);
+      g.disp.set(p, { rel, s });
+      if (col) { p.y.x = pad + rel; p.x.x = slotX(p.c); } else { p.x.x = pad + rel; p.y.x = slotY(p.r); }
+      p.s.x = s; p.s.v = 0;
+    }
+    if (!col) for (const r of l.idx) roll(r, off, true);
+  }
+  tower.addEventListener("pointerdown", (e) => {
+    if (down || state !== "play" || flipped) return;
+    wake();
+    const p = at(e);
+    down = { x: p.x, y: p.y, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0, hold: 0, used: false };
+    tower.setPointerCapture(e.pointerId);
+    // on Sr. Cubo, or a square that could go into a cubo with him, a moment's hold makes a cubo
+    const { r, c } = cellAt(p.x, p.y), under = grid[r][c];
+    if (under && !under.built) {
+      const d = down;
+      d.hold = window.setTimeout(() => { if (down === d && !dragging && (merge(under, p.x, p.y) || under.kind === "cubo")) d.used = true; }, LONG);
+    }
+  });
+  tower.addEventListener("pointermove", (e) => {
+    if (!down || e.pointerId !== down.id || down.used) return;
+    const p = at(e), dx = p.x - down.x, dy = p.y - down.y;
+    if (!dragging && Math.hypot(dx, dy) > 9) {
+      clearTimeout(down.hold);
+      const axis: Axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
+      const { r, c } = cellAt(down.x, down.y);
+      const l = lineOf(axis, axis === "col" ? c : r);
+      const base = new Map(l.cells.map((q) => [q, axis === "col" ? slotY(q.r) : slotX(q.c)] as [Cell, number]));
+      for (const q of l.cells) { q.pop = null; q.x.v = q.y.v = 0; }
+      dragging = { l, base, off: 0, at: 0, disp: new Map() };
+      held(l, true);
+      haptic.drag();
+    }
+    if (!dragging) return;
+    const g = dragging, col = g.l.axis === "col";
+    const dt = Math.max(1, e.timeStamp - down.lt);
+    down.v = ((col ? p.y - down.ly : p.x - down.lx) / dt) * 1000;
+    down.lx = p.x; down.ly = p.y; down.lt = e.timeStamp;
+    g.off = col ? dy : dx;
+    // a clack at every step the line passes, as a dial clicks
+    const k = Math.round(g.off / stepOf(col));
+    if (k !== g.at) { g.at = k; clack(1, steps); haptic.select(); }
+    lay(g);
+    draw(!steps);
+    kick();
+  });
+  function up(e: PointerEvent) {
+    if (!down || e.pointerId !== down.id) return;
+    clearTimeout(down.hold);
+    // (a finger that stopped before letting go has no flick left in it)
+    const g = dragging, v = e.timeStamp - down.lt > 80 ? 0 : down.v, start = down;
+    down = null; dragging = null;
+    if (start.used) return;
+    if (g) held(g.l, false);
+    if (!g) {
+      const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
+      // Cargo on: a tap on a cubo loads it
+      if (cargoOn && under?.built) { load(under, start.x, start.y); return; }
+      // a tap: its line one step toward the nearest edge
+      const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height;
+      const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
+      if (edge === fx) move("row", r, -1);
+      else if (edge === 1 - fx) move("row", r, 1);
+      else if (edge === fy) move("col", c, -1);
+      else move("col", c, 1);
+      return;
+    }
+    // land on the nearest step that leaves every piece whole; a flick carries it on its way
+    const col = g.l.axis === "col", target = g.off / stepOf(col) + (Math.abs(v) > 450 ? 0.45 * Math.sign(v) : 0);
+    let k = 0, near = Infinity;
+    for (let c = Math.round(target) - g.l.n; c <= Math.round(target) + g.l.n; c++) {
+      const d = Math.abs(c - target);
+      if (whole(g.l, c) && d < near) { near = d; k = c; }
+    }
+    if (k !== g.at) { clack(1, steps); haptic.select(); }
+    const now = performance.now();
+    if (k) {
+      const { to } = shift(g.l, k);
+      for (const p of g.l.cells) [p.r, p.c] = to.get(p)!;
+      regrid();
+    }
+    if (col) { /* (columns have no belt) */ } else for (const r of g.l.idx) { rolled[r] += k; roll(r); }
+    // each piece carries on from where the finger left it, on the springs; one that's further from its place than
+    // most of a step is round the wrong end: it goes on out that end and pops back on at the other
+    for (const p of g.l.cells) {
+      const d = g.disp.get(p);
+      if (!d) continue;
+      const slot = col ? slotY(p.r) - pad : slotX(p.c) - pad, far = d.rel - slot;
+      if (col) { p.y.x = pad + d.rel; p.y.v = v; } else { p.x.x = pad + d.rel; p.x.v = v; }
+      p.s.x = d.s;
+      if (Math.abs(far) > stepOf(col) * 0.75) {
+        const dir = Math.sign(far);
+        p.pop = { phase: "out", t0: now, dx: col ? 0 : dir, dy: col ? dir : 0, ox: col ? slotX(p.c) : pad + d.rel, oy: col ? pad + d.rel : slotY(p.r) };
+      }
+      if (k && face(p)) mood(p, "happy", 700);
+    }
+    kick();
+  }
+  tower.addEventListener("pointerup", up);
+  tower.addEventListener("pointercancel", (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    clearTimeout(down.hold);
+    down = null;
+    if (dragging) held(dragging.l, false);
+    if (dragging?.l.axis === "row") for (const r of dragging.l.idx) roll(r);
+    if (dragging) for (const p of dragging.l.cells) if (Math.abs((dragging.disp.get(p)?.rel ?? 0) + pad - (dragging.l.axis === "col" ? slotY(p.r) : slotX(p.c))) > stepOf(dragging.l.axis === "col") * 0.75) p.s.x = 0;
+    dragging = null; kick();
+  });
+
+  // ---- they blink now and then
+  const blink = () => {
+    const faces = cells.filter((c) => face(c) && !c.gone && c.mood === "smile" && !c.moodUntil);
+    const who = faces[Math.floor(Math.random() * faces.length)];
+    if (who) { mood(who, "blink", 150); kick(); }
+    blinking = window.setTimeout(blink, 1400 + Math.random() * 2200);
+  };
+  let blinking = window.setTimeout(blink, 1600);
+
+  // the warehouse starts mixed, the same mix every time (a fresh one on Restart)
+  build(18122026);
+  ui.score(0); ui.time(TIME); truckChanged();
+  layout();
+  tickClock();
+
+  return {
+    stop() { ui.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
+  };
+}
