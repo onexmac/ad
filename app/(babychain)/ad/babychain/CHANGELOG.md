@@ -17,7 +17,39 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 
 - **0.1.5** What's private stays private: a public page runs the public core, Babychain Mini, never a copy of the full library.
 
+- **0.1.8** Key moments: a signature on a later event must cover the earlier ones, so a routine event's proof carries the events up to the key moment that signed for it.
+
 Open: none.
+
+## 0.2.0 · 2026-12-18 08:33
+
+**Claude:** Old records used to be the ones nobody checks. Here they're the ones everybody leans on.
+
+Asked by Marcos, 18 Dec: "Do we explain how the mesh makes it data stronger overtime?"
+
+- We didn't: figure 02 said an edit breaks what's built on it, not that the protection grows. A new panel, "Old records get harder to change, not easier", and a new figure 08, "Stronger over time", say it now. Four things pile up on a record: what links to it, the events after it in its stream, the key moments that sign for it, and the blocks and anchors after it. The more a record is used, the better it's guarded.
+- The live chain shows it: **Most built on** names the record the most others rest on, and how many, and it grows as the chain runs.
+
+## 0.1.9 · 2026-12-18 08:33
+
+**Claude:** A list of what it does and what that's good for, with a tag on each so you know which ones you're actually looking at.
+
+Asked by Marcos, 18 Dec: "List the other features and all the main benefits on magi0s Babychain"
+
+- New panel, "What it gives a company": four main benefits (no silent edits, who committed what, since when, proof you can hand over) and two for leaving Business Central, then twelve features, each with what it's for.
+- Each feature is tagged **Mini · live here** (seven, running on this page) or **Full · private** (five: double entry and clearing, the state print, the vault, retries, packing).
+
+## 0.1.8 · 2026-12-18 08:33
+
+**Claude:** Your phone used to sign every little thing. Now it signs only when it means it, and that one signature holds everything before it.
+
+Asked by Marcos, 18 Dec: "Let's sign it at key moments, that'll block the chain as well."
+
+- Devices sign only key moments (`sign: true`): in the live chain, approved, bought and installed. A signature covers the event's fingerprint, which names the one before it, so one key moment locks its whole order up to that point. Requests and receipts are routine and carry no signature.
+- `verify()` counts key moments and **unvouched** events (routine ones with no key moment after them yet; the door's seal stands for them meanwhile). A routine event's proof carries the events up to the key moment that signed for it and checks them offline.
+- The squares with a light centre are key moments. The inspector says who signed, or, for a routine event, which key moment vouches for it. "Rebuild the chain" now edits a routine request, and the break shows the approval after it, whose signature no longer matches.
+- New figure 07, "Key moments". Figures 03, 06 and 09 say signatures are on key moments.
+- The private full Babychain got the same change, so Mini and it still write the same bytes (checked). There, signing three steps in five takes a packed event from 86 to 61 bytes, and appends and verify run about 1.6 times faster.
 
 ## 0.1.5 · 2026-12-18 08:16
 

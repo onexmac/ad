@@ -10,7 +10,7 @@ import vectors from "./test-vectors.json";
 import { blake3, blake3Keyed, blake3Derive } from "./blake3";
 import { Writer, Reader, encodeValue, decodeValue, hex, concat, MAX_SIGNED } from "./bytes";
 import * as merkle from "./merkle";
-import { Babychain, createSigner, verifyProof, eventFingerprint, leafOf, blockFingerprint, type Event, type Signer } from "./chain";
+import { Babychain, createSigner, verifyProof, eventFingerprint, leafOf, blockFingerprint, isKeyMoment, type Event, type Signer } from "./chain";
 
 const enc = new TextEncoder();
 const input = (n: number) => new Uint8Array(n).map((_, i) => i % 251);
@@ -74,7 +74,7 @@ test("merkle: matches RFC 6962 for every size up to 70; every path verifies, wro
 });
 
 
-// ---- the chain: three orders' worth of events, the last one built from the others
+// ---- the chain: two orders and a site. Requests are routine; approvals, purchases and installs are key moments.
 
 async function world() {
   const door = await createSigner();
@@ -84,21 +84,25 @@ async function world() {
   await chain.seal();
   const req = await chain.append(ana, { stream: "order/0142", kind: "material.requested", body: { material: "rebar #3", qty: 1200 } });
   await chain.seal();
-  const bought = await chain.append(ana, { stream: "order/0142", kind: "material.bought", body: { price: 79_500_000 }, links: [req.event.fp] });
+  const bought = await chain.append(ana, { stream: "order/0142", kind: "material.bought", body: { price: 79_500_000 }, links: [req.event.fp], sign: true });
   await chain.seal();
   const other = await chain.append(ana, { stream: "order/0143", kind: "material.requested", body: { material: "cement", qty: 80 } });
-  await chain.append(ana, { stream: "order/0143", kind: "material.approved", links: [other.event.fp] });
-  const used = await chain.append(ana, { stream: "site/7", kind: "material.installed", links: [bought.event.fp] });
+  await chain.append(ana, { stream: "order/0143", kind: "material.approved", links: [other.event.fp], sign: true });
+  const used = await chain.append(ana, { stream: "site/7", kind: "material.installed", links: [bought.event.fp], sign: true });
   await chain.seal();
-  return { chain, door, ana, req, bought, used };
+  const late = await chain.append(ana, { stream: "order/0143", kind: "material.note", body: { qty: 80 } });
+  await chain.seal();
+  return { chain, door, ana, req, other, bought, used, late };
 }
 
 test("chain: appends, seals and verifies; lineage and dependents follow the mesh", async () => {
   const { chain, req, bought, used } = await world();
   const r = await chain.verify();
   assert.ok(r.ok, JSON.stringify(r.breaks));
-  assert.equal(r.blocks, 5);
-  assert.equal(r.events, 7);
+  assert.equal(r.blocks, 6);
+  assert.equal(r.events, 8);
+  assert.equal(r.keyMoments, 5); // genesis, the enrolment, and three key moments
+  assert.equal(r.unvouched, 1); // the note after order/0143's approval
   assert.deepEqual(chain.lineage(used.event.fp).map((e) => e.kind), ["material.installed", "material.bought", "material.requested"]);
   assert.deepEqual(chain.dependents(req.event.fp).map((e) => hex(e.fp)).sort(), [bought.event.fp, used.event.fp].map(hex).sort());
 });
@@ -193,4 +197,56 @@ test("verify: blocks that seal while it runs don't make a healthy chain look bro
   const report = await running;
   assert.ok(report.ok, JSON.stringify(report.breaks));
   assert.equal(report.blocks, chain.blocks.length - 1);
+});
+
+// ---- key moments
+
+test("key moments: only they carry a signature, and a routine event's leaf is its fingerprint alone", async () => {
+  const { chain, req, bought } = await world();
+  assert.equal(req.event.sig.length, 0);
+  assert.equal(bought.event.sig.length, 64);
+  assert.ok(isKeyMoment(bought.event) && !isKeyMoment(req.event));
+  assert.equal(hex(chain.voucher(req.event.fp)!.fp), hex(bought.event.fp));
+});
+
+test("key moments lock their stream: a routine event edited and rebuilt breaks the key moment after it", async () => {
+  const { chain } = await world();
+  const copy = chain.copy();
+  const e = copy.log.find((x) => x.kind === "material.requested" && x.stream === "order/0142")!;
+  (e.body as { qty: number }).qty = 9_999;
+  const heads = new Map<string, Event>();
+  const byFp = new Map<string, Event>(copy.log.map((x) => [hex(x.fp), x]));
+  for (const x of copy.log) {
+    const before = heads.get(x.stream);
+    if (before) x.prev = before.fp;
+    x.links = x.links.map((l) => byFp.get(hex(l))!.fp);
+    x.fp = eventFingerprint(x);
+    heads.set(x.stream, x);
+  }
+  for (const b of copy.blocks) {
+    b.root = merkle.root(copy.log.filter((x) => x.block === b.height).map(leafOf));
+    if (b.height > 0) b.prev = copy.blocks[b.height - 1].fp;
+    b.fp = blockFingerprint(b);
+  }
+  const breaks = (await copy.verify()).breaks;
+  // the request itself carries no signature to fail: the purchase that signed for it does, and the install built on it
+  assert.ok(breaks.some((b) => b.ref === "order/0142#1" && /signature doesn't match/.test(b.what)));
+  assert.ok(breaks.some((b) => b.ref === "site/7#0" && /signature doesn't match/.test(b.what)));
+  assert.ok(!breaks.some((b) => b.ref === "order/0142#0" && /signature/.test(b.what)));
+});
+
+test("proofs: a routine event proves itself through the key moment after it; with none yet, the seal stands", async () => {
+  const { chain, door, req, late } = await world();
+  const p = chain.prove(req.event.fp);
+  assert.equal(p.vouch!.events.length, 1);
+  const ok = await verifyProof(p, door.publicKey);
+  assert.ok(ok.ok, JSON.stringify(ok.steps));
+  assert.match(ok.steps[1].step, /key moment after it/);
+  const bent = { ...p, vouch: { ...p.vouch!, events: [{ ...p.vouch!.events[0], body: { price: 1 } }] } };
+  assert.equal((await verifyProof(bent, door.publicKey)).steps[1].ok, false);
+  const q = chain.prove(late.event.fp);
+  assert.equal(q.vouch, undefined);
+  const r = await verifyProof(q, door.publicKey);
+  assert.ok(r.ok);
+  assert.match(r.steps[1].step, /door's seal stands for it/);
 });

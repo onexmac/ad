@@ -2,7 +2,7 @@
 // (requested, approved, bought, received, installed); blocks seal on their own; every few blocks the head is anchored.
 // Tap a square to see the event and check its proof. "Edit a row" and "Rebuild the chain" attack a copy, the kind
 // anyone with database access could take, and show what verify() finds against the anchors. It runs Babychain Mini.
-import { Babychain, blockFingerprint, createSigner, eventFingerprint, hex, leafOf, merkle, verifyProof, type Block, type Event, type Signer, type Value } from "@/lib/babychain-mini";
+import { Babychain, blockFingerprint, createSigner, eventFingerprint, hex, isKeyMoment, leafOf, merkle, verifyProof, type Block, type Event, type Signer, type Value } from "@/lib/babychain-mini";
 import { haptic } from "@/lib/histok/haptic";
 
 const BLOCK_MS = 1500;   // production seals every ~100 ms; slowed down here so a person can watch
@@ -16,6 +16,8 @@ const MATERIALS = [
   { name: "block 15", unit: "pc", qty: [300, 1200], price: 520 },
 ];
 const STEPS = ["requested", "approved", "bought", "received", "installed"] as const;
+/** The steps that commit something: the device signs these, and each signature locks its stream up to it. */
+const KEY_MOMENTS = new Set<string>(["approved", "bought", "installed"]);
 
 interface Order {
   no: number;
@@ -39,10 +41,11 @@ export function mountDemo(root: HTMLElement): () => void {
   root.innerHTML = `
     <div class="bc-live-h"><span class="bc-label"><i class="bc-dot"></i><b>Live</b> · running in this page</span></div>
     <h2 class="bc-h2">A real Babychain</h2>
-    <p class="bc-p">Not an animation: the library itself, in your browser. Three enrolled devices move material through orders, and every square is an event they signed. A block seals every 1.5 seconds (in production, every 100 ms), and every ${ANCHOR_EVERY} blocks the head is anchored (green). Tap a square to check its proof.</p>
+    <p class="bc-p">Not an animation: the library itself, in your browser. Three enrolled devices move material through orders, and every square is an event. The ones with a light centre are key moments (approved, bought, installed): the device signs those, and each signature locks its order up to that point. A block seals every 1.5 seconds (in production, every 100 ms), and every ${ANCHOR_EVERY} blocks the head is anchored (green). Tap a square to check its proof.</p>
     <div class="bc-strip"><div class="bc-cols"></div></div>
     <div class="bc-legend">
       <span><i style="background:var(--ink)"></i>Order</span>
+      <span><i class="sig" style="background-color:var(--ink)"></i>Key moment</span>
       <span><i style="background:var(--signal);border-color:var(--signal-deep)"></i>Site</span>
       <span><i style="border-color:var(--ink-faint)"></i>Keys</span>
       <span><i style="border-color:var(--ink-faint);background:var(--hair)"></i>Genesis</span>
@@ -57,6 +60,9 @@ export function mountDemo(root: HTMLElement): () => void {
       <div class="bc-read wide"><p class="bc-label">Head · what this Babychain is</p><p class="bc-read-v hex" data-r="head">…</p></div>
       <div class="bc-read"><p class="bc-label">Verified</p><p class="bc-read-v" data-r="ok">…</p></div>
       <div class="bc-read"><p class="bc-label">Anchors</p><p class="bc-read-v" data-r="anchors">0</p></div>
+      <div class="bc-read"><p class="bc-label">Key moments</p><p class="bc-read-v" data-r="keys">0</p></div>
+      <div class="bc-read"><p class="bc-label">Awaiting one</p><p class="bc-read-v" data-r="unvouched">0</p></div>
+      <div class="bc-read wide"><p class="bc-label">Most built on · what would break if it changed</p><p class="bc-read-v" data-r="strong">…</p></div>
     </div>
     <div class="bc-box bc-insp" hidden></div>
     <h2 class="bc-h2" style="margin-top:26px">Try to fool it</h2>
@@ -106,7 +112,7 @@ export function mountDemo(root: HTMLElement): () => void {
   function square(e: Event) {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = `bc-ev ${kindClass(e)}`;
+    b.className = `bc-ev ${kindClass(e)}${isKeyMoment(e) && e.stream !== "keys" && e.stream !== "babychain" ? " sig" : ""}`;
     b.dataset.fp = hex(e.fp);
     b.setAttribute("aria-label", `${e.stream} #${e.seq}, ${e.kind}`);
     column().appendChild(b);
@@ -204,7 +210,7 @@ export function mountDemo(root: HTMLElement): () => void {
       : kind === "installed" ? { order: o.no, qty: o.qty, unit: o.mat.unit }
       : {};
     const g = gen;
-    const r = await append(who, { stream, kind: `material.${kind}`, body, links });
+    const r = await append(who, { stream, kind: `material.${kind}`, body, links, sign: KEY_MOMENTS.has(kind) });
     if (g !== gen) return;
     o.last = r.event.fp;
     if (++o.step === STEPS.length) orders = orders.filter((x) => x !== o);
@@ -237,6 +243,7 @@ export function mountDemo(root: HTMLElement): () => void {
     read("events").textContent = fmt(chain.log.length);
     read("head").textContent = chain.head;
     read("anchors").textContent = fmt(anchors.size);
+    read("keys").textContent = fmt(chain.log.filter((e) => isKeyMoment(e) && e.stream.startsWith("order/") || isKeyMoment(e) && e.stream.startsWith("site/")).length);
     edit.disabled = rebuild.disabled = anchors.size === 0;
   }
   async function check() {
@@ -249,10 +256,24 @@ export function mountDemo(root: HTMLElement): () => void {
     const v = read("ok");
     v.textContent = rep.ok ? `OK · ${fmt(rep.signatures)} sig` : "BROKEN";
     v.className = "bc-read-v " + (rep.ok ? "ok" : "bad");
+    read("unvouched").textContent = fmt(rep.unvouched);
+    strongest();
     if (verifyAgain) {
       verifyAgain = false;
       check();
     }
+  }
+
+  /** The record the most others rest on: the mesh making old records harder to change as the chain grows. */
+  function strongest() {
+    let best: Event | null = null;
+    let most = 0;
+    for (const e of chain.log) {
+      if (!e.stream.startsWith("order/") && !e.stream.startsWith("site/")) continue;
+      const n = chain.dependents(e.fp).length;
+      if (n > most) [best, most] = [e, n];
+    }
+    read("strong").textContent = best ? `${best.stream} #${best.seq} · ${best.kind.replace("material.", "")} · ${fmt(most)} rest on it` : "…";
   }
 
   // ---- the inspector
@@ -286,7 +307,13 @@ export function mountDemo(root: HTMLElement): () => void {
     insp.innerHTML =
       `<p class="bc-label"><b>${esc(e.stream)} #${e.seq}</b> · ${esc(e.kind)}</p>` +
       `<dl class="bc-kv">` +
-      `<dt>Signed</dt><dd>${esc(labels.get(e.actor) ?? e.actor)} · ${e.actor}</dd>` +
+      (isKeyMoment(e)
+        ? `<dt>Signed</dt><dd>${esc(labels.get(e.actor) ?? e.actor)} · ${e.actor} · a key moment: it locks everything before it in ${esc(e.stream)}</dd>`
+        : `<dt>Sent by</dt><dd>${esc(labels.get(e.actor) ?? e.actor)} · not signed: routine</dd>` +
+          `<dt>Vouched</dt><dd>${(() => {
+            const v = chain.voucher(e.fp);
+            return v ? `by the key moment after it, #${v.seq} ${esc(v.kind.replace("material.", ""))}` : "no key moment after it yet: the door's seal stands for it";
+          })()}</dd>`) +
       `<dt>fp</dt><dd>${hex(e.fp)}</dd>` +
       `<dt>prev</dt><dd>${e.seq ? `${hex(e.prev)} (#${e.seq - 1})` : "none: first in its stream"}</dd>` +
       (e.links.length ? `<dt>links</dt><dd>${e.links.map(ref).map(esc).join(", ")}</dd>` : "") +
@@ -304,8 +331,13 @@ export function mountDemo(root: HTMLElement): () => void {
   // ---- the attacks, on a copy
   function target(copy: Babychain): Event | undefined {
     const last = Math.max(...anchors.keys());
-    // the first purchase under the anchor, else the first event with a quantity under it
-    return copy.log.find((e) => e.kind === "material.bought" && e.block > 0 && e.block <= last) ?? copy.log.find((e) => typeof e.body.qty === "number" && e.block > 0 && e.block <= last);
+    // a routine request under the anchor with a key moment after it, so the attack shows what that signature locks;
+    // else the first purchase under the anchor
+    const under = (e: Event) => e.block > 0 && e.block <= last;
+    return (
+      copy.log.find((e) => e.kind === "material.requested" && under(e) && copy.voucher(e.fp) && under(copy.voucher(e.fp)!)) ??
+      copy.log.find((e) => e.kind === "material.bought" && under(e))
+    );
   }
   async function attack(rebuildAll: boolean) {
     haptic.select();
@@ -358,7 +390,9 @@ export function mountDemo(root: HTMLElement): () => void {
       `<p class="bc-fork-h">${rep.ok ? "Still verifies" : `A different Babychain from block #${fork}`}</p>` +
       `<ul class="bc-breaks">${items.join("")}</ul>` +
       `<dl class="bc-kv"><dt>copy</dt><dd>${short(copy.head, 24)}${copy.head === chain.head ? "<br>the same head, no longer earned: its rows don't give it" : ""}</dd><dt>original</dt><dd>${short(chain.head, 24)}<br>${orig.ok ? "verifies" : "broken"}</dd></dl>` +
-      (rebuildAll ? `<p class="bc-more">Every fingerprint in the copy checks out against itself. What it can't redo is the devices' signatures, the door's seals and the anchored head.</p>` : `<p class="bc-more">The edited row no longer matches its fingerprint, so its block, and every block after, isn't this Babychain's.</p>`);
+      (rebuildAll
+        ? `<p class="bc-more">Every fingerprint in the copy checks out against itself. What it can't redo are the signatures: ${isKeyMoment(e) ? "the device's on this event" : "this request was routine, but the key moment after it signed for everything before it"}, the door's seals and the anchored head.</p>`
+        : `<p class="bc-more">The edited row no longer matches its fingerprint, so its block, and every block after, isn't this Babychain's.</p>`);
     requestAnimationFrame(() => forkBox.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
 

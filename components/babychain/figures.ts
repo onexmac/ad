@@ -1,4 +1,4 @@
-// The diagram Sr. Cubo opens: seven figures, one idea each, drawn as hairline SVG on a 320-wide grid (it scales with
+// The diagram Sr. Cubo opens: nine figures, one idea each, drawn as hairline SVG on a 320-wide grid (it scales with
 // the panel). Strokes keep 1 px at any size (vector-effect), caps are square, joins mitred, every colour a class whose
 // token lives in the page's stylesheet. Where a figure shows a fingerprint, it is a real one, worked out here with the
 // library itself, so the drawing can't drift from the code.
@@ -187,7 +187,7 @@ function block(): Figure {
         P(`M${root} 103 V62 H152`, "s", "$AS") +
         T(196, 112, "MERKLE ROOT", "tl ts") +
         tree +
-        T(0, 204, "EACH LEAF = H(FINGERPRINT ‖ SIGNATURE)", "tl") +
+        T(0, 204, "EACH LEAF = H(FINGERPRINT ‖ SIGNATURE, IF ANY)", "tl") +
         T(320, 204, "ODD ONE UP", "tl", "end"),
     ),
     text: `<p class="bc-p">A block isn't mined, it's <b>sealed</b>: every ~100 ms whatever arrived goes under one Merkle root (the tree Certificate Transparency uses). The header holds the height, the time, the previous block, the root and the count, and the door signs its fingerprint: one signature per block, not one per row.</p>`,
@@ -249,7 +249,7 @@ function blocks(): Figure {
 
 function signatures(): Figure {
   const rows = [
-    { t: "DEVICE KEY · P-256, NON-EXTRACTABLE", what: "signs each event: who said it", forge: "to forge: lift a key that can't leave the chip" },
+    { t: "DEVICE KEY · P-256, NON-EXTRACTABLE", what: "signs each key moment: who committed it", forge: "to forge: lift a key that can't leave the chip" },
     { t: "DOOR · THE SERVICE'S KEY, IN AN HSM", what: "seals each block: which door it came through", forge: "to forge: an HSM key, every use logged" },
     { t: "ANCHOR · OUTSIDE", what: "witnesses the day's head: when", forge: "to forge: someone outside the team" },
   ];
@@ -266,8 +266,56 @@ function signatures(): Figure {
   return {
     n: "06",
     title: "Three signatures",
-    svg: svg(156, "Three signatures: the device signs each event, the door seals each block, an anchor outside witnesses the head", body),
-    text: `<p class="bc-p">A fingerprint only shows that something changed; anyone could work out a new one. Signatures show <b>who</b>. The person's device signs every event with a key no one can lift, not even whoever runs the servers. A web app can't hold a secret, so the service seals each block with a key of its own. The keyring itself is in the chain.</p>`,
+    svg: svg(156, "Three signatures: the device signs each key moment, the door seals each block, an anchor outside witnesses the head", body),
+    text: `<p class="bc-p">A fingerprint only shows that something changed; anyone could work out a new one. Signatures show <b>who</b>. The person's device signs each key moment with a key no one can lift, not even whoever runs the servers. A web app can't hold a secret, so the service seals each block with a key of its own. The keyring itself is in the chain.</p>`,
+  };
+}
+
+function keyMoments(): Figure {
+  // one order's stream: [x, label, key moment]
+  const ev: [number, string, boolean][] = [[24, "REQ", false], [76, "OK", true], [128, "BUY", true], [180, "RCV", false], [232, "NOTE", false], [284, "USE", true]];
+  const y = 30;
+  let body = T(0, 10, "ORDER/0142 · ONE STREAM", "tl") + L(0, y, 320, y, "d");
+  ev.forEach(([x, label, key], i) => {
+    if (i) body += L(x - 9, y, ev[i - 1][0] + 9, y, "k", "$AH");
+    body += R(x - 7, y - 7, 14, 14, key ? "k fi" : "k fp");
+    if (key) body += R(x - 2, y - 2, 4, 4, "fp");
+    body += T(x, y + 19, label, key ? "th" : "tl", "middle");
+  });
+  // what each signature covers: everything from the stream's start up to it
+  const keys = ev.filter((e) => e[2]);
+  keys.forEach(([x], i) => {
+    const yy = 64 + i * 16;
+    body += L(17, yy, x + 7, yy, "s") + L(17, yy - 4, 17, yy + 4, "s") + L(x + 7, yy - 4, x + 7, yy + 4, "s");
+  });
+  body += T(0, 126, "EACH SIGNATURE COVERS EVERYTHING BEFORE IT", "tl ts") + T(0, 142, "RCV, NOTE · ROUTINE, AWAITING THE NEXT ONE", "tl");
+  return {
+    n: "07",
+    title: "Key moments",
+    svg: svg(146, "One stream of six events; three key moments are signed, and each signature covers every event before it in the stream; the routine ones after the last signature wait for the next", body),
+    text: `<p class="bc-p">Devices sign only the <b>key moments</b>: an approval, a purchase, an install. A signature covers the event's fingerprint, which names the one before it, and so on back: <b>one signature locks the whole stream</b> up to that point. Routine events in between cost no signature. Edit one and rebuild, and the key moment after it stops verifying. Until one comes, the door's seal on the block stands for them.</p>`,
+  };
+}
+
+function stronger(): Figure {
+  // one old record, and what rests on it as the weeks go by
+  const weeks = [1, 3, 6, 10, 15, 21];
+  let body = R(0, 98, 26, 26, "k fi") + T(13, 138, "REQ #0", "tl", "middle") + T(0, 10, "WHAT WOULD BREAK IF ONE OLD RECORD CHANGED", "tl");
+  weeks.forEach((n, i) => {
+    const x = 56 + i * 44;
+    for (let j = 0; j < n; j++) {
+      const col = j % 3, row = Math.floor(j / 3);
+      body += R(x + col * 10, 116 - row * 10, 8, 8, i === weeks.length - 1 ? "s fs" : "k fp");
+    }
+    body += T(x + 14, 138, ["DAY 1", "WK 1", "WK 2", "MO 1", "MO 2", "MO 3"][i], "tl", "middle");
+  });
+  body += P("M28 111 C40 111 44 111 54 111", "s", "$AS");
+  body += T(320, 26, "LINKS · NEXT IN ITS STREAM", "tl", "end") + T(320, 38, "SIGNATURES OVER IT · ANCHORS AFTER IT", "tl", "end");
+  return {
+    n: "08",
+    title: "Stronger over time",
+    svg: svg(142, "One old record with a growing pile of records that rest on it over three months: changing it would break them all", body),
+    text: `<p class="bc-p">In most databases old records are the weakest: no one looks at them, so a quiet edit goes unseen. Here they're the strongest. Every new record built on an old one names its fingerprint, every key moment signs for what came before it, every block chains to the last, and every day's anchor goes outside. So a record gets <b>harder to change the longer it lives and the more it's used</b>: changing it means breaking everything built on it since. The live chain's <i>Most built on</i> shows it growing.</p>`,
   };
 }
 
@@ -287,15 +335,15 @@ function fork(): Figure {
   }
   body += R(292, 18, 28, 26, "s fs") + T(306, 35, "A", "th", "middle") + L(267, 31, 290, 31, "s");
   body += P("M267 105 H306 V48", "x xd") + T(312, 78, "≠", "th tx");
-  body += T(0, 140, "edit a row → its block stops matching") + T(0, 152, "rebuild it all → signatures and seals don't") + T(0, 164, "head ≠ anchor → a different Babychain", "tx");
+  body += T(0, 140, "edit a row → its block stops matching") + T(0, 152, "rebuild it all → the key moments after it and the seals don't") + T(0, 164, "head ≠ anchor → a different Babychain", "tx");
   return {
-    n: "07",
+    n: "09",
     title: "Tamper, and fork",
     svg: svg(168, "A copy edited at block 3 forks off: its blocks no longer match, its signatures fail, and its head isn't the anchored one", body),
-    text: `<p class="bc-p">Babychain can't stop someone with database access from editing a row. It makes the edit <b>visible</b>. Edit by hand and that block stops matching. Rebuild every fingerprint after it and the device signatures and the door's seals give it away. Forge those too and the head no longer matches the anchor: the copy is simply <b>a different Babychain</b>, a new element. Try it below.</p>`,
+    text: `<p class="bc-p">Babychain can't stop someone with database access from editing a row. It makes the edit <b>visible</b>. Edit by hand and that block stops matching. Rebuild every fingerprint after it and the key moments after it, signed by devices, and the door's seals give it away. Forge those too and the head no longer matches the anchor: the copy is simply <b>a different Babychain</b>, a new element. Try it below.</p>`,
   };
 }
 
 export function figures(): Figure[] {
-  return [hash(), chain(), block(), proof(), blocks(), signatures(), fork()];
+  return [hash(), chain(), block(), proof(), blocks(), signatures(), keyMoments(), stronger(), fork()];
 }
