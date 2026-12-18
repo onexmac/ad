@@ -57,7 +57,7 @@ const ROWS_B = [
 ];
 export type Shades = { D: string; M: string; L: string; H: string };
 // mid is the hue's own colour; the others keep the readout's steps from it (dark ~0.64 of mid, light 1.15, hi 1.34)
-export const SHADES: Record<Square | "cubo" | "crate", Shades> = {
+export const SHADES: Record<Square | "cubo" | "crate" | "gold", Shades> = {
   red: { D: "#a3172b", M: "#ee3b4e", L: "#ff8c97", H: "#ffd3d8" },
   orange: { D: "#a84600", M: "#ff7a14", L: "#ffad66", H: "#ffe1c4" },
   yellow: { D: "#7f8400", M: "#d9e02a", L: "#f2f67a", H: "#fdfed2" },
@@ -66,6 +66,7 @@ export const SHADES: Record<Square | "cubo" | "crate", Shades> = {
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
   crate: { D: "#3a3d4e", M: "#7d8296", L: "#a4a9bb", H: "#d3d6e0" },  // (a crate in the truck: grey, no colour's)
+  gold: { D: "#7a4b0c", M: "#f6c453", L: "#fde6a6", H: "#ffffff" },   // (points rising: the keys' honey)
 };
 // a square's front is a little envelope, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold like a
 // car board package"; "No the crest stays clean is at the front"; then, drawing it on a square: "Like a cute envelop

@@ -4,8 +4,9 @@
 // - A title screen on black: the name in big letters built as the cubes are (./font.ts, logo), Sr. Cubo at twice the
 //   pixel, blinking, and a menu of bold capitals with a pointer blinking at the chosen one.
 // - Play on black (Marcos, 18 Dec: "menu buttons go on top, big bottom buttons are, cargo, flip and ship"): the menu key,
-//   the time and the score on top; the warehouse in its dark well, and the truck under it, brought up by Flip; three
-//   big keys at the foot, lit like lamps when on: Cargo, Flip and Ship, which goes on a slide.
+//   the time and the score on top; the warehouse in its dark well, and the truck behind it, its top seen over the
+//   warehouse; Flip brings it to the front and sends the warehouse back; three big keys at the foot, lit like lamps
+//   when on: Cargo, Flip and Ship, which goes on a slide.
 // - Pop-ups in Hunny's light colours (paper, honey, ink): a header with the name and a key to close, bold labels in
 //   the accent, white cards with an ink line, honey keys lit along the top and shaded along the foot. Each opens out
 //   of the key that called it in two moves of the same box (2xpop: out to its width, then up to its height, a touch
@@ -35,10 +36,13 @@ export type Chrome = {
   score(n: number): void; time(s: number): void;
   lamp(which: "cargo" | "flip", on: boolean): void;       // (the game turning one off: Cargo, when the truck flips)
   full(on: boolean): void;                                // the truck full: Ship shines
-  float(text: string, x: number, y: number): void;        // points, rising off a place in the frame
+  float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
   busy(): boolean;                                        // the title or a pop-up is up: the clock stops
   over(score: number, best: number): void;
 };
+/** How many pixels of the panel behind show over the one in front (Marcos, 18 Dec: "Push warehouse a bit lower so
+ * cargo can be seen here"). */
+export const PEEK = 30;
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -69,7 +73,7 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
   const timeBox = el("div", "sc-time"), scoreBox = el("div", "sc-score");
   hud.append(menuKey.wrap, timeBox, scoreBox);
-  // the warehouse in its well, and the truck under it (Flip brings it up and pushes the warehouse out over the top)
+  // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
   panel.append(tower); stage.append(panel, truck);
@@ -87,7 +91,12 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
   const lamp = (which: "cargo" | "flip", v: boolean) => {
     on[which] = v;
     (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
-    if (which === "flip") stage.classList.toggle("sc-flipped", v);
+    if (which === "flip" && stage.classList.contains("sc-flipped") !== v) {
+      // the one in front fades as it goes to the back, and comes back dim behind the other ("Do fade for front")
+      const back = v ? panel : truck;
+      back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede");
+      stage.classList.toggle("sc-flipped", v);
+    }
   };
   cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
   flip.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip); });
@@ -354,16 +363,40 @@ export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
       box(panel, all(w), u); box(truck, all(w), u);
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
+      // the two panels' places: in front, in the room under the peek, in the middle of it; behind, smaller on a
+      // whole pixel and dimmed, its top PEEK pixels over the top of the one in front
+      const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, P = PEEK * u;
+      const bs = Math.max(1, Math.floor(u * 0.8 * dpr)) / dpr / u;
+      const front = (e: HTMLElement) => Math.round((P + (S - P - e.offsetHeight) / 2) / u) * u;
+      for (const [e, o] of [[panel, truck], [truck, panel]]) {
+        e.style.setProperty("--fy", `${front(e)}px`);
+        // (and never showing under it either: a taller one behind goes up as far as it must)
+        const fo = front(o);
+        e.style.setProperty("--by", `${Math.round(Math.min(fo - P, fo + o.offsetHeight - e.offsetHeight * bs - 2 * u) / u) * u}px`);
+        e.style.setProperty("--bs", String(bs));
+      }
     },
     score, time, lamp,
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
-    float(t, x, y) {
-      const f = pixText(t, { cls: "sc-t-honey", bold: true });
-      f.classList.add("sc-float");
-      f.style.left = `${snap(x)}px`; f.style.top = `${snap(y)}px`;
+    // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
+    // rise, and fade as they go (Marcos, 18 Dec: "Points should be flashier and above the touchpoint going up fading
+    // out"); kept inside the frame
+    float(lines, x, y) {
+      const f = el("div", "sc-float");
+      for (const t of lines) f.append(logo(t, [SHADES.gold], 2));
       frame.append(f);
-      for (let k = 1; k <= 8; k++) later(60 * k, () => { f.style.transform = `translate(-50%, ${-k * u}px)`; if (k > 4) f.style.opacity = String((8 - k) / 4); });
-      later(60 * 9, () => f.remove());
+      const hw = f.offsetWidth / 2, fw = frame.clientWidth;
+      f.style.left = `${snap(Math.min(Math.max(x, hw + 2 * u), fw - hw - 2 * u))}px`;
+      f.style.top = `${snap(y - 10 * u - f.offsetHeight)}px`;
+      const STEPS: [number, number, number][] = [[0.4, 0, 1], [1.3, -1, 1], [1.15, -2, 1], [1, -3, 1], [1, -5, 1], [1, -7, 1],
+        [1, -9, 1], [1, -11, 1], [1, -13, 1], [1, -15, 1], [1, -17, 1], [1, -19, 0.8], [1, -21, 0.6], [1, -23, 0.4],
+        [1, -25, 0.2]];
+      STEPS.forEach(([sc, dy, op], k) => later(50 * k, () => {
+        f.style.transform = `translate(-50%, ${dy * u}px) scale(${sc})`;
+        f.style.opacity = String(op);
+        f.classList.toggle("sc-flash", k < 2);
+      }));
+      later(50 * STEPS.length, () => f.remove());
     },
     busy: () => !title.hidden || layer.classList.contains("sc-up"),
     over,

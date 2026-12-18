@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, crate, emptyOcc, fill, fits, take, TRUCK, type Occ } from "./cargo";
-import { cubeDesk } from "./menu";
+import { cubeDesk, PEEK } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -148,7 +148,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   const dpr = window.devicePixelRatio || 1;
   function fitsAt(v: number) {
     frame.style.setProperty("--u", `${v}px`);
-    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
+    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24 - PEEK * v;
     if (w <= 0 || h <= 0) return 0;
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
@@ -315,9 +315,9 @@ export function mountTower(host: HTMLElement): { stop(): void } {
   const best = () => Number(localStorage.getItem("sr-cubo-best") || 0);
   function addPoints(n: number, x: number, y: number) {
     points += n; ui.score(points);
-    // the points rise off the place they were made, in the frame's terms
+    // the points pop up over the finger, in the frame's terms
     const fr = frame.getBoundingClientRect(), tr = tower.getBoundingClientRect();
-    ui.float(`+${n}`, tr.left - fr.left + x, tr.top - fr.top + y);
+    ui.float([`+${n}`], tr.left - fr.left + x, tr.top - fr.top + y);
   }
   function truckChanged() {
     const f = fill(occ);
@@ -370,18 +370,18 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     cubo.pop = { phase: "in", t0: performance.now(), dx: 0, dy: 0, ox: 0, oy: 0 };
     regrid(); lit();
     clack(1.4, steps); haptic.select();
-    addPoints(madePts(b.w * b.h), cx, cy);
+    addPoints(madePts(b.w * b.h), tx, ty);
     kick();
   }
   // a lit cubo tapped: into the truck; the belts under it roll on, and bring fresh squares into its places
-  function load(p: Cell) {
+  function load(p: Cell, tx: number, ty: number) {
     const spot = bestSpot(occ, p.w, p.h);
     if (!spot) { haptic.error(); clack(0.6, steps); p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope"); return; }
     take(occ, spot); placed += spot.w * spot.h;
     view.add(spot, p.kind as Square);
     const cx = slotX(p.c) + (p.w * step() - gap) / 2, cy = slotY(p.r) + (p.h * stepY() - gap) / 2;
     p.gone = { x: cx, y: cy - stepY() };
-    addPoints(loadPts(p.w * p.h), cx, cy);
+    addPoints(loadPts(p.w * p.h), tx, ty);
     clack(1.7, steps); haptic.select();
     refill(p.r, p.c, p.w, p.h);
     regrid(); truckChanged(); kick();
@@ -405,7 +405,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     left += more;
     points += pts; ui.score(points);
     const fr = frame.getBoundingClientRect(), tr = ui.truck.getBoundingClientRect();
-    ui.float(`+${pts}  +${more}s`, tr.left - fr.left + tr.width / 2, tr.top - fr.top + tr.height / 2);
+    ui.float([`+${pts}`, `+${more}s`], tr.left - fr.left + tr.width / 2, tr.top - fr.top + tr.height / 2);
     ui.time(left);
     view.leave(() => newTruck());
     occ = emptyOcc(); placed = 0;
@@ -552,7 +552,7 @@ export function mountTower(host: HTMLElement): { stop(): void } {
     if (!g) {
       const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
       // Cargo on: a tap on a cubo loads it
-      if (cargoOn && under?.built) { load(under); return; }
+      if (cargoOn && under?.built) { load(under, start.x, start.y); return; }
       // a tap: its line one step toward the nearest edge
       const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height;
       const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
