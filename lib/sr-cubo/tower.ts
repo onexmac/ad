@@ -1,18 +1,19 @@
 // Sr. Cubo's tower (Marcos, 18 Dec: "The puzzle tower thing will move like a 2d Rubik's cube I can clack and the
 // bottom most square pops on top, same for the sides, let's put three Sr. Cubos scattered among normal squares on a
-// multicolor column"). A tower of squares, four across and five up, in the cubes' colours, with three Sr. Cubos among
-// them. A tap on a column clacks it: everything in it slides down a square, and the bottom one pops back on at the
-// top. A swipe moves a line the way it goes: a column up or down, a row left or right, the square pushed off one end
-// popping back on at the other. The rules of the game come later; this is the toy.
+// multicolor column"). A tower of squares, four across and five up, in the cubes' colours and pink, with three Sr.
+// Cubos among them. A tap moves its line a step toward the edge nearest the finger, the square pushed off one end
+// popping back on at the other; a swipe takes hold of a line and moves it as far as the finger goes. The rules of the
+// game come later; this is the toy.
 //
 // Sr. Cubo is two squares wide and one tall, as Cubo's face is (Marcos, 18 Dec: "Sr. Cubo are always 1x2 they block
-// his two columns going down or up"), and he moves as Cubo's face does in The Cubes (lib/axis-cube/cubo.js):
+// his two columns going down or up"):
 // - His two columns turn together, and he with them; he never goes round an end himself, a square does. With him in
 //   the bottom row his columns don't go down (nor up from the top): he's in the way, and he says so.
-// - His row turns by his width, two squares, so he stays on his own pair of columns; he crosses the tower and the two
-//   squares on the other side come round the end. The way he has no room to go, he's in the way.
-// - So every Sr. Cubo stands on the same pairs of columns, 1–2 or 3–4, never at odds with another ("They cannot be at
-//   odds with each other or they would block 3 rows in a row"); a row with two of them can't turn.
+// - His row turns a step at a time, as any row (Marcos, 18 Dec: "horizontally I should be able to move one step"), as
+//   far as the side he's heading for; the squares come round the ends past him.
+// - So two Sr. Cubos can end up at odds, one on columns 1–2 and the other on 2–3: then a column under either takes
+//   all three with it (the tower's way of saying "They cannot be at odds with each other or they would block 3 rows
+//   in a row").
 //
 // One element per square, carried: the square that goes off the end shrinks out past it, and the same element grows
 // back in at the other end, a touch past full size and back. Every square rides springs (position, size), so a swipe
@@ -30,10 +31,16 @@ import { clack, mute, wake } from "./sound";
 
 export type Skin = SkinId;
 const COLS = 4, ROWS = 5;
-// the bands, top to bottom, when the tower is made: the cubes' five colours (no white: that's Sr. Cubo's)
-const BANDS = ["red", "orange", "yellow", "green", "blue"] as const;
-// where the three Sr. Cubos stand in a made tower (row, first column); each takes two squares' places
-const CUBOS: [number, number][] = [[0, 2], [2, 0], [3, 2]];
+// the tower as it's made, top to bottom: the cubes' five colours and pink (Marcos, 18 Dec: "we could add a figure
+// color pink to see if we can have more"; no white: that's Sr. Cubo's), and the three Sr. Cubos (S S, two squares'
+// places each)
+const MADE: Kind[][] = [
+  ["red", "red", "cubo", "cubo"],
+  ["orange", "orange", "orange", "orange"],
+  ["cubo", "cubo", "yellow", "yellow"],
+  ["green", "green", "cubo", "cubo"],
+  ["pink", "pink", "blue", "blue"],
+];
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
 const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19];
@@ -217,8 +224,8 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     cells.push(cell); tower.append(e);
   };
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    if (CUBOS.some(([cr, cc]) => cr === r && cc === c)) make("cubo", r, c, 2);
-    else if (!CUBOS.some(([cr, cc]) => cr === r && cc === c - 1)) make(BANDS[r], r, c, 1);
+    if (MADE[r][c] !== "cubo") make(MADE[r][c], r, c, 1);
+    else if (MADE[r][c - 1] !== "cubo" || (c > 1 && MADE[r][c - 2] === "cubo")) make("cubo", r, c, 2);
   }
   function regrid() {
     grid = Array.from({ length: ROWS }, () => Array<Cell>(COLS));
@@ -258,54 +265,60 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
   const showCount = () => ui.count(moves);
   showCount();
 
-  type Plan = { ok: boolean; line: Cell[]; to: Map<Cell, [number, number]>; wraps: Cell[]; dx: number; dy: number };
+  type Axis = "col" | "row";
+  type Line = { axis: Axis; i: number; cells: Cell[]; n: number; kmin: number; kmax: number; cols: number[] };
   const uniq = (a: Cell[]) => [...new Set(a.filter(Boolean))];
-  // the columns that turn with column i: his two, if a Sr. Cubo stands on its pair; else just i
-  const colsOf = (i: number) => {
-    const p = i - (i % 2);
-    return grid.some((row) => row[p].kind === "cubo") ? [p, p + 1] : [i];
-  };
-  /** What a move would do: a column (d +1 down, −1 up) or a row (d +1 right, −1 left). Nothing changes yet. */
-  function plan(kind: "col" | "row", i: number, d: 1 | -1): Plan {
-    const to = new Map<Cell, [number, number]>(), wraps: Cell[] = [];
-    if (kind === "col") {
+  const mod = (a: number, n: number) => ((a % n) + n) % n;
+  // the columns that turn with column i: it, and both of every Sr. Cubo standing on one of them, and so on (two Sr.
+  // Cubos at odds, one on columns 1–2 and one on 2–3, take three columns with them)
+  function colsOf(i: number) {
+    const set = new Set([i]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const p of cells) if (p.w === 2 && (set.has(p.c) || set.has(p.c + 1)) && !(set.has(p.c) && set.has(p.c + 1))) { set.add(p.c); set.add(p.c + 1); grew = true; }
+    }
+    return [...set].sort((a, b) => a - b);
+  }
+  /** A line and how far it may turn, in steps (kmin..kmax): squares go round the end, Sr. Cubo never does. */
+  function lineOf(axis: Axis, i: number): Line {
+    let kmin = -99, kmax = 99;
+    if (axis === "col") {
       const cols = colsOf(i);
       const line = uniq(grid.flatMap((row) => cols.map((c) => row[c])));
-      const ok = !line.some((p) => p.w === 2 && (p.r + d < 0 || p.r + d >= ROWS));
-      for (const p of line) {
-        const r = p.r + d;
-        if (r < 0 || r >= ROWS) wraps.push(p);
-        to.set(p, [(r + ROWS) % ROWS, p.c]);
-      }
-      return { ok, line, to, wraps, dx: 0, dy: d };
+      for (const p of line) if (p.w === 2) { kmin = Math.max(kmin, -p.r); kmax = Math.min(kmax, ROWS - 1 - p.r); }
+      return { axis, i, cells: line, n: ROWS, kmin, kmax, cols };
     }
-    const line = uniq(grid[i]);
-    const cubos = line.filter((p) => p.w === 2);
-    const by = cubos.length ? 2 * d : d;                  // his row turns by his width
-    const ok = cubos.length < 2 && cubos.every((p) => p.c + by >= 0 && p.c + by + 2 <= COLS);
-    for (const p of line) {
-      const c = p.c + by;
-      if (c < 0 || c >= COLS) wraps.push(p);
-      to.set(p, [p.r, (c + COLS) % COLS]);
-    }
-    return { ok, line, to, wraps, dx: d, dy: 0 };
+    const line = uniq(grid[i]), cubos = line.filter((p) => p.w === 2);
+    if (cubos.length > 1) kmin = kmax = 0;                // two of them fill the row: it can't turn
+    for (const p of cubos) { kmin = Math.max(kmin, -p.c); kmax = Math.min(kmax, COLS - 2 - p.c); }
+    return { axis, i, cells: line, n: COLS, kmin, kmax, cols: [] };
   }
-  const named = (kind: "col" | "row", i: number, d: 1 | -1) => {
-    if (kind === "row") return `SLIDE ROW ${i + 1} ${d > 0 ? "\u2192" : "\u2190"}`;
-    const cols = colsOf(i);
-    return `CLACK COL ${cols.map((c) => c + 1).join("\u2013")} ${d > 0 ? "\u2193" : "\u2191"}`;
+  // where k steps take each piece of the line (a square round the end if it goes past it)
+  function shift(l: Line, k: number) {
+    const to = new Map<Cell, [number, number]>(), wraps: Cell[] = [];
+    for (const p of l.cells) {
+      const raw = (l.axis === "col" ? p.r : p.c) + k;
+      if (p.w === 1 && (raw < 0 || raw >= l.n)) wraps.push(p);
+      const at = p.w === 2 ? raw : mod(raw, l.n);
+      to.set(p, l.axis === "col" ? [at, p.c] : [p.r, at]);
+    }
+    return { to, wraps };
+  }
+  const named = (l: Line, k: number) => {
+    const times = Math.abs(k) > 1 ? ` \u00d7${Math.abs(k)}` : "";
+    if (l.axis === "row") return `SLIDE ROW ${l.i + 1} ${k > 0 ? "\u2192" : "\u2190"}${times}`;
+    return `CLACK COL ${l.cols.map((c) => c + 1).join("\u2013")} ${k > 0 ? "\u2193" : "\u2191"}${times}`;
   };
 
-  function move(kind: "col" | "row", i: number, d: 1 | -1, quiet = false): boolean {
-    const pl = plan(kind, i, d);
-    if (!pl.ok) { if (!quiet) bonk(pl); return false; }
-    if (!quiet) ui.say(true, named(kind, i, d));
-    const t = performance.now();
-    for (const p of pl.line) {
-      const [r, c] = pl.to.get(p)!;
-      // the ones pushed off the end go on out that way, shrinking, and come back on at the other end
-      if (pl.wraps.includes(p)) p.pop = { phase: "out", t0: t, dx: pl.dx, dy: pl.dy, ox: slotX(p.c), oy: slotY(p.r) };
-      p.r = r; p.c = c;
+  /** One step, as a tap or Mix makes it: the squares pushed off the end shrink out past it and pop back on. */
+  function move(axis: Axis, i: number, d: 1 | -1, quiet = false): boolean {
+    const l = lineOf(axis, i);
+    if (d < l.kmin || d > l.kmax) { if (!quiet) bonk(l, d); return false; }
+    if (!quiet) ui.say(true, named(l, d));
+    const { to, wraps } = shift(l, d), t = performance.now(), dx = axis === "row" ? d : 0, dy = axis === "col" ? d : 0;
+    for (const p of l.cells) {
+      if (wraps.includes(p)) p.pop = { phase: "out", t0: t, dx, dy, ox: slotX(p.c), oy: slotY(p.r) };
+      [p.r, p.c] = to.get(p)!;
       if (p.kind === "cubo") mood(p, "happy", 700);
     }
     regrid();
@@ -314,9 +327,9 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     return true;
   }
   // he's in the way: the line nudges that way and back, and he looks sorry about it
-  function bonk(pl: Plan) {
-    for (const p of pl.line) {
-      p.x.v += pl.dx * 260; p.y.v += pl.dy * 260;
+  function bonk(l: Line, d: number) {
+    for (const p of l.cells) {
+      if (l.axis === "row") p.x.v += d * 260; else p.y.v += d * 260;
       if (p.kind === "cubo") mood(p, "sad", 900);
     }
     ui.say(false, "DENIED : SR.CUBO");
@@ -338,7 +351,7 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     while (dt > 0) {
       const h = Math.min(dt, 1 / 240); dt -= h;
       for (const cell of cells) {
-        if (dragging && dragging.line.includes(cell)) continue;
+        if (dragging && dragging.l.cells.includes(cell)) continue;
         let tx = slotX(cell.c), ty = slotY(cell.r), ts = 1, sS = SLIDE, sP = SLIDE;
         const p = cell.pop;
         if (p && p.phase === "out") {
@@ -379,61 +392,124 @@ export function mountTower(host: HTMLElement, skin: Skin): { stop(): void } {
     }
   }
 
-  // ---- touch: a tap clacks its column down; a swipe slides its line the way it goes, the line following the finger
-  let dragging: null | { axis: "col" | "row"; i: number; line: Cell[]; off: number } = null;
-  let down: null | { x: number; y: number; t: number; r: number; c: number; id: number; lx: number; ly: number; lt: number; v: number } = null;
+  // ---- touch (Marcos, 18 Dec: "tapping from the left moves one step to the left, tapping to the right … you get the
+  // idea, and swiping should allow the user to keep dragging until he let it go to move more than one at the time").
+  // A tap moves its line one step toward the tower's edge nearest the finger: near the left, its row goes left; near
+  // the foot, its column goes down. A swipe takes hold of its line and the line follows the finger as far as it goes,
+  // squares wrapping round the ends as they pass, a clack at every step; let go and it lands on the nearest step (a
+  // flick carries it on to the next). Where Sr. Cubo stops it, it gives a little and no more.
+  let dragging: null | { l: Line; base: Map<Cell, number>; off: number; d: number; at: number } = null;
+  let down: null | { x: number; y: number; id: number; lx: number; ly: number; lt: number; v: number } = null;
   const at = (e: PointerEvent) => { const b = tower.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const cellAt = (x: number, y: number) => ({
     c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
     r: Math.max(0, Math.min(ROWS - 1, Math.floor((y - pad + gap / 2) / step()))),
   });
+  // the line's offset for a finger d px along it: one to one within reach, against a stiff spring past it
+  function reach(l: Line, d: number) {
+    const lo = l.kmin * step(), hi = l.kmax * step(), give = step() * 0.12;
+    if (d > hi) return hi + give * Math.tanh((d - hi) / (step() * 0.8));
+    if (d < lo) return lo - give * Math.tanh((lo - d) / (step() * 0.8));
+    return d;
+  }
+  // lay the held line at offset off: a square past an end shrinks out as it goes, and grows in at the other end
+  function lay(g: NonNullable<typeof dragging>) {
+    const { l, base, off } = g, L = l.n * step(), col = l.axis === "col";
+    for (const p of l.cells) {
+      let rel = base.get(p)! + off - pad, s = 1;
+      if (p.w === 1) {
+        rel = mod(rel + step() / 2, L) - step() / 2;
+        const out = Math.max(0, -rel, rel - (l.n - 1) * step());
+        s = Math.max(0, 1 - (2 * out) / step());
+      }
+      if (col) { p.y.x = pad + rel; p.x.x = slotX(p.c); } else { p.x.x = pad + rel; p.y.x = slotY(p.r); }
+      p.s.x = s; p.s.v = 0;
+    }
+  }
   tower.addEventListener("pointerdown", (e) => {
     if (down) return;
     wake();
-    const p = at(e), { r, c } = cellAt(p.x, p.y);
-    down = { x: p.x, y: p.y, t: e.timeStamp, r, c, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0 };
+    const p = at(e);
+    down = { x: p.x, y: p.y, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0 };
     tower.setPointerCapture(e.pointerId);
   });
   tower.addEventListener("pointermove", (e) => {
     if (!down || e.pointerId !== down.id) return;
     const p = at(e), dx = p.x - down.x, dy = p.y - down.y;
     if (!dragging && Math.hypot(dx, dy) > 9) {
-      const axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
-      const i = axis === "col" ? down.c : down.r;
-      dragging = { axis, i, line: plan(axis, i, 1).line, off: 0 };
-      for (const cell of dragging.line) cell.pop = null;
+      const axis: Axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
+      const { r, c } = cellAt(down.x, down.y);
+      const l = lineOf(axis, axis === "col" ? c : r);
+      const base = new Map(l.cells.map((q) => [q, axis === "col" ? slotY(q.r) : slotX(q.c)] as [Cell, number]));
+      for (const q of l.cells) { q.pop = null; q.x.v = q.y.v = 0; }
+      dragging = { l, base, off: 0, d: 0, at: 0 };
       haptic.drag();
     }
     if (!dragging) return;
-    const g = dragging;
-    const d = g.axis === "col" ? dy : dx;
+    const g = dragging, col = g.l.axis === "col";
     const dt = Math.max(1, e.timeStamp - down.lt);
-    down.v = ((g.axis === "col" ? p.y - down.ly : p.x - down.lx) / dt) * 1000;
+    down.v = ((col ? p.y - down.ly : p.x - down.lx) / dt) * 1000;
     down.lx = p.x; down.ly = p.y; down.lt = e.timeStamp;
-    // the line follows, against a little friction, at most a half-square, and the squares that will go round the end
-    // shrink; the way Sr. Cubo is in the way, it hardly gives at all
-    const pl = plan(g.axis, g.i, d >= 0 ? 1 : -1);
-    const max = step() * (pl.ok ? 0.5 : 0.12), off = max * Math.tanh(d / (step() * 0.8));
-    g.off = off;
-    for (const cell of g.line) {
-      if (g.axis === "col") { cell.y.x = slotY(cell.r) + off; cell.x.x = slotX(cell.c); cell.y.v = down.v; }
-      else { cell.x.x = slotX(cell.c) + off; cell.y.x = slotY(cell.r); cell.x.v = down.v; }
-      cell.s.x = pl.ok && pl.wraps.includes(cell) ? 1 - 0.7 * Math.abs(off) / max : 1; cell.s.v = 0;
-    }
+    g.d = col ? dy : dx;
+    g.off = reach(g.l, g.d);
+    // a clack at every step the line passes, as a dial clicks
+    const k = Math.round(g.off / step());
+    if (k !== g.at) { g.at = k; clack(1, screen); haptic.select(); }
+    lay(g);
     draw(!screen);
+    kick();
   });
   function up(e: PointerEvent) {
     if (!down || e.pointerId !== down.id) return;
-    const g = dragging, v = down.v;
+    // (a finger that stopped before letting go has no flick left in it)
+    const g = dragging, v = e.timeStamp - down.lt > 80 ? 0 : down.v, start = down;
     down = null; dragging = null;
-    if (!g) { move("col", cellAt(at(e).x, at(e).y).c, 1); return; }   // a tap: the bottom square pops on top
-    const go = Math.abs(g.off) > step() * 0.22 || Math.abs(v) > 500 || (Math.abs(g.off) > step() * 0.08 && !plan(g.axis, g.i, g.off > 0 ? 1 : -1).ok);
-    const dir = (Math.abs(g.off) > step() * 0.04 ? Math.sign(g.off) : Math.sign(v)) as 1 | -1;
-    if (go && dir) move(g.axis, g.i, dir);
-    else kick();                                          // not far enough: back on the springs
+    if (!g) {
+      // a tap: its line one step toward the nearest edge
+      const b = tower.getBoundingClientRect();
+      const fx = start.x / b.width, fy = start.y / b.height, { r, c } = cellAt(start.x, start.y);
+      const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
+      if (edge === fx) move("row", r, -1);
+      else if (edge === 1 - fx) move("row", r, 1);
+      else if (edge === fy) move("col", c, -1);
+      else move("col", c, 1);
+      return;
+    }
+    // land on the nearest step; a flick carries on to the next one its way
+    const raw = g.off / step();
+    let k = Math.round(raw);
+    if (Math.abs(v) > 450 && Math.sign(v) === Math.sign(raw - k) && Math.abs(raw - k) > 0.12) k += Math.sign(v);
+    k = Math.max(g.l.kmin, Math.min(g.l.kmax, k));
+    const pushed = g.d > g.l.kmax * step() + step() * 0.08 || g.d < g.l.kmin * step() - step() * 0.08;
+    if (k !== g.at) { clack(1, screen); haptic.select(); }
+    if (k) {
+      const { to } = shift(g.l, k), rest = g.off - k * step(), col = g.l.axis === "col";
+      for (const p of g.l.cells) {
+        [p.r, p.c] = to.get(p)!;
+        // it carries on from where the finger left it, the little that's left of a step, on the springs
+        const slot = col ? slotY(p.r) : slotX(p.c), out = p.w === 1 ? Math.max(0, -(slot - pad + rest), slot - pad + rest - (g.l.n - 1) * step()) : 0;
+        if (col) { p.y.x = slot + rest; p.y.v = v; } else { p.x.x = slot + rest; p.x.v = v; }
+        p.s.x = Math.max(0, 1 - (2 * out) / step());
+        if (p.kind === "cubo") mood(p, "happy", 700);
+      }
+      regrid();
+      moves += Math.abs(k); showCount();
+      ui.say(true, named(g.l, k));
+    }
+    if (pushed) {                                          // he was in the way of going further
+      for (const p of g.l.cells) if (p.kind === "cubo") mood(p, "sad", 900);
+      if (!k) ui.say(false, "DENIED : SR.CUBO");
+      clack(0.55, screen); haptic.error();
+    }
+    kick();
   }
   tower.addEventListener("pointerup", up);
-  tower.addEventListener("pointercancel", (e) => { if (down && e.pointerId === down.id) { down = null; dragging = null; kick(); } });
+  tower.addEventListener("pointercancel", (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    down = null;
+    if (dragging) for (const p of dragging.l.cells) p.s.x = Math.max(p.s.x, 0);
+    dragging = null; kick();
+  });
 
   // ---- Mix: a run of clacks, clack clack clack; Reset: every square home, the bands as they were made
   const rnd = mulberry(18122026);

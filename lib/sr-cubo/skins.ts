@@ -14,7 +14,7 @@
 import { FACES, blockRects } from "../axis-cube/cubo.js";
 
 export type Mood = "smile" | "blink" | "happy" | "sad";
-export type Kind = "red" | "orange" | "yellow" | "green" | "blue" | "cubo";
+export type Kind = "red" | "orange" | "yellow" | "green" | "blue" | "pink" | "cubo";
 export type SkinId = "a" | "b" | "c";
 type R = [number, number, number, number, string];
 
@@ -41,7 +41,9 @@ export type Skin = {
 };
 
 // ---- A: Desktop. Pastels in ink rings, a light edge top-left, each block casting a pixel of hard shadow.
-const A_FILL: Record<string, string> = { red: "#ff8a98", orange: "#ffb27a", yellow: "#eef68a", green: "#6fd6a0", blue: "#8cc6ff" };
+// (Marcos, 18 Dec, colourblind: "orange a tad stronger and green a tad tealish", and pink: red is a true red, so pink
+// keeps clear of it on the blue side)
+const A_FILL: Record<string, string> = { red: "#ff6672", orange: "#ff9640", yellow: "#eef68a", green: "#55d8b8", blue: "#8cc6ff", pink: "#ffa3da" };
 const A_PAL = { ink: "#1d1d1b", hi: "rgba(255,255,255,0.6)", white: "#fffdf6", cubo: "#5b8fe6", mouth: "#d0605a", tongue: "#ff9aa6", blush: "#ffb0bf", face: "#fffdf6", tear: "#8fdcff" };
 const desktop: Skin = {
   id: "a", px: 20, gap: 2, pad: 3,
@@ -61,8 +63,8 @@ const desktop: Skin = {
 // ---- B: Device. Every pixel a round LED; the dark ones are drawn by the screen itself (tower.css), the lit ones
 // here. Sr. Cubo's features are dark LEDs in his lit face.
 const B_LIT: Record<string, [string, string]> = {             // fill, ring
-  red: ["#ff8a9a", "#e2475f"], orange: ["#ffb27d", "#e7742f"], yellow: ["#f1fb8a", "#bccb2a"],
-  green: ["#6fe0a6", "#22a865"], blue: ["#8ccaff", "#3d8ae0"],
+  red: ["#ff6b7a", "#e0283f"], orange: ["#ffa052", "#f2650f"], yellow: ["#f1fb8a", "#bccb2a"],
+  green: ["#5ee6c4", "#14ae8a"], blue: ["#8ccaff", "#3d8ae0"], pink: ["#ffa8de", "#f05cb6"],
 };
 const B_PAL = { face: "#f6f6f0", ring: "#6f9cff", shine: "#ffffff", ink: "", mouth: "#ff6f6a", tongue: "#ffa0ac", blush: "#ffa8bc", tear: "#8fdcff" };
 function leds(rs: R[], pal: Record<string, string>) {
@@ -83,9 +85,10 @@ const device: Skin = {
   },
 };
 
-// ---- C: MAGI. A lit ring round a dim fill, in neon; Sr. Cubo in MAGI's own teal, his face lit in it.
-const C_NEON: Record<string, string> = { red: "#ff4d5e", orange: "#ff9a40", yellow: "#ecff5c", green: "#39f08f", blue: "#4cc3ff" };
-const C_PAL = { ring: "#7dffd9", face: "rgba(125,255,217,0.14)", ink: "#b8fff0", mouth: "#ff9a40", tongue: "#ff4d5e", blush: "rgba(255,77,94,0.85)", tear: "#4cc3ff" };
+// ---- C: MAGI. A lit ring round a dim fill, in neon; Sr. Cubo in white, his face lit in it.
+const C_NEON: Record<string, string> = { red: "#ff3b4e", orange: "#ff8424", yellow: "#ecff5c", green: "#33f0a6", blue: "#4cc3ff", pink: "#ff70d0" };
+// Sr. Cubo in white light: the tealish green would take MAGI's teal for him
+const C_PAL = { ring: "#effffa", face: "rgba(239,255,250,0.13)", ink: "#ffffff", mouth: "#ff9a40", tongue: "#ff4d5e", blush: "rgba(255,77,94,0.85)", tear: "#4cc3ff" };
 const magi: Skin = {
   id: "c", px: 10, gap: 2, pad: 3,
   square(kind) {
@@ -101,7 +104,7 @@ const magi: Skin = {
 export const SKINS: Record<SkinId, Skin> = { a: desktop, b: device, c: magi };
 /** The colour a square glows in (B and C light their squares; tower.css reads it as currentColor). */
 export const GLOW: Record<SkinId, Record<Kind, string>> = {
-  a: { red: "", orange: "", yellow: "", green: "", blue: "", cubo: "" },
-  b: { red: B_LIT.red[0], orange: B_LIT.orange[0], yellow: B_LIT.yellow[0], green: B_LIT.green[0], blue: B_LIT.blue[0], cubo: "#dfe8ff" },
-  c: { ...C_NEON, cubo: "#7dffd9" } as Record<Kind, string>,
+  a: { red: "", orange: "", yellow: "", green: "", blue: "", pink: "", cubo: "" },
+  b: { red: B_LIT.red[0], orange: B_LIT.orange[0], yellow: B_LIT.yellow[0], green: B_LIT.green[0], blue: B_LIT.blue[0], pink: B_LIT.pink[0], cubo: "#dfe8ff" },
+  c: { ...C_NEON, cubo: "#d8fff4" } as Record<Kind, string>,
 };
