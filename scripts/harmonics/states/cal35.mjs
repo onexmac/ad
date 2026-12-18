@@ -33,6 +33,9 @@ export default async function states(page, check) {
   await check("menu on a result");
   const link = page.locator(".cal-mi[aria-label='Vincular']");
   if (await link.count()) { await link.click(); await page.waitForTimeout(300); await check("link banner"); await page.locator(".cal-banner button").click(); }
+  await hold(".cal-num >> nth=0");
+  const slide = page.locator(".cal-mi[aria-label='Deslizar']");
+  if (await slide.count()) { await slide.click(); await page.waitForTimeout(400); await check("slider under a number"); await page.mouse.click(5, 300); await page.waitForTimeout(300); }
   await page.locator(".cal-keys button[aria-label='Buscar en BC'], .cal-key.find").first().click().catch(() => {});
   await page.waitForTimeout(600);
   await check("search sheet");

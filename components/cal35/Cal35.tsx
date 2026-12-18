@@ -11,19 +11,28 @@
 //                  its neighbour down a row, one that lands where another is takes the nearest free row.
 //   press & hold   a number or a result: the menu
 //   double-tap     empty canvas: the menu (search, snap). The first tap acts at once; the second upgrades it.
+//   Deslizar       (the menu, on a number) Tydlig's slider: drag along it and the number and all that reads from
+//                  it move with the finger; one entry goes on the chain when it's let go.
+//
+// Smooth (Losa Flotante): nothing that follows a finger goes through React state. Drags write motion values
+// (the line's x/y, the arrow, the bar's pull); React hears once at the start and once at the end. Lines are
+// memoized and only those near the screen are mounted; flaps write their text without renders. Saves wait for
+// the hand to stop and for the browser to be idle. Telemetry (lib/cal35/telemetry.ts) counts the frames of
+// every gesture, so a jitter shows as a number, not a hunch.
 //
 // Snaps: Snap in the menu takes one corner where the menu opened; a double-tap sets the other. What's inside
 // becomes a folder. It is live but never updates in the background: opening it is the update, and what changed
 // flaps in down the links. Edits by someone other than a version's author fork it inside the folder.
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, Profiler, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Vvt, useVvvCorner } from "@/components/vvv/Vvv";
-import { Flap } from "./Flap";
+import { Flap, setQuiet } from "./Flap";
 import { depths, draftValue, fmt, inputsOf, results, uid, type Line, type Op, type Tok } from "@/lib/cal35/engine";
-import { append, head, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
+import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
-import { motion } from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import * as tm from "@/lib/cal35/telemetry";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
@@ -61,8 +70,16 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const [sheet, setSheet] = useState<Sheet>(null);
   const [snapping, setSnapping] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   // `src`: what a link would read (a line's result, or one number); `sx, sy`: where its arrow starts
-  const [drag, setDrag] = useState<{ kind: "result" | "move"; line: string; src: string; x: number; y: number; ox: number; oy: number; sx: number; sy: number } | null>(null);
-  const [linking, setLinking] = useState<{ src: string; line: string; sx: number; sy: number; x?: number; y?: number } | null>(null); // the menu's arrow: tap where the link goes
+  // where the finger is goes to motion values (dragX/Y), never to state: React hears a drag start and end, no frame between
+  const [drag, setDrag] = useState<{ kind: "result" | "move"; line: string; src: string; ox: number; oy: number; sx: number; sy: number } | null>(null);
+  const [linking, setLinking] = useState<{ src: string; line: string; sx: number; sy: number; moved?: boolean } | null>(null); // the menu's arrow: tap where the link goes
+  const dragX = useMotionValue(0), dragY = useMotionValue(0);
+  const ghostY = useTransform(dragY, (v) => v - 58);
+  // each mounted line's position, as motion values: a moved line follows the finger without a render
+  const places = useRef(new Map<string, { x: MotionValue<number>; y: MotionValue<number> }>());
+  const place = useCallback((id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => { if (mv) places.current.set(id, mv); else places.current.delete(id); }, []);
+  const [slider, setSlider] = useState<{ line: string; tok: string; v0: number } | null>(null); // Tydlig's slider on one number
+  const widths = useRef(new Map<string, number>()); // each line's last measured width: lines off screen aren't mounted
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
@@ -131,7 +148,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         }
       }
       // results in dependency order, so each one's `from` points at its inputs' newest entries
-      const order = [...s.lines].sort((a, b) => depthOf(s.lines, a.id) - depthOf(s.lines, b.id));
+      const dm = depthMap(s.lines);
+      const order = [...s.lines].sort((a, b) => dm.get(a.id)! - dm.get(b.id)!);
       for (const l of order) {
         const v = r.get(l.id)!;
         if (!Number.isFinite(v)) continue;
@@ -196,8 +214,9 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
   // ----- load, and the update on open -----
   useEffect(() => {
+    tm.start();
     let d = EMPTY;
-    try { d = { ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) || "null") }; } catch {}
+    try { d = prune(packDoc({ ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) || "null") }, unpack)); } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the canvas lives on the device: read once, on mount
     setDoc(d);
     setLate(sys.lateCount());
@@ -205,11 +224,25 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     window.setTimeout(() => refresh(null), 450);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Saving waits: for the doc to rest 700 ms, for no finger to be moving anything, then for the browser to be idle.
+  // What's saved is pruned (chains and captures nothing points at any more), and its size goes to telemetry.
+  const docRef = useRef(doc);
   useEffect(() => {
+    docRef.current = doc;
     if (!ready) return;
-    const t = window.setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(doc)); } catch {} }, 250);
-    return () => clearTimeout(t);
+    let t = 0, idle = 0;
+    const run = () => {
+      if (tm.moving()) { t = window.setTimeout(run, 400); return; }
+      save(doc);
+    };
+    t = window.setTimeout(() => { const ric = (window as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback; if (ric) idle = ric(run, { timeout: 1500 }); else run(); }, 700);
+    return () => { clearTimeout(t); if (idle) (window as { cancelIdleCallback?: (n: number) => void }).cancelIdleCallback?.(idle); };
   }, [doc, ready]);
+  useEffect(() => {
+    const out = () => { if (document.visibilityState === "hidden" && docRef.current !== EMPTY) save(docRef.current); };
+    document.addEventListener("visibilitychange", out);
+    return () => document.removeEventListener("visibilitychange", out);
+  }, []);
 
   // ----- editing -----
   const lineOf = (id: string) => space.lines.find((l) => l.id === id);
@@ -232,7 +265,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
   /** What sits on the canvas now, measured: each line's width (its label's too), and the snaps' rows. */
   const measure = () => {
-    const width = new Map<string, number>();
+    // lines on screen are measured; those off it (not mounted) keep the width they last had
+    const width = widths.current;
     const fixed: Box[] = [];
     const b = board.current;
     if (!b) return { width, fixed };
@@ -383,6 +417,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
       if (tg.kind === "empty") return;
       s.held = true;
       haptic.select();
+      tm.log("hold", tg.kind);
       const c = toCanvas(s.x, s.y);
       const box = (s.target.closest("[data-k='tok'], [data-k='result'], [data-k='eq'], [data-k='snap']") ?? s.target.closest("[data-k]"))!.getBoundingClientRect();
       setMenu({ ax: box.left + box.width / 2, at: box.top, ab: box.bottom, cx: c.x, cy: c.y, target: tg });
@@ -394,7 +429,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const onMove = (e: React.PointerEvent) => {
     const s = g.current;
     if (snapping) { const c = toCanvas(e.clientX, e.clientY); setSnapping((r) => (r ? { ...r, x1: c.x, y1: c.y } : r)); }
-    if (linking) { const c = toCanvas(e.clientX, e.clientY); setLinking((k) => (k ? { ...k, x: c.x, y: c.y } : k)); }
+    if (linking) { const c = toCanvas(e.clientX, e.clientY); dragX.set(c.x); dragY.set(c.y); if (!linking.moved) setLinking({ ...linking, moved: true }); }
     if (!s || s.held) return;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
     if (!s.moved && Math.hypot(dx, dy) > 8) {
@@ -410,14 +445,23 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         commit();
         if (k !== "tok" || src) {
           haptic.drag();
-          setDrag({ kind: k === "eq" ? "move" : "result", line: l.id, src: src ?? l.id, x: c.x, y: c.y, ox: l.x - c.x, oy: l.y - c.y, sx: o.x, sy: o.y });
+          const kind = k === "eq" ? "move" : "result";
+          dragX.set(c.x);
+          dragY.set(c.y);
+          tm.begin(`drag-${kind}`);
+          setDrag({ kind, line: l.id, src: src ?? l.id, ox: l.x - c.x, oy: l.y - c.y, sx: o.x, sy: o.y });
         }
       }
     }
     if (drag) {
       const c = toCanvas(e.clientX, e.clientY);
-      setDrag({ ...drag, x: c.x, y: c.y });
-      if (drag.kind === "move") edit((sp) => ({ ...sp, lines: sp.lines.map((l) => (l.id === drag.line ? { ...l, x: Math.max(8, Math.round((c.x + drag.ox) / 4) * 4), y: Math.max(8, Math.round((c.y + drag.oy) / 4) * 4) } : l)) }));
+      dragX.set(c.x);
+      dragY.set(c.y);
+      if (drag.kind === "move") {
+        const mv = places.current.get(drag.line);
+        mv?.x.set(Math.max(8, c.x + drag.ox));
+        mv?.y.set(Math.max(8, c.y + drag.oy));
+      }
     }
   };
 
@@ -428,8 +472,9 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     clearTimeout(s.timer);
     ended.current = s;
     if (drag) {
+      tm.end(`drag-${drag.kind}`);
       if (drag.kind === "result") link(drag.src, drag.line, e.clientX, e.clientY);
-      else land(drag.line);
+      else { const c = toCanvas(e.clientX, e.clientY); land(drag.line, c.x + drag.ox, c.y + drag.oy); }
       setDrag(null);
       return;
     }
@@ -486,20 +531,22 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   };
 
   /** A line let go after a move takes the nearest free row: lines snap into place, never on top of each other. */
-  const land = (id: string) => {
+  const land = (id: string, lx: number, ly: number) => {
     const { width, fixed } = measure();
     edit((sp) => {
       const l = sp.lines.find((x) => x.id === id);
       if (!l) return sp;
       const boxes = [...fixed, ...sp.lines.filter((x) => x.id !== id).map((x) => ({ x: x.x, w: width.get(x.id) ?? 48, r: rowOf(x.y) }))];
-      const x = gx(l.x);
-      const r = freeRow(boxes, x, width.get(id) ?? 48, rowOf(l.y), true);
+      const x = gx(Math.max(8, lx));
+      const r = freeRow(boxes, x, width.get(id) ?? 48, rowOf(Math.max(8, ly)), true);
       return { ...sp, lines: sp.lines.map((o) => (o.id === id ? { ...o, x, y: ry(r) } : o)) };
     });
   };
 
   const tap = (el: HTMLElement, cx: number, cy: number) => {
     setMenu(null);
+    tm.log("tap", el.closest<HTMLElement>("[data-k]")?.dataset.k ?? "empty");
+    if (slider) { setSlider(null); return; }
     const c = toCanvas(cx, cy);
     const prev = lastTap.current;
     const double = prev && Date.now() - prev.t < 320 && Math.hypot(cx - prev.x, cy - prev.y) < 30;
@@ -511,6 +558,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
     if (linking) {
       setLinking(null);
+      tm.log("link", "menu");
       link(linking.src, linking.line, cx, cy);
       return;
     }
@@ -571,13 +619,13 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const finishSnap = (r: { x0: number; y0: number; x1: number; y1: number }) => {
     setSnapping(null);
     const x0 = Math.min(r.x0, r.x1), x1 = Math.max(r.x0, r.x1), y0 = Math.min(r.y0, r.y1), y1 = Math.max(r.y0, r.y1);
+    // by place on the canvas, not by the DOM: lines off screen aren't mounted
     const inside = new Set<string>();
-    const b = board.current!.getBoundingClientRect();
-    board.current!.querySelectorAll<HTMLElement>("[data-k='line']").forEach((n) => {
-      const q = n.getBoundingClientRect();
-      const mx = q.left - b.left + q.width / 2, my = q.top - b.top + q.height / 2;
-      if (mx >= x0 && mx <= x1 && my >= y0 && my <= y1) inside.add(n.dataset.line!);
-    });
+    const { width } = measure();
+    for (const l of space.lines) {
+      const mx = l.x + (width.get(l.id) ?? 48) / 2, my = l.y + ROWH / 2;
+      if (mx >= x0 && mx <= x1 && my >= y0 && my <= y1) inside.add(l.id);
+    }
     if (!inside.size) { say("No quedó ningún número adentro"); return; }
     const now = Date.now();
     setDoc((d) => {
@@ -739,6 +787,27 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
   // ----- render -----
   const lines = space.lines;
+  // Only lines near the screen are mounted (the canvas grows forever; the DOM doesn't). The window moves in bands,
+  // so a scroll re-renders once per 240 px, not once per frame. What's being touched stays mounted wherever it is.
+  const [view, setView] = useState({ top: 0, left: 0, h: 900, w: 500 });
+  const scrollRaf = useRef(0);
+  const onScroll = () => {
+    tm.busy("scroll");
+    if (scrollRaf.current) return;
+    scrollRaf.current = requestAnimationFrame(() => {
+      scrollRaf.current = 0;
+      const sc = scroller.current;
+      if (!sc) return;
+      const top = Math.floor(sc.scrollTop / 240) * 240, left = Math.floor(sc.scrollLeft / 240) * 240;
+      setView((v) => (v.top === top && v.left === left && v.h === sc.clientHeight && v.w === sc.clientWidth ? v : { top, left, h: sc.clientHeight, w: sc.clientWidth }));
+    });
+  };
+  useEffect(() => {
+    onScroll();
+    return () => cancelAnimationFrame(scrollRaf.current);
+  }, []);
+  const keep = new Set([active?.line, picked, drag?.line, slider?.line, linking?.line].filter(Boolean) as string[]);
+  const shown = lines.filter((l) => keep.has(l.id) || (l.y > view.top - 700 && l.y < view.top + view.h + 700 && l.x > view.left - 900 && l.x < view.left + view.w + 700));
   const extentW = Math.max(900, ...lines.map((l) => l.x + 640), ...(open ? [] : doc.snaps.map((s) => s.x + 300)));
   const extentH = Math.max(1400, ...lines.map((l) => l.y + 900), ...(open ? [] : doc.snaps.map((s) => s.y + 900)));
 
@@ -811,6 +880,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     return [
       ...head0,
       ...(t.k === "ref" ? [{ label: "Romper el link", icon: <IcUnlink />, act: () => unlink(l.id, t.id) }] : []),
+      ...(t.k === "num" ? [{ label: "Deslizar", icon: <IcSlider />, act: () => openSlider(l.id, t.id, t.v) }] : []),
       ...(t.k === "num" ? [{ label: "Cero", icon: <IcZero />, act: () => zero(l.id, t.id) }] : []),
       { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: t.k === "ref" ? t.to : t.id, title: nodeTitle(t.k === "ref" ? t.to : t.id) }) },
       ...tail,
@@ -840,6 +910,19 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     }));
     window.setTimeout(settle);
   };
+
+  /** Tydlig's slider: the number follows the finger along a track under its line, and all that reads from it. */
+  const openSlider = (lineId: string, tokId: string, v0: number) => {
+    commit();
+    setActive(null);
+    setPicked(null);
+    setSlider({ line: lineId, tok: tokId, v0 });
+    tm.log("slider", "open");
+  };
+  const scrub = useCallback((v: number) => {
+    if (!slider) return;
+    edit((s) => ({ ...s, lines: s.lines.map((l) => (l.id === slider.line ? { ...l, toks: l.toks.map((t) => (t.id === slider.tok && t.k === "num" ? { ...t, v } : t)) } : l)) }));
+  }, [slider, edit]);
 
   /** A link becomes the number it showed. */
   const unlink = (lineId: string, tokId: string) => {
@@ -895,11 +978,21 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
               <button onClick={postLate}>+ movimiento BC{late ? ` · ${late}` : ""}</button>
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
               <button onClick={reset}>Reiniciar</button>
+              <button
+                onClick={() => {
+                  const st = tm.stats;
+                  tm.flush();
+                  navigator.clipboard?.writeText(tm.dump()).catch(() => {});
+                  say(`${st.gestures} gestos · ${st.janks} saltos · peor ${st.worst} ms · ${Math.round(st.docBytes / 1024)} KB · ${st.chainEntries} entradas`);
+                }}
+              >
+                Telemetría
+              </button>
             </div>
           )}
         </header>
 
-        <div ref={scroller} className="cal-scroll">
+        <div ref={scroller} className="cal-scroll" onScroll={onScroll}>
           <div
             ref={board}
             className={`cal-board ${snapping ? "snapping" : ""}`}
@@ -908,7 +1001,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
             onPointerMove={onMove}
             onPointerUp={onUp}
             onClick={onClick}
-            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; setDrag(null); }}
+            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; if (drag) { tm.end(`drag-${drag.kind}`, "cancel"); if (drag.kind === "move") land(drag.line, places.current.get(drag.line)?.x.get() ?? 0, places.current.get(drag.line)?.y.get() ?? 0); } setDrag(null); }}
             onContextMenu={(e) => e.preventDefault()}
           >
             {!lines.length && !(doc.snaps.length && !open) && (
@@ -931,26 +1024,32 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
                   </div>
                 </div>
               ))}
-            {lines.map((l) => (
-              <LineView
-                key={l.id}
-                line={l}
-                space={space}
-                value={res.get(l.id) ?? NaN}
-                res={res}
-                active={active?.line === l.id ? active : null}
-                picked={picked === l.id}
-                dragging={drag?.line === l.id ? drag.kind : null}
-                marked={marked}
-                delays={delays}
-              />
-            ))}
-            {drag?.kind === "result" && <LinkArrow x0={drag.sx} y0={drag.sy} x1={drag.x} y1={drag.y - 14} />}
-            {linking && linking.x !== undefined && <LinkArrow x0={linking.sx} y0={linking.sy} x1={linking.x} y1={linking.y!} />}
+            <Profiler id="lines" onRender={tm.onRender}>
+              {shown.map((l) => (
+                <LineView
+                  key={l.id}
+                  line={l}
+                  caps={space.caps}
+                  value={res.get(l.id) ?? NaN}
+                  res={res}
+                  active={active?.line === l.id ? active : null}
+                  picked={picked === l.id}
+                  dragging={drag?.line === l.id ? drag.kind : null}
+                  marked={marked && (marked === l.id || l.toks.some((t) => t.id === marked)) ? marked : null}
+                  delays={delays}
+                  place={place}
+                />
+              ))}
+            </Profiler>
+            {drag?.kind === "result" && <LinkArrow x0={drag.sx} y0={drag.sy} x={dragX} y={dragY} lift={14} />}
+            {linking?.moved && <LinkArrow x0={linking.sx} y0={linking.sy} x={dragX} y={dragY} lift={0} />}
             {drag?.kind === "result" && (
-              <div className="cal-ghost" style={{ left: drag.x, top: drag.y - 58 }}>
+              <motion.div className="cal-ghost" style={{ x: dragX, y: ghostY }}>
                 {fmt(res.get(drag.src) ?? NaN, Math.abs(res.get(drag.src) ?? 0) >= 10_000)}
-              </div>
+              </motion.div>
+            )}
+            {slider && lineOf(slider.line) && (
+              <Slider key={`${slider.line}/${slider.tok}`} x={lineOf(slider.line)!.x} y={lineOf(slider.line)!.y + 40} v0={slider.v0} set={scrub} done={() => settle()} />
             )}
             {snapping && (
               <div
@@ -982,6 +1081,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
           </>
         )}
 
+        <Profiler id="bar" onRender={tm.onRender}>
         <Bar sheet={sheet} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
@@ -1005,6 +1105,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
             <Keys press={press} active={!!active || !!picked} />
           )}
         </Bar>
+        </Profiler>
       </div>
     </Vvt>
   );
@@ -1012,9 +1113,23 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
 // ----- a line on the canvas -----
 
-function LineView({ line, space, value, res, active, picked, dragging, delays, marked }: { line: Line; space: Space; value: number; res: Map<string, number>; active: { tok?: string; draft?: string; fresh?: boolean } | null; picked: boolean; dragging: "result" | "move" | null; delays: Map<string, number>; marked: string | null }) {
+type LineProps = { line: Line; caps: Caps; value: number; res: Map<string, number>; active: { tok?: string; draft?: string; fresh?: boolean } | null; picked: boolean; dragging: "result" | "move" | null; delays: Map<string, number>; marked: string | null; place: (id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => void };
+// A line re-renders only when something it shows changed: itself, its focus, or a value one of its links reads.
+const sameLine = (a: LineProps, b: LineProps) =>
+  a.line === b.line && a.caps === b.caps && a.value === b.value && a.active === b.active && a.picked === b.picked && a.dragging === b.dragging && a.delays === b.delays && a.marked === b.marked && a.place === b.place &&
+  a.line.toks.every((t) => t.k !== "ref" || a.res.get(t.to) === b.res.get(t.to));
+
+const LineView = memo(function LineView({ line, caps, value, res, active, picked, dragging, delays, marked, place }: LineProps) {
   const mk = (id: string) => (marked === id ? " marked" : "");
-  const caps = space.caps;
+  // its place as motion values: a spring carries it to its row; a move drag writes them straight from the finger
+  const x = useMotionValue(line.x), y = useMotionValue(line.y);
+  useLayoutEffect(() => { place(line.id, { x, y }); return () => place(line.id, null); }, [line.id, place, x, y]);
+  useEffect(() => {
+    if (dragging === "move" || (x.get() === line.x && y.get() === line.y)) return;
+    tm.busy("line");
+    const a = animate(x, line.x, springs.snappy), b = animate(y, line.y, springs.snappy);
+    return () => { a.stop(); b.stop(); };
+  }, [line.x, line.y, dragging, x, y]);
   const single = line.toks.length === 1 && line.toks[0].k === "cap";
   const money = line.toks.some((t) => t.k === "cap") || line.toks.some((t) => t.k === "ref" && Math.abs(res.get((t as { to: string }).to) ?? 0) >= 10_000);
   const pct = line.label?.includes("%");
@@ -1023,9 +1138,7 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
       className={`cal-line ${active ? "active" : ""} ${dragging === "move" ? "moving" : ""}`}
       data-k="line"
       data-line={line.id}
-      initial={false}
-      animate={{ left: line.x, top: line.y }}
-      transition={dragging === "move" ? { duration: 0 } : springs.snappy}
+      style={{ x, y }}
     >
       {line.label && <div className="cal-linelabel">{line.label}</div>}
       <div className="cal-row">
@@ -1071,35 +1184,74 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
       </div>
     </motion.div>
   );
-}
+}, sameLine);
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
 function Bar({ children, sheet, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
+  const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const [h, setH] = useState<number | undefined>(undefined);
+  // its height follows what it holds, written straight to the element (no render per resize), on a spring
   useLayoutEffect(() => {
-    const el = inner.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => { setH(el.offsetHeight); onHeight(el.offsetHeight); });
+    const el = inner.current, o = outer.current;
+    if (!el || !o) return;
+    // the first fit is set; every one after goes on a spring (a sheet growing out of the keypad is one element)
+    let first = true, run: { stop: () => void } | null = null;
+    const fit = () => {
+      const h = el.offsetHeight + 2;
+      onHeight(el.offsetHeight);
+      if (first) { o.style.height = `${h}px`; first = false; return; }
+      run?.stop();
+      tm.busy("bar-size");
+      run = animate(o, { height: h }, springs.expanding);
+    };
+    const ro = new ResizeObserver(fit);
     ro.observe(el);
-    setH(el.offsetHeight);
-    return () => ro.disconnect();
+    fit();
+    return () => { ro.disconnect(); run?.stop(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- measured once; onHeight only reports
   }, []);
-  // pull down to close a sheet
-  const pull = useRef<{ y: number } | null>(null);
-  const [dy, setDy] = useState(0);
+  // Pull down to close a sheet, or to fold the keypad. One value, 0 at rest; the finger writes it, against tension
+  // past the first pixels (Losa Flotante: travel = MAX·(1 − e^(−finger/MAX))); let go, it closes on distance or on
+  // a flick, and springs home carrying the finger's speed. No CSS transition on it, no render per frame.
+  const y = useMotionValue(0);
+  const pull = useRef<{ y0: number; s: [number, number][] } | null>(null);
+  const MAX = 150;
   const cornerL = useVvvCorner(8, 8, 20);
   const cornerR = useVvvCorner(8, 8, 20);
+  const release = (cancel: boolean) => {
+    const p = pull.current;
+    pull.current = null;
+    if (!p) return;
+    const s = p.s, a = s[0], z = s[s.length - 1];
+    const v = s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0; // px/ms over the last moves
+    const go = !cancel && (y.get() > 56 || (v > 0.45 && y.get() > 10));
+    tm.end("bar-pull", go ? "close" : "back");
+    if (go) { haptic.select(); if (sheet) close(); else fold(); }
+    animate(y, 0, { ...springs.snappy, velocity: go ? 0 : -Math.abs(v) * 300 });
+  };
   return (
-    <div
+    <motion.div
+      ref={outer}
       className={`cal-bar ${sheet ? "sheet" : ""}`}
-      style={{ height: h ? h + 2 : undefined, transform: dy ? `translateY(${dy}px)` : undefined, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR }}
-      onPointerDown={(e) => { if ((e.target as HTMLElement).closest(".cal-grip")) pull.current = { y: e.clientY }; }}
-      onPointerMove={(e) => { if (pull.current) setDy(Math.max(0, e.clientY - pull.current.y)); }}
-      onPointerUp={() => { if (pull.current && dy > 50) { if (sheet) close(); else fold(); } pull.current = null; setDy(0); }}
-      onPointerCancel={() => { pull.current = null; setDy(0); }}
+      style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR }}
+      onPointerDown={(e) => {
+        if (!(e.target as HTMLElement).closest(".cal-grip")) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        y.stop();
+        pull.current = { y0: e.clientY - y.get(), s: [[e.timeStamp, e.clientY]] };
+        tm.begin("bar-pull");
+      }}
+      onPointerMove={(e) => {
+        const p = pull.current;
+        if (!p) return;
+        const raw = e.clientY - p.y0;
+        y.set(raw > 0 ? MAX * (1 - Math.exp(-raw / MAX)) : -6 * (1 - Math.exp(raw / 30)));
+        p.s.push([e.timeStamp, e.clientY]);
+        if (p.s.length > 5) p.s.shift();
+      }}
+      onPointerUp={() => release(false)}
+      onPointerCancel={() => release(true)}
     >
       <div ref={inner} className="cal-bar-in">
         <div className="cal-grip" />
@@ -1110,6 +1262,71 @@ function Bar({ children, sheet, close, fold, onHeight }: { children: ReactNode; 
           </button>
         )}
       </div>
+    </motion.div>
+  );
+}
+
+/** Tydlig's slider, under its line: the thumb follows the finger, the value goes with it, squared from the middle
+ *  so small moves are fine and the ends reach far (± the number's own size, at least 10). Past the ends, tension. */
+function Slider({ x, y, v0, set, done }: { x: number; y: number; v0: number; set: (v: number) => void; done: () => void }) {
+  const W = 248, R = W / 2 - 16;
+  const span = Math.max(10, Math.abs(v0));
+  const step = Math.pow(10, Math.floor(Math.log10(span)) - 2);
+  const valueAt = (px: number) => { const p = Math.max(-1, Math.min(1, px / R)); return Math.round((v0 + Math.sign(p) * p * p * span) / step) * step; };
+  const thumb = useMotionValue(0);
+  const g = useRef<{ x0: number; last: number } | null>(null);
+  const raf = useRef(0);
+  const next = useRef<number | null>(null);
+  useEffect(() => () => { cancelAnimationFrame(raf.current); setQuiet(false); }, []);
+  const end = () => {
+    if (!g.current) return;
+    g.current = null;
+    cancelAnimationFrame(raf.current);
+    raf.current = 0;
+    if (next.current !== null) { set(next.current); next.current = null; }
+    setQuiet(false);
+    tm.end("slider");
+    haptic.select();
+    done();
+    const t = thumb.get();
+    if (Math.abs(t) > R) animate(thumb, Math.sign(t) * R, springs.snappy);
+  };
+  return (
+    <div
+      className="cal-slider"
+      style={{ left: x - 8, top: y, width: W }}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        thumb.stop();
+        g.current = { x0: e.clientX - thumb.get(), last: NaN };
+        setQuiet(true);
+        haptic.select();
+        tm.begin("slider");
+      }}
+      onPointerMove={(e) => {
+        const s = g.current;
+        if (!s) return;
+        const px = e.clientX - s.x0;
+        const over = Math.abs(px) - R;
+        thumb.set(over > 0 ? Math.sign(px) * (R + 18 * (1 - Math.exp(-over / 40))) : px);
+        const v = valueAt(px);
+        if (v === s.last) return;
+        s.last = v;
+        // one write a frame at most: the value goes to the doc on the next frame, whatever the pointer rate
+        next.current = v;
+        if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; if (next.current !== null) { set(next.current); next.current = null; } });
+      }}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <span className="cal-slider-end">{fmt(valueAt(-R))}</span>
+      <div className="cal-slider-track">
+        <i className="cal-slider-mid" />
+        <motion.b className="cal-slider-thumb" style={{ x: thumb }} />
+      </div>
+      <span className="cal-slider-end">{fmt(valueAt(R))}</span>
     </div>
   );
 }
@@ -1128,8 +1345,16 @@ function Keys({ press, active }: { press: (k: string) => void; active: boolean }
         <button
           key={k}
           className={`cal-key ${/[÷×−+]/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /[()⌫]/.test(k) ? "fn" : ""}`}
-          onPointerDown={(e) => e.preventDefault()}
-          onClick={() => press(k)}
+          onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add("down"); haptic.select(); }}
+          onPointerUp={(e) => e.currentTarget.classList.remove("down")}
+          onPointerLeave={(e) => e.currentTarget.classList.remove("down")}
+          onPointerCancel={(e) => e.currentTarget.classList.remove("down")}
+          onClick={() => {
+            // a key's answer must paint within two frames: slower ones go to telemetry
+            const t = performance.now();
+            press(k);
+            requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; if (ms > 40) tm.log("key", k, Math.round(ms)); }));
+          }}
           aria-label={k === "search" ? "Buscar en BC" : k}
         >
           {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k}
@@ -1208,6 +1433,7 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
             </div>
             {e.q && <div className="cal-entry-q">{e.q}</div>}
             {e.note && <div className="cal-entry-q">{e.note}</div>}
+            {e.why === "checkpoint" && <div className="cal-entry-q">{e.n} entradas anteriores en una · raíz #{(e.root ?? "").slice(0, 8)} · la cadena completa vive en el sistema</div>}
             {e.from && e.from.length > 0 && <div className="cal-entry-from">de {e.from.map((f) => "#" + f.seal.slice(0, 6)).join(" ")}</div>}
             <div className="cal-entry-seal">#{e.seal.slice(0, 8)} ← #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
           </div>
@@ -1256,13 +1482,65 @@ function MenuView({ m, items, close }: { m: Menu; items: Item[]; close: () => vo
 
 // ----- helpers -----
 
-function depthOf(lines: Line[], id: string, seen = new Set<string>()): number {
-  if (seen.has(id)) return 0;
-  seen.add(id);
-  const l = lines.find((x) => x.id === id);
-  if (!l) return 0;
-  const ins = inputsOf(l);
-  return ins.length ? 1 + Math.max(...ins.map((i) => depthOf(lines, i, seen))) : 0;
+/** What nothing points at any more goes: chains of removed numbers and lines, captures no line shows. */
+function pruneSpace<T extends Space>(sp: T): T {
+  const live = new Set<string>();
+  const capsUsed = new Set<string>();
+  for (const l of sp.lines) {
+    live.add(l.id);
+    for (const t of l.toks) { live.add(t.id); if (t.k === "cap") capsUsed.add(t.cap); }
+  }
+  const chains: Record<string, Chain> = {};
+  for (const k in sp.chains) if (live.has(k)) chains[k] = sp.chains[k];
+  const caps: Caps = {};
+  for (const k in sp.caps) if (capsUsed.has(k)) caps[k] = sp.caps[k];
+  return { ...sp, chains, caps };
+}
+function prune(d: Doc): Doc {
+  return { ...pruneSpace(d), snaps: d.snaps.map((s) => ({ ...s, versions: s.versions.map(pruneSpace) })) };
+}
+/** Every chain in a doc through `f`: packed to store, unpacked on load. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- packed and unpacked chains share the doc's shape
+function packDoc(d: Doc, f: (c: any) => any): Doc {
+  const sp = <T extends Space>(s: T): T => {
+    const chains: Record<string, Chain> = {};
+    for (const k in s.chains) chains[k] = f(s.chains[k]);
+    const caps: Caps = {};
+    for (const k in s.caps) caps[k] = { ...s.caps[k], chain: f(s.caps[k].chain) };
+    return { ...s, chains, caps };
+  };
+  return { ...sp(d), snaps: (d.snaps ?? []).map((s) => ({ ...s, chain: f(s.chain), versions: s.versions.map(sp) })) };
+}
+function save(d: Doc) {
+  try {
+    const p = prune(d);
+    const json = tm.time("save", () => JSON.stringify(packDoc(p, pack)), 6);
+    localStorage.setItem(STORE, json);
+    let n = 0;
+    const count = (sp: Space) => { for (const k in sp.chains) n += sp.chains[k].length; for (const k in sp.caps) n += sp.caps[k].chain.length; };
+    count(p);
+    p.snaps.forEach((s) => { n += s.chain.length; s.versions.forEach(count); });
+    tm.size(json.length, n);
+  } catch {}
+}
+
+/** Each line's depth down the links, every line once (a result's chain entries go after its inputs'). */
+function depthMap(lines: Line[]): Map<string, number> {
+  const by = new Map(lines.map((l) => [l.id, l]));
+  const owner = new Map(lines.flatMap((l) => l.toks.map((t) => [t.id, l.id] as const)));
+  const d = new Map<string, number>();
+  const walk = (id: string, seen: Set<string>): number => {
+    if (d.has(id)) return d.get(id)!;
+    const l = by.get(id);
+    if (!l || seen.has(id)) return 0;
+    seen.add(id);
+    const ins = inputsOf(l).map((i) => (by.has(i) ? i : owner.get(i))).filter((i): i is string => !!i && i !== id);
+    const v = ins.length ? 1 + Math.max(...ins.map((i) => walk(i, seen))) : 0;
+    d.set(id, v);
+    return v;
+  };
+  for (const l of lines) walk(l.id, new Set());
+  return d;
 }
 
 /** Does `from` read (directly or down the links) from `target`? Linking target ← from would then make a loop. */
@@ -1312,21 +1590,32 @@ function pushDown(lines: Line[], x: number, y: number, by: number, except?: stri
 
 // ----- marks -----
 /** The link's arrow: a hairline curve from the source's foot to the finger, with the house's right-angle head. */
-function LinkArrow({ x0, y0, x1, y1 }: { x0: number; y0: number; x1: number; y1: number }) {
-  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
-  if (len < 14) return null;
-  // bow to one side, a quarter of the length, like a hand-drawn link
-  const bend = Math.min(80, len * 0.25) * (dx >= 0 ? 1 : -1);
-  const cx = (x0 + x1) / 2 + (-dy / len) * bend, cy = (y0 + y1) / 2 + (dx / len) * bend;
-  const tx = x1 - cx, ty = y1 - cy, tl = Math.hypot(tx, ty) || 1;
-  const ux = tx / tl, uy = ty / tl, a = 9;
-  const h1 = [x1 - a * (ux * Math.SQRT1_2 - uy * Math.SQRT1_2), y1 - a * (uy * Math.SQRT1_2 + ux * Math.SQRT1_2)];
-  const h2 = [x1 - a * (ux * Math.SQRT1_2 + uy * Math.SQRT1_2), y1 - a * (uy * Math.SQRT1_2 - ux * Math.SQRT1_2)];
+function LinkArrow({ x0, y0, x, y, lift }: { x0: number; y0: number; x: MotionValue<number>; y: MotionValue<number>; lift: number }) {
+  const dot = useRef<SVGCircleElement>(null), curve = useRef<SVGPathElement>(null), tip = useRef<SVGPathElement>(null);
+  useLayoutEffect(() => {
+    const draw = () => {
+      const x1 = x.get(), y1 = y.get() - lift;
+      const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+      const hide = len < 14;
+      for (const n of [dot.current, curve.current, tip.current]) n?.setAttribute("visibility", hide ? "hidden" : "visible");
+      if (hide) return;
+      // bow to one side, a quarter of the length, like a hand-drawn link
+      const bend = Math.min(80, len * 0.25) * (dx >= 0 ? 1 : -1);
+      const cx = (x0 + x1) / 2 + (-dy / len) * bend, cy = (y0 + y1) / 2 + (dx / len) * bend;
+      const tx = x1 - cx, ty = y1 - cy, tl = Math.hypot(tx, ty) || 1;
+      const ux = tx / tl, uy = ty / tl, a = 9, k = Math.SQRT1_2;
+      curve.current?.setAttribute("d", `M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`);
+      tip.current?.setAttribute("d", `M${x1 - a * (ux * k - uy * k)} ${y1 - a * (uy * k + ux * k)} L${x1} ${y1} L${x1 - a * (ux * k + uy * k)} ${y1 - a * (uy * k - ux * k)}`);
+    };
+    draw();
+    const u1 = x.on("change", draw), u2 = y.on("change", draw);
+    return () => { u1(); u2(); };
+  }, [x0, y0, x, y, lift]);
   return (
     <svg className="cal-arrow" aria-hidden>
-      <circle cx={x0} cy={y0} r={2.5} />
-      <path d={`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`} />
-      <path d={`M${h1[0]} ${h1[1]} L${x1} ${y1} L${h2[0]} ${h2[1]}`} />
+      <circle ref={dot} cx={x0} cy={y0} r={2.5} />
+      <path ref={curve} />
+      <path ref={tip} />
     </svg>
   );
 }
@@ -1347,6 +1636,7 @@ const IcOpen = () => <svg {...S}><path d="M6 9l6 6 6-6" /></svg>;
 const IcLock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
 const IcLockS = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" strokeLinejoin="miter"><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
 const IcRefresh = () => <svg {...S}><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" /><path d="M19.5 4.5v4h-4" /></svg>;
+const IcSlider = () => <svg {...S}><path d="M3 12h18" /><rect x="9" y="8" width="6" height="8" rx="1.5" /></svg>;
 const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
 const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
 const IcBackspace = () => <svg {...S}><path d="M9 5h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" /><path d="m12 9.5 5 5M17 9.5l-5 5" /></svg>;

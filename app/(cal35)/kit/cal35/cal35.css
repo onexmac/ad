@@ -28,6 +28,7 @@
   --green-soft: #f1f8cf;
   --blue: #2f7cf6;
   --blue-soft: #e6effe;
+  --halo: rgb(47 124 246 / .2);
   --amber: #b97a00;
   --amber-soft: #fdf0d2;
   --red: #d9482b;
@@ -63,7 +64,8 @@ html, body { background: #000; }
 .cal-board.snapping { cursor: crosshair; }
 .cal-hint { position: absolute; left: 24px; top: 40px; font: 400 15px/1.5 var(--ui); color: var(--faint); pointer-events: none; }
 
-.cal-line { position: absolute; padding: 6px; margin: -6px; border-radius: 15px; transition: background .2s; } /* harmonics, solved for the outer: its tokens' own 9 + the 6 gap = 15. left/top: a spring (motion) carries it to its row */
+.cal-line { position: absolute; left: 0; top: 0; padding: 6px; margin: -6px; border-radius: 15px; transition: background .2s; } /* harmonics, solved for the outer: its tokens' own 9 + the 6 gap = 15. Its place is a transform (motion values): a spring carries it to its row, a move drag writes it from the finger */
+.cal-line.moving { will-change: transform; }
 .cal-line.active { background: color-mix(in srgb, var(--blue-soft) 55%, transparent); }
 .cal-line.moving { background: var(--panel); box-shadow: 0 12px 28px rgb(var(--drop) / .14); z-index: 5; }
 /* the label sits in the gap above its row, so every row lines up on the grid with or without one */
@@ -122,7 +124,7 @@ html, body { background: #000; }
 .marked { box-shadow: 0 0 0 1.5px var(--blue) !important; } /* the ring follows the element's own corner, never a radius of its own */
 
 /* ----- the bar: Red Queen's chrome; the keypad and the sheets it becomes ----- */
-.cal-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; border-radius: 20px; background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(var(--drop) / .12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; transition: height .5s cubic-bezier(.3, 1.2, .45, 1), transform .25s; }
+.cal-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; border-radius: 20px; background: color-mix(in srgb, var(--panel) 97%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(var(--drop) / .12); overflow: hidden; } /* height: a spring (motion), not a CSS timeline. No blur: repainting it under a moving bar cost frames, and at 97% nothing shows through. No transition on transform: the finger owns it */
 .cal-bar-in { padding: 6px 8px 8px; }
 .cal-swap { animation: cal-fade .3s ease; }
 @keyframes cal-fade { from { opacity: 0; } }
@@ -136,6 +138,9 @@ html, body { background: #000; }
 .cal-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .cal-key { height: 50px; border-radius: 11px; background: var(--key); box-shadow: inset 0 -1px 0 var(--key-edge); font: 500 22px/1 var(--ui); color: var(--ink); display: grid; place-items: center; transition: transform .12s, background .15s; } /* harmonics: 20 − 1 − 8 = 11 */
 .cal-key:active { transform: scale(.95); }
+.cal-key { position: relative; }
+.cal-key::after { content: ""; position: absolute; inset: -3px; border-radius: 14px; border: 3px solid var(--halo); opacity: 0; pointer-events: none; transition: opacity 180ms ease-out 120ms; } /* the press contract's halo (Losa Flotante): in 80 ms, held 120, out 180. harmonics: around a key of 11, 3 out = 14; 3 a side meets the next halo in the 6 gap, never over it */
+.cal-key.down::after { opacity: 1; transition: opacity 80ms ease-out; }
 .cal-key.op { background: var(--slate); color: var(--on-slate); box-shadow: none; font-size: 24px; }
 .cal-key.eq { background: var(--green); color: var(--ink); box-shadow: inset 0 -2px 0 var(--green-deep); font-weight: 600; font-size: 24px; }
 .cal-key.fn { color: var(--slate); font-size: 19px; }
@@ -173,3 +178,10 @@ html, body { background: #000; }
 .cal-arrow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 8; }
 .cal-arrow path { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
 .cal-arrow circle { fill: var(--blue); }
+
+/* Tydlig's slider: a hairline track under the line, a thumb that follows the finger, the reach at each end */
+.cal-slider { position: absolute; z-index: 4; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(var(--drop) / .12); touch-action: none; animation: cal-pop .28s cubic-bezier(.3, 1.3, .5, 1); }
+.cal-slider-track { position: relative; flex: 1; height: 2px; background: var(--key-edge); }
+.cal-slider-mid { position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: var(--slate); }
+.cal-slider-thumb { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--blue); box-shadow: 0 2px 6px rgb(var(--drop) / .25); }
+.cal-slider-end { font: 500 10px/1 var(--mono); color: var(--slate); white-space: nowrap; min-width: 0; }
