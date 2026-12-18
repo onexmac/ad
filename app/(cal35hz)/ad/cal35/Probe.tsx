@@ -17,8 +17,8 @@ import { Changes } from "./Changes";
  *   04 scroll      scroll events per second during a native scroll: the page's rendering rate while scrolling.
  *
  * Nothing here renders React per frame: the readouts are written to the DOM four times a second, the bars by
- * transform. In an artifact, every result also goes to the artifact's database (`probe/<session>`), so Claude can
- * read what the phone measured.
+ * transform. Every result also goes where Claude can read it: in an artifact, to the artifact's database
+ * (`probe/<visit>`); on the portal, to /ad/cal35/results (results/route.ts).
  */
 
 /** The frame (vvt: bottom corners only), the gutter, a panel's radius: harmonics solved for the outer (22 + 6). */
@@ -124,9 +124,17 @@ export function Probe({ version, artifact = false }: { version: string; artifact
         saveT = 0;
         const text = line();
         if (summary.current) summary.current.textContent = text;
-        if (!db || text === wrote) return;
+        if (text === wrote) return;
+        const rep = { ...res.current, line: text, ua: navigator.userAgent, w: screen.width, h: screen.height, dpr: devicePixelRatio };
+        if (artifact) {
+          // the artifact's database, once it answers
+          if (!db) return;
+          db.doc(`probe/${sid}`).set({ ...rep, at: Date.now() }).catch(() => {});
+        } else {
+          // the portal's: /ad/cal35/results (results/route.ts)
+          fetch("/ad/cal35/results", { method: "POST", body: JSON.stringify({ ...rep, sid, v: version }), keepalive: true }).catch(() => {});
+        }
         wrote = text;
-        db.doc(`probe/${sid}`).set({ ...res.current, line: text, ua: navigator.userAgent, w: screen.width, h: screen.height, dpr: devicePixelRatio, at: Date.now() }).catch(() => {});
       }, 1200);
     };
 
@@ -247,7 +255,7 @@ export function Probe({ version, artifact = false }: { version: string; artifact
       pd?.removeEventListener("pointercancel", up);
       st?.removeEventListener("scroll", onScroll);
     };
-  }, [artifact, line]);
+  }, [artifact, line, version]);
 
   const radii = { "--inner": `${INNER}px`, "--bar": `${BAR}px`, "--ver": `${VER}px` } as React.CSSProperties;
 

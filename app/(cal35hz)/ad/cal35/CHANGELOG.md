@@ -29,6 +29,15 @@ None yet.
 
 Open: none.
 
+## 0.1.1 · 2026-12-17 21:40
+
+**Claude:** The probe now phones home: every reading lands where Claude can read it, so nobody has to copy numbers off a screen. Shipped in the same push as 0.1.0.
+
+Asked by Marcos, 17 Dec: "Hasshin so we can test it. It has telemetry for you right?"
+
+- On the portal, every result goes to /ad/cal35/results a beat after it changes: the four rates, where it ran, the screen, the pixel ratio and the browser's user agent (for the iOS version). Nothing else. Kept in the portal's Upstash, the newest 300 reports; a GET gives the last report of each of the newest 60 visits.
+- In the artifact, results still go to the artifact's own database, as in 0.1.0.
+
 ## 0.1.0 · 2026-12-17 21:20
 
 **Claude:** Before the calculator moves in, a speedometer: four little tests that ask the phone how fast it will really go. Safari says sixty. We brought a stopwatch anyway.
