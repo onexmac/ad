@@ -1,5 +1,5 @@
-// Sr. Cubo's labs as one artifact, built from the repo's own code, the A B C switch on top (Marcos, 18 Dec: "Let's
-// explore abc but with different pixel art approaches"): A an old desktop's window, B a dot-matrix device, C MAGI.
+// Sr. Cubo's labs as one artifact, built from the repo's own code, the A B C switch on top: A vector, B the same in
+// chunky pixels, C the Chunks (lib/sr-cubo/skins.ts).
 //
 //   npm i --no-save esbuild@0.24.2
 //   node scripts/sr-cubo/artifact/build.mjs <outDir>   → <outDir>/sr-cubo.html (A B C switch on top)
@@ -16,9 +16,7 @@ const js = await esbuild.build({
   resolveExtensions: [".ts", ".js"], nodePaths: [path.join(ROOT, "node_modules")],
 });
 const css = fs.readFileSync(path.join(ROOT, "lib/sr-cubo/tower.css"), "utf8");
-// the letters: Cube OS, the face The Cubes draws its screens in, carried in the page
-const cubeOs = `@font-face { font-family: "Cube OS"; src: url("data:font/otf;base64,${fs.readFileSync(path.join(ROOT, "public/kit/axis-cube/cube-os.otf")).toString("base64")}") format("opentype"); }`;
-const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap a column to clack it down so the bottom square pops on top; swipe a row or column to slide it, like a flat Rubik's cube. A switch at the top flips between three pixel-art looks: a retro desktop window, a dot-matrix LED device, and a neon terminal with kanji verdicts.";
+const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr. Cubo faces among them. Tap near an edge to slide that row or column a step, the piece pushed off one end popping back on at the other; drag to slide it several steps, like a flat Rubik's cube. A switch at the top flips between three looks: a smooth vector desktop window, the same window in chunky pixel art, and glossy jelly cubes in golden lanes.";
 // one artifact, the A B C switch on top (Marcos, 18 Dec): every look in the page, the one in the address first
 {
   const page = `<!DOCTYPE html>
@@ -28,7 +26,7 @@ const SEARCH = "A puzzle toy: a tower of coloured squares with three smiling Sr.
 <meta name="theme-color" content="#000000">
 <title>Sr. Cubo</title>
 <meta name="claude:search" content="${SEARCH}">
-<style>${cubeOs + css}</style>
+<style>${css}</style>
 <body>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 </body>
