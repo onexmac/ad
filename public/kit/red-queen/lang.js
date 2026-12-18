@@ -28,7 +28,42 @@ export function paint(root = document) {
   for (const el of root.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of root.querySelectorAll('[data-ta]')) el.setAttribute('aria-label', t(el.dataset.ta));
 }
+// Changing language flaps the words over (Marcos, 18 Dec: "the change language should flap out the text right to left"):
+// every word on screen that changes turns to blank a letter at a time from its right end, then the new words flap in
+// from the left, each letter turning through a few others before it lands on its own, a split-flap board's way. The
+// words are set at once underneath (what reads them, and what measures them, sees the new ones); only the drawing flaps.
+// Quiet, and with reduced motion the words are just there.
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const leaves = () => [...document.body.querySelectorAll('*')].filter(el => (!el.children.length || el.hasAttribute('data-flap')) && el.textContent.trim() && el.getClientRects().length && !el.closest('[hidden],[inert],.ld,script,style'));
+const UP = 'ABCDEFGHKLNOPRSTUXYZ', LO = 'abcdeghknopqrsuvxyz', NUM = '0123456789';
+// a letter turns through others of its own kind (capitals, small letters, figures), so the board keeps its rhythm
+const glyph = c => {const g = /[0-9]/.test(c) ? NUM : c === c.toLowerCase() && c !== c.toUpperCase() ? LO : UP; return g[Math.random() * g.length | 0]};
+const esc = c => c === '<' ? '&lt;' : c === '&' ? '&amp;' : c;
+let flapping = 0;
+function flap(el, from, to) {
+  const outGap = Math.min(50, 420 / Math.max(1, from.length)), inGap = Math.min(40, 480 / Math.max(1, to.length)), TURN = 40;
+  const outEnd = from.length * outGap + 40, spins = [...to].map(() => 2 + (Math.random() * 3 | 0)), t0 = performance.now(), id = el._flap = (el._flap || 0) + 1;
+  el._to = to; const end = outEnd + (to.length - 1) * inGap + 4 * TURN + 20; flapping++;
+  const frame = now => {
+    if (el._flap !== id) {if (!--flapping) dispatchEvent(new Event('rq-flapped')); return}
+    const t = now - t0;
+    if (t >= end) {el.textContent = to; el._to = undefined; el.removeAttribute('data-flap'); if (!--flapping) dispatchEvent(new Event('rq-flapped')); return}
+    let h = '';
+    if (t < outEnd) {   // out: the right end goes blank first
+      for (let i = 0; i < from.length; i++) {const gone = t >= (from.length - 1 - i) * outGap; h += gone ? `<span class="fx">${esc(from[i])}</span>` : esc(from[i])}
+    } else {           // in: from the left, each letter turning a few times, then landing
+      const u = t - outEnd;
+      for (let i = 0; i < to.length; i++) {const c = to[i], s = u - i * inGap;
+        if (c === ' ' || s >= spins[i] * TURN) {h += esc(c); continue}
+        h += s < 0 ? `<span class="fx">${esc(c)}</span>` : `<span class="fl">${esc(c)}<i>${glyph(c)}</i></span>`}
+    }
+    el.innerHTML = h; requestAnimationFrame(frame);
+  };
+  el.style.setProperty('--fc', getComputedStyle(el).color); el.setAttribute('data-flap', ''); requestAnimationFrame(frame);
+}
 export function setLang(l) {
   LANG = l === 'es' ? 'es' : 'en'; try {localStorage.setItem(KEY, LANG)} catch {}
+  const before = still() ? [] : leaves().map(el => [el, el.textContent]);
   paint(); dispatchEvent(new Event('rq-lang'));
+  for (const [el, was0] of before) {const was = el._to ?? was0, now = el.textContent; if (now !== was && el.isConnected) flap(el, was, now)}
 }

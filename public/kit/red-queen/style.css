@@ -509,3 +509,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row>.tally,.row>#undo{transition-delay:.1s,.3s,.22s,.1s,0s,0s,0s}
 .row>#next{transition-duration:.32s,.1s,.3s,.32s,.32s,.16s,0s}
 #reset .kl,#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity 0s}
+/* the language flap (lang.js): a letter gone blank keeps its width; a turning one shows another letter over its own, its
+   own held invisible so nothing shifts */
+.fx{visibility:hidden}
+.fl{position:relative;display:inline-block;color:transparent;clip-path:inset(-30% 0)}
+.fl i{position:absolute;left:50%;top:0;translate:-50% 0;font-style:inherit;color:var(--fc)}
