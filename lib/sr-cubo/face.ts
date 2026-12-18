@@ -38,6 +38,6 @@ const rect = ([x, y, w, h, c]: R, fill: Record<string, string>, dx = 0, dy = 0) 
 export function pixelBlock(fill: Record<string, string>, kind: string, m?: Mood): string {
   const body = (blockRects(PX, PX, kind, true) as R[]).map((r) => rect(r, fill)).join("");
   // Cubo has no "wow": his worried face (big glossy eyes) reads as one when he's flying round the end
-  const face = m ? ((FACES as Record<string, R[]>)[m === "wow" ? "worried" : m] ?? []).map((r) => rect(r, fill, 0, 5)).join("") : "";
+  const face = m ? ((FACES as unknown as Record<string, R[]>)[m === "wow" ? "worried" : m] ?? []).map((r) => rect(r, fill, 0, 5)).join("") : "";
   return `<svg viewBox="0 0 ${PX} ${PX}" shape-rendering="crispEdges" aria-hidden="true">${body}${face}</svg>`;
 }
