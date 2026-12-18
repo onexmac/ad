@@ -8,6 +8,9 @@
 // Third (Marcos, 17 Dec: "after a piece sounds that instrument doesn't [go] down again trying to make a melody? Also each
 // puzzle tries to make its own song, slightly different flutes and blips, and pianos"): a move's note carries on down
 // the scale on the beat until the next move, and every puzzle has its own song, made from the box's by a seed.
+// Fourth (Marcos, 18 Dec: "Slower tempo the songs, too upbeat. And let's redo it with your new learnings, step move should
+// be a jingle that can jump into it if player moves fast, know that the melody has to work with black pieces immediate
+// reply"): one line of notes that both sides write into, below; the songs an andante.
 //
 // One clock for everything. A little allegretto for flute and piano (32 bars, round and round) runs on it; every sound
 // the board makes is drawn from the chord of the bar it falls in and lands on the beat, so a game is a line played over
@@ -28,7 +31,7 @@ let sfxOn = P(KS), musOn = P(KM);
 export const soundOn = () => sfxOn, musicOn = () => musOn;
 export function setSound(v) {sfxOn = v; try {localStorage.setItem(KS, v ? 'on' : 'off')} catch {} if (v) wake()}
 export function setMusic(v) {musOn = v; try {localStorage.setItem(KM, v ? 'on' : 'off')} catch {} if (wake()) musBus.gain.setTargetAtTime(v ? LEVEL.music : 0, ctx.currentTime, .3)}
-export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, tail: tail ? tail.n : 0, notes: heard.splice(0)});   // for the bench
+export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0)});   // for the bench
 
 const LEVEL = {music: .30, fx: .85, verb: .22};
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -94,12 +97,12 @@ const songs = new Map();
 function makeSong(i) {
   if (songs.has(i)) return songs.get(i);
   let sp;
-  if (i < 0) sp = {key: 0, bpm0: 102, lh: 'alberti', form: [A, A2, B, A2], fl: FL0, pn: PN0, bl: BL0};
+  if (i < 0) sp = {key: 0, bpm0: 84, lh: 'alberti', form: [A, A2, B, A2], fl: FL0, pn: PN0, bl: BL0};
   else {
     const r = rng(i * 7919 + 13), pick = a => a[r() * a.length | 0];
     const pool = [A, B, ...V], ends = [A2, ...V], x = pick(pool); let y = pick(pool); while (y === x) y = pick(pool);
     sp = {
-      key: KEYS[i % KEYS.length], bpm0: 94 + (r() * 18 | 0), lh: ['arp', 'waltz', 'alberti', 'chorale'][i % 4],   // each of the left hand's ways, in turn
+      key: KEYS[i % KEYS.length], bpm0: 74 + (r() * 14 | 0), lh: ['arp', 'waltz', 'alberti', 'chorale'][i % 4],   // each of the left hand's ways, in turn
       form: [x, y, x, pick(ends)],
       fl: {vr: 4.6 + r() * 1.6, vd: .004 + r() * .008, o2: .04 + r() * .16, br: .3 + r() * .5, oct: r() < .3 ? 12 : 0},
       pn: {br: .6 + r() * .8, dec: .75 + r() * .6, det: r() < .35 ? .002 + r() * .004 : 0},
@@ -119,19 +122,30 @@ export function setSong(i) {if (i === songId) return; songId = i; if (!ctx) song
 // ---- the conductor -------------------------------------------------------------------------------------------------
 // Energy: every move lifts it, and it sinks back on its own (a ~6 s fall) toward a floor, the box's lower than a
 // puzzle's. The piece is played from it: calm, a held chord and the tune's long notes; awake, the left hand's figure;
-// busy, in sixteenths, with a pizzicato answer, a shaker and the celesta doubling the tune. The tempo leans with it.
+// busy, in sixteenths, with a pizzicato answer, a shaker and the celesta doubling the tune. The tempo leans with it,
+// a little: an andante, never a gallop.
 let E = 0, Ev = 0, bpm = 104, S16 = 60 / bpm / 4, last = 0;
 const floor = () => scene === 'play' ? .12 : 0;
 const bump = x => {E = Math.min(1, E + x)};
-// The lead: the moves are a melody. White's voice walks a phrase over the chord sounding (a rising sequence that falls
-// back, eight moves to a cadence), the same instrument every time; black's answers it lower. After its note the voice
-// keeps going: a few notes stepping down the scale on the beat, softer each, until the next move takes over, so a move
-// is a line and not a dot. Left alone a few seconds, a voice goes home and the next move starts a new phrase. While a
-// voice speaks the tune steps back, so the move takes the tune's place in the piece.
+// The lead: the moves are a melody, one line that both sides write into. White's move is a jingle: its note (a step
+// on from its last, over the chord sounding: a rising sequence that falls back, eight moves to a cadence), then a little
+// figure that asks or answers. Moving again before it ends, the new move jumps into the line on its next eighth, from
+// the note it had reached, so fast play is one longer tune and not a pile of starts. Black's immediate reply is the
+// answer to it: where black lands, white's figure gives way, black's voice (the same instrument, lower) moves against
+// white's last step and comes home on the root, and white rings the chord's note over it, so call and reply close as
+// one phrase. Left alone a few seconds, a voice goes home and the next move starts a new phrase. While the line sings,
+// the tune steps back, so the moves take the tune's place in the piece.
 const CONTOUR = [2, 1, -1, 2, 1, 2, -3, -1];
 const voice = {w: {home: 74, lo: 67, hi: 88, m: 74, i: 0, t: -9, hist: []}, b: {home: 55, lo: 48, hi: 64, m: 55, i: 0, t: -9, hist: []}};
-const homeAll = () => {for (const v of Object.values(voice)) {v.m = v.home; v.i = 0; v.hist.length = 0} tail = null};
-let duck0 = 0, duck1 = 0, tail = null;
+const homeAll = () => {for (const v of Object.values(voice)) {v.m = v.home; v.i = 0; v.hist.length = 0} hush()};
+let duck0 = 0, duck1 = 0;
+// the line: notes waiting for their step, each a pitch or a figure's step to work out when it sounds
+const line = [], sung = {w: 74, b: 55, dir: 1};
+const hush = () => {line.length = 0};
+function lay(from, notes) {
+  for (let i = line.length - 1; i >= 0; i--) if (line[i].at >= from) line.splice(i, 1);
+  line.push(...notes); line.sort((a, b) => a.at - b.at);
+}
 const heard = [];
 function next(v, t) {
   if (t - v.t > 5) {v.m = v.home; v.i = 0; v.hist.length = 0}
@@ -197,19 +211,19 @@ function pump() {
   if (!ctx || ctx.state !== 'running') return;
   const now = ctx.currentTime, dt = Math.min(.25, Math.max(0, now - last)); last = now;
   const f = floor(); E = f + (E - f) * Math.exp(-dt / 6); Ev += (E - Ev) * (1 - Math.exp(-dt / .7));
-  const want = song.bpm0 + 18 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
+  const want = song.bpm0 + 8 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
   while (stepT < now + .12) {
     let s = step % 16;
     if (pending && s % 4 === 0) {song = pending; pending = null; step += (16 - s) % 16; s = 0; bar = -1; jump = 0; homeAll()}
     if (s === 0 && (step > 0 || bar < 0)) {prev = Math.max(0, bar); bar = jump >= 0 ? jump % song.form.length : (bar + 1) % song.form.length; jump = -1; barT = stepT}
     if (musOn) play(song.form[bar], s, stepT);
-    if (tail && step >= tail.next) carry(s, stepT);
+    while (line.length && line[0].at <= step) {const n = line.shift(); if (n.at === step) sing(n, s, stepT)}
     if (drag.on && sfxOn) shushStep(s, stepT);
     step++; stepT += S16;
   }
 }
 function play(b, s, t) {
-  const c = b.c, r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .55;   // root G2..F#3
+  const c = b.c, r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .65;   // root G2..F#3
   const lh = tones(c, root, root + 16), L = song.lh;
   if (s === 0) piano(t, root - 12 < 31 ? root : root - 12, .22 * lv, 1.8, musBus);
   if (Ev < .25) {
@@ -251,14 +265,78 @@ function play(b, s, t) {
     if (Ev > .8) celesta(t, m + 12, .045, .6, musBus);
   }
 }
-// the voice's line after its note: a step down the scale each time, pulled to the chord on the beat, softer each
-function carry(s, t) {
-  const T = tail, k = song.key; let m = walk(T.m, -1);
-  if (s % 4 === 0) m = nearest(chordAt(t), m, m - 4, m + 1);
-  if (m < T.v.lo + k - 2) {tail = null; return}
-  mv(t, m, T.vel, T.black, .9); heard.push(m);
-  T.m = m; T.vel *= .74; T.n--; T.next = step + T.every; duck1 = Math.max(duck1, t + 2 * S16);
-  if (T.n <= 0) tail = null;
+// The voice's line after its note (Marcos, 17 Dec: "the after tune always seems to just go down after a move no melody
+// in its downturn, not always straight to down. Jingle more"): a little figure, not a staircase. Each is scale steps
+// from the move's note (cN: the chord tone N above, or below, the one at the note; pN: the same from the note before;
+// r: the chord's root), with lengths in sixteenths: a jingle, at its own pace however calm the game; calm only shortens it. Moves take turns: the first asks (it ends up, open), the next answers (it comes home),
+// and the eighth closes on the root. Now and then the voice quotes what the tune is about to play instead, from its own
+// note, so the move is the song answering itself. Notes on the beat are pulled to the chord and ring a bell an octave up.
+const ASK = [
+  [[-1, 2], [0, 2], [2, 2], ['p1', 4]],                    // a step back, then up into the chord
+  [[2, 3], [1, 1], [2, 2], [4, 2], ['p1', 4]],             // a dotted climb
+  [[1, 1], [0, 1], [-1, 1], [0, 1], [2, 2], ['p1', 4]],    // a turn, then up
+  [['c1', 2], ['c2', 2], [5, 2], ['p0', 4]],               // up the chord, a neighbour, back
+];
+const ANSWER = [
+  [[2, 2], [4, 2], [3, 2], [1, 2], ['p0', 4]],             // an arch
+  [[1, 1], [0, 1], [-1, 1], [0, 1], [-2, 2], ['p0', 4]],   // a turn, then home
+  [['c1', 2], ['c2', 2], ['c1', 2], ['c0', 4]],            // the chord bounced
+  [[1, 3], [2, 1], [4, 3], [2, 1], ['p0', 4]],             // a dotted jingle
+  [[3, 1], [2, 3], [1, 1], [0, 3], ['p-1', 4]],            // sighs, each leaning on the note above
+  [[5, 2], [4, 1], [3, 1], [2, 2], ['p0', 4]],             // a leap, then filled back down
+];
+const CLOSE = [[[2, 2], [1, 2], [-1, 2], ['r', 6]], [[4, 2], [2, 1], [1, 1], [-1, 2], ['r', 6]], [['c2', 2], ['c1', 2], [1, 2], ['r', 6]]];
+let lastFig = '';
+// scale steps from a to b, signed
+const degs = (a, b) => {let d = 0, m = a; const dir = Math.sign(b - a); while (m !== b) {m += dir; if (inKey(m)) d += dir} return d};
+// the tune's next notes from here, as steps from the first, with their lengths
+function quote(s, n) {
+  const out = []; let b = bar, at = s;
+  while (out.length < n + 1 && b < bar + 3) {
+    const row = song.form[b % song.form.length].on;
+    for (let x = at; x < 16 && out.length < n + 1; x++) {const q = row.get(x); if (q) out.push(q)}
+    b++; at = 0;
+  }
+  if (out.length < 3) return null;
+  const q0 = out[0][0], up = out[1][0] >= q0 ? 1 : -1;
+  return out.slice(0, n).map(([m, l], i) => [degs(q0, m) + up, Math.max(1, Math.min(4, l))]);
+}
+function figure(v, cad, black, s, base) {
+  let f, name; const k = song.key, high = base > v.hi + k - 5, low = base < v.lo + k + 4;   // near its top a voice answers, near its bottom it asks
+  if (cad) {const i = Math.random() * CLOSE.length | 0; f = CLOSE[i]; name = 'close' + i}
+  else if (!black && Math.random() < .35 && (f = quote(s, 4 + (Ev > .5)))) name = 'quote';
+  else {
+    const set = high ? ANSWER : low ? ASK : v.i % 2 === 0 ? ASK : ANSWER, tag = set === ASK ? 'ask' : 'ans';
+    let i = Math.random() * set.length | 0; if (tag + i === lastFig) i = (i + 1) % set.length;
+    f = set[i]; name = tag + i;
+  }
+  lastFig = name;
+  if (black) f = [f[0], f[f.length - 1]];                       // black answers in two notes
+  else if (Ev < .3 && f.length > 4) f = [...f.slice(0, 3), f[f.length - 1]];
+  return f;
+}
+function pitch(d, base, prev, t, s, v) {
+  const c = chordAt(t), k = song.key;
+  let m;
+  if (d === 'r') m = nearest([c[0]], base, base - 7, base + 7);
+  else if (typeof d === 'string') {
+    const from = d[0] === 'p' ? prev : base, ts = tones(c, from - 24, from + 24); let i0 = 0;
+    ts.forEach((x, i) => {if (x < from || (x === from && d[0] === 'c')) i0 = i});
+    if (d[0] === 'p' && +d.slice(1) > 0) i0 = ts.findIndex(x => x > from) - 1;
+    m = ts[Math.max(0, Math.min(ts.length - 1, i0 + +d.slice(1)))];
+  } else {m = walk(base, d); if (s % 4 === 0) m = nearest(c, m, m - 2, m + 2)}
+  while (m > v.hi + k + 3) m -= 12; while (m < v.lo + k - 3) m += 12;
+  return m;
+}
+function sing(n, s, t) {
+  const v = voice[n.black ? 'b' : 'w'], key = n.black ? 'b' : 'w';
+  let m = n.m;
+  if (m == null) m = n.d === 'h' ? nearest(chordAt(t), sung.w, sung.w - 4, sung.w + 3) : pitch(n.d, n.base, sung[key], t, s, v);
+  const prev = sung[key]; if (!n.black && n.d !== 'h') {sung.dir = Math.sign(m - prev) || sung.dir; sung.w = m} else if (n.black) sung.b = m;
+  mv(t, m, n.vel, n.black, n.len ?? .8); heard.push(m);
+  if (n.cad) piano(t, m - 12, n.vel * .6, 2, fxBus);   // the cadence, with its octave below
+  if (!n.black && (s % 4 === 0 || n.bell)) celesta(t, m + 12, n.vel * .3, .9);
+  duck1 = Math.max(duck1, t + 3 * S16);
 }
 function shushStep(s, t) {
   if (drag.v < .1 || (Ev < .5 && s % 2)) return;
@@ -326,6 +404,16 @@ function timpani(t, m, vel) {
   env(g, t, .004, vel, 1.3); o.connect(g).connect(fxBus); o.start(t); o.stop(t + 1.4);
   hiss(t, 'lowpass', 380, .8, vel * .7, .16);
 }
+// wood on wood: a tuned knock that dies at once, an off partial for the block's body and a click of its grain
+function clack(t, m, vel) {
+  const f = mtof(m), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(f * 1.06, t); o.frequency.exponentialRampToValueAtTime(f, t + .012);
+  o2.type = 'sine'; o2.frequency.value = f * 2.76;
+  env(g, t, .001, vel, .085); env(g2, t, .001, vel * .45, .03);
+  o.connect(g).connect(fxBus); o2.connect(g2).connect(fxBus);
+  for (const x of [o, o2]) {x.start(t); x.stop(t + .12)}
+  hiss(t, 'bandpass', Math.min(6000, f * 3), 2.5, vel * .7, .02);
+}
 function hiss(t, kind, f, q, vel, dec, bus = fxBus) {
   const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
   n.buffer = noise(); fl.type = kind; fl.frequency.value = f; fl.Q.value = q; env(g, t, .002, vel, dec);
@@ -349,11 +437,12 @@ function shushRun(t, from, n, dir, d, vel, dec = .14) {
 const go = () => sfxOn && wake() && ctx.state !== 'closed';
 const now = () => ctx.currentTime + .005;
 export function setScene(s) {scene = s}
-// a finger on a piece: the voice's lead-in, softly, a step from its last note toward its next, on the next sixteenth
+// a finger on a piece: the voice's lead-in, softly, on the next sixteenth; nothing while the line is singing
 export function pick() {
-  if (!go()) return; const v = voice.w, k = song.key, t = grid();
+  if (!go()) return; bump(.04); if (line.length) return;
+  const v = voice.w, k = song.key, t = grid();
   const m = Math.min(v.hi + k, Math.max(v.lo + k, walk(v.m + k, Math.sign(CONTOUR[v.i % CONTOUR.length]) || 1)));
-  mv(t, m, .1 + .05 * Ev, false, .6); bump(.04);
+  mv(t, m, .1 + .05 * Ev, false, .6);
 }
 // into the hand: three shushes up the chord, a breath of flute on the last, and the drag's stream starts from there
 export function hold() {
@@ -367,28 +456,57 @@ export function slide(speed, dir = 0) {   // px per ms of the finger; dir +1 up 
 export function slideEnd() {drag.on = false; drag.v = 0}
 // a piece sliding by itself (a tap move, black's move, a push): two quick shushes down the chord
 export function brush(dur = .25) {if (!go()) return; shushRun(now(), nearest(chordAt(now()), drag.m, 76 + song.key, 93 + song.key), dur > .3 ? 3 : 2, -1, Math.min(.09, dur / 3), .1)}
-// set down: ba-dam, the voice's next note: "ba" a step above it, light, "dam" the note, struck, on the beat. Then the
-// line: it carries on down, in eighths when busy and quarters when calm, more notes the busier the game. Black's voice
-// is lower and darker, the same instrument, and answers with less.
+// set down. White: ba-dam, the voice's next note ("ba" a step above it, light, "dam" the note, struck) on an eighth,
+// then its figure; or, with the line still singing, the note jumps into it on its next eighth, no "ba", from where the
+// line had got to. Black: its reply lands where black's piece does; white's figure gives way there, black moves against
+// white's last step and comes home on the root, and white rings the chord's note over it.
 export function down(black = false, delay = 0) {
-  if (!go()) return; const v = voice[black ? 'b' : 'w'], busy = Ev > .55, t = grid(busy ? 1 : 2, delay), at = gk, k = song.key;
-  const m = next(v, t + S16) + k, acc = .8 + .4 * Ev, cad = v.i % 8 === 7;
-  mv(t, walk(m, 1), (black ? .13 : .12) * acc, black, .6);
-  mv(t + S16, m, (black ? .3 : .32) * acc, black); heard.push(m);
-  if (cad) piano(t + S16, m - 12, .2 * acc, 2, fxBus);   // the cadence, with its octave below
-  hiss(t + S16, 'bandpass', 900, 1.5, .1, .05);
-  const every = busy ? 2 : 4;
-  tail = {v, m, black, vel: .2 * acc, every, next: at + 1 + every + (cad ? every : 0), n: black ? 1 + (Ev > .5) : cad ? 3 : 2 + Math.round(Ev * 2)};
-  duck0 = t - S16; duck1 = t + (2 + tail.n * every) * S16;
-  v.hist.push(v.m); v.m = m - k; v.i++; v.t = t + S16; bump(black ? .08 : .14);
+  if (!go()) return; const k = song.key, t0 = grid(2, delay), at0 = gk, acc = .8 + .4 * Ev;
+  if (black) {
+    const v = voice.b, m = next(v, t0) + k, dir = -sung.dir || -1;
+    lay(at0, [
+      {at: at0, m, vel: .34 * acc, black: true, len: 1},
+      {at: at0 + 2, d: dir, base: m, vel: .18 * acc, black: true, len: .8},
+      {at: at0 + 4, d: 'r', base: m, vel: .18 * acc, black: true, len: 1.6},
+      {at: at0 + 4, d: 'h', vel: .12 * acc, bell: true, len: 1.4},
+    ]);
+    v.hist.push(v.m); v.m = m - k; v.i++; v.t = t0; hiss(t0, 'bandpass', 900, 1.5, .1, .05); bump(.08);
+    return;
+  }
+  const v = voice.w, jumping = line.length > 0;
+  if (jumping) {v.m = sung.w - k; v.t = t0}   // carry on from where the line had got to
+  const m = next(v, t0 + S16) + k, cad = v.i % 8 === 7, notes = [];
+  let a = at0;
+  if (!jumping) {notes.push({at: a, m: walk(m, 1), vel: .12 * acc, len: .6}); a += 1}
+  notes.push({at: a, m, vel: .34 * acc, len: 1.2, cad, bell: true});   // the move's own note stands out of its line (Marcos, 18 Dec)
+  let at = a + 2;
+  figure(v, cad, false, at % 16, m).forEach(([d, l], i, f) => {
+    notes.push({at, d, base: m, vel: .2 * acc * Math.pow(.88, i) * (at % 4 === 0 ? 1.12 : 1), len: i === f.length - 1 ? 1.4 : .8, bell: i === f.length - 1});
+    at += l;
+  });
+  lay(at0, notes); duck0 = t0 - S16;
+  hiss(t0 + (jumping ? 0 : S16), 'bandpass', 900, 1.5, .1, .05);
+  v.hist.push(v.m); v.m = m - k; v.i++; v.t = t0 + S16; bump(.14);
 }
-// a piece let go where it was: no step for the voice, its note again, softly
-export function back() {if (!go()) return; const t = grid(); mv(t, voice.w.m + song.key, .1, false, .5); hiss(t, 'bandpass', 900, 1.5, .07, .05)}
-// knocked off the board: tukutootoo from above the voice, down the scale, then its shushes falling away
+// a piece let go where it was: no step for the voice, its note again, softly, if the line is quiet
+export function back() {if (!go()) return; const t = grid(); if (!line.length) mv(t, voice.w.m + song.key, .1, false, .5); hiss(t, 'bandpass', 900, 1.5, .07, .05)}
+// knocked off the board (Marcos, 18 Dec: "Defeated piece percussion wood on wood clack and swoosh should also add to the
+// tune"): a fill in the bar, every sound on the grid and on the chord. The hit, wood on wood, a clack tuned to the
+// chord's top; tukutootoo, the flute running down from above the voice; then the piece tumbling off, its clacks a
+// chord tone lower each bounce and closer together (an eighth, then sixteenths), a pitched swoosh between them
+// falling with it.
 export function kick(delay = 0) {
-  if (!go()) return; const t = grid(1, delay), d = S16 / 2, k = song.key; let m = nearest(chordAt(t), voice.w.m + k + 12, 79 + k, 98 + k);
-  for (let i = 0; i < 4; i++) {flute(t + i * d, m, d * .7, .14, fxBus); m = walk(m, i === 1 ? -2 : -1)}
-  shushRun(t + 4 * d, m, 4, -1, d, .12, .16); bump(.2);
+  if (!go()) return; const t = grid(1, delay), k = song.key, c = chordAt(t);
+  let top = nearest(c, voice.w.m + k + 12, 79 + k, 96 + k);
+  clack(t, top, .42);
+  let m = top, d = S16 / 2;
+  for (let i = 0; i < 4; i++) {flute(t + S16 + i * d, m, d * .7, .13, fxBus); m = walk(m, i === 1 ? -2 : -1)}
+  // the tumble: clacks at 3, 5, 6 and 7 sixteenths after the hit, a swoosh on the sixteenths between and after
+  const cs = tones(chordAt(t + 3 * S16), top - 26, top - 2).reverse();
+  [[3, .26], [5, .2], [6, .15], [7, .11]].forEach(([at, v], i) => clack(t + at * S16, cs[i] ?? cs[cs.length - 1], v));
+  let w = nearest(chordAt(t + 4 * S16), m, 72 + k, 96 + k);
+  for (const at of [4, 8, 9]) {shush(t + at * S16, w, .1 - (at - 4) * .012, .18); w = nearest(chordAt(t + (at + 1) * S16), walk(w, -2), 64 + k, 96 + k)}
+  bump(.2);
 }
 // a block bursting up: the timpani, with a roll into it
 export function rise() {
@@ -402,7 +520,7 @@ export function promote(swap = 1) {
   const top = run[run.length - 1], tr = t + run.length * d;
   for (let i = 0; i < 8; i++) piano(tr + i * .05, i % 2 ? walk(top, 1) : top, .12, .3, fxBus);
   celesta(tr + .4, top + 12, .2, 1.6); piano(tr + .4, top, .24, 2.2, fxBus);
-  tail = null; duck0 = t; duck1 = tr + 1; bump(.3);
+  hush(); duck0 = t; duck1 = tr + 1; bump(.3);
 }
 // the red square: Tinkerbell's sparkle, then ta-ta-ta TAAA on the song's home chord, and the piece goes to its first bar
 export function fanfare() {
@@ -417,7 +535,7 @@ export function fanfare() {
 }
 // no way on: the flute sighs down, and the piece goes quiet with it
 export function resign() {
-  if (!go()) return; const t = now(), k = song.key; E = Math.min(E, .05); tail = null;
+  if (!go()) return; const t = now(), k = song.key; E = Math.min(E, .05); hush();
   [[71, .22], [70, .22], [69, .22], [68, .7]].reduce((s, [m, l]) => (flute(s, m + k, l, .16, fxBus), s + l + .04), t);
   duck0 = t; duck1 = t + 1.6;
 }
@@ -425,7 +543,7 @@ export function resign() {
 export function gather() {if (!go()) return; const t = grid(), run = tones(chordAt(t), 55, 84); run.forEach((m, i) => pluck(t + i * .045, m, .2, fxBus, .6)); homeAll()}
 // a move taken back: the voice steps back to the note it had, its shushes going down
 export function undo() {
-  if (!go()) return; const t = grid(), v = voice.w, k = song.key, was = v.m + k; v.m = v.hist.pop() ?? v.home; v.i = Math.max(0, v.i - 1); tail = null;
+  if (!go()) return; const t = grid(), v = voice.w, k = song.key, was = v.m + k; v.m = v.hist.pop() ?? v.home; v.i = Math.max(0, v.i - 1); hush();
   shushRun(t, nearest(chordAt(t), was + 12, 76 + k, 96 + k), 3, -1, S16 / 2, .1); mv(t + S16 * 2, was, .12, false, .5); mv(t + S16 * 3, v.m + k, .18, false, .8);
 }
 export function eva() {if (!go()) return; const t = grid(), ts = tones(chordAt(t), 72, 96); ts.slice(0, 6).forEach((m, i) => celesta(t + i * .05, m, .1, .8)); bump(.05)}

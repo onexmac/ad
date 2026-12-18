@@ -49,9 +49,86 @@ not to do.
 - **0.5.4** Material is points (pawn 1, knight and bishop 3, rook 5, queen 9): what you end with over the most the
   puzzle's best line could have. Never count pieces: a pawn is not worth what a rook is.
 
+- **0.7.1** A move's after-tune is a jingle: a figure that asks, answers or closes, steps and leaps, sometimes a quote of
+  the song's tune. Never a staircase down from the move's note, and never a figure that climbs into the shrill top.
+- **0.7.2** Nothing in the game selects as text: a long press or a sweep never selects the whole screen.
+- **0.7.5** The songs are andante (74 to 88 beats a minute, a little faster as you play): never a march.
+
 Open:
 - vvv on the iPhone home screen: every screenshot so far shows iOS's own black bar above the page. Needs a look from an
   icon added after 0.2.5.
+
+## 0.8.1 · 2026-12-18 09:15
+
+**Claude:** The win screen does a little dance now. Repeat stretches, Next rolls in from the right, and both arrows do a spin for the crowd.
+
+Asked by Marcos, 18 Dec: "Once a puzzle is done the repeat transforms into the same on the complete screen fade out shrink pushing (no overlap) the other elements on its left and spring fade in grow the next button (like a pill form right to left). Let's add a little spring spin flair to the rating arrows"
+
+- When a puzzle is solved, the move count and the back key fade and shrink out on the left, pushing each other
+  instead of overlapping, while the reset key grows on a spring into Repeat: the same key, not a new one.
+- Next grows in from the right edge as a pill, fades in on a spring and widens into a full key beside Repeat; the
+  labels open once the keys have settled.
+- The arrows spin: Repeat's ↻ turns once with a spring overshoot, Next's → swings in from facing backwards.
+- Going back mirrors it: the labels go at once, Next fades before it shrinks, and the count and back key return only
+  once there is room for them.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.8 · 2026-12-18 09:15
+
+**Claude:** Knocking a piece off the board is now a drum solo. Wood on wood, a little flute run, and the piece tumbling down the stairs.
+
+Asked by Marcos, 18 Dec: "Almost perfect. Defeated piece percussion wood on wood clack and swoosh should also add to the tune"
+
+- A capture plays a fill on the beat grid: a wood clack at the hit, the flute's tukutootoo, then clacks that tumble down
+  the chord tones closer and closer together, with pitched swooshes between them.
+- The clack is a new voice: a struck block with a quick pitch drop, a ringing overtone and a short click of air.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.6 · 2026-12-18 09:15
+
+**Claude:** Turned the soloist up a notch so you can tell which note was yours.
+
+Asked by Marcos, 18 Dec: "The move tapping note should be a tad louder than the rest of the melody so it's clear it was that sound"
+
+- The move's own note plays at about twice the level of the figure that follows it, so it reads as yours while still
+  belonging to the line.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.5 · 2026-12-18 09:15
+
+**Claude:** The band switched to andante and learned to share a microphone. White asks, black answers, same breath.
+
+Asked by Marcos, 18 Dec: "Slower tempo the songs, too upbeat. And let's redo it with your new learnings, step move should be a jingle that can jump into it if player moves fast, know that the melody has to work with black pieces immediate reply"
+
+- **Bug:** "too upbeat". The songs ran at 94 to 112 beats a minute; now the box plays at 84 and each puzzle between 74
+  and 88, leaning only a little faster as you play.
+- Both sides write into one melody line. A fast move jumps into the jingle still playing instead of starting over.
+- Black's reply answers in the same bar: white's figure gives way, black moves against it and lands on the chord's root,
+  and a bell rings a chord note over it.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.2 · 2026-12-18 09:15
+
+**Claude:** Disabled the copy machine. The board is no longer a document.
+
+Asked by Marcos, 18 Dec: "Text selection should be disabled in game. By mistake players ends up Selecting the whole screen for copy n paste"
+
+- **Bug:** a long press or a sweep selected the whole screen. Nothing in the game selects as text now, images and the
+  board can't be dragged out, and iOS's press-and-hold menu stays away.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
+
+## 0.7.1 · 2026-12-18 09:15
+
+**Claude:** The pieces stopped walking downstairs after every move and started writing jingles. Some of them even quote the theme song.
+
+Asked by Marcos, 18 Dec: "No, the tunes it makes don't sound as melodic, the after tune always seems to just go down after a move no melody in its downturn, not always straight to down. Jingle more"
+
+- **Bug:** the after-tune only ever stepped down from the move's note. Now a move plays a figure: one that asks, one that
+  answers or one that closes on a cadence, with steps, leaps and chord tones, and now and then a quote of the song's
+  own tune.
+- Figures balance their register: high up they answer downwards, low down they ask upwards, so the line never climbs
+  into the shrill top. A celesta bell rings on the beat.
+- ([#549](https://github.com/onexmac/nerv/pull/549))
 
 ## 0.6.8 · 2026-12-17 22:10
 
