@@ -74,8 +74,20 @@
     `npm i --no-save esbuild@0.24.2`, then
     `node scripts/updatr/artifact/build.mjs <outDir>`, and publish `updatr.html`
     with its `img/` files, and its `covers/` ones when an issue has a cover clip.
+- **Checklist** (Marcos, 18 Dec, dogma): `docs/checklist.md` before anything
+  else in a session that touches an app, and its preflight before a build
+  reaches him. Gates hold Claude to it (`scripts/eva/gate.mjs`): app code
+  can't be written until the checklist was read, and an app's artifact can't
+  go out until that file passed `node scripts/eva/preflight.mjs <slug> <file>`.
+  The hooks load from the session's settings, not this repo's (sessions run
+  from the folder above both repos): `node scripts/eva/install-hooks.mjs` puts
+  them there; `/magi0s` runs it at boot.
 - New app? Read `docs/ux-playbook.md` first: the UX learnings from Updatr
   (principles, patterns with their code and values, iOS traps, QA).
+- **Canvas** (Marcos, 18 Dec): where things are placed freely, they snap to a
+  grid and never overlap (one that grows pushes its neighbour; one let go
+  takes the nearest free place), and there is one focus, so one caret on
+  screen (playbook, Principles 10 and 11; Cal35 is the worked case).
 - **harmonics** (Eva lingo: the sync between pilot and Eva, the most
   important thing). The first check on any UI, and the mistake Claude makes
   most: every corner that sits inside another corner is drawn from it, never

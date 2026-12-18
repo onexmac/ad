@@ -6,7 +6,9 @@
 //
 //   tap            a number to edit it; a result to pick it (an operator then makes a linked line below);
 //                  empty canvas to start a line there
-//   drag           a result onto a line (or empty canvas) to link it; the = to move its line
+//   drag           a number or a result onto a line (or empty canvas) to link it, an arrow following the finger;
+//                  the = to move its line. Lines sit on a grid of rows and never overlap: one that grows pushes
+//                  its neighbour down a row, one that lands where another is takes the nearest free row.
 //   press & hold   a number or a result: the menu
 //   double-tap     empty canvas: the menu (search, snap). The first tap acts at once; the second upgrades it.
 //
@@ -19,6 +21,9 @@ import { Flap } from "./Flap";
 import { depths, draftValue, fmt, inputsOf, results, uid, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
+import { haptic } from "@/lib/histok/haptic";
+import { springs } from "@/lib/histok/springs";
+import { motion } from "motion/react";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
@@ -55,7 +60,9 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [snapping, setSnapping] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
-  const [drag, setDrag] = useState<{ kind: "result" | "move"; line: string; x: number; y: number; ox: number; oy: number } | null>(null);
+  // `src`: what a link would read (a line's result, or one number); `sx, sy`: where its arrow starts
+  const [drag, setDrag] = useState<{ kind: "result" | "move"; line: string; src: string; x: number; y: number; ox: number; oy: number; sx: number; sy: number } | null>(null);
+  const [linking, setLinking] = useState<{ src: string; line: string; sx: number; sy: number; x?: number; y?: number } | null>(null); // the menu's arrow: tap where the link goes
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
@@ -113,7 +120,9 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     edit((s) => {
       const r = results(s.lines, (c) => s.caps[c]?.v ?? NaN);
       const chains = { ...s.chains };
-      const sealOf = (t: Tok) => (t.k === "cap" ? head(s.caps[t.cap]?.chain) : t.k === "ref" ? head(chains[t.to]) : head(chains[t.id]));
+      const capTok = new Map(s.lines.flatMap((l) => l.toks.flatMap((t) => (t.k === "cap" ? [[t.id, t.cap] as const] : []))));
+      const sealOf = (t: Tok) =>
+        t.k === "cap" ? head(s.caps[t.cap]?.chain) : t.k === "ref" ? head(chains[t.to]) ?? head(s.caps[capTok.get(t.to) ?? ""]?.chain) : head(chains[t.id]);
       for (const l of s.lines) {
         for (const t of l.toks) {
           if (t.k !== "num") continue;
@@ -210,10 +219,34 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     setActive((a) => (a ? { line: a.line } : a));
   };
 
-  const newLine = (x: number, y: number, toks: Tok[] = []) => {
-    const l: Line = { id: uid("l"), x: Math.max(16, Math.round(x / 4) * 4), y: Math.max(12, Math.round(y / 4) * 4), toks };
+  // A new line takes the free row nearest where it was asked for (`near`: up or down; else the first one down).
+  const newLine = (x: number, y: number, toks: Tok[] = [], near = false) => {
+    const { width, fixed } = measure();
+    const boxes = [...fixed, ...space.lines.map((l) => ({ x: l.x, w: width.get(l.id) ?? 48, r: rowOf(l.y) }))];
+    const lx = gx(x);
+    const r = freeRow(boxes, lx, 64, rowOf(y), near);
+    const l: Line = { id: uid("l"), x: lx, y: ry(r), toks };
     edit((s) => ({ ...s, lines: [...s.lines, l] }));
     return l;
+  };
+
+  /** What sits on the canvas now, measured: each line's width (its label's too), and the snaps' rows. */
+  const measure = () => {
+    const width = new Map<string, number>();
+    const fixed: Box[] = [];
+    const b = board.current;
+    if (!b) return { width, fixed };
+    b.querySelectorAll<HTMLElement>("[data-k='line']").forEach((n) => {
+      const label = n.querySelector<HTMLElement>(".cal-linelabel");
+      width.set(n.dataset.line!, Math.max(n.offsetWidth - 16, label ? label.offsetWidth + 2 : 0));
+    });
+    if (!open)
+      for (const sn of doc.snaps) {
+        const n = b.querySelector<HTMLElement>(`[data-snap='${sn.id}']`);
+        const w = n?.offsetWidth ?? 200, h = n?.offsetHeight ?? 56;
+        for (let r = rowOf(sn.y) - 1; ry(r) < sn.y + h; r++) if (r >= 0 && ry(r) + ROWH > sn.y) fixed.push({ x: sn.x, w, r });
+      }
+    return { width, fixed };
   };
 
   const press = (k: string) => {
@@ -312,7 +345,10 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     edit((s) => ({
       ...s,
       // a line that read from this one keeps the value it had, as a number
-      lines: s.lines.filter((l) => l.id !== id).map((l) => ({ ...l, toks: l.toks.map((t) => (t.k === "ref" && t.to === id ? ({ k: "num", id: uid("n"), v: res.get(id) ?? 0 } as Tok) : t)) })),
+      lines: (() => {
+        const gone = new Set([id, ...(s.lines.find((l) => l.id === id)?.toks.map((t) => t.id) ?? [])]);
+        return s.lines.filter((l) => l.id !== id).map((l) => ({ ...l, toks: l.toks.map((t) => (t.k === "ref" && gone.has(t.to) ? ({ k: "num", id: uid("n"), v: res.get(t.to) ?? 0 } as Tok) : t)) }));
+      })(),
     }));
   };
 
@@ -342,22 +378,23 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     const kind = target.closest<HTMLElement>("[data-k]")?.dataset.k;
     const timer = window.setTimeout(() => {
       const s = g.current;
-      if (!s || s.moved) return;
+      if (!s || s.moved || linking || snapping) return;
       const tg = targetOf(s.target);
       if (tg.kind === "empty") return;
       s.held = true;
-      navigator.vibrate?.(8);
+      haptic.select();
       const c = toCanvas(s.x, s.y);
       const box = (s.target.closest("[data-k='tok'], [data-k='result'], [data-k='eq'], [data-k='snap']") ?? s.target.closest("[data-k]"))!.getBoundingClientRect();
       setMenu({ ax: box.left + box.width / 2, at: box.top, ab: box.bottom, cx: c.x, cy: c.y, target: tg });
     }, 460);
     g.current = { x: e.clientX, y: e.clientY, t: Date.now(), target, moved: false, held: false, timer, id: e.pointerId };
-    if (kind === "result" || kind === "eq") (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    if (kind === "result" || kind === "eq" || kind === "tok") (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const onMove = (e: React.PointerEvent) => {
     const s = g.current;
     if (snapping) { const c = toCanvas(e.clientX, e.clientY); setSnapping((r) => (r ? { ...r, x1: c.x, y1: c.y } : r)); }
+    if (linking) { const c = toCanvas(e.clientX, e.clientY); setLinking((k) => (k ? { ...k, x: c.x, y: c.y } : k)); }
     if (!s || s.held) return;
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
     if (!s.moved && Math.hypot(dx, dy) > 8) {
@@ -365,11 +402,16 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
       clearTimeout(s.timer);
       const n = s.target.closest<HTMLElement>("[data-k]");
       const k = n?.dataset.k;
-      if ((k === "result" || k === "eq") && n) {
+      if ((k === "result" || k === "eq" || k === "tok") && n && !linking && !snapping) {
         const l = lineOf(n.dataset.line!)!;
+        const src = k === "tok" ? sourceOf(l, n.dataset.tok!) : l.id;
         const c = toCanvas(e.clientX, e.clientY);
+        const o = foot(n);
         commit();
-        setDrag({ kind: k === "eq" ? "move" : "result", line: l.id, x: c.x, y: c.y, ox: l.x - c.x, oy: l.y - c.y });
+        if (k !== "tok" || src) {
+          haptic.drag();
+          setDrag({ kind: k === "eq" ? "move" : "result", line: l.id, src: src ?? l.id, x: c.x, y: c.y, ox: l.x - c.x, oy: l.y - c.y, sx: o.x, sy: o.y });
+        }
       }
     }
     if (drag) {
@@ -384,18 +426,46 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     g.current = null;
     if (!s) return;
     clearTimeout(s.timer);
-    if (drag) { drop(e.clientX, e.clientY); setDrag(null); return; }
-    if (s.moved || s.held) return;
+    ended.current = s;
+    if (drag) {
+      if (drag.kind === "result") link(drag.src, drag.line, e.clientX, e.clientY);
+      else land(drag.line);
+      setDrag(null);
+      return;
+    }
+  };
+  // Taps act on the native click, never on pointerup (playbook, Principles 6): a touch that only stops a scroll
+  // sends no click, so it starts nothing. The target is the one the finger came down on (the board holds the capture).
+  const ended = useRef<{ target: HTMLElement; moved: boolean; held: boolean } | null>(null);
+  const onClick = (e: React.MouseEvent) => {
+    const s = ended.current;
+    ended.current = null;
+    if (!s || s.moved || s.held) return;
     tap(s.target, e.clientX, e.clientY);
   };
 
-  const drop = (cx: number, cy: number) => {
-    if (!drag || drag.kind !== "result") return;
-    const under = document.elementsFromPoint(cx, cy).find((el) => (el as HTMLElement).dataset?.line && (el as HTMLElement).dataset.line !== drag.line) as HTMLElement | undefined;
-    const ref: Tok = { k: "ref", id: uid("r"), to: drag.line };
+  /** The middle of an element's foot on the canvas: where a link's arrow leaves from. */
+  const foot = (n: HTMLElement) => {
+    const r = n.getBoundingClientRect();
+    const c = toCanvas(r.left + r.width / 2, r.bottom);
+    return { x: c.x, y: c.y + 2 };
+  };
+  /** What a link to a number reads: the number itself, or for a link, what that link reads. */
+  const sourceOf = (l: Line, tokId: string): string | undefined => {
+    const t = l.toks.find((x) => x.id === tokId);
+    return !t ? undefined : t.k === "ref" ? t.to : t.k === "num" || t.k === "cap" ? t.id : undefined;
+  };
+
+  /** A link from `src` (a line's result or one number on `from`) to the line under the finger, or a new line there. */
+  const link = (src: string, from: string, cx: number, cy: number) => {
+    const under = document.elementsFromPoint(cx, cy).find((el) => {
+      const d = (el as HTMLElement).dataset;
+      return d?.line && !(src === from && d.line === from) && board.current?.contains(el);
+    }) as HTMLElement | undefined;
+    const ref: Tok = { k: "ref", id: uid("r"), to: src };
     if (under) {
       const target = under.dataset.line!;
-      if (readsFrom(space.lines, drag.line, target)) { say("Eso haría un círculo: esa línea ya depende de esta"); return; }
+      if (readsFrom(space.lines, src, target)) { say("Eso haría un círculo: esa línea ya depende de esta"); return; }
       edit((sp) => ({
         ...sp,
         lines: sp.lines.map((l) => {
@@ -408,10 +478,24 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
       setActive({ line: target });
     } else {
       const c = toCanvas(cx, cy);
-      const nl = newLine(c.x - 20, c.y - 22, [ref]);
+      const nl = newLine(c.x - 20, c.y - ROWH / 2, [ref], true);
       setActive({ line: nl.id });
     }
+    haptic.complete();
     window.setTimeout(settle);
+  };
+
+  /** A line let go after a move takes the nearest free row: lines snap into place, never on top of each other. */
+  const land = (id: string) => {
+    const { width, fixed } = measure();
+    edit((sp) => {
+      const l = sp.lines.find((x) => x.id === id);
+      if (!l) return sp;
+      const boxes = [...fixed, ...sp.lines.filter((x) => x.id !== id).map((x) => ({ x: x.x, w: width.get(x.id) ?? 48, r: rowOf(x.y) }))];
+      const x = gx(l.x);
+      const r = freeRow(boxes, x, width.get(id) ?? 48, rowOf(l.y), true);
+      return { ...sp, lines: sp.lines.map((o) => (o.id === id ? { ...o, x, y: ry(r) } : o)) };
+    });
   };
 
   const tap = (el: HTMLElement, cx: number, cy: number) => {
@@ -425,6 +509,11 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     const now: { t: number; x: number; y: number; created?: string } = { t: Date.now(), x: cx, y: cy };
     lastTap.current = now;
 
+    if (linking) {
+      setLinking(null);
+      link(linking.src, linking.line, cx, cy);
+      return;
+    }
     if (snapping) {
       if (double && tg.kind !== "snap") finishSnap({ ...snapping, x1: c.x, y1: c.y });
       else setSnapping({ ...snapping, x1: c.x, y1: c.y });
@@ -444,7 +533,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
         const cur = lineOf(active.line);
         if (cur && !cur.toks.length) removeLine(cur.id);
       }
-      const nl = newLine(c.x - 12, c.y - 26);
+      const nl = newLine(c.x - 12, c.y - ROWH / 2, [], true);
       now.created = nl.id;
       setActive({ line: nl.id });
       setFolded(false);
@@ -492,6 +581,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     if (!inside.size) { say("No quedó ningún número adentro"); return; }
     const now = Date.now();
     setDoc((d) => {
+      const owner = new Map(d.lines.flatMap((l) => l.toks.map((t) => [t.id, l.id] as const)));
+      const side = (id: string) => inside.has(owner.get(id) ?? id);
       const carry = (lines: Line[], chains: Record<string, Chain>, keep: (id: string) => boolean) =>
         lines.map((l) => ({
           ...l,
@@ -507,8 +598,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
       const outLines = d.lines.filter((l) => !inside.has(l.id));
       const chainsIn: Record<string, Chain> = {};
       const chainsOut: Record<string, Chain> = { ...d.chains };
-      const linesIn = carry(clone(inLines), chainsIn, (id) => inside.has(id));
-      const linesOut = carry(outLines, chainsOut, (id) => !inside.has(id));
+      const linesIn = carry(clone(inLines), chainsIn, (id) => side(id));
+      const linesOut = carry(outLines, chainsOut, (id) => !side(id));
       const capIds = new Set(inLines.flatMap((l) => l.toks.filter((t) => t.k === "cap").map((t) => (t as Extract<Tok, { k: "cap" }>).cap)));
       const ids = new Set(inLines.flatMap((l) => [l.id, ...l.toks.map((t) => t.id)]));
       for (const [k, v] of Object.entries(d.chains)) if (ids.has(k)) chainsIn[k] = v;
@@ -660,6 +751,16 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   };
 
   // Tydlig's menu, so it feels at home: Copy first as a word, delete, then the rest as marks
+  /** The menu's arrow does what dragging does: the source waits, marked, for a tap where the link goes. */
+  const startLink = (src: string, line: string, tok?: string) => {
+    commit();
+    setActive(null);
+    setPicked(null);
+    const n = board.current?.querySelector<HTMLElement>(tok ? `[data-tok='${tok}']` : `[data-k='result'][data-line='${line}']`);
+    const o = n ? foot(n) : { x: 0, y: 0 };
+    setLinking({ src, line, sx: o.x, sy: o.y });
+  };
+
   const menuItems = (m: Menu): Item[] => {
     const tg = m.target;
     if (tg.kind === "empty")
@@ -684,6 +785,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     if (tg.kind === "result")
       return [
         { label: "Copiar", word: true, act: () => { setClip({ v: res.get(l.id) ?? NaN, line: l.id }); say("Copiado: doble toque en blanco para pegar"); } },
+        { label: "Vincular", icon: <IcLink />, act: () => startLink(l.id, l.id) },
         { label: "Borrar línea", icon: <IcX />, act: () => removeLine(l.id) },
         { label: "Historial", icon: <IcLog />, act: () => setSheet({ kind: "log", node: l.id, title: nodeTitle(l.id) }) },
         ...tail,
@@ -691,7 +793,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     const t = l.toks.find((x) => x.id === tg.tok)!;
     const value = t.k === "num" ? t.v : t.k === "ref" ? res.get(t.to) ?? NaN : t.k === "cap" ? space.caps[t.cap]?.v ?? NaN : NaN;
     const head0: Item[] = [
-      { label: "Copiar", word: true, act: () => { setClip({ v: value, line: t.k === "ref" ? t.to : undefined }); say("Copiado: doble toque en blanco para pegar"); } },
+      { label: "Copiar", word: true, act: () => { setClip({ v: value, line: sourceOf(l, t.id) }); say("Copiado: doble toque en blanco para pegar"); } },
+      ...(sourceOf(l, t.id) ? [{ label: "Vincular", icon: <IcLink />, act: () => startLink(sourceOf(l, t.id)!, l.id, t.id) }] : []),
       { label: "Borrar", icon: <IcX />, act: () => removeTok(l.id, t.id) },
     ];
     if (t.k === "cap") {
@@ -716,8 +819,8 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
 
   const paste = (cx: number, cy: number) => {
     if (!clip) return;
-    const live = clip.line && space.lines.some((l) => l.id === clip.line);
-    const nl = newLine(cx - 12, cy - 26, [live ? { k: "ref", id: uid("r"), to: clip.line! } : { k: "num", id: uid("n"), v: clip.v }]);
+    const live = clip.line && space.lines.some((l) => l.id === clip.line || l.toks.some((t) => t.id === clip.line));
+    const nl = newLine(cx - 12, cy - ROWH / 2, [live ? { k: "ref", id: uid("r"), to: clip.line! } : { k: "num", id: uid("n"), v: clip.v }], true);
     setActive({ line: nl.id });
     window.setTimeout(settle);
   };
@@ -727,7 +830,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     edit((s) => ({
       ...s,
       lines: s.lines.map((l) => {
-        if (l.id !== lineId) return l;
+        if (l.id !== lineId) return { ...l, toks: l.toks.map((t) => (t.k === "ref" && t.to === tokId ? ({ k: "num", id: uid("n"), v: res.get(tokId) ?? 0 } as Tok) : t)) };
         const i = l.toks.findIndex((t) => t.id === tokId);
         const toks = [...l.toks];
         const cut = i > 0 && toks[i - 1].k === "op" ? [i - 1, 2] : toks[i + 1]?.k === "op" ? [i, 2] : [i, 1];
@@ -744,7 +847,20 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
     window.setTimeout(settle);
   };
 
-  const marked = menu ? (menu.target.kind === "tok" ? menu.target.tok : menu.target.kind === "result" ? menu.target.line : null) : null;
+  const marked = menu ? (menu.target.kind === "tok" ? menu.target.tok : menu.target.kind === "result" ? menu.target.line : null) : linking ? linking.src : null;
+
+  // Lines on the grid: every line on a row, none on another. The one being written keeps its place and pushes;
+  // a neighbour in its way moves down a row (and pushes the next). An empty line that isn't being written goes.
+  useLayoutEffect(() => {
+    if (!ready || drag?.kind === "move") return;
+    const empty = space.lines.filter((l) => !l.toks.length && l.id !== active?.line).map((l) => l.id);
+    const { width, fixed } = measure();
+    const next = arrange(space.lines.filter((l) => !empty.includes(l.id)), (id) => width.get(id) ?? 48, active?.line, fixed);
+    const moved = next.filter((l, i) => l !== space.lines.filter((x) => !empty.includes(x.id))[i]);
+    if (!empty.length && !moved.length) return;
+    const at = new Map(next.map((l) => [l.id, l]));
+    edit((s) => ({ ...s, lines: s.lines.filter((l) => !empty.includes(l.id)).map((l) => (at.has(l.id) ? { ...l, x: at.get(l.id)!.x, y: at.get(l.id)!.y } : l)) }), true);
+  });
 
   return (
     <Vvt radius={28} gutter={6} className="cal-frame">
@@ -791,6 +907,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
             onPointerDown={onDown}
             onPointerMove={onMove}
             onPointerUp={onUp}
+            onClick={onClick}
             onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; setDrag(null); }}
             onContextMenu={(e) => e.preventDefault()}
           >
@@ -828,9 +945,11 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
                 delays={delays}
               />
             ))}
+            {drag?.kind === "result" && <LinkArrow x0={drag.sx} y0={drag.sy} x1={drag.x} y1={drag.y - 14} />}
+            {linking && linking.x !== undefined && <LinkArrow x0={linking.sx} y0={linking.sy} x1={linking.x} y1={linking.y!} />}
             {drag?.kind === "result" && (
-              <div className="cal-ghost" style={{ left: drag.x - 30, top: drag.y - 46 }}>
-                {fmt(res.get(drag.line) ?? NaN)}
+              <div className="cal-ghost" style={{ left: drag.x, top: drag.y - 58 }}>
+                {fmt(res.get(drag.src) ?? NaN, Math.abs(res.get(drag.src) ?? 0) >= 10_000)}
               </div>
             )}
             {snapping && (
@@ -846,6 +965,12 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
           <div className="cal-banner">
             <span>Doble toque donde termina el snap</span>
             <button onClick={() => setSnapping(null)}>Cancelar</button>
+          </div>
+        )}
+        {linking && (
+          <div className="cal-banner">
+            <span>Tocá dónde va el link: una línea o el blanco</span>
+            <button onClick={() => setLinking(null)}>Cancelar</button>
           </div>
         )}
         {toast && <div className="cal-toast">{toast}</div>}
@@ -894,7 +1019,14 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
   const money = line.toks.some((t) => t.k === "cap") || line.toks.some((t) => t.k === "ref" && Math.abs(res.get((t as { to: string }).to) ?? 0) >= 10_000);
   const pct = line.label?.includes("%");
   return (
-    <div className={`cal-line ${active ? "active" : ""} ${dragging === "move" ? "moving" : ""}`} data-k="line" data-line={line.id} style={{ left: line.x, top: line.y }}>
+    <motion.div
+      className={`cal-line ${active ? "active" : ""} ${dragging === "move" ? "moving" : ""}`}
+      data-k="line"
+      data-line={line.id}
+      initial={false}
+      animate={{ left: line.x, top: line.y }}
+      transition={dragging === "move" ? { duration: 0 } : springs.snappy}
+    >
       {line.label && <div className="cal-linelabel">{line.label}</div>}
       <div className="cal-row">
         {line.toks.map((t) => {
@@ -903,8 +1035,8 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
           if (t.k === "num") {
             const editing = active?.tok === t.id;
             return (
-              <span key={t.id} className={`cal-num ${editing ? "editing" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
-                {editing ? <span className={active!.fresh ? "cal-fresh" : ""}>{active!.draft || "0"}</span> : <Flap text={fmt(t.v)} delay={delays.get(t.id)} />}
+              <span key={t.id} className={`cal-num ${editing ? "editing" : ""}${editing && active!.fresh ? " fresh" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
+                {editing ? <span>{active!.draft || "0"}</span> : <Flap text={fmt(t.v)} delay={delays.get(t.id)} />}
                 {editing && <i className="cal-caret" />}
               </span>
             );
@@ -926,6 +1058,7 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
             </span>
           );
         })}
+        {active && !active.tok && <span className="cal-empty"><i className="cal-caret" /></span>}
         {!single && line.toks.length > 0 && (
           <>
             <span className="cal-eq" data-k="eq" data-line={line.id}>=</span>
@@ -935,9 +1068,8 @@ function LineView({ line, space, value, res, active, picked, dragging, delays, m
           </>
         )}
         {single && <span className={`cal-handle ${picked ? "picked" : ""}${mk(line.id)}`} data-k="result" data-line={line.id} aria-label="Tomar este número" />}
-        {!line.toks.length && <span className="cal-empty"><i className="cal-caret" /></span>}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -1142,6 +1274,36 @@ function readsFrom(lines: Line[], from: string, target: string, seen = new Set<s
   return !!l && inputsOf(l).some((i) => readsFrom(lines, i, target, seen));
 }
 
+// ----- the grid: lines sit on rows H apart, their left edges on columns COL apart; none overlaps another -----
+
+const COL = 24, LEFT = 24, TOP = 40, ROWH = 32, GAP = 20;
+type Box = { x: number; w: number; r: number };
+const gx = (x: number) => LEFT + Math.max(0, Math.round((x - LEFT) / COL)) * COL;
+const rowOf = (y: number) => Math.max(0, Math.round((y - TOP) / H));
+const ry = (r: number) => TOP + r * H;
+const hits = (a: Box, b: Box) => a.r === b.r && a.x < b.x + b.w + GAP && b.x < a.x + a.w + GAP;
+
+/** The first free row for a box at `x`, from `r` down, or (`near`) the nearest either way, down on a tie. */
+function freeRow(boxes: Box[], x: number, w: number, r: number, near: boolean): number {
+  for (let i = 0; i < 500; i++)
+    for (const c of near ? (i ? [r + i, r - i] : [r]) : [r + i]) if (c >= 0 && !boxes.some((b) => hits({ x, w, r: c }, b))) return c;
+  return r;
+}
+
+/** Every line onto the grid, none overlapping: `first` keeps its row; the rest, top to bottom, left to right, move down to a free one. */
+function arrange(lines: Line[], width: (id: string) => number, first: string | undefined, fixed: Box[]): Line[] {
+  const order = [...lines].sort((a, b) => Number(b.id === first) - Number(a.id === first) || rowOf(a.y) - rowOf(b.y) || a.x - b.x);
+  const placed: Box[] = [...fixed];
+  const at = new Map<string, { x: number; y: number }>();
+  for (const l of order) {
+    const x = gx(l.x), w = width(l.id);
+    const r = freeRow(placed, x, w, rowOf(l.y), false);
+    placed.push({ x, w, r });
+    at.set(l.id, { x, y: ry(r) });
+  }
+  return lines.map((l) => { const p = at.get(l.id)!; return p.x === l.x && p.y === l.y ? l : { ...l, ...p }; });
+}
+
 /** Make room: lines below `y` near `x` move down by `by`, so new lines never land on old ones. */
 function pushDown(lines: Line[], x: number, y: number, by: number, except?: string): Line[] {
   return lines.map((l) => (l.id !== except && l.y >= y && l.x > x - 200 && l.x < x + 420 ? { ...l, y: l.y + by } : l));
@@ -1149,10 +1311,33 @@ function pushDown(lines: Line[], x: number, y: number, by: number, except?: stri
 
 
 // ----- marks -----
-const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+/** The link's arrow: a hairline curve from the source's foot to the finger, with the house's right-angle head. */
+function LinkArrow({ x0, y0, x1, y1 }: { x0: number; y0: number; x1: number; y1: number }) {
+  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+  if (len < 14) return null;
+  // bow to one side, a quarter of the length, like a hand-drawn link
+  const bend = Math.min(80, len * 0.25) * (dx >= 0 ? 1 : -1);
+  const cx = (x0 + x1) / 2 + (-dy / len) * bend, cy = (y0 + y1) / 2 + (dx / len) * bend;
+  const tx = x1 - cx, ty = y1 - cy, tl = Math.hypot(tx, ty) || 1;
+  const ux = tx / tl, uy = ty / tl, a = 9;
+  const h1 = [x1 - a * (ux * Math.SQRT1_2 - uy * Math.SQRT1_2), y1 - a * (uy * Math.SQRT1_2 + ux * Math.SQRT1_2)];
+  const h2 = [x1 - a * (ux * Math.SQRT1_2 + uy * Math.SQRT1_2), y1 - a * (uy * Math.SQRT1_2 - ux * Math.SQRT1_2)];
+  return (
+    <svg className="cal-arrow" aria-hidden>
+      <circle cx={x0} cy={y0} r={2.5} />
+      <path d={`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`} />
+      <path d={`M${h1[0]} ${h1[1]} L${x1} ${y1} L${h2[0]} ${h2[1]}`} />
+    </svg>
+  );
+}
+
+// hairlines with square caps and mitred joins (playbook, Principles 7)
+const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "square" as const, strokeLinejoin: "miter" as const };
 const IcSearch = () => <svg {...S}><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>;
 const IcSnap = () => <svg {...S}><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" /><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" /></svg>;
 const IcLog = () => <svg {...S}><path d="M5 6h14M5 12h14M5 18h9" /></svg>;
+// Tydlig's arrow: a curve down into a right-angle head, the link
+const IcLink = () => <svg {...S}><path d="M19 4c0 6-3 8-7 8s-6 2-6 7" /><path d="M3 16l3 3 3-3" /></svg>;
 const IcTag = () => <svg {...S}><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8z" /><circle cx="8.5" cy="8.5" r="1.3" /></svg>;
 const IcX = () => <svg {...S}><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>;
 const IcUnlock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" /></svg>;
@@ -1160,7 +1345,7 @@ const IcUnlink = () => <svg {...S}><path d="M9 7.5 7.4 9.1a3.6 3.6 0 0 0 5.1 5.1
 const IcKeys = () => <svg {...S}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8" /></svg>;
 const IcOpen = () => <svg {...S}><path d="M6 9l6 6 6-6" /></svg>;
 const IcLock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
-const IcLockS = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
+const IcLockS = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" strokeLinejoin="miter"><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
 const IcRefresh = () => <svg {...S}><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" /><path d="M19.5 4.5v4h-4" /></svg>;
 const IcZero = () => <svg {...S}><ellipse cx="12" cy="12" rx="5" ry="7.5" /></svg>;
 const IcBack = () => <svg {...S}><path d="M14.5 6 8.5 12l6 6" /></svg>;
@@ -1172,12 +1357,12 @@ export function Brick({ size = 22 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <defs>
         <linearGradient id="cal-brick" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d6ec6a" />
-          <stop offset="1" stopColor="#add010" />
+          <stop offset="0" style={{ stopColor: "var(--green-hi)" }} />
+          <stop offset="1" style={{ stopColor: "var(--green)" }} />
         </linearGradient>
       </defs>
       <rect width="40" height="40" rx="9" fill="url(#cal-brick)" />
-      <g fill="#91ab25" opacity=".85">
+      <g style={{ fill: "var(--green-deep)" }} opacity=".85">
         <rect x="7" y="8" width="3" height="5" rx="1.5" /><rect x="12" y="8" width="9" height="5" rx="1.5" /><rect x="23" y="8" width="10" height="5" rx="1.5" />
         <rect x="7" y="15" width="9" height="5" rx="1.5" /><rect x="18" y="15" width="9" height="5" rx="1.5" /><rect x="29" y="15" width="4" height="5" rx="1.5" />
         <rect x="7" y="22" width="3" height="5" rx="1.5" /><rect x="12" y="22" width="9" height="5" rx="1.5" /><rect x="23" y="22" width="10" height="5" rx="1.5" />

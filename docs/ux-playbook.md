@@ -183,6 +183,24 @@ matched; when they differ, Updatr is the newer and better-tested one.
 |---|---|---|---|---|---|---|---|---|
 | Inner radius | 12 | 8 | 6 | 6 | 6 | 9.3 | 12 | 12 |
 
+10. **A canvas: places, not coordinates** (Marcos, 18 Dec, on Cal35: "numbers
+    cannot overlap like your screen, they need to snap into place").
+    - Where things are placed freely (Cal35's lines), they sit on a grid: rows
+      a line's pitch apart, left edges on columns. A label sits in the gap
+      above its row, so a row lines up with or without one.
+    - Nothing overlaps. One that grows into its neighbour pushes it on (down a
+      row) and the push carries on down. One let go, dropped or newly placed
+      takes the nearest free place, on a spring, never where it was dropped
+      if that place is taken.
+    - Code: `freeRow`, `arrange` and `land` in `components/cal35/Cal35.tsx`;
+      the layout pass runs after every render, the line being written placed
+      first.
+11. **One focus** (Marcos, 18 Dec: "I got like three blinking texts at once").
+    - One caret on screen, ever: only the thing being written shows one. An
+      empty thing that loses focus goes, whatever took the focus away.
+    - Most stray carets came from taps on pointerup (Principles 6): every
+      touch that stopped a scroll started a line.
+
 ## Patterns and where they live
 
 | Pattern | What it does | Code | Values that felt right |

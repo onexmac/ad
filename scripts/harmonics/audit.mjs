@@ -10,8 +10,14 @@
 // is in harmony when it is at least that round (Marcos, 29 Nov). Not counted: hidden shapes (by themselves or an
 // ancestor), marks under 10 px (dots, pips), and content passing a scroller's bottom edge (pinned bars count).
 // Prints a level per page (corners in harmony / corners checked, identical repeats once) and every miss.
+//
+// States: the first screen never shows a menu, a sheet or a line being edited, and that is where corners go wrong
+// (Cal35, 18 Dec). An app that has them keeps `scripts/harmonics/states/<slug>.mjs`: its default export gets the
+// page and `check(name)`, drives the page into each state and calls check in it. The slug is the path's last part
+// (`/kit/cal35` or a local `/cal35.html`).
 import { createRequire } from "node:module";
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
@@ -133,12 +139,21 @@ for (const path of PAGES) {
     if (!moved) break;
     await p.waitForTimeout(1100);
   }
+  const slug = path.split("/").filter(Boolean).pop()?.replace(/\.html$/, "");
+  const statesFile = new URL(`./states/${slug}.mjs`, import.meta.url);
+  if (slug && fs.existsSync(statesFile)) {
+    const drive = (await import(pathToFileURL(statesFile.pathname).href)).default;
+    await drive(p, async (name) => {
+      const rows = await p.evaluate(AUDIT).catch((e) => (console.log(path, name, "audit error", e.message), []));
+      for (const r of rows) seen.set(`${r.inner}|${r.outer}|${r.corner}|${r.r}|${r.want}`, { ...r, state: name });
+    }).catch((e) => console.log(path, "states error", e.message));
+  }
   const rows = [...seen.values()];
   const ok = rows.filter((r) => r.ok).length;
   console.log(`${path.padEnd(16)} ${rows.length ? Math.round((100 * ok) / rows.length) + "%" : " n/a"}  (${ok}/${rows.length})`);
   for (const r of rows.filter((r) => !r.ok)) {
     misses++;
-    console.log(`  ${r.corner}  ${r.inner}  in  ${r.outer}  R ${r.R}  gap ${r.gap}  r ${r.r}  wants ${r.want}`);
+    console.log(`  ${r.state ? `[${r.state}] ` : ""}${r.corner}  ${r.inner}  in  ${r.outer}  R ${r.R}  gap ${r.gap}  r ${r.r}  wants ${r.want}`);
   }
   await ctx.close();
 }

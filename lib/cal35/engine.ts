@@ -10,7 +10,7 @@ export type Op = "+" | "−" | "×" | "÷";
 
 export type Tok =
   | { k: "num"; id: string; v: number }
-  | { k: "ref"; id: string; to: string } // another line's result, live
+  | { k: "ref"; id: string; to: string } // live: another line's result, or one number (a num or cap token) on any line
   | { k: "cap"; id: string; cap: string } // a capture from the system (Capture in the doc's caps)
   | { k: "op"; id: string; op: Op }
   | { k: "par"; id: string; p: "(" | ")" };
@@ -70,6 +70,8 @@ export function evaluate(toks: Tok[], valueOf: (t: Tok) => number): number {
 export function results(lines: Line[], capValue: (cap: string) => number): Map<string, number> {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const res = new Map<string, number>();
+  // a number can be linked on its own (Tydlig's arrow): its value sits in the map under its token's id
+  for (const l of lines) for (const t of l.toks) if (t.k === "num") res.set(t.id, t.v); else if (t.k === "cap") res.set(t.id, capValue(t.cap));
   const busy = new Set<string>();
   const of = (id: string): number => {
     if (res.has(id)) return res.get(id)!;
@@ -88,14 +90,17 @@ export function results(lines: Line[], capValue: (cap: string) => number): Map<s
 /** How far each line sits down the links from a changed one (0: changed itself), for the flap's stagger. */
 export function depths(lines: Line[], changedLines: Set<string>, changedCaps: Set<string> = new Set()): Map<string, number> {
   const d = new Map<string, number>();
+  const owner = new Map<string, string>(); // a linked number moves with the line it sits on
+  for (const l of lines) for (const t of l.toks) owner.set(t.id, l.id);
   for (const l of lines) if (changedLines.has(l.id) || l.toks.some((t) => t.k === "cap" && changedCaps.has(t.cap))) d.set(l.id, 0);
   let grew = true;
   while (grew) {
     grew = false;
     for (const l of lines) {
       for (const t of l.toks) {
-        if (t.k === "ref" && d.has(t.to)) {
-          const n = d.get(t.to)! + 1;
+        const src = t.k === "ref" ? (d.has(t.to) ? t.to : owner.get(t.to)) : undefined;
+        if (src && d.has(src)) {
+          const n = d.get(src)! + 1;
           if (!d.has(l.id) || d.get(l.id)! < n) { if (n < 64) { d.set(l.id, n); grew = true; } }
         }
       }

@@ -22,6 +22,7 @@
   --slate: #4b525c;
   --on-slate: #ffffff;
   --green: #add010;
+  --green-hi: #d6ec6a; /* the brick's lit top */
   --green-deep: #91ab25;
   --green-ink: #5c7000;
   --green-soft: #f1f8cf;
@@ -56,50 +57,52 @@ html, body { background: #000; }
 .cal-versions { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 
 /* ----- the canvas ----- */
-.cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; }
+.cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; isolation: isolate; } /* what flies on the canvas (a link, its arrow) passes under the bar, never over it */
 .cal-scroll::-webkit-scrollbar { display: none; }
 .cal-board { position: relative; touch-action: pan-x pan-y; padding-bottom: 360px; }
 .cal-board.snapping { cursor: crosshair; }
 .cal-hint { position: absolute; left: 24px; top: 40px; font: 400 15px/1.5 var(--ui); color: var(--faint); pointer-events: none; }
 
-.cal-line { position: absolute; padding: 6px 8px; margin: -6px -8px; border-radius: 12px; transition: background .2s; }
+.cal-line { position: absolute; padding: 6px; margin: -6px; border-radius: 15px; transition: background .2s; } /* harmonics, solved for the outer: its tokens' own 9 + the 6 gap = 15. left/top: a spring (motion) carries it to its row */
 .cal-line.active { background: color-mix(in srgb, var(--blue-soft) 55%, transparent); }
 .cal-line.moving { background: var(--panel); box-shadow: 0 12px 28px rgb(var(--drop) / .14); z-index: 5; }
-.cal-linelabel { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); margin: 0 0 6px 2px; white-space: nowrap; }
+/* the label sits in the gap above its row, so every row lines up on the grid with or without one */
+.cal-linelabel { position: absolute; left: 10px; bottom: calc(100% - 2px); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); white-space: nowrap; pointer-events: none; }
 .cal-row { display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 500 22px/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .cal-op { color: var(--mute); font-weight: 400; padding: 0 1px; }
-.cal-num { position: relative; padding: 4px 3px; border-radius: 8px; }
+.cal-num { position: relative; padding: 4px 3px; border-radius: 9px; touch-action: none; }
 .cal-num.editing { background: var(--panel); box-shadow: 0 0 0 1.5px var(--blue); }
-.cal-fresh { background: var(--blue-soft); border-radius: 4px; }
+/* a number tapped and not yet typed into is selected whole: the first key replaces it. One shape, nothing nested */
+.cal-num.editing.fresh { background: var(--blue-soft); }
 .cal-caret { display: inline-block; width: 2px; height: 22px; margin-left: 1px; vertical-align: -3px; background: var(--blue); animation: cal-blink 1s steps(1) infinite; }
 @keyframes cal-blink { 50% { opacity: 0; } }
 .cal-empty { display: inline-flex; height: 30px; align-items: center; }
-.cal-ref { padding: 4px 8px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); }
-.cal-cap { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border-radius: 9px; background: var(--green-soft); color: var(--ink); position: relative; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); }
+.cal-ref { touch-action: none; padding: 4px 8px; border-radius: 9px; background: var(--blue-soft); color: var(--blue); }
+.cal-cap { touch-action: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border-radius: 9px; background: var(--green-soft); color: var(--ink); position: relative; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); }
 .cal-cap.frozen { background: #eceef0; box-shadow: inset 0 0 0 1px var(--key-edge); }
 .cal-cap.frozen svg { color: var(--slate); }
 .cal-src { font: 700 9px/1 var(--mono); letter-spacing: .08em; padding: 4px 4px; border-radius: 5px; background: var(--green); color: var(--ink); }
 .cal-cap.frozen .cal-src { background: var(--slate); color: var(--on-slate); }
 .cal-driftmark { position: absolute; left: 0; top: calc(100% + 4px); font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--amber); background: var(--amber-soft); padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
 .cal-cap.drift { box-shadow: inset 0 0 0 1.5px var(--amber); }
-.cal-eq { color: var(--mute); font-weight: 400; padding: 4px 4px; cursor: grab; touch-action: none; border-radius: 8px; }
+.cal-eq { color: var(--mute); font-weight: 400; padding: 4px 4px; cursor: grab; touch-action: none; border-radius: 9px; }
 .cal-res { font-weight: 650; padding: 4px 8px; border-radius: 9px; touch-action: none; cursor: grab; transition: background .2s, color .2s, box-shadow .2s; }
 .cal-res.picked, .cal-handle.picked { background: var(--ink); color: var(--paper); }
 .cal-res.lifted { opacity: .35; }
 .cal-handle { width: 22px; height: 22px; border-radius: 11px; background: var(--key); box-shadow: inset 0 0 0 1px var(--key-edge); touch-action: none; position: relative; }
 .cal-handle::after { content: ""; position: absolute; inset: 7px; border-radius: 4px; background: var(--faint); }
 .cal-handle.picked::after { background: var(--paper); }
-.cal-ghost { position: absolute; z-index: 9; pointer-events: none; font: 650 22px/1 var(--ui); font-variant-numeric: tabular-nums; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); box-shadow: 0 14px 30px rgb(var(--drop) / .28); }
+.cal-ghost { translate: -50% 0; position: absolute; z-index: 9; pointer-events: none; font: 650 22px/1 var(--ui); font-variant-numeric: tabular-nums; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); box-shadow: 0 14px 30px rgb(var(--drop) / .28); }
 
 .cal-snap { position: absolute; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--panel); box-shadow: 0 1px 0 var(--key-edge), 0 8px 22px rgb(var(--drop) / .08); border: 1px solid var(--line); }
-.cal-snap-ic { width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center; background: var(--slate); color: var(--on-slate); } /* harmonics: 16 − 1 − 8 = 7, under half of 16, so 8; its own 9 */
+.cal-snap-ic { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: var(--slate); color: var(--on-slate); } /* harmonics: 16 − 1 − 8 = 7, under half of 16, so 8; its own 9 */
 .cal-snap-tx { display: flex; flex-direction: column; gap: 5px; }
 .cal-snap-tx b { font: 600 15px/1 var(--ui); }
 .cal-snap-tx span { font: 500 11px/1 var(--mono); color: var(--mute); }
 .cal-snaprect { position: absolute; border: 1.5px dashed var(--slate); background: color-mix(in srgb, var(--green) 10%, transparent); border-radius: 12px; pointer-events: none; z-index: 3; }
 
 .cal-banner { position: absolute; left: 14px; right: 14px; top: 58px; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--slate); color: var(--on-slate); font: 500 13px/1.2 var(--ui); }
-.cal-banner button { padding: 8px 12px; border-radius: 9px; background: rgb(255 255 255 / .14); font: 600 12px/1 var(--ui); }
+.cal-banner button { padding: 8px 12px; border-radius: 7px; background: rgb(255 255 255 / .14); font: 600 12px/1 var(--ui); }
 .cal-toast { position: absolute; left: 50%; translate: -50% 0; top: 58px; z-index: 7; max-width: calc(100% - 40px); padding: 10px 14px; border-radius: 14px; background: var(--ink); color: var(--paper); font: 500 13px/1.3 var(--ui); box-shadow: 0 10px 24px rgb(var(--drop) / .25); animation: cal-in .32s cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes cal-in { from { opacity: 0; scale: .92; } }
 
@@ -116,7 +119,7 @@ html, body { background: #000; }
 .cal-mi.word { font: 500 16px/1 var(--ui); padding: 0 18px; }
 .cal-mi svg { width: 21px; height: 21px; }
 .cal-mi:active { background: rgb(255 255 255 / .14); }
-.marked { box-shadow: 0 0 0 1.5px var(--blue) !important; border-radius: 10px; }
+.marked { box-shadow: 0 0 0 1.5px var(--blue) !important; } /* the ring follows the element's own corner, never a radius of its own */
 
 /* ----- the bar: Red Queen's chrome; the keypad and the sheets it becomes ----- */
 .cal-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; border-radius: 20px; background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(var(--drop) / .12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; transition: height .5s cubic-bezier(.3, 1.2, .45, 1), transform .25s; }
@@ -165,3 +168,8 @@ html, body { background: #000; }
 .cal-entry-meta, .cal-entry-q, .cal-entry-from, .cal-entry-seal { font: 500 11px/1.35 var(--mono); color: var(--mute); }
 .cal-entry-q { color: var(--slate); }
 .cal-entry-seal { color: var(--faint); }
+
+/* the link's arrow: a hairline from the source's foot to the finger */
+.cal-arrow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 8; }
+.cal-arrow path { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+.cal-arrow circle { fill: var(--blue); }
