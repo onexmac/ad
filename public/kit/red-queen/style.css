@@ -293,8 +293,11 @@ html:not([data-lab]) #eva{display:none}
 /* centred on the line between the third and fourth columns (padding 7.94% + 3 × 21.03%), so it drops between two
    squares (Marcos, 19 Dec) */
 .mini::before{content:"";position:absolute;z-index:1;top:-2px;left:calc(71.03% - 6.5%);width:13%;height:0;background:var(--crimson);
- clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);box-shadow:0 1px 2px var(--drop);transition:height .45s cubic-bezier(.3,1.5,.5,1)}
-.tile.marked .mini::before{height:34%}
+ clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);box-shadow:0 1px 2px var(--drop);transition:height .13s cubic-bezier(.6,0,.9,.4)}
+/* the long press (Marcos, 19 Dec): on, it drops from the top to its length with momentum, a fall that stops dead, no
+   overshoot; off, it is slowly tucked in from behind for as long as the press lasts, and snaps out of view at the end */
+.tile.marked .mini::before{height:34%;transition:height .26s cubic-bezier(.55,0,.8,.35)}
+.tile.marked.tuck .mini::before{height:8%;transition:height .48s cubic-bezier(.3,0,.7,1)}
 .tile.mark-tick .mini{animation:mark-tick .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes mark-tick{0%{scale:.92}100%{scale:1}}
 .chap.bm b{color:var(--crimson)}

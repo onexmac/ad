@@ -721,17 +721,21 @@ function setMark(i,on){
  if(on)saved.marks[i]=true;else delete saved.marks[i];keep();
  if(i===index){$('mark').setAttribute('aria-pressed',on);$('mark').classList.remove('pop');void $('mark').offsetWidth;$('mark').classList.add('pop')}
 }
-$('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('locked')&&!lab())return;held=false;hx=e.clientX;hy=e.clientY;clearTimeout(holdT);
+let tucking=null;const untuck=()=>{clearTimeout(holdT);if(tucking){for(const x of $('box').querySelectorAll(`.tile[data-l="${tucking}"]`))x.classList.remove('tuck');tucking=null}};
+$('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('locked')&&!lab())return;held=false;hx=e.clientX;hy=e.clientY;untuck();
+ // a kept one starts to tuck its ribbon in as the press begins
+ if(saved.marks[+t.dataset.l]){tucking=t.dataset.l;t.classList.add('tuck')}
  holdT=setTimeout(()=>{
+  for(const x of $('box').querySelectorAll('.tile.tuck'))x.classList.remove('tuck');tucking=null;
   held=true;const i=+t.dataset.l,on=!saved.marks[i],home=$('home'),y0=t.getBoundingClientRect().top,bm=t.classList.contains('bm');
   setMark(i,on);haptic(on?[10,40,14]:12);snd.key(on?'on':'off');t.classList.remove('press');
   for(const x of $('box').querySelectorAll(`.tile[data-l="${i}"]`))x.classList.toggle('marked',on);
   // the shelf changes once the ribbon has moved, the pressed tile held at its place on the screen
-  setTimeout(()=>{shelf();const n=$('box').querySelector(`.tile${bm&&on?'.bm':':not(.bm)'}[data-l="${i}"]`);if(n){home.scrollTop+=n.getBoundingClientRect().top-y0;n.classList.add('mark-tick')}},on?420:320);
+  setTimeout(()=>{shelf();const n=$('box').querySelector(`.tile${bm&&on?'.bm':':not(.bm)'}[data-l="${i}"]`);if(n){home.scrollTop+=n.getBoundingClientRect().top-y0;n.classList.add('mark-tick')}},on?380:220);
  },480)});
-$('box').addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-hx,e.clientY-hy)>8)clearTimeout(holdT)},{passive:true});
-for(const ev of ['pointerup','pointercancel'])$('box').addEventListener(ev,()=>clearTimeout(holdT));
-$('box').addEventListener('scroll',()=>clearTimeout(holdT),{passive:true});
+$('box').addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-hx,e.clientY-hy)>8)untuck()},{passive:true});
+for(const ev of ['pointerup','pointercancel'])$('box').addEventListener(ev,untuck);
+$('box').addEventListener('scroll',untuck,{passive:true});
 $('box').addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 $('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;
  if(held){held=false;return}
