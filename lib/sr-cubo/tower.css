@@ -71,46 +71,38 @@ html, body { margin: 0; background: #000; }
 .sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
-/* the two panels: the warehouse in front, the truck behind it, smaller and dimmed, standing whole above it (Marcos, 18
-   Dec: "The whole cargo should be visible from above"); Flip swaps them. Their places are set by menu.ts (--fy in
-   front, --by and --bs behind); the one going back fades out on its way and comes back behind the other, which grows
-   forward over it */
+/* the two panels: the warehouse, and the truck over it, smaller, standing whole above it (Marcos, 18 Dec: "The whole
+   cargo should be visible from above"). Flip moves neither and sizes neither (Marcos, 19 Dec: "on flip the boards keep
+   their size"): the one in hand lit, the other dimmed, in steps. Their places are set by menu.ts (--fy, --by, --bs) */
 .sc-stage { position: relative; }
-.sc-stage > .sc-panel, .sc-stand { position: absolute; left: 50%; top: 0; transform-origin: 50% 0;
-  transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
+.sc-stage > .sc-panel { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; transition: filter 0.24s steps(4, end); }
 .sc-wh { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
-.sc-flipped .sc-truck, .sc-flipped .sc-stand { z-index: 2; transform: translate(calc(-50% + var(--gx, 0px) * var(--fs, 1)), var(--fy, 0)) scale(var(--fs, 1)); filter: none; pointer-events: auto; }
-.sc-truck, .sc-stand, .sc-flipped .sc-wh { z-index: 1; transform: translate(calc(-50% + var(--bx, 0px)), var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
-/* (the driver, on his stand by the truck, keeps his own white behind) */
-.sc-stand, .sc-flipped .sc-stand { filter: none; pointer-events: none; }
-.sc-recede { animation: sc-recede 0.32s steps(8, end); }
-@keyframes sc-recede { 0% { opacity: 1; } 40% { opacity: 0; } 60% { opacity: 0; } 100% { opacity: 1; } }
+.sc-truck { z-index: 1; transform-origin: 0 0; transform: translate(var(--bl, -50%), var(--by, 0)) scale(var(--bs, 0.75)); filter: brightness(0.7); pointer-events: none; }
+.sc-flipped .sc-truck { z-index: 2; filter: none; pointer-events: auto; }
+.sc-flipped .sc-wh { z-index: 1; filter: brightness(0.7); pointer-events: none; }
 .sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
-/* the cab: the driver on his stand, by the truck's left, on its floor (./driver.ts); asleep, z's rise from his cap; his moves
-   are his own springs, drawn in pixels (./driver.ts) */
-.sc-cab { position: absolute; right: 100%; bottom: calc(var(--k) * -3); }   /* (his foot on the floor, his glow's room under it) */
-.sc-driver, .sc-driver svg { display: block; width: 100%; height: 100%; }
-.sc-zz { position: absolute; right: calc(var(--u) * 2); top: calc(var(--u) * 4); width: calc(var(--u) * 10); height: calc(var(--u) * 14); pointer-events: none; }
-.sc-z { position: absolute; left: 0; bottom: 0; width: calc(var(--u) * 4); height: calc(var(--u) * 4); opacity: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges' fill='%23e0e7f4'%3E%3Crect width='4' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect y='3' width='4' height='1'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
-.sc-asleep .sc-z:nth-child(2) { animation-delay: 0.8s; }
-.sc-asleep .sc-z:nth-child(3) { animation-delay: 1.6s; }
-@keyframes sc-z { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; translate: calc(var(--u) * 6) calc(var(--u) * -10); } }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
 .sc-load { position: absolute; z-index: 2; transform-origin: 50% 100%; }
+/* a cubo in the finger (./truck.ts): over the rest, a white frame where it would land; let go, it slides there in steps */
+.sc-flipped .sc-bed { touch-action: none; }
+.sc-load.sc-lift { z-index: 4; filter: brightness(1.15); }
+.sc-load.sc-settle { transition: transform 0.2s steps(5, end); }
+.sc-aim { position: absolute; z-index: 3; box-sizing: border-box; box-shadow: inset 0 0 0 var(--u) var(--white); pointer-events: none; }
 /* a stencil: a box of a colour drawn in the bed, a cubo of that colour and size to go in it; its edge in the colour,
    its inside a wash of it; filled, it hides under its cubo */
 .sc-sten { position: absolute; z-index: 1; box-sizing: border-box; background: color-mix(in srgb, var(--sten) 28%, transparent);
   box-shadow: inset 0 0 0 var(--u) var(--sten); animation: sc-sten 1.2s steps(1, end) infinite; }
 @keyframes sc-sten { 50% { background: color-mix(in srgb, var(--sten) 40%, transparent); } }
 .sc-sten.sc-done { visibility: hidden; animation: none; }
-/* the order slip: little squares over the driver's head, dim until a cubo of their colour is in */
-.sc-order { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: calc(var(--k) * 2); pointer-events: none; }
+/* the order slip: little squares by the truck's number, dim until a cubo of their colour is in */
+.sc-level { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.sc-order { display: flex; gap: var(--u); pointer-events: none; }
+.sc-order:empty, .sc-matching .sc-order, .sc-asyncing .sc-order { display: none; }
 /* a colour wanted: a plain square of it, nothing on it (Marcos, 19 Dec: "The color required for the cargo has to be a
    square (no details)") */
-.sc-chip { display: block; width: calc(var(--k) * 12); height: calc(var(--k) * 12); background: var(--chip); opacity: 0.45; }
+.sc-chip { display: block; width: calc(var(--u) * 4); height: calc(var(--u) * 4); background: var(--chip); opacity: 0.45; }
 .sc-chip.sc-got { opacity: 1; }
 .sc-chip-pop { animation: sc-chip-pop 0.3s steps(4, end); }
 @keyframes sc-chip-pop { 0% { scale: 0.6; } 50% { scale: 1.25; } 100% { scale: 1; } }
@@ -239,7 +231,7 @@ html, body { margin: 0; background: #000; }
 .sc-coach { position: absolute; z-index: 3; left: 0; right: 0; transform: translateY(-100%); display: none; justify-content: center; pointer-events: none; }
 .sc-touring .sc-coach { display: flex; }
 .sc-touring .sc-hud > :not(.sc-coach) { visibility: hidden; }
-.sc-touring .sc-truck, .sc-touring .sc-stand, .sc-touring .sc-cubok, .sc-touring .sc-gone { visibility: hidden; }
+.sc-touring .sc-truck, .sc-touring .sc-cubok, .sc-touring .sc-gone { visibility: hidden; }
 /* the tutorial's foot: SKIP in words, no key round them; a key arriving pops in */
 .sc-ship.sc-plain::before, .sc-ship.sc-plain::after, .sc-ship.sc-plain .sc-key::before { display: none; }
 .sc-b .sc-slot .sc-ship.sc-plain .sc-key { background: none; clip-path: none; justify-content: flex-end; }
@@ -276,7 +268,7 @@ html, body { margin: 0; background: #000; }
    Merge and Ship at the foot; the bar of how full each side is under the warehouse. Async: no truck; the clock and the
    score; Done at the foot. */
 .sc-mkey, .sc-akey { display: none !important; }
-.sc-matching .sc-truck, .sc-matching .sc-stand, .sc-asyncing .sc-truck, .sc-asyncing .sc-stand { visibility: hidden; }
+.sc-matching .sc-truck, .sc-asyncing .sc-truck { visibility: hidden; }
 .sc-matching .sc-wh, .sc-asyncing .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
 .sc-matching .sc-bar > :not(.sc-mkey), .sc-asyncing .sc-bar > :not(.sc-akey) { display: none !important; }
 .sc-matching .sc-bar > .sc-mkey, .sc-asyncing .sc-bar > .sc-akey { display: inline-flex !important; }

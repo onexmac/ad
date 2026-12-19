@@ -15,17 +15,17 @@ export type Occ = boolean[][];                           // [row][col]: taken
 export type Spot = { r: number; c: number; w: number; h: number };
 
 export const emptyOcc = (): Occ => Array.from({ length: TRUCK.rows }, () => Array<boolean>(TRUCK.cols).fill(false));
-const copy = (o: Occ) => o.map((row) => row.slice());
+export const copy = (o: Occ) => o.map((row) => row.slice());
 const key = (o: Occ) => o.map((row) => row.map((t) => (t ? 1 : 0)).join("")).join("/");
 
 /** Is every place in s free (and in the truck)? */
-function free(o: Occ, s: Spot) {
+export function free(o: Occ, s: Spot) {
   if (s.r < 0 || s.c < 0 || s.r + s.h > TRUCK.rows || s.c + s.w > TRUCK.cols) return false;
   for (let r = s.r; r < s.r + s.h; r++) for (let c = s.c; c < s.c + s.w; c++) if (o[r][c]) return false;
   return true;
 }
-export function take(o: Occ, s: Spot) {
-  for (let r = s.r; r < s.r + s.h; r++) for (let c = s.c; c < s.c + s.w; c++) o[r][c] = true;
+export function take(o: Occ, s: Spot, v = true) {
+  for (let r = s.r; r < s.r + s.h; r++) for (let c = s.c; c < s.c + s.w; c++) o[r][c] = v;
 }
 
 /** Can the free places be split into boxes two places by two or bigger? (The first free place, reading the bed row by

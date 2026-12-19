@@ -3,8 +3,9 @@
 Sr. Cubo lives at [/kit/sr-cubo](https://magi0s.vercel.app/kit/sr-cubo): a pixel puzzle on black. A warehouse of little
 cubes on conveyor belts turns like a flat Rubik's cube; hold Sr. Cubo, or a cube beside him, and he gathers the biggest
 box of one colour round him into a cubo, and a cubo made grows the same way; load the cubos into the truck, flip to see it, and slide Ship to send it off
-for points and time before the clock runs out. Every truck is a level: from truck 6 the driver holds up the colours
-he wants, from 21 the bed comes with stencils, each its colour and size; every truck plays its own chiptune. It grew
+for points and time before the clock runs out; with the truck flipped to, the cubos in it can be moved about. Every
+truck is a level: from truck 6 the colours it wants show by its number, from 21 the bed comes with stencils, each its
+colour and size; every truck plays its own chiptune. It grew
 in its eva01 lab as a Claude artifact; the first push carried eva01 to the portal. The game is plain DOM in
 `lib/sr-cubo`, mounted by `components/sr-cubo/SrCubo.tsx`; the lab's artifact is built by
 `scripts/sr-cubo/artifact/build.mjs` and the icon by `scripts/sr-cubo/icon.mjs`.
@@ -53,6 +54,52 @@ From the lab, before the first push:
   allowing me to slide").
 - **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
   follows the curve ("The cube icon looks ragged").
+
+## 0.6.9 · 2026-12-19 11:18
+
+**Claude:** The driver has clocked out. He napped through most of his shifts anyway. The colours a truck wants now sit by its number under the clock.
+
+Asked by Marcos, 19 Dec: "Also remove the cubo next to the truck".
+
+- The honey cubo by the truck's left is gone, with his moods, his z's and his hops.
+- The order slip (trucks 6 to 20, and every eleventh stencil truck) moved to the top bar: little squares of colour right of "TRUCK n", dim until a cubo of that colour is in, then lit with a pop.
+- The truck sits with its bed straight over the warehouse, edge to edge; the gauge stands out to the right.
+
+## 0.6.8 · 2026-12-19 11:18
+
+**Claude:** Flip no longer plays musical chairs with the furniture. Both boards stay exactly where they are; the one you're working on lights up.
+
+Asked by Marcos, 19 Dec: "And on flip the boards keep their size".
+
+- Flip moves nothing and resizes nothing: the truck stays on top and the warehouse below, each at its size. The one in hand is lit, the other dimmed, in four steps.
+- With nothing to swap, the truck is drawn as big as the room over the warehouse holds, up to the warehouse's own size (on an iPhone 13, about seven tenths of it).
+
+## 0.6.7 · 2026-12-19 11:18
+
+**Claude:** The truck is now a sliding puzzle of its own. Pack it badly, then fix it. We won't tell.
+
+Asked by Marcos, 19 Dec: "Allow the user to move cubos on truck around".
+
+- With the truck flipped to, drag a cubo in it: it follows the finger, and a white frame shows where it would land. Let go and it slides there in steps; where it can't go, it slides back home.
+- Tap a cubo that isn't square and it turns where it lies, if there's room (about its corner, or pushed in from the edge).
+- Crates stay where they dropped. A cubo can't go over an open stencil, but it drops into one of its colour and its size; moved out of the stencil it filled, that stencil opens again and Ship waits for it.
+
+## 0.6.5 · 2026-12-19 11:18
+
+**Claude:** The channel switch stopped doing the rollercoaster. The static climbs up from the bottom, the channel flips, and it drains away the same way.
+
+Asked by Marcos, 19 Dec: "channel switch should happen from below, it just switches".
+
+- Nothing rolls in or out any more: both screens stay in place, wobbling a little side to side.
+- The snow climbs up from the bottom over the pieces of the screen that's leaving; at the top, the switch; then it clears from the bottom up off the new screen. Still only on the pieces, never on the black.
+
+## 0.6.4 · 2026-12-19 11:18
+
+**Claude:** Flip will now show you an empty truck. Sometimes you just want to look.
+
+Asked by Marcos, 19 Dec: "Flip ought to happen even if cargo is empty".
+
+- Flip works with nothing in the truck. Only Ship still says "load a cubo first".
 
 ## 0.6.3 · 2026-12-19 11:01
 
