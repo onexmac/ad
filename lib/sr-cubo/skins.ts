@@ -263,14 +263,16 @@ export const LOOK = cubes;
 /**
  * Sr. Cubo's app icon: one whole cubo in the keys' honey, laughing (Marcos, 19 Dec: "Let's change the iOS icon let's
  * have it be a whole cubo"), filling the icon to its edges, its outline the icon's own corner drawn in pixels (Marcos,
- * 19 Dec: "iOS icon has to follow in pixel form the apple radius"). 64 pixels square, each a sixteenth of the 1024
- * icon. iOS rounds the icon at about 22.37 % of its side; the cubo stands P pixels in from the edges (Marcos, 19 Dec:
+ * 19 Dec: "iOS icon has to follow in pixel form the apple radius"). 60 pixels square, three of the phone's to each
+ * at its 180. iOS rounds the icon at about 22.37 % of its side; the cubo stands P pixels in from the edges (Marcos, 19 Dec:
  * "a little more padding between cubo and the borders of the iOS icon, keep the curves tho"), its corner the icon's
  * drawn in by that gap (harmonics: the same centre, R − P), its rows running out to that curve, its stairs the
  * outline, its bevels following them in.
  */
 export function iconSvg() {
-  const N = 64, P = 4, R = N * 0.2237 - P + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
+  // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
+  // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
+  const N = 60, P = 4, R = N * 0.2237 - P + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
   const inMask = (x: number, y: number) => {
     if (x < P || y < P || x >= N - P || y >= N - P) return false;
     const cx = Math.min(Math.max(x + 0.5, P + R), N - P - R), cy = Math.min(Math.max(y + 0.5, P + R), N - P - R);
@@ -283,7 +285,8 @@ export function iconSvg() {
   const grid = [...pad, ...ROWS, ...pad].map(([l, m, r], y) => {
     if (y < P || y >= N - P) return ".".repeat(N);
     let xl = 0; while (xl < N && !inMask(xl, y)) xl++;
-    const xr = N - 1 - xl, L = l.replace(/^\.+/, ""), Rr = r.replace(/\.+$/, "");
+    // (along the curve, only the outline: the bevels' little lights there left stray pixels in the stairs)
+    const curved = xl > P, xr = N - 1 - xl, L = curved ? "D" : l.replace(/^\.+/, ""), Rr = curved ? "D" : r.replace(/\.+$/, "");
     return ".".repeat(xl) + L + m.repeat(Math.max(0, xr - xl + 1 - L.length - Rr.length)) + Rr + ".".repeat(xl);
   });
   // a pixel with the outside next to it (past the curve or the icon's edge) is the outline, so the stairs are drawn
@@ -304,6 +307,19 @@ export function iconSvg() {
 export function flipCuboSvg(m: Mood = "smile") {
   const W = span(2, 16), k = SHADES.gold;
   return svg(W, 18, cube(W, k) + rects(lowFace(m, W), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }), true);
+}
+
+/** The photos cube (Marcos, 19 Dec: "a single cube (like the ones that are packages, but with a mountain and a sun
+ * small as icon so it looks like the photo gallery icon"): a package cube in blue, sky, its front a little picture:
+ * the sun up right in honey, a white-capped mountain in green rising from the foot. */
+export function photoCubeSvg() {
+  const k = SHADES.blue, g = SHADES.green, sun = SHADES.gold;
+  const art: R[] = [
+    [10, 6, 2, 2, "sun"], [9, 7, 1, 0, "sun"],
+    [6, 8, 2, 1, "cap"], [5, 9, 4, 1, "cap"], [4, 10, 2, 1, "hill"], [6, 10, 2, 1, "cap"], [8, 10, 1, 1, "hill"],
+    [3, 11, 7, 1, "hill"], [10, 11, 1, 1, "far"], [2, 12, 11, 1, "hill"], [13, 12, 1, 1, "far"], [2, 13, 12, 2, "hill"],
+  ];
+  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: sun.M, cap: "#ffffff", hill: g.M, far: g.D }), true);
 }
 
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
