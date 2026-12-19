@@ -271,6 +271,9 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
+/** The app's icon as it ships (0.9.9): his own white, flat, his border round him, a deeper top, the light at his top
+ * corners; scripts/sr-cubo/icon.mjs draws it with these. */
+export const ICON = { drop: 3.5, look: { k: SHADES.cubo, border: 2, shine: true, top: 7 } };
 export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean; border?: number; shine?: boolean; top?: number } = {}) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
@@ -279,7 +282,7 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   // top meets the front is vector too, edge to edge, flat across and bending down a little into each corner, the top in
   // light above it ("curve a little bit the highlight line of the face border so it feels right"; "In vector and all
   // the way"). Only his face is pixels. round: the icon's curve drawn here, for the icons no one masks (icon.png).
-  // look (eva01, trying): k his colour (the keys' honey by default); lit: his front lit from inside, as a cubo glows
+  // look: k his colour (the keys' honey by default); lit: his front lit from inside, as a cubo glows
   // with Cargo on, the top flat and lit (Marcos, 19 Dec: "For the icon can we use sr. Cubo standard color?", "Let's try
   // him lighted")
   // border first, then him: his outline is laid down and he is drawn inside it, his box the icon's drawn in by the
@@ -296,7 +299,7 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   let pix = front
     + `<path d="${line}V0H${o}Z" fill="${glow ? glow.top : k.L}"/>`
     + `<path d="${line}" fill="none" stroke="${glow ? "#ffffff" : k.H}" stroke-width="1"/>`;
-  // shine (eva01, trying): the light on his edges, as his pixel cube catches it. In its rows 1 to 6 the pixel just
+  // shine: the light on his edges, as his pixel cube catches it. In its rows 1 to 6 the pixel just
   // inside his outline is white at each top corner, stays white down the side through the line where top meets front,
   // then goes to light and back into the front, while the top's own edge stays light: the corners are where the slab's
   // rounded edge turns toward the light. Drawn here as one white line hugging the inside of his curve, from where the
@@ -333,7 +336,7 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
   // the shadow to be gone")
   if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${glow ? glow.top : k.M}" stroke-width="${rim}"/>`;
-  // border (eva01, trying): his outline round him, as the title screen draws him, in his dark: the whole icon his dark,
+  // border: his outline round him, as the title screen draws him, in his dark: the whole icon his dark,
   // then him on it in his own box (above). One colour all round the edge, as iOS 26 needs (rim, above). (Marcos, 19
   // Dec: "Also can we have the border?", "Vector border")
   if (o) {

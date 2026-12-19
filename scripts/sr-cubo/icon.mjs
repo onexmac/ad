@@ -16,12 +16,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const OUT = path.resolve(process.argv[2] ?? ".labs/sr-cubo");
 const require = createRequire(import.meta.url);
 const bundled = await build({ entryPoints: [path.join(ROOT, "lib/sr-cubo/skins.ts")], bundle: true, format: "esm", write: false, platform: "node" });
-const { iconSvg } = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
+const { iconSvg, ICON } = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
 // (apple-icon goes to iOS square, to its own mask; icon.png, which no one masks, has the curve drawn in, in vector)
-const svg = iconSvg(), round = iconSvg(true);
-// (the one iOS puts on a home screen: 1020, seventeen to each of the icon's pixels, with the honey hairline at its edge,
-// 6 of 1020, so iOS 26's glass finds nothing to lift off it; see iconSvg's rim)
-const home = iconSvg(false, undefined, 6 / 17);
+const svg = iconSvg(false, ICON.drop, 0, ICON.look), round = iconSvg(true, ICON.drop, 0, ICON.look);
+// (the one iOS puts on a home screen: 1020, seventeen to each of the icon's pixels. His border is one colour all round
+// the very edge, which is all iOS 26's glass needs to find nothing to lift off it; see iconSvg's rim)
+const home = svg;
 await fs.mkdir(OUT, { recursive: true });
 await fs.writeFile(path.join(OUT, "icon.svg"), svg);
 await fs.writeFile(path.join(OUT, "icon-round.svg"), round);
