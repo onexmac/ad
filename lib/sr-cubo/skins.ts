@@ -319,14 +319,12 @@ export function photoCubeSvg() {
     // traced from the photos icon Marcos sent (19 Dec, after cones and snow that weren't it: "No, why is it so hard for
     // you?"): a round sun high on the right, a wide rounded hill on the left and a lower one on the right, a notch
     // between them, on one flat foot
-    // (a curve this small takes in-between pixels: the sun's corners and the hills' shoulders half way to the sky)
-    [11, 6, 1, 1, "sun"], [10, 7, 3, 1, "sun"], [11, 8, 1, 1, "sun"],
-    [10, 6, 1, 1, "sunE"], [12, 6, 1, 1, "sunE"], [10, 8, 1, 1, "sunE"], [12, 8, 1, 1, "sunE"],
-    [5, 9, 2, 1, "hill"], [4, 9, 1, 1, "edge"], [7, 9, 1, 1, "edge"], [4, 10, 4, 1, "hill"], [8, 10, 1, 1, "edge"],
-    [3, 11, 1, 1, "edge"], [4, 11, 5, 1, "hill"], [10, 11, 2, 1, "hill"], [12, 11, 1, 1, "edge"],
-    [3, 12, 10, 1, "hill"], [13, 12, 1, 1, "edge"], [3, 13, 11, 2, "hill"],
+    // (Marcos, 19 Dec: the square sun one pixel lower, one pixel off the mountain's right)
+    [11, 7, 2, 2, "sun"],
+    [5, 9, 2, 1, "hill"], [4, 10, 4, 1, "hill"], [4, 11, 5, 1, "hill"], [10, 11, 2, 1, "hill"],
+    [3, 12, 10, 1, "hill"], [3, 13, 10, 2, "hill"],
   ];
-  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: k.H, sunE: k.L, hill: k.D, edge: "#2f80df" }), true);
+  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: k.H, hill: k.D }), true);
 }
 
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
