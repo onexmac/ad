@@ -269,40 +269,25 @@ export const LOOK = cubes;
  * drawn in by that gap (harmonics: the same centre, R − P), its rows running out to that curve, its stairs the
  * outline, its bevels following them in.
  */
-/** The bend of the icon's highlight line: the corner's radius across and down, and how deep it runs. */
-export type IconArc = { rx: number; ry: number; cut: number };
-export const ICON_ARC: IconArc = { rx: 9.4, ry: 9.4, cut: 10 };
-export function iconSvg(round = false, arc?: IconArc) {
+/** How far the icon's highlight line drops at its ends, in the icon's pixels. */
+export const ICON_DROP = 3;
+export function iconSvg(round = false, drop = ICON_DROP) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
-  // (Marcos, 19 Dec: "remove the outer pixel border of the iOS icon. Let's do that part vector"). Inside, pixels: its
-  // top in light, the line where the top meets the front, the front, his face. round: the same curve drawn here, for
-  // the icons no one masks (icon.png).
-  const N = 60, P = 4, k = SHADES.gold;
-  // the line where the top meets the front bends down at its ends, round the corners as the icon's curve does, drawn
-  // in from it by the line's own depth (harmonics: the same centre); the top above it in light (Marcos, 19 Dec: "curve
-  // a little bit the highlight line of the face border so it feels right"). arc: the corner's radius across and down,
-  // and how far down the bend runs before the line stops
-  const T = 4, { rx, ry, cut } = arc ?? ICON_ARC;
-  const inner = (x: number, y: number) => {
-    if (y < T || x < T || x >= N - T) return false;
-    const cx = Math.min(Math.max(x + 0.5, T + rx), N - T - rx), cy = T + ry;
-    if (y + 0.5 >= cy || Math.abs(x + 0.5 - cx) < 1e-9) return true;
-    return ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1;
-  };
-  const tone = (x: number, y: number) => {
-    if (y >= T + cut) return k.M;
-    if (!inner(x, y)) return k.L;
-    return [[0, -1], [-1, 0], [1, 0]].some(([dx, dy]) => !inner(x + dx, y + dy)) ? k.H : k.M;
-  };
-  let pix = "";
-  for (let y = 0; y < N; y++) pix += runs(N, y, (x) => tone(x, y));
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P);
-  const R = +(N * 0.2237).toFixed(3);
-  const body = round
-    ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${R}"/></clipPath><g clip-path="url(#sc-icon-r)" shape-rendering="crispEdges">${pix}</g>`
-    : `<g shape-rendering="crispEdges">${pix}</g>`;
+  // (Marcos, 19 Dec: "remove the outer pixel border of the iOS icon. Let's do that part vector"). The line where the
+  // top meets the front is vector too, edge to edge, flat across and bending down a little into each corner, the top in
+  // light above it ("curve a little bit the highlight line of the face border so it feels right"; "In vector and all
+  // the way"). Only his face is pixels. round: the icon's curve drawn here, for the icons no one masks (icon.png).
+  const N = 60, P = 4, k = SHADES.gold, Y = 4.5, C = +(N * 0.2237).toFixed(3);
+  // (the line's middle on the old pixel row; each end a quarter of an ellipse, the corner's width across, drop down)
+  const line = `M0 ${Y + drop}A${C} ${drop} 0 0 1 ${C} ${Y}H${N - C}A${C} ${drop} 0 0 1 ${N} ${Y + drop}`;
+  let pix = `<rect width="${N}" height="${N}" fill="${k.M}"/>`
+    + `<path d="${line}V0H0Z" fill="${k.L}"/>`
+    + `<path d="${line}" fill="none" stroke="${k.H}" stroke-width="1"/>`
+    + '<g shape-rendering="crispEdges">';
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P) + "</g>";
+  const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
