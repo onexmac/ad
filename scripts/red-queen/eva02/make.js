@@ -33,10 +33,10 @@ const fig = (t) => t === '#' ? '<span class="shade block"></span><span class="fi
 // ---------- the sketch ----------
 const KEY = 'rq-eva02';
 const blank = () => ({id: 's' + Date.now().toString(36), n: 1, cells: Array(N).fill('.'), goal: -1, updatedAt: 0});
-// the first look: Marcos's own first sketch (19 Dec), a short game's opening, his stand-in pawns on b8–d8 made black's
-// ("I didn't have options for a black pawn, so the ones above are the black pawns"). Only shown; nothing is saved until
+// the first look: Marcos's own first sketch (19 Dec) as he left it: one bishop a side, four pawns each, the red queens
+// on c9 and c1. Only shown; nothing is saved until
 // something is placed. No red square (Marcos, 19 Dec: "No red square").
-const first = () => {const s = blank(); ['rn&b', 'bppp', '....', '....', '....', '....', '....', 'B***', 'RN@B'].forEach((row, r) => [...row].forEach((t, c) => {s.cells[r * W + c] = t})); return s};
+const first = () => {const s = blank(); ['rn&b', 'pppp', '....', '....', '....', '....', '....', '****', 'RN@B'].forEach((row, r) => [...row].forEach((t, c) => {s.cells[r * W + c] = t})); return s};
 function sq2i(s) {return (H - +s.slice(1)) * W + 'abcd'.indexOf(s[0])}
 let cur = load() || first(), dirty = false, list = [];
 function load() {try {const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s?.cells?.length === N ? s : null} catch {return null}}
