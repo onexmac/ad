@@ -261,21 +261,36 @@ const cubes: Skin = {
 export const LOOK = cubes;
 
 /**
- * Sr. Cubo's app icon (Marcos, 18 Dec: "a sr. Cubo with the 😆 face and the blocks as iOS icon (mind the corners
- * radius that ought to be reflected on the pixels of the corner blocks)"): 64 pixels square, each a sixteenth of the
- * 1024 icon. Three rows of three places on their belts, Sr. Cubo across two of the middle row and a cube beside him, the two stretched out to a narrower margin,
- * with the face he makes when he's dragged ("I'm talking about the expression it makes when you drag it": happy, ^ ▽
- * ^, blushing), all whole, in the middle of the icon. iOS rounds the icon at about 22.37 % of its side; any block the
- * rounding cuts is drawn whole up to it: its pixels past the curve gone, and its outline running along the curve in
- * stairs, so the corner blocks wear the icon's own corner.
+ * Sr. Cubo's app icon: one whole cubo in the keys' honey, laughing (Marcos, 19 Dec: "Let's change the iOS icon let's
+ * have it be a whole cubo"), filling the icon to its edges, its outline the icon's own corner drawn in pixels (Marcos,
+ * 19 Dec: "iOS icon has to follow in pixel form the apple radius"). 64 pixels square, each a sixteenth of the 1024
+ * icon. iOS rounds the icon at about 22.37 % of its side; the cubo's rows run out to that curve, a touch inside it so
+ * the mask never cuts the outline, its stairs the outline, its bevels following them in.
  */
 export function iconSvg() {
-  // one whole cubo, the driver's honey, filling the icon (Marcos, 19 Dec: "Let's change the iOS icon let's have it be
-  // a whole cubo"): drawn as the game draws a cubo, its face the big one, laughing; set in from the edge enough that
-  // iOS's curve (about 4.4 pixels in at its corners) never reaches it
-  const N = 64, W = 54, H = 56, x0 = (N - W) / 2, y0 = 4, k = SHADES.gold;
+  const N = 64, R = N * 0.2237 + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
+  const inMask = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= N || y >= N) return false;
+    const cx = Math.min(Math.max(x + 0.5, R), N - R), cy = Math.min(Math.max(y + 0.5, R), N - R);
+    return Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= R - 0.5;
+  };
+  // each row as a cube's (the readout's, its flat front stretched to the height), laid between that row's ends on the
+  // curve: its edge pixels at the ends, without the cube's own little cut corners, which the curve takes over
+  const ROWS = [...ROWS_B.slice(0, 7), ...Array.from({ length: N - 18 + 9 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
+  const grid = ROWS.map(([l, m, r], y) => {
+    let xl = 0; while (xl < N && !inMask(xl, y)) xl++;
+    const xr = N - 1 - xl, L = l.replace(/^\.+/, ""), Rr = r.replace(/\.+$/, "");
+    return ".".repeat(xl) + L + m.repeat(Math.max(0, xr - xl + 1 - L.length - Rr.length)) + Rr + ".".repeat(xl);
+  });
+  // a pixel with the outside next to it (past the curve or the icon's edge) is the outline, so the stairs are drawn
+  const out = (x: number, y: number) => !inMask(x, y) || grid[y][x] === ".";
   let body = `<rect width="${N}" height="${N}" fill="#15161c"/>`;
-  body += `<g transform="translate(${x0} ${y0})">${cube(W, k, false, H)}${rects(lowFace("happy", W, H, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H })}</g>`;
+  for (let y = 0; y < N; y++) body += runs(N, y, (x) => {
+    if (out(x, y)) return "";
+    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => out(x + dx, y + dy));
+    return tone[edge ? "D" : grid[y][x]];
+  });
+  body += rects(lowFace("happy", N, N, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H });
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
