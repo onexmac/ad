@@ -397,9 +397,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
   // ones"; then "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"): what's leaving wobbles
   // sideways and rolls up out of the frame, what's coming rolls up in from below wobbling the other way and settles;
-  // over them, heavy snow in blocks of three game pixels with white zigzags rolling down it, thickening as the old
-  // screen goes, whole at the swap, breaking up off the new one; a chip "bwip" over its crackle. What leaves and what
-  // comes can be the same element (a new round's board)
+  // the pieces themselves break up in heavy snow, blocks of three game pixels with white zigzags rolling down it,
+  // thickening as the old screen goes, whole at the swap, breaking up off the new one, and only on the pieces: the
+  // black between them stays black ("noise pixel breakup only between changing elements not in the black"); a chip
+  // "bwip" over its crackle. What leaves and what comes can be the same element (a new round's board)
   function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
     const W = frame.clientWidth, H = frame.clientHeight, T = 45;
     const OUT: [number, number][] = [[0, 6], [0.06, -8], [0.16, 11], [0.32, -13], [0.55, 9]];      // (rise, skew)
@@ -417,16 +418,33 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
     const img = cx?.createImageData(cw, ch);
     const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
+    // where the snow may fall: the boxes of the drawn pieces (pictures, words, keys) of what's on screen now, measured
+    // each step so they follow the wobble; anything as big as the screen is a backdrop, left out
+    const fr = frame.getBoundingClientRect(), mask = new Uint8Array(cw * ch);
+    const measure = (els: HTMLElement[]) => {
+      mask.fill(0);
+      for (const root of els) for (const e of root.querySelectorAll<Element>("svg, canvas, img, .sc-tx, .sc-key")) {
+        if (e.parentElement?.closest("svg, .sc-tx")) continue;
+        const r = e.getBoundingClientRect();
+        if (!r.width || !r.height || r.width * r.height > W * H * 0.5) continue;
+        const x0 = Math.max(0, Math.floor((r.left - fr.left) / px)), x1 = Math.min(cw, Math.ceil((r.right - fr.left) / px));
+        const y0 = Math.max(0, Math.floor((r.top - fr.top) / px)), y1 = Math.min(ch, Math.ceil((r.bottom - fr.top) / px));
+        for (let y = y0; y < y1; y++) mask.fill(1, y * cw + x0, y * cw + x1);
+      }
+    };
+    let showing = leaving;
     const snow = (keep: number, step: number) => {
       if (!cx || !img) return;
+      measure(showing);
       const d = img.data;
       const set = (x: number, y: number, k: number) => {
-        if (x < 0 || y < 0 || x >= cw || y >= ch) return;
+        if (x < 0 || y < 0 || x >= cw || y >= ch || !mask[y * cw + x]) return;
         const i = (y * cw + x) * 4, c = rgb[k];
         d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
       };
       for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-        if (Math.random() > keep) { d[(y * cw + x) * 4 + 3] = 0; continue; }
+        d[(y * cw + x) * 4 + 3] = 0;
+        if (Math.random() > keep) continue;
         const r = Math.random();
         set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
       }
@@ -444,12 +462,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const coming0 = coming.filter((e) => !leaving.includes(e));
     for (const e of coming0) e.style.visibility = "hidden";
     frame.append(cv); bwip();
-    SNOW.forEach((k, i) => later(i * T, () => snow(k, i)));
+    SNOW.forEach((k, i) => later(i * T + 5, () => snow(k, i)));   // (just after that step's move, to measure it)
     later(SNOW.length * T, () => cv.remove());
     OUT.forEach((f, i) => later(i * T, () => put(leaving, f)));
     later(OUT.length * T, () => {
       put(leaving, [0, 0]);
       swap();
+      showing = coming;
       for (const e of coming0) e.style.visibility = "";
       IN.forEach((f, i) => later(i * T, () => put(coming, f)));
     });
