@@ -18,8 +18,8 @@ export function mountTruck(panel: HTMLElement, orderBox: HTMLElement) {
   const segs = Array.from({ length: 10 }, () => el("i", "sc-seg"));
   gauge.append(...segs.slice().reverse());
   panel.append(bed, gauge);
-  // the order slip: the colours the truck wants, as little squares by the truck's number, lit as each comes in (the
-  // driver who held them up is gone: Marcos, 19 Dec, "remove the cubo next to the truck")
+  // the order slip: the packages the truck wants, one of each colour, in their tray under the truck (menu.ts), each
+  // gone as its colour comes in
   const order = orderBox;
   let stens: { el: HTMLElement; spot: Spot }[] = [];
   const socks = Array.from({ length: TRUCK.rows * TRUCK.cols }, () => { const k = el("i", "sc-sock"); bed.append(k); return k; });
@@ -124,15 +124,15 @@ export function mountTruck(panel: HTMLElement, orderBox: HTMLElement) {
       for (const p of pieces) place(p);
       for (const p of stens) place(p);
     },
-    /** The order slip: these colours wanted, the ones in got already in. */
+    /** The order slip: these colours wanted, each shown as its package; one whose colour is in (got) hops away. */
     order(kinds: Square[], got: Set<string>) {
-      if (order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i])) {
-        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.style.setProperty("--chip", SHADES[k].M); return c; }));
-      }
+      const fresh = order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i]);
+      if (fresh) order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.innerHTML = LOOK.square(k); return c; }));
+      order.classList.toggle("sc-done", kinds.length > 0 && kinds.every((k) => got.has(k)));
       [...order.children].forEach((c) => {
         const on = got.has((c as HTMLElement).dataset.kind!), was = c.classList.contains("sc-got");
         c.classList.toggle("sc-got", on);
-        if (on && !was) { c.classList.remove("sc-chip-pop"); void (c as HTMLElement).offsetWidth; c.classList.add("sc-chip-pop"); }
+        if (on && !was) c.classList.add(fresh ? "sc-out" : "sc-gone");
       });
     },
     /** The stencils drawn in the bed (none to clear them); done ones filled by their cubo. */

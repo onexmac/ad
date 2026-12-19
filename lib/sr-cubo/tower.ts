@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, copy, crates, emptyOcc, fill, free, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
-import { BACK, cubeDesk, GAP, TV_MS, type Release } from "./menu";
+import { BACK, cubeDesk, GAP, SLIP, TV_MS, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -217,7 +217,8 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
+    // (and the order slip's tray under the truck, at the truck's size: menu.ts)
+    const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * (truckH + SLIP) + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     return Math.max(2, Math.floor(fit * dpr) / dpr);
@@ -417,7 +418,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     lvl = n; lkind = levelKind(n); got = new Set();
     order = lkind === "slip" ? someColours(n <= 10 ? 1 : n <= 15 ? 2 : 3) : [];
     sten = lkind === "stencil" ? stencils(Math.min(3, 1 + Math.floor((n - 21) / 4) % 3 + (n > 50 ? 1 : 0)), someColours(3), rnd) : [];
-    view.order(order, got); view.stencils(sten); ui.level(n, lkind);
+    view.order(order, got); view.stencils(sten); ui.level(n, lkind); ui.wants(order.length);
   }
   // what holds a truck from shipping: nothing in it, the slip's colours not all in, a stencil not filled
   function why(): "" | "empty" | "order" | "stencil" {
@@ -539,7 +540,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const { spot, si } = at;
     take(occ, spot); placed += spot.w * spot.h;
     if (si >= 0) { sten[si].done = true; view.stencilDone(si); }
-    got.add(p.kind); view.order(order, got);
+    got.add(p.kind); view.order(order, got); ui.wants(order.filter((k) => !got.has(k)).length);
     view.add(spot, p.kind === "cubo" ? "cubo" : (p.kind as Square));
     const cx = slotX(p.c) + (p.w * step() - gap) / 2, cy = slotY(p.r) + (p.h * stepY() - gap) / 2;
     p.gone = { x: cx, y: cy - stepY() };
