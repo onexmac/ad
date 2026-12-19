@@ -343,7 +343,9 @@ THEMES = {
   'dark':  dict(frame=((.028, .05, .105), (.016, .03, .068)), a=((.12, .18, .29), (.085, .135, .225)), b=((.07, .105, .175), (.05, .08, .135)),
                 red=((.40, .04, .03), (.27, .025, .02))),
 }
-N = 4; ROWS = 5; FIELD = N * S; DEPTH = ROWS * S                      # 4×4 squares, and a ledge one square deep beneath them
+N = 4; FR = int(os.environ.get('RS_ROWS', 4)); ROWS = FR + 1; FIELD = N * S; FH = FR * S; DEPTH = ROWS * S
+# 4×4 squares, and a ledge one square deep beneath them; RS_ROWS=8 the tall tray, 8×4 (Marcos, 19 Dec: "Give me an eva02 with
+# a 8x4 (tall) board")
 RAIL = .34; RIM = .13; T = .36; CR = .22       # rail width and height above the squares, board thickness, corner radius
 
 def rounded(w, d, r, z0, z1, name, seg=10, cx0=0, cy0=0):
@@ -483,9 +485,9 @@ def build_board(th, pawn_cols, goal_col):
     fw = scanwood(f'Frame {th}', *(WIN_SCAN if WIN else SCAN)[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
     W = FIELD + 2 * RAIL; D = DEPTH + 2 * RAIL
     tray = rounded(W, D, CR, -T, RIM, 'Tray'); objs.append(tray)
-    cutters = [rounded(FIELD + .01, FIELD + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FIELD/2)]
-    for c in (*pawn_cols, goal_col):
-        x, y = sq_center(4, c)
+    cutters = [rounded(FIELD + .01, FH + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FH/2)]
+    for c in (*pawn_cols, *([] if goal_col is None else [goal_col])):
+        x, y = sq_center(FR, c)
         # each pocket opens into the well above it
         cutters.append(rounded(S + .01, S + .3, .03, -.02, RIM + 1, f'Pocket {c}', cx0=x, cy0=y + .145))
     for k, cu in enumerate(cutters):
@@ -497,19 +499,19 @@ def build_board(th, pawn_cols, goal_col):
     tray.modifiers.new('Normals', 'WEIGHTED_NORMAL')
     if SCANS and WIN:
         ma = scanwood(f'Light squares {th}', *WIN_SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *WIN_SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
-        x, y = sq_center(4, goal_col); objs.append(lamp(mr, th, x, y))
+        x, y = sq_center(FR, goal_col); objs.append(lamp(mr, th, x, y))
     elif SCANS:
         ma = scanwood(f'Light squares {th}', *SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
     else:
         ma = boardwood(f'Light squares {th}', *t['a']); mb = boardwood(f'Dark squares {th}', *t['b'])
         mr = boardwood(f'Red square {th}', *t['red'], grain=.3)
-    cells = [(r, c) for r in range(N) for c in range(N)] + [(4, c) for c in pawn_cols] + [(4, goal_col)]
+    cells = [(r, c) for r in range(FR) for c in range(N)] + [(FR, c) for c in pawn_cols] + ([] if goal_col is None else [(FR, goal_col)])
     for r, c in cells:
         x, y = sq_center(r, c)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, -.0125))
         o = bpy.context.object; o.scale = (S - .008, S - .008, .025)
         b = o.modifiers.new('Edge', 'BEVEL'); b.width = .004; b.segments = 2
-        red = r == 4 and c == goal_col
+        red = r == FR and c == goal_col
         o.data.materials.append(mr if red else (ma if (r + c) % 2 == 0 else mb))
         # each square's grain runs its own way, as in a parquet
         if (r + c) % 2: o.rotation_euler.z = math.radians(90)
@@ -527,11 +529,14 @@ if 'board' in WHAT:
     keys = os.environ.get('RS_KEYS', '30').split()        # pawn column then red column, one tray per pair the puzzles use
     for th in [t for t in THEMES if t in os.environ.get('RS_THEMES', 'light dark').split()]:
         for key in keys:
-            objs, cutters = build_board(th, [int(c) for c in key[:-1]], int(key[-1])); card = glow_card(th) if SCANS else None
-            frame((0, -.25, -.1), 1120, 1290)
+            # a key ending in x opens every pocket it names and lays no red square: the editor's tray (eva02), where the red
+            # square is a piece to place
+            goal = None if key[-1] == 'x' else int(key[-1])
+            objs, cutters = build_board(th, [int(c) for c in key[:-1]], goal); card = glow_card(th) if SCANS else None
+            H = 1290 + round((FR - 4) * S * sin(E) * PX); frame((0, -.25, -.1), 1120, H)
             scene.render.filepath = os.path.join(OUT, f'board-{th}-{key}.png')
             bpy.ops.render.render(write_still=True)
-            meta['board'] = {'w': 1120, 'h': 1290, 'cols': N, 'rows': ROWS,
+            meta['board'] = {'w': 1120, 'h': H, 'cols': N, 'rows': ROWS,
                              'corners': [px((-FIELD/2, DEPTH/2, 0)), px((FIELD/2, DEPTH/2, 0)), px((-FIELD/2, -DEPTH/2, 0)), px((FIELD/2, -DEPTH/2, 0))]}
             for o in objs + cutters + ([card] if card else []): bpy.data.objects.remove(o, do_unlink=True)
 
@@ -684,6 +689,9 @@ if 'pieces' in WHAT:
     FRAMES = [('front', 0), ('left', -29), ('right', 31)]
     jobs = [('p', BOX, BOX, 'p'), ('r', BOX, BOX, 'r'), ('b', BOX, BOX, 'b'), ('n', BOX, BOX, 'n'),
             ('q', CRIMSON, BOX, 'red-q'),
+            # white's own queen: boxwood with a crimson bead, the red queen turned inside out (Marcos, 19 Dec: "If white has
+            # a red queen, how can we differentiate the queen from black, so it's also a bit special?")
+            ('q', BOX, CRIMSON, 'q'),
             ('r', EBONY, EBONY, 'black-r'), ('b', EBONY, EBONY, 'black-b'), ('n', EBONY, EBONY, 'black-n'),
             ('q', EBONY, BOX, 'black-q')]
     if os.environ.get('RS_PIECES'): jobs = [j for j in jobs if j[3] in os.environ['RS_PIECES'].split()]
