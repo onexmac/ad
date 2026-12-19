@@ -90,7 +90,7 @@ export function turn(b,from,to,p,n){let nb=apply(b,from,to,p);if(solved(nb,p))re
 // How far your pawn is from the red square is read as the pawn moves: straight on, two from home, and on its forward
 // diagonals by taking, so a black piece there is a step for it, never a block.
 // With explain, it also says why, and lists what it weighed (the move log, Marcos 17 Dec: "so we can review").
-const WV={Q:9,R:5,B:3,N:3},SV={q:9,r:5,b:3,n:3},NAME={q:'queen',r:'rook',b:'bishop',n:'knight',Q:'queen',R:'rook',B:'bishop',N:'knight','*':'pawn','@':'red queen'};
+const WV={Q:9,R:5,B:3,N:3,'*':1,'@':1},SV={q:9,r:5,b:3,n:3},NAME={q:'queen',r:'rook',b:'bishop',n:'knight',Q:'queen',R:'rook',B:'bishop',N:'knight','*':'pawn','@':'red queen'};
 export const lost=b=>!b.includes('*')&&!b.includes('@');
 export const square=(i,p)=>'abcd'[i%W(p)]+(H(p)-Math.floor(i/W(p)));
 const WIN=1e6,MOVE=1000;   // one move of holding the pawn off, and one point of your material, in judge's units
@@ -129,7 +129,10 @@ const tdist=(nb,p)=>{if(!TABLE||TGOAL!==p.goal)return null;const d=TABLE.get(nb)
 export function reply(b,p,explain=false){
   const hero=Math.max(b.indexOf('*'),b.indexOf('@'));if(hero<0||!/[nbrq]/.test(b))return null;
   const lines=attackLines(b,p);
-  for(const line of lines){const to=line.squares[line.squares.length-1];if(to===hero)return {b:shift(b,line.from,to),from:line.from,to,hero:true,why:`the ${NAME[b[line.from]]} on ${square(line.from,p)} sees your ${NAME[b[hero]]} and takes it`}}
+  // the last pawn (or red queen) in reach is taken at once; with others left (Marcos, 19 Dec: "more than one starting
+  // pawn") taking one is a move like any, weighed by the table
+  let heroes=0;for(const t of b)if(t==='*'||t==='@')heroes++;
+  if(heroes===1)for(const line of lines){const to=line.squares[line.squares.length-1];if(to===hero)return {b:shift(b,line.from,to),from:line.from,to,hero:true,why:`the ${NAME[b[line.from]]} on ${square(line.from,p)} sees your ${NAME[b[hero]]} and takes it`}}
   const key=p.goal+':'+b;
   if(!explain&&memo.has(key))return memo.get(key);
   const n=W(p),gap=(a,c)=>Math.max(Math.abs(a%n-c%n),Math.abs(Math.floor(a/n)-Math.floor(c/n)));

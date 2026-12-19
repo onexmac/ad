@@ -473,15 +473,18 @@ def lamp(m, th, x, y):
     o.location = (x, y, .012); o.rotation_euler = (math.pi, 0, 0)   # an area light shines down its -Z: turned over, up
     WIN_GLOW.append((o, em, k)); return o
 
-def build_board(th, pawn_col, goal_col):
+def build_board(th, pawn_cols, goal_col):
     """the tray in one piece: a thick board, its rim standing proud of a well of sixteen squares, and below them a
-    ledge of the rim's own wood with two pockets cut down to the squares: the pawn's and the red square"""
+    ledge of the rim's own wood with pockets cut down to the squares: the pawns' (one to three; Marcos, 19 Dec: "we
+    could have more than one starting pawn ... never more than three so the red square is always free") and the red
+    square's. A tray's key is its pawns' columns then the red square's: 01, 021, 0231"""
+    if isinstance(pawn_cols, int): pawn_cols = [pawn_cols]
     t = THEMES[th]; objs = []
     fw = scanwood(f'Frame {th}', *(WIN_SCAN if WIN else SCAN)[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
     W = FIELD + 2 * RAIL; D = DEPTH + 2 * RAIL
     tray = rounded(W, D, CR, -T, RIM, 'Tray'); objs.append(tray)
     cutters = [rounded(FIELD + .01, FIELD + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FIELD/2)]
-    for c in (pawn_col, goal_col):
+    for c in (*pawn_cols, goal_col):
         x, y = sq_center(4, c)
         # each pocket opens into the well above it
         cutters.append(rounded(S + .01, S + .3, .03, -.02, RIM + 1, f'Pocket {c}', cx0=x, cy0=y + .145))
@@ -500,7 +503,7 @@ def build_board(th, pawn_col, goal_col):
     else:
         ma = boardwood(f'Light squares {th}', *t['a']); mb = boardwood(f'Dark squares {th}', *t['b'])
         mr = boardwood(f'Red square {th}', *t['red'], grain=.3)
-    cells = [(r, c) for r in range(N) for c in range(N)] + [(4, pawn_col), (4, goal_col)]
+    cells = [(r, c) for r in range(N) for c in range(N)] + [(4, c) for c in pawn_cols] + [(4, goal_col)]
     for r, c in cells:
         x, y = sq_center(r, c)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, -.0125))
@@ -524,7 +527,7 @@ if 'board' in WHAT:
     keys = os.environ.get('RS_KEYS', '30').split()        # pawn column then red column, one tray per pair the puzzles use
     for th in [t for t in THEMES if t in os.environ.get('RS_THEMES', 'light dark').split()]:
         for key in keys:
-            objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th) if SCANS else None
+            objs, cutters = build_board(th, [int(c) for c in key[:-1]], int(key[-1])); card = glow_card(th) if SCANS else None
             frame((0, -.25, -.1), 1120, 1290)
             scene.render.filepath = os.path.join(OUT, f'board-{th}-{key}.png')
             bpy.ops.render.render(write_still=True)
@@ -544,7 +547,7 @@ if 'layers' in WHAT:
     os.makedirs(os.path.join(OUT, 'layers'), exist_ok=True)
     for th in [t for t in THEMES if t in os.environ.get('RS_THEMES', 'light dark').split()]:
         for key in os.environ.get('RS_KEYS', '30').split():
-            objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th); chome = card.location.copy()
+            objs, cutters = build_board(th, [int(c) for c in key[:-1]], int(key[-1])); card = glow_card(th); chome = card.location.copy()
             frame((0, -.25, -.1), 1120, 1290)
             def shot(name):
                 if os.environ.get('RS_SHOTS') and name not in os.environ['RS_SHOTS'].split(): return
@@ -601,7 +604,7 @@ if 'export' in WHAT:
     named = {n: bpy.data.materials.new(n) for n in ('Frame', 'Light', 'Dark', 'Red', 'Body', 'Accent')}
     for k, m in enumerate(named.values()): m.diffuse_color = ((k + 1) / 7, .5, .5, 1)   # distinct, so no tool merges them
     for key in os.environ.get('RS_KEYS', '30').split():
-        objs, cutters = build_board('light', int(key[0]), int(key[1]))
+        objs, cutters = build_board('light', [int(c) for c in key[:-1]], int(key[-1]))
         for o in objs:
             m = o.data.materials[0].name; o.data.materials.clear()
             o.data.materials.append(named['Frame' if m.startswith('Frame') else 'Red' if m.startswith('Red') else 'Light' if m.startswith('Light') else 'Dark'])
@@ -639,7 +642,7 @@ if 'front' in WHAT:
     near, far = mask('Near rim', True), mask('Behind', False)
     bg.inputs[1].default_value = 0
     for key in os.environ.get('RS_KEYS', '30').split():
-        objs, cutters = build_board('light', int(key[0]), int(key[1]))
+        objs, cutters = build_board('light', [int(c) for c in key[:-1]], int(key[-1]))
         for o in objs:
             o.data.materials.clear(); o.data.materials.append(near if o.name.startswith('Tray') else far)
         frame((0, -.25, -.1), 1120, 1290)

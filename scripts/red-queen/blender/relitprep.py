@@ -14,7 +14,7 @@ def enc(c):
     c = np.clip(c, 0, 1); return np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
 done = set()
 for f in sorted(os.listdir(src)):
-    m = re.fullmatch(r'(light|dark)-(\d\dw?)-(room|c|l|r|f|b)\.png', f)
+    m = re.fullmatch(r'(light|dark)-(\d{2,4}w?)-(room|c|l|r|f|b)\.png', f)
     if not m: continue
     th, key, n = m.groups(); im = Image.open(os.path.join(src, f)).convert('RGBA').crop(BOX)
     if n == 'room': im.save(os.path.join(app, 'relit', f'{th}-{key}-room.webp'), 'WEBP', quality=88, method=6)

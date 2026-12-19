@@ -21,10 +21,18 @@ for(const k of ['black-r','black-n','black-b','black-q'])new Image().src=art(k);
 // what a player keeps: the best score per puzzle and where they were
 const KEY='red-queen-v5';   // v5: the 200 puzzles (18 Dec); the old nine's scores sat at other numbers
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
-saved.best??={};saved.stars3??={};
+saved.best??={};saved.stars3??={};saved.marks??={};
+// the secret chapter (Marcos, 19 Dec: "after a player unlocks all stars they unlock a secret extra 20 Bobby Fischer
+// set"): out of the box until every puzzle before it has three stars; always there in the labs
+const secretAt=puzzles.findIndex(q=>chapters?.[q.chapter]?.secret);
+// a puzzle opens once the one before it is solved (Marcos, 19 Dec: "Puzzles remain locked until the previous one gets
+// unlocked"). The labs show the locks and open them all the same, so any puzzle can be tried there
+const locked=i=>i>0&&!saved.best[i-1];
+const lab=()=>document.documentElement.hasAttribute('data-lab');
+const shown=()=>secretAt<0||document.documentElement.hasAttribute('data-lab')||puzzles.slice(0,secretAt).every((_,i)=>(saved.stars3[i]||0)>=3)?puzzles.length:secretAt;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
 
-let index=Math.min(window.RQ_START??saved.at|0,puzzles.length-1),p,state,count=0,selected=-1,gest=null,crowned=false,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
+let index=Math.min(window.RQ_START??saved.at|0,shown()-1),p,state,count=0,selected=-1,gest=null,crowned=false,crownAt=-1,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
 const isBlack=t=>/^[nbrq]$/.test(t), movable=t=>t&&t!=='.'&&t!=='#'&&t!=='_'&&!isBlack(t);
 const rows=()=>p.rows||p.n;
 // efficiency leans on material the way the stars do: seven parts material, three parts moves
@@ -32,10 +40,12 @@ const rows=()=>p.rows||p.n;
 // up having, those pieces aren't worth 2 points"): knight and bishop 3, rook 5, queen 9, a pawn 1, the pawn you are
 // crowning left out. What you end with is your pieces still standing and the black ones you took; what you could have,
 // the same at the end of the puzzle's best line (levels.js worth, or played out here with black's answers and the blocks).
-const VAL={P:1,N:3,B:3,R:5,Q:9};
-const haul=b=>{let v=0;for(const t of b)if(VAL[t])v+=VAL[t];for(const t of p.start)if(isBlack(t))v+=VAL[t.toUpperCase()];for(const t of b)if(isBlack(t))v-=VAL[t.toUpperCase()];return v};
+const VAL={P:1,N:3,B:3,R:5,Q:9,'*':1,'@':1};
+// every pawn and red queen is a point, less the one you crown (a puzzle may start with up to three pawns)
+const haul=b=>{let v=-1;for(const t of b)if(VAL[t])v+=VAL[t];for(const t of p.start)if(isBlack(t))v+=VAL[t.toUpperCase()];for(const t of b)if(isBlack(t))v-=VAL[t.toUpperCase()];return v};
 const could=()=>{if(p.worth!=null)return Math.max(p.worth,haul(state));let b=p.start;(p.line||[]).forEach(([f,t],k)=>{b=turn(b,f,t,p,k+1)});return Math.max(haul(b),haul(state))};
-const score=m=>{const mat=haul(state)/Math.max(1,could()),quick=p.par/Math.max(m,p.par);return Math.max(1,Math.round(100*(.7*Math.min(1,mat)+.3*quick)))};
+// a puzzle with nothing to keep or win scores its material in full (it read 0 of 0 and capped a perfect run at 30%)
+const score=m=>{const c=could(),mat=c>0?haul(state)/c:1,quick=p.par/Math.max(m,p.par);return Math.max(1,Math.round(100*(.7*Math.min(1,mat)+.3*quick)))};
 const pad=i=>String(i+1).padStart(puzzles.length>99?3:2,'0');
 
 // Stars (Marcos, 17 Dec: "if I can eat all the blacks and don't suffer any losses the better for me"): one for the red
@@ -62,20 +72,22 @@ let holdGather=false;
 const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
 // the column the pawn is crowned in, on the puzzle's own line: the rail above that square is the one marked
 // (Marcos, 17 Dec: "just the bar above the block")
+// the tray a puzzle stands in: its pawns' pockets then the red square's (01, 021, 0231)
+const trayKey=q=>[...q.start.slice(q.n*(q.rows-1))].map((t,k)=>t==='*'?k:'').join('')+q.goal%q.n;
 function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
  if(gest)cancelDrag(false);waiting=null;unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];lastAct=null;index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
- const key=`${state.indexOf('*')%p.n}${p.goal%p.n}`;$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
+ const key=trayKey(p);$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
  {const sh=board.parentElement.style;sh.setProperty('--tray-l',`url(board/light-${key}.webp)`);sh.setProperty('--tray-d',`url(board/dark-${key}.webp)`)}
  document.documentElement.dataset.tray=key;document.dispatchEvent(new CustomEvent('tray',{detail:key}));
  // the first puzzles stain the far rail red where the pawn is crowned, until the goal is learnt (Marcos, 17 Dec: "This
  // part ought to be red so player knows that's where the pawn needs to go ... the rest won't need them")
  const cc=i<CROWN_HINT?crownCol(p):-1;board.parentElement.classList.toggle('crown-hint',cc>=0);board.parentElement.style.setProperty('--cc',Math.max(0,cc));
  defend(i);
- $('label').textContent=t('Puzzle')+' '+pad(i)+(p.name?' · '+t(p.name):'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
+ $('label').textContent=t('Puzzle')+' '+pad(i)+(p.name?' · '+t(p.name):'');$('count').textContent=pad(i)+' / '+pad(shown()-1);
  render();
  if(holdGather)busy=true;else if(window.__rqIn)gather();else{busy=true;document.addEventListener('rq-reveal',()=>{if(p===puzzles[i])gather()},{once:true})}
 }
@@ -83,8 +95,8 @@ function tally(){
  const done=solved(state,p);
  rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');snd.setScene(view==='home'?'home':'play');snd.setSong(view==='home'?-1:index);
  if(view==='home'){
-  const solvedN=puzzles.filter((_,i)=>saved.best[i]).length;
-  $('big').textContent=t('Puzzle box');$('small').textContent=tt(`${solvedN} of ${puzzles.length} solved`,`${solvedN} de ${puzzles.length} resueltos`);
+  const solvedN=puzzles.slice(0,shown()).filter((_,i)=>saved.best[i]).length;
+  $('big').textContent=t('Puzzle box');$('small').textContent=tt(`${solvedN} of ${shown()} solved`,`${solvedN} de ${shown()} resueltos`);
  }else if(done){
   $('big').textContent=t('Solved');$('small').textContent=tt(`${count} moves · ${took} taken · ${gave} lost`,`${count} jugadas · ${took} capturadas · ${gave} perdidas`);
  }else{
@@ -96,7 +108,7 @@ function tally(){
  $('reset').setAttribute('aria-label',t(atStart()?(index?'Back to the previous puzzle':'Back to the menu'):'Reset (slide left)'));
  $('undo').disabled=view==='home'||!history.length||busy||ending||done;
  $('eva').disabled=view==='home'||done;
- $('next').hidden=view==='home';
+ $('next').hidden=view==='home';$('mark').setAttribute('aria-pressed',!!saved.marks[index]);
  $('next').classList.toggle('go',done);
  
 }
@@ -127,7 +139,7 @@ function render(){
   const up=!wall&&(p.rise||[]).find(r=>r[0]===i&&r[1]>=count),left=up?up[1]-count:0;
   if(wall)cls.push('wall');if(goal)cls.push('goal');if(up)cls.push('riser');if(up&&left<=1)cls.push('due');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
   if(options.includes(i)){cls.push('legal');if(isBlack(t))cls.push('take');const next=apply(state,selected,i,p),r=!solved(next,p)&&reply(next,p);if(r&&(r.to===i||r.hero))cls.push('risk')}
-  const promoting=red&&crowned;if(promoting)cls.push('promoting');
+  const promoting=red&&crowned&&i===crownAt;if(promoting)cls.push('promoting');
   const key=t!=='.'&&!wall?(promoting?'p':asset(kind,red)):'';
   const label=t==='.'?'empty':wall?'block':(hero&&!red?'your pawn':red?'red queen':(isBlack(t)?'black ':'')+({P:'pawn',R:'rook',B:'bishop',N:'knight',Q:'queen'})[kind.toUpperCase()]);
   return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}${up&&left?`, a block rises in ${left} move${left>1?'s':''}`:''}">`
@@ -137,7 +149,7 @@ function render(){
    +(key?`<span class="shade"><img src="shadows/${key}.webp" alt="" draggable="false" onerror="this.parentNode.remove()"></span><span class="figure"><img src="${art(key)}" alt="" draggable="false"><i class="ft"></i><i class="tp"></i></span>`:'')
    +(hero&&!done&&t==='*'?'<span class="hero-dot"></span>':'')+'</button>';
  }).join('');
- const at=crowned?state.indexOf('@'):-1;crowned=false;
+ const at=crowned?crownAt:-1;crowned=false;
  for(const r of [...rides]){bind(r);if(!r.els.length)rides.delete(r)}
  tally();
  if(at>=0)promote(at);
@@ -202,7 +214,7 @@ function attempt(from,to){
  if(isBlack(victim))took++;
  let yours=`${before==='*'?'P':before==='@'?'Q':before}${square(from,p)}-${square(to,p)}${isBlack(victim)?' takes '+victim:''}`;
  lastAct=[from,to];state=apply(state,from,to,p);count++;selected=-1;
- crowned=before==='*'&&state[to]==='@';if(crowned)yours+=', promotes';
+ crowned=before==='*'&&state[to]==='@';crownAt=crowned?to:-1;if(crowned)yours+=', promotes';
  if(solved(state,p)){
   const s=score(count),st=starsFor(count);
   if(s>(saved.best[index]||0))saved.best[index]=s;if(st>(saved.stars3[index]||0))saved.stars3[index]=st;keep();
@@ -253,7 +265,7 @@ function kick(g,dx,dy,delay){
 // a block comes up out of its slot (scene3d grows it from the floor by --up) and tosses whatever stood there up and off
 // the board, past the far rail
 function raise(up){
- const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@')taken=t+'k';else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
+ let heroes=[...state].filter(t=>t==='*'||t==='@').length;const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@'){if(heroes-->1)gave++;else taken=t+'k'}else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
  state=up.b;render();
  for(const g of out)kick(g,(Math.random()-.5)*.6,-1,.04);
  haptic(out.length?25:12);snd.rise();if(out.length)snd.kick(.1);
@@ -572,15 +584,19 @@ board.addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.c
 // 200 puzzles in ten chapters (Marcos, 18 Dec): each chapter opens with its number and name, and each theme is a row of
 // four under its own name, the mix last
 function shelf(){
- $('box').innerHTML=puzzles.map((q,i)=>{
+ // bookmarked puzzles keep a shelf of their own at the top of the box (Marcos, 19 Dec: "bookmarked puzzles go into the
+ // puzzle box"), the same tiles, carried there by their own copies
+ const marks=Object.keys(saved.marks).map(Number).filter(i=>saved.marks[i]&&i<shown()).sort((a,b)=>a-b);
+ $('box').innerHTML=(marks.length?`<div class="chap bm"><b data-t="Bookmarks">${t('Bookmarks')}</b><i></i></div>`+marks.map(i=>tileFor(puzzles[i],i,true)).join(''):'')+puzzles.slice(0,shown()).map((q,i)=>{
   const was=puzzles[i-1],ch=q.chapter!=null&&(!was||was.chapter!==q.chapter)?`<div class="chap"><span class="cn">${String(q.chapter+1).padStart(2,'0')}</span><b data-t="${chapters[q.chapter].name}">${t(chapters[q.chapter].name)}</b><i></i></div>`:'';
   const th=q.chapter!=null&&(!was||ch||(q.mix?!was.mix:was.theme!==q.theme||was.mix))?`<div class="th" data-t="${q.mix?'Mix':q.name}">${q.mix?t('Mix'):t(q.name)}</div>`:'';
   return ch+th+tileFor(q,i)}).join('');
 }
-function tileFor(q,i){{
+function tileFor(q,i,bm=false){{
   const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':(q.rise||[]).some(r=>r[0]===j)?'r'+(t==='*'?' h':isBlack(t)?' s':t!=='.'?' p':''):t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
   const b=saved.best[i],st=saved.stars3[i]||0;
-  return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT&&crownCol(q)>=0?' crown':''}" style="--cc:${Math.max(0,crownCol(q))}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
+  const lk=locked(i)&&!b;
+  return `<button class="tile${i===index?' current':''}${lk?' locked':''}${saved.marks[i]?' marked':''}${bm?' bm':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT&&crownCol(q)>=0?' crown':''}" style="--cc:${Math.max(0,crownCol(q))}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${lk?'locked':st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
 }}
 function show(v){
  const from=$(view),to=$(v);if(v===view)return;
@@ -638,7 +654,7 @@ function fly(toHome,i){
  clearTimeout(eatTimer);for(const c of board.querySelectorAll('.arrive'))c.classList.remove('arrive');
  if(toHome)shelf();
  home.hidden=false;play.hidden=false;home.classList.remove('out');play.classList.remove('out');
- const tile=$('box').querySelector(`.tile[data-l="${i}"]`),mini=tile.querySelector('.mini');
+ const tile=(fromBm&&$('box').querySelector(`.tile.bm[data-l="${i}"]`))||$('box').querySelector(`.tile:not(.bm)[data-l="${i}"]`),mini=tile.querySelector('.mini');
  if(toHome){const r=tile.getBoundingClientRect(),h=home.getBoundingClientRect(),foot=h.bottom-120;
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
  // out of its tile a puzzle always starts from its beginning: nothing of a game left half way, or won, is kept (Marcos,
@@ -697,7 +713,32 @@ function fly(toHome,i){
 $('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(t)t.classList.add('press')});
 for(const ev of ['pointerup','pointercancel','pointerleave'])$('box').addEventListener(ev,e=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')});
 $('box').addEventListener('scroll',()=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')},{passive:true});
-$('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;fly(false,+t.dataset.l)});
+// a long press on a tile bookmarks it, or takes the bookmark off (Marcos, 19 Dec: "Long pressing puzzles on main
+// bookmarks then and remove bookmark"): the ribbon drops or lifts, and the shelf at the top gains or gives up the tile
+// with the pressed one held where it is (zero jerks)
+let fromBm=false,holdT=0,held=false,hx=0,hy=0;
+function setMark(i,on){
+ if(on)saved.marks[i]=true;else delete saved.marks[i];keep();
+ if(i===index){$('mark').setAttribute('aria-pressed',on);$('mark').classList.remove('pop');void $('mark').offsetWidth;$('mark').classList.add('pop')}
+}
+$('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('locked')&&!lab())return;held=false;hx=e.clientX;hy=e.clientY;clearTimeout(holdT);
+ holdT=setTimeout(()=>{
+  held=true;const i=+t.dataset.l,on=!saved.marks[i],home=$('home'),y0=t.getBoundingClientRect().top,bm=t.classList.contains('bm');
+  setMark(i,on);haptic(on?[10,40,14]:12);snd.key(on?'on':'off');t.classList.remove('press');
+  for(const x of $('box').querySelectorAll(`.tile[data-l="${i}"]`))x.classList.toggle('marked',on);
+  // the shelf changes once the ribbon has moved, the pressed tile held at its place on the screen
+  setTimeout(()=>{shelf();const n=$('box').querySelector(`.tile${bm&&on?'.bm':':not(.bm)'}[data-l="${i}"]`);if(n){home.scrollTop+=n.getBoundingClientRect().top-y0;n.classList.add('mark-tick')}},on?420:320);
+ },480)});
+$('box').addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-hx,e.clientY-hy)>8)clearTimeout(holdT)},{passive:true});
+for(const ev of ['pointerup','pointercancel'])$('box').addEventListener(ev,()=>clearTimeout(holdT));
+$('box').addEventListener('scroll',()=>clearTimeout(holdT),{passive:true});
+$('box').addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+$('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;
+ if(held){held=false;return}
+ fromBm=t.classList.contains('bm');
+ // a locked one shakes no, a small wobble on a spring, and stays shut
+ if(t.classList.contains('locked')&&!lab()){t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');haptic([8,60,8]);snd.key('nope');return}
+ fly(false,+t.dataset.l)});
 $('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='home')fly(false,index);else fly(true,index)};
 // reset (Marcos, 17 Dec): always a slide to confirm ("Reset requires slide always, even when going back to the menu");
 // at the start, where there is nothing to reset, the slide goes back a puzzle (the menu from the first). A keyboard press, or Repeat on the win card, acts straight away.
@@ -815,7 +856,8 @@ $('eva').onclick=async()=>{
  render();board.children[f]?.classList.add('hint-from');board.children[to]?.classList.add('hint-to');busy=true;
  evaTimer=setTimeout(()=>{busy=false;board.querySelectorAll('.hint-from,.hint-to').forEach(c=>c.classList.remove('hint-from','hint-to'));if(state===at&&index===puzzle)attempt(f,to);evaText='';tally()},reduce.matches?0:420);
 };
-$('next').onclick=()=>{snd.key('open');open((index+1)%puzzles.length)};
+$('next').onclick=()=>{snd.key('open');open((index+1)%shown())};
+$('mark').onclick=()=>{const on=!saved.marks[index];setMark(index,on);haptic(on?[10,40,14]:12);snd.key(on?'on':'off')};
 // back one move: yours and black's answer to it (Marcos, 17 Dec)
 $('undo').onclick=()=>{
  if(view!=='play'||busy||ending||!history.length||solved(state,p))return;snd.undo();

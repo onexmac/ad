@@ -3,7 +3,7 @@
 // (lost + black left)*100 + moves, and the search stops once nothing left in the queue can beat the best win.
 import {moves,turn,solved,lost,isSentry} from './engine.js';
 const blacks=b=>{let k=0;for(const t of b)if(isSentry(t))k++;return k};
-const whites=b=>{let k=0;for(const t of b)if(/[RBNQ]/.test(t))k++;return k};
+const whites=b=>{let k=0;for(const t of b)if(/[RBNQ*@]/.test(t))k++;return k};   // pawns too: a puzzle may start with up to three
 export function material(start,p,cap=3000000){
   // with rising blocks a position is also the move it is at (p.count0 is the move the search starts from), until the last
   // block is up; the cost's last two digits are the moves made

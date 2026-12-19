@@ -613,7 +613,7 @@ export function fly() {if (!go()) return; const t = now(), k = song.key; shushRu
 // the keys: a note or two of the chord on the next sixteenth, up to open or turn on, down to close or turn off
 export function key(kind = 'tap') {
   if (!go()) return; const t = grid(), ts = tones(chordAt(t), 72, 88);
-  const seq = {open: [0, 1, 2], close: [2, 1, 0], on: [1, 3], off: [3, 1], tap: [1], lang: [0, 2, 4, 3]}[kind] || [1];
+  const seq = {open: [0, 1, 2], close: [2, 1, 0], on: [1, 3], off: [3, 1], tap: [1], lang: [0, 2, 4, 3], nope: [1, 0]}[kind] || [1];
   seq.forEach((i, k) => celesta(t + k * S16 / 2, ts[i] ?? ts[0], .13, .7)); bump(.02);
 }
 // the reset slider's notches, a step up the chord each, and its slam

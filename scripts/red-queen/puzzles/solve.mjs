@@ -68,18 +68,41 @@ export function narrowness(S) {
   return {nar: +nar.toFixed(2), only};
 }
 
-const VAL = {P: 1, N: 3, B: 3, R: 5, Q: 9}, isBlack = t => /^[nbrq]$/.test(t);
+// material in points, as the game counts it (game.js haul): your pieces standing and the black ones taken, every pawn and
+// red queen a point less the one you crown (a puzzle may start with up to three pawns)
+const VAL = {P: 1, N: 3, B: 3, R: 5, Q: 9, '*': 1, '@': 1}, isBlack = t => /^[nbrq]$/.test(t);
+const haulOf = (p, x) => {let v = -1; for (const t of x) if (VAL[t]) v += VAL[t]; for (const t of p.start) if (isBlack(t)) v += VAL[t.toUpperCase()]; for (const t of x) if (isBlack(t)) v -= VAL[t.toUpperCase()]; return v};
+// the careless win: always a fastest move, black answering as the game does (off the table, grabbing what it can where
+// that costs it nothing). What it ends with, against the best material win, is what the puzzle has at stake (Marcos,
+// 19 Dec: "the key on grand master is to ... master material")
+export function quick(p, S) {
+  const last = Math.max(0, ...(p.rise || []).map(r => r[1]));
+  let b = p.start, c = 0;
+  for (let k = 0; k < 80 && !solved(b, p) && !lost(b); k++) {
+    let best = null, bv = Infinity;
+    for (const [f, to] of whiteMoves(b, p)) {
+      let a = apply(b, f, to, p); if (solved(a, p)) {best = [f, to]; bv = 0; break}
+      if (last) a = riseAt(a, p, c + 1).b; if (lost(a)) continue;
+      let v = 0; for (const r of blackAnswers(a, p)) {if (lost(r)) {v = Infinity; break} const j = S.id.get(S.key(r, c + 1)); v = Math.max(v, j === undefined || S.dist[j] < 0 ? Infinity : S.dist[j])}
+      if (v < bv) {bv = v; best = [f, to]}
+    }
+    if (!best) break;
+    b = turn(b, best[0], best[1], p, ++c);
+  }
+  return solved(b, p) ? haulOf(p, b) : null;
+}
 // the puzzle record the game reads: the best material win (take, lose, par, line, worth) with black defending off the table
-export function record(p, S) {
+export function record(p, S, cap) {
   const table = new Map(); S.nodes.forEach(([b, c], i) => {if (!p.rise) table.set(b, S.dist[i])});
   useTable(p.goal, p.rise ? null : table);
-  const m = material(p.start, p);
+  const m = material(p.start, p, cap);
   useTable(-1, null);
   if (!m) return null;
   let b = p.start; useTable(p.goal, p.rise ? null : table);
   const boards = [b]; m.path.forEach(([f, t], k) => {b = turn(b, f, t, p, k + 1); boards.push(b)});
   useTable(-1, null);
   if (!solved(b, p)) return null;
-  const haul = x => {let v = 0; for (const t of x) if (VAL[t]) v += VAL[t]; for (const t of p.start) if (isBlack(t)) v += VAL[t.toUpperCase()]; for (const t of x) if (isBlack(t)) v -= VAL[t.toUpperCase()]; return v};
-  return {take: m.taken, lose: m.lost, worth: haul(b), par: m.moves, fewest: S.forced, forced: S.forced, line: m.path, boards};
+  const worth = haulOf(p, b);
+  useTable(p.goal, p.rise ? null : table); const q = quick(p, S); useTable(-1, null);
+  return {take: m.taken, lose: m.lost, worth, stake: q == null ? 0 : Math.max(0, worth - q), par: m.moves, fewest: S.forced, forced: S.forced, line: m.path, boards};
 }
