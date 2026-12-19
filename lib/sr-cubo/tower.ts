@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, copy, crates, emptyOcc, fill, free, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
-import { BACK, cubeDesk, GAP, SLIP, TV_MS, type Release } from "./menu";
+import { BACK, cubeDesk, GAP, TV_MS, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -217,8 +217,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
-    // (and the order slip's tray under the truck, at the truck's size: menu.ts)
-    const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * (truckH + SLIP) + GAP;
+    const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     return Math.max(2, Math.floor(fit * dpr) / dpr);

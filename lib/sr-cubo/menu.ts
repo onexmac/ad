@@ -77,8 +77,9 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
-/** The order slip's room under the truck, in the look's pixels (tower.css: 5 for its posts and 29 for its tray, less the 2 tucked under the foot, and 1 to spare). */
-export const SLIP = 33;
+/** The order slip's room on the truck's left, in the look's pixels (tower.css: its tray 26 and the 3 of its posts that
+ * show, and 1 to spare). */
+export const SIDE = 30;
 // the boards' frame, rim to well: the rim, the steel band (2), the double line (2) (tower.css)
 const EDGE = 5;
 /** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
@@ -159,12 +160,12 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const truck = el("div", "sc-panel sc-truck sc-box");
   // (each in a steel frame: its well, and a clamp on either side; tower.css)
   const framed = (p: HTMLElement) => p.append(el("i", "sc-well"), el("i", "sc-clamp sc-clamp-l"), el("i", "sc-clamp sc-clamp-r"));
-  // the order slip, a gear of the truck's steel that grows down out of its foot when the truck wants colours, the
-  // colours in it as squares, lit as each comes in; the warehouse moves down to make room for it (Marcos, 19 Dec: "The
-  // color quota is not clear. When it is needed make ui gear grow here", circling the truck's foot). Not the truck's
-  // child: the truck clips to its own outline.
+  // the order slip, a tray of the truck's steel that grows out of its left side when the truck wants colours, the
+  // packages it wants stacked in it, each gone as its colour comes in; the gauge on the right, the slip on the left
+  // (Marcos, 19 Dec: "The color quota is not clear. When it is needed make ui gear grow here", then "Do the checklist
+  // package but on the left side, vertical"). Not the truck's child: the truck clips to its own outline.
   const slip = el("div", "sc-slip"), gear = el("div", "sc-gear");
-  gear.append(el("i", "sc-post sc-post-l"), el("i", "sc-post sc-post-r"), orderBox, el("i", "sc-gclamp sc-gclamp-l"), el("i", "sc-gclamp sc-gclamp-r"));
+  gear.append(el("i", "sc-post sc-post-t"), el("i", "sc-post sc-post-b"), orderBox, el("i", "sc-gclamp sc-gclamp-t"), el("i", "sc-gclamp sc-gclamp-b"));
   slip.append(gear);
   panel.append(tower); framed(panel); framed(truck); stage.append(panel, slip, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
@@ -213,29 +214,28 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   let swapT: number[] = [], swapA: Animation[] = [];
   // the two panels' places: the truck over the warehouse, smaller, on a whole pixel, the pair in the middle of the
   // stage; Flip swaps their places, sizes kept (as big as TRUCK_BACK if the stage holds it, never smaller than BACK).
-  // The slip's room is kept out of the truck's size, so the truck never changes size when the slip comes or goes.
+  // The slip's room on the truck's left is kept whether it's out or not, so the truck never changes size for it.
   function boards() {
     const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
     const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
-    const TH = truck.offsetHeight, PH = panel.offsetHeight, roomT = (S - PH - G) / (TH + SLIP * u);
+    const TH = truck.offsetHeight, PH = panel.offsetHeight, TW = truck.offsetWidth, L = stage.clientWidth / 2;
+    const roomT = Math.min((S - PH - G) / TH, (L - 2) / (TW / 2 + SIDE * u));
     const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
-    const X = asking ? SLIP * u * bt : 0;
-    const top = snap(Math.max(0, (S - PH - G - TH * bt - X) / 2));
+    const top = snap(Math.max(0, (S - PH - G - TH * bt) / 2));
     truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
     // (in the middle, over the warehouse's middle, gauge and all, its edge on a whole pixel: Marcos, 19 Dec, "And
     // center the truck with the warehouse"; it scales about its top middle)
-    const L = stage.clientWidth / 2, TW = truck.offsetWidth;
     const bl = Math.round((L - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2;
     truck.style.setProperty("--bl", `${bl}px`);
-    panel.style.setProperty("--fy", `${snap(top + TH * bt + X + G)}px`);
+    panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
     // (flipped: the warehouse up top, the truck below it)
     panel.style.setProperty("--fy2", `${top}px`); truck.style.setProperty("--by2", `${snap(top + PH + G)}px`);
-    // the slip under the middle of the truck's bed, scaled as the truck is, its top tucked under the truck's foot
-    const cx = L + bl + TW / 2 + ((4 * u + TW - 14 * u) / 2 - TW / 2) * bt;
+    // the slip off the truck's left side at its middle, scaled as the truck is, its posts tucked behind the truck's side
+    const left = L + bl + (TW / 2) * (1 - bt);
     slip.style.setProperty("--ss", String(bt));
-    slip.style.setProperty("--sx", `${Math.round(cx * dpr) / dpr}px`);
-    slip.style.setProperty("--sy", `${snap(top + (TH - 2 * u) * bt)}px`);
-    slip.style.setProperty("--sy2", `${snap(top + PH + G + (TH - 2 * u) * bt)}px`);
+    slip.style.setProperty("--sx", `${Math.round((left + 2 * u * bt) * dpr) / dpr}px`);
+    slip.style.setProperty("--sy", `${snap(top + (TH * bt) / 2)}px`);
+    slip.style.setProperty("--sy2", `${snap(top + PH + G + (TH * bt) / 2)}px`);
   }
   let asking = false, folding = 0;
   // how many colours the truck still wants: the tray out while any, folded once none (after the last one's hop; now:

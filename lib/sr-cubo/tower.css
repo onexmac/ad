@@ -137,47 +137,49 @@ html, body { margin: 0; background: #000; }
 @keyframes sc-sten { 50% { background: color-mix(in srgb, var(--sten) 40%, transparent); } }
 .sc-sten.sc-done { visibility: hidden; animation: none; }
 .sc-level { display: flex; align-items: center; gap: calc(var(--u) * 2); }
-/* the order slip: a tray of the truck's own steel bolted under its foot on two posts, honey clamps at its sides, a chain
-   for a floor; on it the very packages the truck wants, one of each colour, each gone as its colour comes in; with all
-   in, the tray folds back up into the truck (Marcos, 19 Dec: "When it is needed make ui gear grow here", "The dot has
-   to be the real package color, and then it goes away after the color gets put in. I don't like the design it feels
-   like and afterthougth"). menu.ts sets its middle under the bed's middle and scales it as the truck is. Its steel dims
-   with the truck (--dim), its packages never. */
-.sc-slip { position: absolute; left: var(--sx, 0); top: var(--sy, 0); z-index: 0; translate: -50% 0; scale: var(--ss, 1); transform-origin: 50% 0;
+/* the order slip: a tray of the truck's own steel bolted to its left side on two posts, honey clamps top and foot, a
+   chain down its left; in it, stacked, the very packages the truck wants, one of each colour (one from truck 6, two
+   from 11, three from 16), each gone as its colour comes in; with all in, the tray folds back into the truck's side.
+   The gauge on the right, the slip on the left (Marcos, 19 Dec: "When it is needed make ui gear grow here", "The dot
+   has to be the real package color, and then it goes away after the color gets put in. I don't like the design it
+   feels like and afterthougth", "Do the checklist package but on the left side, vertical"). menu.ts sets its right
+   edge at the truck's side and its middle at the truck's, and scales it as the truck is. Its steel dims with the truck
+   (--dim), its packages never. */
+.sc-slip { position: absolute; left: var(--sx, 0); top: var(--sy, 0); z-index: 0; translate: -100% -50%; scale: var(--ss, 1); transform-origin: 100% 50%;
   --dim: 0.7; pointer-events: none; transition: top 0.36s steps(9, end), opacity 0.12s steps(2, end); }
 .sc-stage.sc-flipped > .sc-slip { top: var(--sy2, var(--sy, 0)); z-index: 1; --dim: 1; }
 .sc-stage.sc-swapping > .sc-slip { opacity: 0; transition: none; }
-.sc-gear { position: relative; padding-top: calc(var(--u) * 5); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.2s steps(5, end); }
-.sc-asks > .sc-slip > .sc-gear { transform: none; transition: transform 0.3s steps(7, end) 0.3s; }
+.sc-gear { position: relative; padding-right: calc(var(--u) * 5); transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.2s steps(5, end); }
+.sc-asks > .sc-slip > .sc-gear { transform: none; transition: transform 0.3s steps(7, end) 0.15s; }
 .sc-matching .sc-slip, .sc-asyncing .sc-slip, .sc-touring .sc-slip { display: none; }
-.sc-post { position: absolute; top: 0; width: calc(var(--u) * 4); height: calc(var(--u) * 6); background: var(--fr); filter: brightness(var(--dim));
-  box-shadow: inset var(--u) 0 0 var(--fr-hi), inset calc(var(--u) * -1) 0 0 var(--fr-lo); }
-.sc-post::after { content: ""; position: absolute; left: var(--u); top: calc(var(--u) * 3); width: calc(var(--u) * 2); height: var(--u); background: var(--honey); box-shadow: 0 var(--u) 0 var(--honey-lo); }
-.sc-post-l { left: calc(var(--u) * 6); }
-.sc-post-r { right: calc(var(--u) * 6); }
-.sc-gclamp { position: absolute; top: calc(var(--u) * 14); width: calc(var(--u) * 3); height: calc(var(--u) * 10); filter: brightness(var(--dim));
-  background: linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) 0 calc(100% - var(--u)), var(--honey-lo) 0); box-shadow: 0 0 0 var(--u) var(--honey-sh); }
-.sc-gclamp-l { left: calc(var(--u) * -2); }
-.sc-gclamp-r { right: calc(var(--u) * -2); }
-.sc-order { position: relative; isolation: isolate; display: flex; min-width: calc(var(--u) * 30); justify-content: center; padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 6);
-  clip-path: polygon(0 calc(var(--u) * 2), var(--u) calc(var(--u) * 2), var(--u) var(--u), calc(var(--u) * 2) var(--u), calc(var(--u) * 2) 0, calc(100% - calc(var(--u) * 2)) 0, calc(100% - calc(var(--u) * 2)) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(var(--u) * 2), 100% calc(var(--u) * 2), 100% calc(100% - calc(var(--u) * 2)), calc(100% - var(--u)) calc(100% - calc(var(--u) * 2)), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - calc(var(--u) * 2)) calc(100% - var(--u)), calc(100% - calc(var(--u) * 2)) 100%, calc(var(--u) * 2) 100%, calc(var(--u) * 2) calc(100% - var(--u)), var(--u) calc(100% - var(--u)), var(--u) calc(100% - calc(var(--u) * 2)), 0 calc(100% - calc(var(--u) * 2))); }
+.sc-post { position: absolute; right: 0; width: calc(var(--u) * 6); height: calc(var(--u) * 4); background: var(--fr); filter: brightness(var(--dim));
+  box-shadow: inset 0 var(--u) 0 var(--fr-hi), inset 0 calc(var(--u) * -1) 0 var(--fr-lo); }
+.sc-post::after { content: ""; position: absolute; left: calc(var(--u) * 2); top: var(--u); width: var(--u); height: calc(var(--u) * 2); background: var(--honey); box-shadow: var(--u) 0 0 var(--honey-lo); }
+.sc-post-t { top: calc(var(--u) * 7); }
+.sc-post-b { bottom: calc(var(--u) * 7); }
+.sc-gclamp { position: absolute; left: calc((100% - var(--u) * 5) / 2 - var(--u) * 5); width: calc(var(--u) * 10); height: calc(var(--u) * 3); filter: brightness(var(--dim));
+  background: linear-gradient(90deg, var(--honey-hi) 0 var(--u), var(--honey) 0 calc(100% - var(--u)), var(--honey-lo) 0); box-shadow: 0 0 0 var(--u) var(--honey-sh); }
+.sc-gclamp-t { top: calc(var(--u) * -2); }
+.sc-gclamp-b { bottom: calc(var(--u) * -2); }
+.sc-order { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: calc(var(--u) * 30); justify-content: center;
+  padding: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 6); clip-path: polygon(0 calc(var(--u) * 2), var(--u) calc(var(--u) * 2), var(--u) var(--u), calc(var(--u) * 2) var(--u), calc(var(--u) * 2) 0, calc(100% - calc(var(--u) * 2)) 0, calc(100% - calc(var(--u) * 2)) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(var(--u) * 2), 100% calc(var(--u) * 2), 100% calc(100% - calc(var(--u) * 2)), calc(100% - var(--u)) calc(100% - calc(var(--u) * 2)), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - calc(var(--u) * 2)) calc(100% - var(--u)), calc(100% - calc(var(--u) * 2)) 100%, calc(var(--u) * 2) 100%, calc(var(--u) * 2) calc(100% - var(--u)), var(--u) calc(100% - var(--u)), var(--u) calc(100% - calc(var(--u) * 2)), 0 calc(100% - calc(var(--u) * 2))); }
 .sc-order::before { content: ""; position: absolute; inset: 0; z-index: -1; filter: brightness(var(--dim));
   box-shadow: inset 0 var(--u) 0 var(--fr-hi), inset var(--u) 0 0 var(--fr-hi), inset calc(var(--u) * -1) 0 0 var(--fr-lo), inset 0 calc(var(--u) * -1) 0 var(--fr-lo);
   background:
-    repeating-linear-gradient(90deg, var(--fr-link) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 4) bottom calc(var(--u) * 5) / calc(100% - var(--u) * 8) var(--u) no-repeat,
-    repeating-linear-gradient(90deg, var(--fr-lo) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 4) bottom calc(var(--u) * 4) / calc(100% - var(--u) * 8) var(--u) no-repeat,
+    repeating-linear-gradient(180deg, var(--fr-link) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 4) top calc(var(--u) * 4) / var(--u) calc(100% - var(--u) * 8) no-repeat,
+    repeating-linear-gradient(180deg, var(--fr-lo) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 5) top calc(var(--u) * 4) / var(--u) calc(100% - var(--u) * 8) no-repeat,
     linear-gradient(var(--well), var(--well)) calc(var(--u) * 4) calc(var(--u) * 4) / calc(100% - var(--u) * 8) calc(100% - var(--u) * 8) no-repeat,
     linear-gradient(var(--fr-edge), var(--fr-edge)) calc(var(--u) * 3) calc(var(--u) * 3) / calc(100% - var(--u) * 6) calc(100% - var(--u) * 6) no-repeat,
     var(--fr); }
-.sc-chip { display: block; flex: none; box-sizing: border-box; width: calc(var(--u) * 18); height: calc(var(--u) * 18); padding: 0 var(--u); overflow: hidden; }
+.sc-chip { display: block; flex: none; box-sizing: border-box; width: calc(var(--u) * 16); height: calc(var(--u) * 20); padding: var(--u) 0; overflow: hidden; }
 .sc-chip svg { display: block; width: calc(var(--u) * 16); height: calc(var(--u) * 18); }
 /* (its colour in: the package hops, shrinks away, and its place closes; the last one leaves its place for the fold) */
 .sc-chip.sc-gone { animation: sc-chip-gone 0.5s steps(10, end) forwards; }
 .sc-done .sc-chip.sc-gone { animation-name: sc-chip-last; }
 .sc-chip.sc-out { display: none; }
-@keyframes sc-chip-gone { 0% { transform: none; } 30% { transform: translateY(calc(var(--u) * -3)) scale(1.15); opacity: 1; width: calc(var(--u) * 18); padding: 0 var(--u); }
-  60% { transform: scale(0); opacity: 0; width: calc(var(--u) * 18); padding: 0 var(--u); } 100% { transform: scale(0); opacity: 0; width: 0; padding: 0; } }
-@keyframes sc-chip-last { 0% { transform: none; } 40% { transform: translateY(calc(var(--u) * -3)) scale(1.15); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+@keyframes sc-chip-gone { 0% { transform: none; } 30% { transform: translateX(calc(var(--u) * -3)) scale(1.15); opacity: 1; height: calc(var(--u) * 20); padding: var(--u) 0; }
+  60% { transform: scale(0); opacity: 0; height: calc(var(--u) * 20); padding: var(--u) 0; } 100% { transform: scale(0); opacity: 0; height: 0; padding: 0; } }
+@keyframes sc-chip-last { 0% { transform: none; } 40% { transform: translateX(calc(var(--u) * -3)) scale(1.15); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
 .sc-load svg { display: block; width: 100%; height: 100%; }
 .sc-pop-in { animation: sc-pop-in 0.36s steps(6, end); }
 .sc-drop { animation: sc-drop 0.42s steps(7, end); }
