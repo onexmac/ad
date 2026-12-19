@@ -271,7 +271,7 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
-export function iconSvg(round = false, drop = ICON_DROP) {
+export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
@@ -288,9 +288,13 @@ export function iconSvg(round = false, drop = ICON_DROP) {
     + '<g shape-rendering="crispEdges">';
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
-  // (and bigger, each of his pixels three of the icon's, not two: bolder strokes, so the depth iOS gives a home screen
-  // icon reads as part of him and not a smudge: Marcos, 19 Dec, "Why did you put a shadow on the icon face?")
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 3).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
+  // rim: a hairline of his honey at the very edge, all round, for the icon iOS puts on a home screen. iOS 26 takes the
+  // colour at a web icon's edge for its background and lifts every other shape off it as glass, with a bevel and a
+  // shadow; with one colour all round the edge it finds nothing to lift and draws the icon as it is. Its own mask hides
+  // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
+  // the shadow to be gone")
+  if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${k.M}" stroke-width="${rim}"/>`;
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }

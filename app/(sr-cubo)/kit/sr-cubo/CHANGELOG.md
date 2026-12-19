@@ -60,11 +60,24 @@ From the lab, before the first push:
 - **0.7.5** A drag is never a tap to iOS: sound opens only on a tap, so a screen that starts with a drag (the
   tutorial, its Skip slider) must ask for a tap first, and play something silent inside it ("There's no sound in the
   tutorial, everywhere else yes").
-- **0.7.6** The soft shadow round the icon's face on a home screen is iOS's own glass, not ours: the file is three flat
-  colours. Check the served file before blaming it; what we can do is draw the face bold enough to carry it ("Why did you
-  put a shadow on the icon face?").
+- **0.7.7** The shadow round the icon's face on a home screen is iOS 26's glass: it takes the colour at a web icon's
+  edge for the background and lifts every other shape off it with a bevel and a shadow. Keep one colour all round the
+  very edge (a hairline of honey) and leave the face alone; making it bigger was the wrong fix ("Don't change the face.
+  I just need the shadow to be gone").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.7.7 · 2026-12-19 13:37
+
+**Claude:** Sr. Cubo's face is back to the one you know, and the icon now wears a honey hairline round its very edge. iOS 26 looks at a web icon's edge to decide what's background, and lifts anything else off it as glass, shadow and all; with honey all the way round, there's nothing left to lift.
+
+Bug reported by Marcos, 19 Dec: "What!? No no", "Don't change the face. I just need the shadow to be gone".
+
+- Cause: 0.7.6 answered the shadow by drawing the face half again as big, which nobody asked for. The face is back to 0.7.5's, pixel for pixel.
+- The shadow itself: iOS 26 reads the colour at a home screen icon's edge as its background and renders every other shape as a glass layer with a bevel and a shadow. Our edge was honey on three sides and the light top on the fourth, so the face and the top were lifted off as glass.
+- The icon iOS takes (apple-icon.png) is now 1020 across, seventeen to each of the icon's pixels, with a hairline of honey 6 wide at its very edge, all round: one colour at the edge, nothing to lift. iOS's own mask hides most of the line. This is the fix another web app tested on iOS 26 against eight other tries; it hasn't been tried on Marcos's phone yet.
+- Don't: change the face to dodge the glass. Don't: leave two colours at the icon's edge.
+- iOS keeps the icon it took when Sr. Cubo was added: take him off the home screen and add him again.
 
 ## 0.7.6 · 2026-12-19 13:34
 
