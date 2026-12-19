@@ -54,7 +54,7 @@ Asked by Marcos, 19 Dec: "Can we add the double tap from the cubes to be able to
 - The two are the line under the finger and the next one on the finger's side of its place (above or below its middle for a row, left or right for a column); at the edge of the warehouse, the one on the other side. A Sr. Cubo or a cubo across lines still takes its lines along, so a double can be three.
 - A single tap now waits those 0.26 s before its line steps, so it can still become a double, and no longer (The Cubes' 2.6.7 lesson). A drag, a hold and Cargo's tap to load don't wait.
 - How to Play says it: Double tap, or tap and drag, for two lines.
-- [#PR]
+- ([#560](https://github.com/onexmac/nerv/pull/560))
 
 ## 0.4.1 · 2026-12-19 08:36
 
