@@ -1,7 +1,7 @@
 // eva02, the puzzle maker (Marcos, 19 Dec: "Give me an eva02 with a 8x4 (tall) board and put a piece picker on the
 // bottom of the ui. Make it so you can read where I place the pieces"). The tall tray, 4 wide and 8 deep with its ledge
 // below, rendered as the game's is (render-set.py, RS_ROWS=8), the game's sprites standing on it by their foot, and a
-// picker of seven keys a row in the game's bar: white above, black below. A tap on a key picks it, a tap on a square
+// picker of eight keys a row, white above, black below, folded into a floating key at the foot until it is wanted. A tap on a key picks it, a tap on a square
 // sets it there (again, takes it off); a piece is dragged from a key to a square, from a square to another, or off the
 // tray to take it away. Each sketch is saved as it changes: to the artifact's db (sketches/<id>), where Claude reads it,
 // and to this device.
@@ -10,7 +10,7 @@ import tall from './tall/tall.js';
 import {haptic} from './haptic.js';
 
 const $ = (id) => document.getElementById(id);
-const rs = $('rs'), board = $('board'), shell = $('shell'), stage = $('stage'), picks = $('picks');   // the picker is out for now (Marcos, 19 Dec: "Remove the picker"): its code stays for when it comes back
+const rs = $('rs'), board = $('board'), shell = $('shell'), stage = $('stage'), picks = $('picks'), bar = $('bar'), fabK = $('fabK');
 for (const [k, v] of Object.entries({...sprite.css, ...tall.css})) rs.style.setProperty('--' + k, v);
 $('trayLight').src = 'tall/light.webp'; $('trayDark').srcset = 'tall/dark.webp';
 
@@ -120,17 +120,32 @@ function put(i, t) {
 }
 
 // ---------- the picker ----------
-let tool = picks ? '*' : null;
+// folded, it is a round key at the foot showing the piece last picked; a tap opens it, 2xpop (make.css), and its close
+// key grows in where the round one was. A tap on a square sets the picked piece only while it is open.
+let tool = null, last = '*', open = false;
 const keys = {};
-for (const t of picks ? [...ROW1, ...ROW2] : []) {
-  const k = document.createElement('button'); k.type = 'button'; k.className = 'pick'; k.dataset.t = t;
-  k.setAttribute('aria-label', t === 'goal' ? 'Red square' : t === 'erase' ? 'Erase' : `${P[t][2]} ${P[t][1]}`);
-  k.innerHTML = (t === 'erase' ? '<svg class="ic" viewBox="0 0 24 24"><path d="M9 20h10"/><path d="M15.5 4.5l4 4-9.5 9.5H6l-2-2L15.5 4.5z"/><path d="M10 10l4 4"/></svg>'
+for (const t of [...ROW1, ...ROW2, 'close']) {
+  const k = document.createElement('button'); k.type = 'button'; k.className = 'pick' + (t === 'close' ? ' x' : ''); k.dataset.t = t;
+  k.setAttribute('aria-label', t === 'close' ? 'Fold the picker' : t === 'goal' ? 'Red square' : t === 'erase' ? 'Erase' : `${P[t][2]} ${P[t][1]}`);
+  k.innerHTML = t === 'close' ? '<svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>'
+    : (t === 'erase' ? '<svg class="ic" viewBox="0 0 24 24"><path d="M9 20h10"/><path d="M15.5 4.5l4 4-9.5 9.5H6l-2-2L15.5 4.5z"/><path d="M10 10l4 4"/></svg>'
     : t === 'goal' ? '<span class="pc tile"></span>' : `<span class="pc">${fig(t)}</span>`) + `<span class="nm">${NAMES[t]}</span>`;
   picks.append(k); keys[t] = k;
 }
-const choose = (t) => {tool = t; for (const [x, k] of Object.entries(keys)) k.setAttribute('aria-pressed', x === t)};
-if (picks) choose(tool);
+const face = (t) => {$('fabPc').className = 'pc' + (t === 'goal' ? ' tile' : t === 'erase' ? ' ic' : '');
+  $('fabPc').innerHTML = t === 'goal' ? '' : t === 'erase' ? keys.erase.querySelector('svg').outerHTML : fig(t)};
+const choose = (t) => {tool = t; last = t; face(t); for (const [x, k] of Object.entries(keys)) k.setAttribute('aria-pressed', x === t)};
+function fold(o) {
+  if (o === open) return; open = o;
+  bar.classList.toggle('open', o); rs.classList.toggle('picking', o);
+  fabK.setAttribute('aria-expanded', o); picks.inert = !o; fabK.inert = o;
+  if (o) choose(last); else {tool = null; for (const k of Object.values(keys)) k.setAttribute('aria-pressed', false)}
+  haptic(o ? 8 : 6); tock(o ? 1 : 0);
+}
+const span = () => rs.style.setProperty('--pw', rs.clientWidth - 16 + 'px');
+addEventListener('resize', span); span(); face(last); picks.inert = true;
+fabK.onclick = () => fold(true); keys.close.onclick = () => fold(false);
+addEventListener('keydown', (e) => {if (e.key === 'Escape' && open) fold(false)});
 
 // ---------- touch: a tap, or a piece carried ----------
 let g = null;
@@ -138,14 +153,15 @@ const cellAt = (x, y) => {const e = document.elementFromPoint(x, y)?.closest?.('
 addEventListener('pointerdown', (e) => {
   if (e.button > 0 || g) return;
   const k = e.target.closest?.('.pick'), c = e.target.closest?.('.cell');
-  if (k) g = {src: 'pick', t: k.dataset.t, x0: e.clientX, y0: e.clientY, id: e.pointerId};
+  if (k && k.dataset.t === 'close' || !k && open && e.target.closest?.('#bar')) g = {src: 'bar', x0: e.clientX, y0: e.clientY, id: e.pointerId};
+  else if (k) g = {src: 'pick', t: k.dataset.t, x0: e.clientX, y0: e.clientY, id: e.pointerId};
   else if (c && board.contains(c)) {
     const i = +c.dataset.i, t = cur.cells[i];
     g = {src: 'cell', from: i, t: t !== '.' ? t : cur.goal === i ? 'goal' : null, x0: e.clientX, y0: e.clientY, id: e.pointerId};
   }
 });
 addEventListener('pointermove', (e) => {
-  if (!g || e.pointerId !== g.id) return;
+  if (!g || e.pointerId !== g.id || g.src === 'bar') return;
   if (!g.held) {
     if (!g.t || g.t === 'erase' || Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 8) return;
     const cw = cellsEl[0].getBoundingClientRect();
@@ -162,6 +178,11 @@ addEventListener('pointermove', (e) => {
 function end(e) {
   if (!g || e.pointerId !== g.id) return;
   const s = g; g = null;
+  if (s.src === 'bar') {   // the close key, or the panel pulled down or swiped right
+    const dx = e.clientX - s.x0, dy = e.clientY - s.y0;
+    if (e.type !== 'pointercancel' && (dy > 40 || dx > 60)) fold(false);   // a tap on the close key folds it on its click, below,
+    return;                                                                  // so the click can't land on the round key it leaves
+  }
   if (s.over >= 0) cellsEl[s.over]?.classList.remove('over');
   if (!s.held) {   // a tap
     if (s.src === 'pick') {choose(s.t); haptic(6)} else if (tool) put(s.from, tool);
@@ -181,7 +202,7 @@ function end(e) {
   paint(); if (to >= 0 && s.t !== 'goal') land(to); tock(to >= 0 ? 1 : 0); haptic(8); changed();
 }
 addEventListener('pointerup', end); addEventListener('pointercancel', end);
-board.addEventListener('contextmenu', (e) => e.preventDefault()); picks?.addEventListener('contextmenu', (e) => e.preventDefault());
+board.addEventListener('contextmenu', (e) => e.preventDefault()); bar.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ---------- a wooden tock, quiet ----------
 let ac = null;
