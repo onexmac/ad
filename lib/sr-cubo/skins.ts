@@ -271,7 +271,7 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
-export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
+export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean } = {}) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
@@ -279,12 +279,18 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
   // top meets the front is vector too, edge to edge, flat across and bending down a little into each corner, the top in
   // light above it ("curve a little bit the highlight line of the face border so it feels right"; "In vector and all
   // the way"). Only his face is pixels. round: the icon's curve drawn here, for the icons no one masks (icon.png).
-  const N = 60, P = 4, k = SHADES.gold, Y = 4.5, C = +(N * 0.2237).toFixed(3);
+  // look (eva01, trying): k his colour (the keys' honey by default); lit: his front lit from inside, as a cubo glows
+  // with Cargo on, the top flat and lit (Marcos, 19 Dec: "For the icon can we use sr. Cubo standard color?", "Let's try
+  // him lighted")
+  const N = 60, P = 4, k = look.k ?? SHADES.gold, Y = 4.5, C = +(N * 0.2237).toFixed(3);
+  const glow = look.lit ? lightOf(k) : null, at = glow ? lightAt(glow.LV, [0, 6, N - 1, N - 1], 16, 8) : null;
   // (the line's middle on the old pixel row; each end a quarter of an ellipse, the corner's width across, drop down)
   const line = `M0 ${Y + drop}A${C} ${drop} 0 0 1 ${C} ${Y}H${N - C}A${C} ${drop} 0 0 1 ${N} ${Y + drop}`;
-  let pix = `<rect width="${N}" height="${N}" fill="${k.M}"/>`
-    + `<path d="${line}V0H0Z" fill="${k.L}"/>`
-    + `<path d="${line}" fill="none" stroke="${k.H}" stroke-width="1"/>`
+  let front = `<rect width="${N}" height="${N}" fill="${k.M}"/>`;
+  if (at) { front = '<g shape-rendering="crispEdges">'; for (let y = 0; y < N; y++) front += runs(N, y, (x) => at(x, y)); front += "</g>"; }
+  let pix = front
+    + `<path d="${line}V0H0Z" fill="${glow ? glow.top : k.L}"/>`
+    + `<path d="${line}" fill="none" stroke="${glow ? "#ffffff" : k.H}" stroke-width="1"/>`
     + '<g shape-rendering="crispEdges">';
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
@@ -294,7 +300,7 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
   // shadow; with one colour all round the edge it finds nothing to lift and draws the icon as it is. Its own mask hides
   // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
   // the shadow to be gone")
-  if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${k.M}" stroke-width="${rim}"/>`;
+  if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${glow ? glow.top : k.M}" stroke-width="${rim}"/>`;
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
