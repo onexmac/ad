@@ -117,10 +117,13 @@ EBONY = wood('Ebonised boxwood', (.016, .012, .010), (.008, .006, .005), rough=.
 # queen approach"): the same crimson stain, over boxwood it comes out scarlet, over ebonised wood garnet. The bead says
 # whose she is: boxwood for white, ebony for black.
 SCARLET = wood('Scarlet stain', (.88, .15, .05), (.70, .09, .03), rough=.4, grain=.2)
-# and lacquered, a touch glossier than every other piece (Marcos, 19 Dec: "May be the scarlet queen can be a bit glossier
+# lacquered, a touch glossier than every other piece (Marcos, 19 Dec: "May be the scarlet queen can be a bit glossier
 # than the rest of the pieces"): a clear coat over the stain, the wood under it a little smoother
-_bs = SCARLET.node_tree.nodes.get('Principled BSDF'); _bs.inputs['Coat Weight'].default_value = .75; _bs.inputs['Coat Roughness'].default_value = .09
-GARNET = wood('Garnet stain', (.30, .022, .026), (.19, .012, .016), rough=.46, grain=.2, sheen=.24)
+GARNET = wood('Garnet stain', (.30, .022, .026), (.19, .012, .016), rough=.36, grain=.2, sheen=.24)
+# and garnet too, the two crowned queens alike (Marcos: "Oh I thought the darker one was the scarlet. The other red queen
+# too then")
+for _m in (SCARLET, GARNET):
+    _bs = _m.node_tree.nodes.get('Principled BSDF'); _bs.inputs['Coat Weight'].default_value = .75; _bs.inputs['Coat Roughness'].default_value = .09
 
 # ---------- geometry ----------
 root = None; mat = None
