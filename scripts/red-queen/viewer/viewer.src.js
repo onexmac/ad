@@ -1,4 +1,4 @@
-// eva02, the knight on a turntable (Marcos, 17 Dec: "Do a 360 view of the knight from the image and then the 3d from that
+// eva04 (once eva02), the knight on a turntable (Marcos, 17 Dec: "Do a 360 view of the knight from the image and then the 3d from that
 // reference ... Let's use eva02 to see a 3d viewer of the output"): a bench for the piece, never the game. The knight
 // the game carries (carved), the one woven from the photographs (when the lab is built with it), and the photographs
 // themselves, turned by hand or on their own, in the game's boxwood and the game's room.

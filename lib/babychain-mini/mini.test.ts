@@ -165,7 +165,7 @@ test("proofs: one event proves itself offline; a changed one, another door or a 
   assert.ok(!(await verifyProof(p, (await createSigner()).publicKey)).ok);
   const q = chain.prove(used.event.fp); // third of three: with size 2, index 1 the same sibling reaches the root
   assert.equal(q.size, 3);
-  assert.equal((await verifyProof({ ...q, index: 1, size: 2 }, door.publicKey)).steps[2].ok, false);
+  assert.equal((await verifyProof({ ...q, index: 1, size: 2 }, door.publicKey)).steps.find((s) => s.step.startsWith("its leaf climbs"))!.ok, false);
 });
 
 test("blocks close by themselves, and a receipt resolves when its block is sealed", async () => {
@@ -249,4 +249,39 @@ test("proofs: a routine event proves itself through the key moment after it; wit
   const r = await verifyProof(q, door.publicKey);
   assert.ok(r.ok);
   assert.match(r.steps[1].step, /door's seal stands for it/);
+});
+
+// ---- found in the 18 Dec audit: each of these failed on the code before it
+
+test("proofs: a vouch needs its key moment sealed, by a key the door enrolled first", async () => {
+  const { chain, door, ana, late } = await world();
+  // `late` has no key moment after it; a stranger signs one and attaches it as the vouch
+  const mallory = await createSigner();
+  const p = chain.prove(late.event.fp);
+  const fake = { stream: late.event.stream, seq: late.event.seq + 1, at: late.event.at + 1, actor: mallory.id, kind: "material.approved", v: 1, body: {}, links: [], prev: late.event.fp };
+  const fakeFp = eventFingerprint(fake);
+  const forged = { ...p, vouch: { events: [{ ...fake, fp: fakeFp, sig: await mallory.sign(fakeFp) }], key: mallory.publicKey, placed: { index: p.index, size: p.size, siblings: p.siblings, block: p.block } } };
+  assert.equal((await verifyProof(forged, door.publicKey)).ok, false, "an unsealed key moment by an unenrolled key vouches for nothing");
+  await chain.append(ana, { stream: "order/0143", kind: "order.closed", sign: true });
+  await chain.seal();
+  const real = chain.prove(late.event.fp);
+  assert.ok(real.vouch?.placed && real.enrolled);
+  assert.ok((await verifyProof(real, door.publicKey)).ok);
+  assert.equal((await verifyProof({ ...real, enrolled: undefined }, door.publicKey)).ok, false, "not without the door's enrolment");
+  const en = await chain.enroll(await createSigner(), "second phone");
+  await chain.seal();
+  const gen = chain.prove(en.event.fp);
+  assert.ok(!gen.enrolled && (await verifyProof(gen, door.publicKey)).ok, "the door's own events need no enrolment");
+});
+
+test("verify: a pinned door; devices can't write the chain's own streams; one spelling per number", async () => {
+  const { chain, door, ana } = await world();
+  assert.ok((await chain.verify(new Map(), door.publicKey)).ok);
+  const rebuilt = await Babychain.create("test", await createSigner());
+  assert.ok((await rebuilt.verify()).ok);
+  assert.ok(!(await rebuilt.verify(new Map(), door.publicKey)).ok, "a chain rebuilt under another door fails against the pinned one");
+  await assert.rejects(chain.append(ana, { stream: "keys", kind: "key.enrolled", body: { key: ana.publicKey } }), /door only/);
+  await assert.rejects(chain.enroll({ ...(await createSigner()), id: ana.id }, "impostor"), /already another key's/);
+  assert.throws(() => new Reader(new Uint8Array([0x81, 0x00])).uvar(), /longer than it needs/);
+  assert.throws(() => new Reader(new Writer().uvar(2 * MAX_SIGNED + 1).done()).svar(), /under 2\^52/);
 });

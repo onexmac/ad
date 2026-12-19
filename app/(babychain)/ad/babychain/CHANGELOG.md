@@ -19,8 +19,34 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 - **0.2.1** Expose as little as possible here (Marcos: "Try to expose as little as you can on Nerv"): no link to the code, no list of files, and nothing about what the private version has or where it lives.
 
 - **0.1.8** Key moments: a signature on a later event must cover the earlier ones, so a routine event's proof carries the events up to the key moment that signed for it.
+- **0.2.5** A proof is only as good as the weakest thing it takes on trust: a vouching key moment carries its own place in a sealed block, and a device's signature carries the door's enrolment of its key, sealed before it.
+- **0.3.0** Borrow a look, not its ornaments: Hunny's drop cap opens a book's chapter, so it stays in Hunny (Marcos: "Without the signature capital letter").
 
 Open: none.
+
+## 0.3.0 · 2026-12-18 10:10
+
+**Claude:** Babychain moved out of the server room and into the library. Same engine, paper pages, and a chair by the window.
+
+Asked by Marcos, 18 Dec: "Without the signature capital letter (how do you call it?). Have the ui of Babychain feel like a mix between cal35 and hunny app"; then: "there is room to breathe"
+
+- From Cal35: the dark frame and its panels on a 6 px gutter, the mono labels, Chakra Petch for every number. The Numbers panel reads as Cal35's measurements, the figure big and its unit under it.
+- From Hunny: the paper and its warm ink, Bodoni Moda for the titles (at a low optical size, so its thin strokes hold), Newsreader for the words at 17 px on a reading measure, the line under Sr. Cubo in italic.
+- Room to breathe: panels padded 22 px instead of 16, and more air above Sr. Cubo, around each figure, between paragraphs and between rows.
+- No drop cap. Don't: bring Hunny's chapter opening to a page that isn't a chapter.
+- Kept: signal green for what's sealed, red for what breaks, Sr. Cubo and his two green blocks, the figures' technical drawing.
+
+## 0.2.5 · 2026-12-18 09:55
+
+**Claude:** An audit walked in, found an unlocked side door, and left a note on it. The door is locked now, and the note is a test.
+
+Asked by Marcos, 18 Dec: "And yes, take your time study, audit and add to ad.rianna"
+
+- **Found in the audit.** A proof for a routine event could be "vouched for" by any key moment pasted into it: nothing checked that the key moment was sealed in a block, or that its key had ever been enrolled. Anyone, without the door's key, could make an event with no key moment after it look signed. Now the key moment brings its own place in a door-sealed block, after the event, and every device signature brings the door's enrolment of that key, sealed before it signed. A test makes the forgery and watches it fail. Don't: trust anything a proof carries without tying it to a seal.
+- `verify()` takes the door's key from outside if you have it (`verify(anchors, doorKey)`): a chain rebuilt from scratch under another door verifies against itself, but not against the pinned door.
+- Only the door writes the chain's own streams (genesis, enrolments); an enrolment counts only with the door's signature, the genesis only as the very first event, and a key whose id another key already holds is refused.
+- Numbers have one spelling: the reader refuses a varint written longer than it needs, and a number the writer would refuse.
+- Figure 04 says what a proof checks now.
 
 ## 0.2.3 · 2026-12-18 09:38
 

@@ -48,6 +48,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .eva.busy svg{animation:eva-spin 1s linear infinite}
 @keyframes eva-spin{to{rotate:90deg}}
 .eva:disabled{opacity:.35}
+/* Eva lives only in the labs (Marcos, 19 Dec: "Remove the Eva button! That one lives only on eva01. Never on magi0s"):
+   a lab's build marks the page data-lab (scripts/red-queen/artifact/build.mjs); the app has no such mark, so no Eva */
+html:not([data-lab]) #eva{display:none}
 .cell.hint-from{box-shadow:inset 0 0 0 2px var(--gold)}
 .cell.hint-to{animation:hint-to 1.1s ease-in-out 3}
 @keyframes hint-to{0%,100%{box-shadow:inset 0 0 0 2px #e2b04a00}50%{box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 18px 2px #e2b04a66}}
@@ -398,6 +401,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* the box is one scrolling page from the frame's top: the header above rides its scroll (game.js) */
 #home{position:absolute;inset:0;z-index:1;display:block;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
  padding:var(--top-h,31px) 16px 0}
+/* vvt: no mask at the top (Marcos, 18 Dec, on an iPhone screenshot: "No mask frame on top, content just flushes away from
+   the screen"). The frame runs to the screen's top and keeps the status bar's height as padding; the box reaches up
+   through it, so the puzzles scroll on under the status bar and off the screen's edge instead of being cut by a band. */
+#home{top:calc(-1*var(--sat,env(safe-area-inset-top,0px)));padding-top:calc(var(--top-h,31px) + var(--sat,env(safe-area-inset-top,0px)))}
 #home::-webkit-scrollbar{display:none}
 #home[hidden]{display:none}
 .top{position:relative;z-index:2;transition:translate .28s ease}
@@ -481,7 +488,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row>.tally{flex:1 1 0;overflow:hidden}
 .row>#undo{flex:0 0 48px;overflow:hidden}
 .row>.slide{flex:0 0 54px;width:auto}
-.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--key);overflow:hidden;opacity:0;scale:.6;
+.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--gold);color:var(--on-gold);overflow:hidden;opacity:0;scale:.6;
  transform-origin:100% 50%;margin-left:-6px;visibility:hidden;grid-auto-flow:column;place-content:center;
  transition-duration:.32s,.18s,.3s,.32s,.32s,.16s,0s;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-delay:0s,0s,0s,0s,0s,0s,.32s}
 .bar.open .row>.tally{flex:0 0 0;opacity:0;scale:.8;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
@@ -509,3 +516,23 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row>.tally,.row>#undo{transition-delay:.1s,.3s,.22s,.1s,0s,0s,0s}
 .row>#next{transition-duration:.32s,.1s,.3s,.32s,.32s,.16s,0s}
 #reset .kl,#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity 0s}
+/* the language flap (lang.js): a letter gone blank keeps its width; a turning one shows another letter over its own, its
+   own held invisible so nothing shifts */
+.fx{visibility:hidden}
+.fl{position:relative;display:inline-block;color:transparent;clip-path:inset(-30% 0)}
+.fl i{position:absolute;left:50%;top:0;translate:-50% 0;font-style:inherit;color:var(--fc)}
+
+/* the box of 200 (Marcos, 18 Dec): ten chapters, each a row of four per theme under its name, the mix last. Four
+   tiles a row, so a theme reads as one line; the chapter's number and name open it over the squiggle */
+.box{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 10px;padding-top:6px}
+.chap{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 2px 2px}
+.chap .cn{font:600 11px/1 var(--ui);letter-spacing:.2em;color:var(--mute)}
+.chap b{font:500 24px/1 var(--serif);color:var(--ink)}
+.chap i{flex:1;height:8px;background:var(--wave) repeat-x left center/16px 8px;opacity:.9}
+.th{grid-column:1/-1;margin:8px 2px -2px;font:600 10px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.box .tile{gap:6px}
+.box .tile b{font-size:14px;padding:0 1px}
+.box .tile b small{font-size:8px;letter-spacing:.04em}
+.rs.pre-home #home :is(.chap,.th){opacity:0}
+.rs.to-home #home :is(.chap,.th){animation:label-in .35s .12s both}
+.rs.to-play #home :is(.chap,.th){transition:opacity .25s;opacity:0}

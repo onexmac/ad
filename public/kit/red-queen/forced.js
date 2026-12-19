@@ -26,13 +26,13 @@ export function forced(start,p,MAX=3e6){
           let j=id.get(r);if(j===undefined){if(nodes.length>=MAX)return {N:nodes.length,overflow:true};j=nodes.length;id.set(r,j);nodes.push(r)}kids.push(j)}
         opts.push(kids)}}
     succ.push(opts)}
-  const N=nodes.length,dist=new Int32Array(N).fill(-1);
-  for(let d=1;d<=99;d++){let ch=0;
-    for(let i=0;i<N;i++){if(dist[i]>=0)continue;
-      for(const o of succ[i]){if(o===null){dist[i]=d;ch++;break}
-        let ok=true;for(const j of o)if(j<0||dist[j]<0||dist[j]>=d){ok=false;break}
-        if(ok){dist[i]=d;ch++;break}}}
-    if(!ch)break}
+  // backwards by distance (a bucket queue, 18 Dec; the old sweep went over every node once per move and took ten seconds
+  // on the 200's biggest): a node wins in d when one of its moves wins at once or every answer to it already wins in < d
+  const N=nodes.length,dist=new Int32Array(N).fill(-1),left=[],par=[],rev=Array.from({length:N},()=>[]),q=[[],[]];
+  for(let i=0;i<N;i++)for(const o of succ[i]){if(o===null){q[1].push(i);continue}if(o.includes(-1))continue;
+    const ks=[...new Set(o)],k=left.length;left.push(ks.length);par.push(i);for(const j of ks)rev[j].push(k)}
+  for(let d=1;d<q.length&&d<=99;d++)for(const i of q[d]){if(dist[i]>=0)continue;dist[i]=d;
+    for(const k of rev[i])if(--left[k]===0&&dist[par[k]]<0)(q[d+1]||=[]).push(par[k])}
   return {N,forced:dist[0]>=0?dist[0]:null,dist,nodes,id};
 }
 // the table black defends from: position (white to move) → moves white still needs, -1 if it can't force the win

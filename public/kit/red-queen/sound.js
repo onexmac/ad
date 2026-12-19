@@ -31,7 +31,7 @@ let sfxOn = P(KS), musOn = P(KM);
 export const soundOn = () => sfxOn, musicOn = () => musOn;
 export function setSound(v) {sfxOn = v; try {localStorage.setItem(KS, v ? 'on' : 'off')} catch {} if (v) wake()}
 export function setMusic(v) {musOn = v; try {localStorage.setItem(KM, v ? 'on' : 'off')} catch {} if (wake()) musBus.gain.setTargetAtTime(v ? LEVEL.music : 0, ctx.currentTime, .3)}
-export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0)});   // for the bench
+export const bench = () => ({E: +E.toFixed(2), Ev: +Ev.toFixed(2), bpm: Math.round(bpm), song: songId, key: song.key, lh: song.lh, w: voice.w.m + song.key, i: voice.w.i, line: line.length, notes: heard.splice(0), away, tense, queen, chord: ctx ? chordAt(ctx.currentTime) : null});   // for the bench
 
 const LEVEL = {music: .30, fx: .85, verb: .22};
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -66,6 +66,31 @@ const B = [
   ['D', [[78, 4], [81, 4], [86, 4], [84, 4]]],
   ['D7', [[83, 2], [81, 2], [79, 2], [78, 2], [76, 2], [74, 2], [72, 2], [69, 2]]],
 ];
+// three more pieces in the same hand, so the puzzles have four times the tunes to draw from (Marcos, 18 Dec: "Let's
+// quadruple the pool it can choose from"): a minuet's dotted steps, a gavotte's repeated notes and rests, and a
+// barcarolle's long rocking notes. Each, like the first, has its opening (A, ending open on D), its close (A2, home on
+// G) and its middle (B, ending on D7).
+const M = {
+  A: [['G', [[79, 6], [78, 2], [76, 4], [74, 4]]], ['C', [[72, 6], [74, 2], [76, 4], [79, 4]]], ['Am', [[81, 6], [79, 2], [76, 4], [72, 4]]], ['D', [[74, 4], [78, 4], [81, 8]]],
+      ['G', [[83, 6], [81, 2], [79, 4], [74, 4]]], ['Em', [[76, 6], [78, 2], [79, 4], [71, 4]]], ['Am', [[72, 4], [76, 4], [74, 4], [72, 4]]], ['D', [[69, 4], [74, 4], [78, 8]]]],
+  end: [['D', [[78, 4], [81, 4], [76, 4], [72, 4]]], ['G', [[71, 6], [74, 2], [79, 8]]]],
+  B: [['Em', [[71, 2], [74, 2], [76, 2], [79, 2], [78, 2], [76, 2], [74, 2], [71, 2]]], ['Am', [[72, 2], [76, 2], [81, 2], [79, 2], [76, 4], [72, 4]]], ['D', [[74, 2], [78, 2], [81, 2], [78, 2], [74, 8]]], ['G', [[79, 4], [74, 4], [71, 8]]],
+      ['C', [[76, 2], [79, 2], [84, 2], [83, 2], [81, 4], [79, 4]]], ['Bm', [[78, 4], [74, 4], [71, 4], [74, 4]]], ['Am', [[72, 4], [76, 4], [81, 4], [79, 4]]], ['D7', [[78, 4], [76, 4], [74, 4], [72, 4]]]],
+};
+const Gv = {
+  A: [['G', [[0, 4], [74, 2], [74, 2], [79, 4], [74, 4]]], ['C', [[76, 2], [76, 2], [79, 4], [72, 4], [76, 4]]], ['G', [[74, 2], [76, 2], [74, 2], [71, 2], [67, 4], [71, 4]]], ['D', [[69, 4], [74, 2], [78, 2], [81, 8]]],
+      ['Em', [[79, 2], [79, 2], [83, 4], [79, 4], [76, 4]]], ['Am', [[76, 2], [72, 2], [76, 2], [81, 2], [79, 4], [76, 4]]], ['C', [[72, 4], [79, 4], [76, 4], [74, 4]]], ['D', [[78, 4], [74, 4], [69, 8]]]],
+  end: [['D', [[74, 2], [78, 2], [81, 2], [78, 2], [72, 4], [78, 4]]], ['G', [[79, 4], [71, 4], [67, 8]]]],
+  B: [['Am', [[81, 4], [0, 2], [81, 2], [84, 4], [81, 4]]], ['Em', [[79, 4], [0, 2], [79, 2], [83, 4], [79, 4]]], ['C', [[76, 2], [79, 2], [84, 4], [83, 2], [81, 2], [79, 4]]], ['G', [[79, 4], [74, 4], [71, 4], [0, 4]]],
+      ['Am', [[72, 4], [76, 4], [81, 4], [76, 4]]], ['D', [[78, 2], [81, 2], [78, 2], [74, 2], [78, 8]]], ['Em', [[79, 4], [76, 4], [71, 4], [76, 4]]], ['D7', [[74, 2], [72, 2], [71, 2], [72, 2], [74, 2], [78, 2], [81, 4]]]],
+};
+const Ba = {
+  A: [['G', [[71, 6], [74, 2], [79, 6], [78, 2]]], ['Em', [[76, 6], [71, 2], [79, 8]]], ['C', [[76, 6], [79, 2], [84, 6], [83, 2]]], ['D', [[81, 8], [78, 8]]],
+      ['G', [[79, 6], [78, 2], [76, 6], [74, 2]]], ['Bm', [[74, 6], [71, 2], [78, 8]]], ['C', [[76, 6], [72, 2], [79, 6], [76, 2]]], ['D', [[74, 16]]]],
+  end: [['Am', [[72, 6], [76, 2], [81, 6], [78, 2]]], ['G', [[79, 16]]]],
+  B: [['C', [[84, 6], [83, 2], [81, 6], [79, 2]]], ['G', [[79, 6], [78, 2], [74, 8]]], ['Am', [[76, 6], [79, 2], [81, 6], [76, 2]]], ['Em', [[79, 8], [71, 8]]],
+      ['C', [[72, 6], [76, 2], [79, 6], [84, 2]]], ['D', [[81, 6], [78, 2], [74, 8]]], ['Em', [[76, 6], [79, 2], [83, 6], [81, 2]]], ['D7', [[78, 8], [72, 8]]]],
+};
 // the scale, and a step along it
 const GM = [7, 9, 11, 0, 2, 4, 6];
 const inKey = (m, key = song.key) => GM.includes((((m - key) % 12) + 12) % 12);
@@ -88,7 +113,11 @@ function vary(src, prog, how) {
     })];
   });
 }
-const V = [vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')];
+// the four pieces, each with its five variations: 28 sections to open and middle a song with, 24 to close one
+const BASES = [{A, A2, B}, ...[M, Gv, Ba].map(x => ({A: x.A, A2: [...x.A.slice(0, 6), ...x.end], B: x.B}))].map(({A, A2, B}) => ({
+  pool: [A, B, vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')],
+  ends: [A2, vary(A, PROG.P4, 'inv'), vary(B, PROG.P5, 'shift'), vary(A2, PROG.P2, 'retro'), vary(A, PROG.P5, 'retro'), vary(B, PROG.P2, 'inv')],
+}));
 // the instruments' colours, the box's first
 const FL0 = {vr: 5.3, vd: .007, o2: .1, br: .5, oct: 0}, PN0 = {br: 1, dec: 1, det: 0}, BL0 = {wave: 'triangle', cut: 9, dec: 1};
 const rng = seed => () => {seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296};
@@ -100,10 +129,11 @@ function makeSong(i) {
   if (i < 0) sp = {key: 0, bpm0: 84, lh: 'alberti', form: [A, A2, B, A2], fl: FL0, pn: PN0, bl: BL0};
   else {
     const r = rng(i * 7919 + 13), pick = a => a[r() * a.length | 0];
-    const pool = [A, B, ...V], ends = [A2, ...V], x = pick(pool); let y = pick(pool); while (y === x) y = pick(pool);
+    const base = pick(BASES), pool = BASES.flatMap(b => b.pool), x = pick(base.pool); let y = pick(pool); while (y === x) y = pick(pool);
+    const ends = base.ends;   // a song opens and closes in one piece, its middle may come from any
     sp = {
       key: KEYS[i % KEYS.length], bpm0: 74 + (r() * 14 | 0), lh: ['arp', 'waltz', 'alberti', 'chorale'][i % 4],   // each of the left hand's ways, in turn
-      form: [x, y, x, pick(ends)],
+      form: [x, y, x, pick(ends.filter(e => e !== x))],
       fl: {vr: 4.6 + r() * 1.6, vd: .004 + r() * .008, o2: .04 + r() * .16, br: .3 + r() * .5, oct: r() < .3 ? 12 : 0},
       pn: {br: .6 + r() * .8, dec: .75 + r() * .6, det: r() < .35 ? .002 + r() * .004 : 0},
       bl: {wave: pick(['triangle', 'triangle', 'square', 'sine']), cut: 5 + r() * 8, dec: .7 + r() * .7},
@@ -204,18 +234,39 @@ function grid(div = 1, from = 0) {
   gk = step + k; return stepT + k * S16;
 }
 // the chord sounding at a time: the bar the score is on, the one before it, or the one it goes to next
-const chordAt = t => {const F = song.form; return F[t < barT ? prev % F.length : t >= barT + 16 * S16 ? (jump >= 0 ? jump : bar + 1) % F.length : bar % F.length].c};
+const chordAt = t => {const F = song.form; return tint(F[t < barT ? prev % F.length : t >= barT + 16 * S16 ? (jump >= 0 ? jump : bar + 1) % F.length : bar % F.length].c)};
+
+// ---- the mood -----------------------------------------------------------------------------------------------------
+// The tune lives on the pawn's path (Marcos, 18 Dec: "Main tune lives on the pawn path, we should mixed it up when action
+// happens on other squares, when a black threatens a square for the pawn or a block is about to burst the tune should
+// switch up a little bit into a slightly tense melody (not too much, more like mild suspense)"). The game says where the
+// play is (mood): on the pawn's way the song plays as written; with the action elsewhere the tune wanders, a third
+// higher over the same chords, its notes on the beat pulled to the chord; with a square of the pawn's way under a black
+// piece's eye, or a block cracking to burst, the song turns to its minor (the third and the sixth of the key go down a
+// half step, the leading tone stays, so the chords darken and the dominant still pulls home), the tune a little softer
+// over a quiet heartbeat in the bass. Mild suspense: the same song, a cloud over it. Each comes in on the next beat.
+// Once the pawn is the red queen the song relaxes into its own reprise (Marcos, 18 Dec: "mood should feel calmer, slower
+// joyful version of the main puzzle melody after we have a red queen"): the tempo eases down a fifth over a few
+// seconds, the clouds go (no wandering, no minor), the left hand keeps its gait but never gets busy, the tune is
+// sung longer and the celesta rings its beats an octave up, softly. She has made it; the song knows.
+let away = false, tense = false, queen = false, wantAway = false, wantTense = false, wantQueen = false;
+export function mood({tense: t = false, away: a = false, queen: q = false} = {}) {wantTense = !!t && !q; wantAway = !!a && !q; wantQueen = !!q}
+// the key's tonic is G (7) moved by the song's key: B is its third (4 over it) and E its sixth (9)
+const tint = c => tense ? c.map(m => {const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m}) : c;
+const dark = m => {if (!tense) return m; const r = (((m - song.key - 7) % 12) + 12) % 12; return r === 4 || r === 9 ? m - 1 : m};
+const wander = (m, c, s) => {if (!away) return m; let x = walk(m, 2, song.key); while (x > 88 + song.key) x -= 12; return s % 4 === 0 ? nearest(c, x, x - 5, x + 5) : x};
 
 // the score, read a little ahead of the clock; the energy, the tempo, the voice's line and a new song come in here
 function pump() {
   if (!ctx || ctx.state !== 'running') return;
   const now = ctx.currentTime, dt = Math.min(.25, Math.max(0, now - last)); last = now;
   const f = floor(); E = f + (E - f) * Math.exp(-dt / 6); Ev += (E - Ev) * (1 - Math.exp(-dt / .7));
-  const want = song.bpm0 + 8 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
+  const want = queen ? song.bpm0 * .8 : song.bpm0 + 8 * Ev; bpm += (want - bpm) * (1 - Math.exp(-dt / 2.5)); S16 = 60 / bpm / 4;
   while (stepT < now + .12) {
     let s = step % 16;
     if (pending && s % 4 === 0) {song = pending; pending = null; step += (16 - s) % 16; s = 0; bar = -1; jump = 0; homeAll()}
     if (s === 0 && (step > 0 || bar < 0)) {prev = Math.max(0, bar); bar = jump >= 0 ? jump % song.form.length : (bar + 1) % song.form.length; jump = -1; barT = stepT}
+    if (s % 4 === 0) {away = scene === 'play' && wantAway; tense = scene === 'play' && wantTense; queen = scene === 'play' && wantQueen}
     if (musOn) play(song.form[bar], s, stepT);
     while (line.length && line[0].at <= step) {const n = line.shift(); if (n.at === step) sing(n, s, stepT)}
     if (drag.on && sfxOn) shushStep(s, stepT);
@@ -223,7 +274,7 @@ function pump() {
   }
 }
 function play(b, s, t) {
-  const c = b.c, r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * Ev, busy = Ev > .65;   // root G2..F#3
+  const c = tint(b.c), r = c[0] % 12, root = 43 + ((r - 43 % 12 + 12) % 12), lv = .6 + .4 * (queen ? Math.min(Ev, .4) : Ev), busy = Ev > .65 && !queen;   // root G2..F#3
   const lh = tones(c, root, root + 16), L = song.lh;
   if (s === 0) piano(t, root - 12 < 31 ? root : root - 12, .22 * lv, 1.8, musBus);
   if (Ev < .25) {
@@ -253,16 +304,18 @@ function play(b, s, t) {
     if (s === 4 || s === 12) pluck(t, tones(c, 62, 74)[s === 4 ? 1 : 2] ?? c[0] + 24, .1 * lv, musBus, .3);
     if (s % 2 === 0) hiss(t, 'highpass', 7000, .7, (s % 4 ? .018 : .03) * Ev, .05, musBus);
   }
+  // the heartbeat under a tense moment: the root, low and soft, on one and just after it, twice a bar
+  if (tense && (s === 0 || s === 3 || s === 8 || s === 11)) timpani(t, root - 12 >= 31 ? root - 12 : root, s % 8 ? .05 : .08);
   // the right hand: the tune, the flute's in a puzzle, the piano's in the box; calm keeps only its long notes and the
   // beats, and it steps back while a voice is speaking
   const n = b.on.get(s);
   if (n) {
-    const [m, l] = n;
+    const [m0, l] = n, m = dark(wander(m0, c, s));
     if (Ev < .2 && l < 4 && s % 4) return;
-    const vel = .2 * lv * (t > duck0 && t < duck1 ? .3 : 1);
+    const vel = .2 * lv * (t > duck0 && t < duck1 ? .3 : 1) * (tense ? .8 : 1);
     if (scene === 'home') piano(t, m - 12, vel, Math.max(.6, l * S16 * 1.6), musBus);
-    else flute(t, m + song.fl.oct, l * S16 * .96, vel * (song.fl.oct ? .8 : 1), musBus);
-    if (Ev > .8) celesta(t, m + 12, .045, .6, musBus);
+    else flute(t, m + song.fl.oct, l * S16 * (queen ? 1.25 : .96), vel * (song.fl.oct ? .8 : 1) * (queen ? .85 : 1), musBus);
+    if (queen ? s % 4 === 0 : Ev > .8 && !tense) celesta(t, m + 12, queen ? .035 : .045, queen ? 1.2 : .6, musBus);
   }
 }
 // The voice's line after its note (Marcos, 17 Dec: "the after tune always seems to just go down after a move no melody
@@ -332,6 +385,7 @@ function sing(n, s, t) {
   const v = voice[n.black ? 'b' : 'w'], key = n.black ? 'b' : 'w';
   let m = n.m;
   if (m == null) m = n.d === 'h' ? nearest(chordAt(t), sung.w, sung.w - 4, sung.w + 3) : pitch(n.d, n.base, sung[key], t, s, v);
+  m = dark(m);
   const prev = sung[key]; if (!n.black && n.d !== 'h') {sung.dir = Math.sign(m - prev) || sung.dir; sung.w = m} else if (n.black) sung.b = m;
   mv(t, m, n.vel, n.black, n.len ?? .8); heard.push(m);
   if (n.cad) piano(t, m - 12, n.vel * .6, 2, fxBus);   // the cadence, with its octave below
@@ -533,11 +587,19 @@ export function fanfare() {
   timpani(T, 43 + k, .5); celesta(T + .02, 98 + k, .2, 2);
   duck0 = t; duck1 = T + S16 * 12; jump = 0; E = 1; homeAll();   // the piece starts over from its top at the next bar, full
 }
-// no way on: the flute sighs down, and the piece goes quiet with it
+// no way on: the flute sighs down, and the piece goes quiet with it. The sigh keeps the puzzle's time: it starts on
+// the next beat and walks in its tempo, in the gait of its left hand (Marcos, 18 Dec: "The losing jingle should match
+// the rythm of each puzzle"): the waltz's long-short-short, the arpeggio's lilt, the Alberti's even eighths, the
+// chorale's quarters, always ending on a long note held over the chord's root
+const SIGH = {waltz: [4, 2, 2, 12], arp: [3, 3, 2, 8], alberti: [2, 2, 2, 10], chorale: [4, 4, 4, 8]};
 export function resign() {
-  if (!go()) return; const t = now(), k = song.key; E = Math.min(E, .05); hush();
-  [[71, .22], [70, .22], [69, .22], [68, .7]].reduce((s, [m, l]) => (flute(s, m + k, l, .16, fxBus), s + l + .04), t);
-  duck0 = t; duck1 = t + 1.6;
+  if (!go()) return; const k = song.key, t = grid(4), g = SIGH[song.lh] || SIGH.alberti; E = Math.min(E, .05); hush();
+  let m = nearest(chordAt(t), 71 + k, 66 + k, 78 + k), s = t;
+  g.forEach((n, i) => {const last = i === g.length - 1, l = n * S16;
+    flute(s, m, last ? l : l * .85, last ? .17 : .15, fxBus);
+    if (last) {const r = tones(chordAt(s), 36 + k, 48 + k)[0] ?? 43 + k; piano(s, r, .1, l * 1.4, fxBus); piano(s, r + 12, .06, l * 1.2, fxBus)}
+    s += l; m -= 1});
+  duck0 = t; duck1 = s + S16 * 2;
 }
 // the pieces floating in to set up: a harp up the chord
 export function gather() {if (!go()) return; const t = grid(), run = tones(chordAt(t), 55, 84); run.forEach((m, i) => pluck(t + i * .045, m, .2, fxBus, .6)); homeAll()}

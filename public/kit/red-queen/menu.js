@@ -33,7 +33,8 @@ $('pTilt').addEventListener('click', () => {
   tiltOn = !tiltOn; window.__rqTiltOff = !tiltOn; try {localStorage.setItem(TILT, tiltOn ? 'on' : 'off')} catch {}
   sw($('pTilt'), tiltOn); note(tiltOn ? 'on' : 'off'); haptic(6);
 });
-$('pLang').addEventListener('click', () => {setLang(LANG === 'es' ? 'en' : 'es'); langKey(); note('lang'); haptic(6); if (isOpen) fit()});
+addEventListener('rq-lang', langKey); addEventListener('rq-flapped', () => {if (isOpen) fit()});   // the key flaps over with the rest
+$('pLang').addEventListener('click', () => {setLang(LANG === 'es' ? 'en' : 'es'); note('lang'); haptic(6); if (isOpen) fit()});
 // a tap outside only folds it: the tile or square under the finger is not pressed as well
 let eat = 0;
 document.addEventListener('pointerdown', e => {
