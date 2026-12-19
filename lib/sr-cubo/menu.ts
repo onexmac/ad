@@ -554,6 +554,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       stand.style.setProperty("--bs", String(bs));
       stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
       stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
+      // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
+      panel.style.setProperty("--ty", `${snap(Math.max(0, (S - panel.offsetHeight) / 2))}px`);
       // the lamps' light, drawn for their size
       light(cargo); light(flip); light(ship);
     },
@@ -584,6 +586,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     tour(v) {
       page.classList.toggle("sc-touring", v);
       flip.wrap.classList.toggle("sc-off", v);
+      cargo.wrap.classList.toggle("sc-off", v);
       setShip(v ? "SKIP" : "SHIP");
       beckon(null);
       if (v) { title.hidden = true; title.style.opacity = "0"; } else coachBox.replaceChildren();

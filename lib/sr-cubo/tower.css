@@ -233,6 +233,8 @@ html, body { margin: 0; background: #000; }
 .sc-coach { position: absolute; left: 0; right: 0; top: calc(var(--u) * 3); bottom: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
 .sc-touring .sc-coach { display: flex; }
 .sc-touring .sc-hud > :not(.sc-coach) { visibility: hidden; }
+.sc-touring .sc-truck, .sc-touring .sc-stand { visibility: hidden; }
+.sc-touring .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
 .sc-coach-in { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); animation: sc-say-in 0.2s steps(3, end); }
 .sc-coach.sc-nudge { animation: sc-nope 0.12s steps(2, end) 3; }
 .sc-bar .sc-keyw.sc-off { opacity: 0.4; }
