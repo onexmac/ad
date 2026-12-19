@@ -328,58 +328,154 @@ export function iconSvg() {
 export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
 // his picture: room round the cube for the visor and the cap's bounce, more on his right where the cap's back hangs
 // (cx: the cube that far off the middle); the cube's foot on the bottom row
-export const DRIVER = { w: 54, h: 66, cube: 34, cubeH: 38, cx: -3 };
-// the cap is the sixth on the Weave sheet, lifted off it pixel for pixel at its own size (Marcos, 18 Dec: "The very
-// cap the same one I highlighted, just tilt it and put it on a corner"; "No cuts. Just move it and put it there"):
-// its back dropped over his top's right corner, as he drew it. The tilt only moves its pixels, three shears in a
-// row, so every one of them is still there, none redrawn, none lost.
-const CAP_ART = [
-  ".......................DDDD.........",
-  "..............ooooooooooord.........",
-  ".............oooWWWWWWWgoDD.........",
-  "............oWWWWWWWWWWWWWgrdD......",
-  "...........oWWWWWWWWWWWWWWWDrdDD....",
-  "...........oWWWWWWWWWWWWWWWgDmrMD...",
-  "..........oWWWWWWWWWWWWWWWWWgMmrrD..",
-  "..........oWWWWWWWWWWWWWWWWWgDMMMmD.",
-  "..........gWWWWWWWWWWWWWWWWWgDMmrmr.",
-  ".........ogWWWWWWWWWWWWWWWWWgDmMrrr.",
-  ".........oWWWWWWWWWWWWWWWWWWgDmmrMMD",
-  ".....DDDDDmMMMDDDWWWWWWWWWWggDmrrddD",
-  "..DDDDmMMMMMMMMMmDDWWWWWWWWggDMmmmrD",
-  ".DDMMMMmmmMMMMMMMMMMMDWWWWWggrmdrrrD",
-  "DDDDDDDDDMmmMMMMMMMMMDDWWWWgDMdMMMmD",
-  "DDDDDDDdDDMMmMMMMMMMMMMmDWWgDddddddD",
-  "DDDDDDDDDDDMMmMMMMMMMMMMMDggddddddDD",
-  ".DDDDDD......mmMMMMMMMMMMrMDDdddddD.",
-  ".............DMMMMMMMMMMMMMDDDDdddD.",
-  "...............MMrdddrMMrdD.........",
-  "...............DDDMMMMrDDD..........",
-  "..................DDDDD.............",
-];
+export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38, cx: -3 };
+// the cap is the sixth on the Weave sheet (Marcos, 18 Dec: "The very cap the same one I highlighted, just tilt it
+// and put it on a corner"; then "And smaller"): tipped, its back dropped over his top's right corner, as he drew it.
+// Each tilt is turned on the sheet's own large art and only then brought down to the game's pixels, a third smaller
+// than drawn, so every tilt is clean pixels, never a turned sprite's jagged steps (Marcos, 19 Dec: "The cap doesn't
+// look right"). px, py: the point under its back, which sits on his corner.
+const CAP_TILTS: Record<number, { px: number; py: number; rows: string[] }> = {
+  3: { px: 25, py: 15, rows: [
+    "..................DD......",
+    "..........oooooooord......",
+    ".........oWWWWWWWWWDD.....",
+    ".........WWWWWWWWWWWrdD...",
+    "........oWWWWWWWWWWWgDrD..",
+    "........gWWWWWWWWWWWWDmdD.",
+    ".......oWWWWWWWWWWWWWDMMrD",
+    "......DDWWWWWWWWWWWWWDmrrD",
+    "..DDDMMMMMMDWWWWWWWWgDmrdD",
+    ".DDMMmmMMMMMMMDWWWWWgDmrmD",
+    "DDDDDDDMMMMMMMMDWWWWgrmdrD",
+    ".DDDDDDDMmMMMMMMMDWgDdddMD",
+    "...DD....DMMMMMMMMDgdddddD",
+    "..........MMMMMMMMMDDDddD.",
+    "...........DMMMMMrd...DDD.",
+    ".............DDDD.........",
+  ] },
+  6: { px: 24, py: 15, rows: [
+    "..........oooooo.DDD......",
+    ".........oWWWWWWWoDD......",
+    "........oWWWWWWWWWWDD.....",
+    ".......oWWWWWWWWWWWWrDD...",
+    ".......oWWWWWWWWWWWWgMrD..",
+    "......ogWWWWWWWWWWWWgMmdD.",
+    "......oWWWWWWWWWWWWWgMMrD.",
+    ".DDDDMDMMMDWWWWWWWWWgmmrr.",
+    "DDDDmmMMMMMMDWWWWWWggmrMMD",
+    "DDDDDDMmMMMMMMDWWWWgDmmmd.",
+    "DDDDDDDMmMMMMMMMWWWgDmdrm.",
+    "...D....DmMMMMMMMDgDddddD.",
+    ".........MMMMMMMMMDDddddD.",
+    "..........DMMMMMMMDDDddd..",
+    "...........DMMMrrD....DD..",
+  ] },
+  9: { px: 24, py: 16, rows: [
+    ".............oo...........",
+    "..........oooWooooDDD.....",
+    ".........oWWWWWWWWoDD.....",
+    "........oWWWWWWWWWWWDD....",
+    "........oWWWWWWWWWWWgMDD..",
+    ".......oWWWWWWWWWWWWWDrD..",
+    "......ooWWWWWWWWWWWWWDmdD.",
+    ".DDDDMDmMDWWWWWWWWWWgDMMm.",
+    "DDDDDmmMMMMMDWWWWWWWgDmrrD",
+    "DDDDDDMMMMMMMMDWWWWWgmmrdD",
+    "DDDDDDDMmMMMMMMDWWWggmmmdD",
+    "........DmMMMMMMDWWgDdMrrD",
+    ".........MMMMMMMMDggddddD.",
+    "..........MrMMMMMMMDddddD.",
+    "...........DMMMMMMDDDddd..",
+    "............DDDDD......D..",
+  ] },
+  12: { px: 24, py: 16, rows: [
+    "...........ooooooo.D......",
+    "..........oWWWWWWooor.....",
+    ".........oWWWWWWWWWWD.....",
+    "........oWWWWWWWWWWWWDD...",
+    ".......ooWWWWWWWWWWWWDdD..",
+    ".......oWWWWWWWWWWWWWgMrD.",
+    ".DDDDDDDDDWWWWWWWWWWWgMmdD",
+    "DDDDDmmMMMMDWWWWWWWWWgmMrD",
+    "DDDDDDDMMMMMMDWWWWWWWgmrrD",
+    ".DDDDDDDmMMMMMMDWWWWgDmrdD",
+    "........DmMMMMMMDWWWgmmmmD",
+    ".........MMMMMMMMDWgDdddrD",
+    "..........MMMMMMMMggddddDD",
+    "..........DMMMMMMMMDddddD.",
+    "............DMMMrDD..DddD.",
+    "..............D........D..",
+  ] },
+  15: { px: 23, py: 16, rows: [
+    "..........oWWWWoooDDD.....",
+    ".........oWWWWWWWWood.....",
+    "........oWWWWWWWWWWWD.....",
+    ".......ogWWWWWWWWWWWgDD...",
+    ".......oWWWWWWWWWWWWgMdD..",
+    "DDDmDMDDDDWWWWWWWWWWWDrD..",
+    "DDDDmmMMMMDWWWWWWWWWgDmdD.",
+    "DDDDDDMMMMMMDWWWWWWWgDMMm.",
+    "DDDDDDDMMMMMMDWWWWWWgmmrr.",
+    ".......DmMMMMMMWWWWggmrMMD",
+    "........DmMMMMMMWWWgDmmmd.",
+    ".........MMMMMMMDWgDdddrD.",
+    ".........DMMMMMMMdgddddmD.",
+    "..........DMMMMMMMDddddD..",
+    "............DDDDD...DddD..",
+    "......................D...",
+  ] },
+  18: { px: 23, py: 16, rows: [
+    "..........oWWWWWWooDDD....",
+    ".........oWWWWWWWWWorD....",
+    ".........gWWWWWWWWWWDD....",
+    ".......ogWWWWWWWWWWWWDD...",
+    ".DDDDDDDDWWWWWWWWWWWWgdD..",
+    "DDDDDmmMMMDWWWWWWWWWWgMrD.",
+    "DDDDDDmmMMMMWWWWWWWWWgMmd.",
+    ".DDDDDDMMMMMMDWWWWWWWgmMrD",
+    ".......DmMMMMMMWWWWWgDmrrD",
+    "........DmMMMMMDWWWggDmrMD",
+    ".........MMMMMMMDWWgDmmmdD",
+    ".........DMMMMMMMDgDddMrr.",
+    "..........DMMMMMMMDddddMD.",
+    "...........DMMMMMDDDdddDD.",
+    "...............D....DddD..",
+  ] },
+  21: { px: 22, py: 16, rows: [
+    ".........oWWWWWWWWoDD....",
+    "........oWWWWWWWWWWoDD...",
+    ".......ogWWWWWWWWWWWDD...",
+    "DDDmDDDDWWWWWWWWWWWWWrD..",
+    "DDDDmmMMMDWWWWWWWWWWWgdD.",
+    "DDDDDDmMMMMDWWWWWWWWWDrD.",
+    ".DDDDDMmMMMMDWWWWWWWgDmdD",
+    ".....DDMmMMMMDWWWWWWgDMMD",
+    ".......DmMMMMMDWWWWggmmrr",
+    "........MMMMMMMDWWWgDmrMD",
+    "........DMMMMMMMWWgDmmmdD",
+    ".........DMMMMMMDgDddMrrD",
+    "..........DMMMMMMDdddddD.",
+    "...........DDDrDDDDddddD.",
+    "...................DDdD..",
+  ] },
+};
 const CAP_INK: Record<string, string> = {
   W: "#ffffff", g: "#e6e1ec", o: "#516a9b",                                     // its foam front and outline
-  M: "#f1334b", m: "#f44257", r: "#dc2f46", d: "#bf1f3a", D: "#991930",          // its reds, as the sheet has them
+  M: "#f1334b", m: "#f44257", r: "#dc2f46", d: "#bf1f3a", D: "#991930", k: "#471724", // its reds, as the sheet has them
 };
-// how far it is tipped (clockwise, its back down), and where it sits: the point under its back (PIV, on the art)
-// goes on his top's right corner, moved by AT
-const CAP = { tilt: 12, piv: [35, 20] as const, at: [2, 6] as const };
+// how far it is tipped (clockwise, its back down; it rocks 9 either way as it bounces), and where its back's point
+// sits, from his top's right corner
+const CAP = { tilt: 12, rock: 9, at: [1, 5] as const };
 type CapPx = { x: number; y: number; c: string }[];
 const capCache = new Map<number, CapPx>();
-/** The cap's pixels at a tilt, relative to the point that sits on his top's right corner (x right, y down). */
+/** The cap's pixels at a tilt, relative to his top's right corner (x right, y down). */
 function capPixels(rollExtra: number): CapPx {
-  const hit = capCache.get(rollExtra);
+  const t = CAP.tilt + Math.max(-CAP.rock, Math.min(CAP.rock, Math.round(rollExtra / 3) * 3));
+  const hit = capCache.get(t);
   if (hit) return hit;
-  const t = ((CAP.tilt + rollExtra) * Math.PI) / 180, a = -Math.tan(t / 2), b = Math.sin(t);
-  const out: CapPx = [];
-  CAP_ART.forEach((row, y0) => [...row].forEach((k, x0) => {
-    if (k === ".") return;
-    // three shears, each a whole-pixel shift of a row or a column: a turn that keeps every pixel
-    let x = x0 - CAP.piv[0], y = y0 - CAP.piv[1];
-    x += Math.round(a * y); y += Math.round(b * x); x += Math.round(a * y);
-    out.push({ x: x + CAP.at[0], y: y + CAP.at[1], c: CAP_INK[k] });
-  }));
-  capCache.set(rollExtra, out);
+  const { px, py, rows } = CAP_TILTS[t], out: CapPx = [];
+  rows.forEach((row, y) => [...row].forEach((k, x) => { if (k !== ".") out.push({ x: x - px + CAP.at[0], y: y - py + CAP.at[1], c: CAP_INK[k] }); }));
+  capCache.set(t, out);
   return out;
 }
 // his faces, on a box 24 across centred on his front (Weave, 18 Dec, redrawn): ink is his dark, as Sr. Cubo's
@@ -426,7 +522,7 @@ export function driverSvg(p: DriverPose) {
   for (const [x, y, w, h, c] of driverFace(p.face, p.look ?? [0, 0])) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(fx + x + i, fy + y + j, pal[c] ?? c);
   // the cap on his top's right corner, and its shadow on him
   const cx = left + cw - 1 + lean, ty = top - Math.round(p.capLift ?? 0);
-  const cap = capPixels(Math.round((p.capRoll ?? 0) / 3) * 3), low = new Map<number, number>();
+  const cap = capPixels(p.capRoll ?? 0), low = new Map<number, number>();
   for (const q of cap) {
     const x = Math.round(cx + q.x), y = ty + q.y;
     put(x, y, q.c);
