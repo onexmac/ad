@@ -319,165 +319,12 @@ export function iconSvg() {
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
-// ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat (red with front white not the visor that one
-// red)"; then "Remember he is trying to be 3d that was you main mistake when drawing the hat"): a cube two places by
-// two in Sr. Cubo's white, seen as every cube is, a little from above, its top a face of its own; his cap sits on that
-// top in the same view. His cap is Weave's own (below), worn on his top's right corner, bouncing on a spring of its
-// own; every pose is its own pixels, never a blurred
-// rotation. His faces are redrawn from the Weave sheet (18 Dec): eyes as rings that look about, clenched teeth.
+// ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
+// cap"): a cube two places by two in Sr. Cubo's white, seen as every cube is, a little from above, its top a face of
+// its own; every pose is its own pixels, never a blurred scale. His faces are redrawn from the Weave sheet (18 Dec): eyes as rings that look about, clenched teeth.
 export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
-// his picture: room round the cube for the visor and the cap's bounce, more on his right where the cap's back hangs
-// (cx: the cube that far off the middle); the cube's foot on the bottom row
-export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38, cx: -3 };
-// the cap is the sixth on the Weave sheet (Marcos, 18 Dec: "The very cap the same one I highlighted, just tilt it
-// and put it on a corner"; then "And smaller"): tipped, its back dropped over his top's right corner, as he drew it.
-// Each tilt is turned on the sheet's own large art and only then brought down to the game's pixels, a third smaller
-// than drawn, so every tilt is clean pixels, never a turned sprite's jagged steps (Marcos, 19 Dec: "The cap doesn't
-// look right"). px, py: the point under its back, which sits on his corner.
-const CAP_TILTS: Record<number, { px: number; py: number; rows: string[] }> = {
-  3: { px: 25, py: 15, rows: [
-    "..................DD......",
-    "..........oooooooord......",
-    ".........oWWWWWWWWWDD.....",
-    ".........WWWWWWWWWWWrdD...",
-    "........oWWWWWWWWWWWgDrD..",
-    "........gWWWWWWWWWWWWDmdD.",
-    ".......oWWWWWWWWWWWWWDMMrD",
-    "......DDWWWWWWWWWWWWWDmrrD",
-    "..DDDMMMMMMDWWWWWWWWgDmrdD",
-    ".DDMMmmMMMMMMMDWWWWWgDmrmD",
-    "DDDDDDDMMMMMMMMDWWWWgrmdrD",
-    ".DDDDDDDMmMMMMMMMDWgDdddMD",
-    "...DD....DMMMMMMMMDgdddddD",
-    "..........MMMMMMMMMDDDddD.",
-    "...........DMMMMMrd...DDD.",
-    ".............DDDD.........",
-  ] },
-  6: { px: 24, py: 15, rows: [
-    "..........oooooo.DDD......",
-    ".........oWWWWWWWoDD......",
-    "........oWWWWWWWWWWDD.....",
-    ".......oWWWWWWWWWWWWrDD...",
-    ".......oWWWWWWWWWWWWgMrD..",
-    "......ogWWWWWWWWWWWWgMmdD.",
-    "......oWWWWWWWWWWWWWgMMrD.",
-    ".DDDDMDMMMDWWWWWWWWWgmmrr.",
-    "DDDDmmMMMMMMDWWWWWWggmrMMD",
-    "DDDDDDMmMMMMMMDWWWWgDmmmd.",
-    "DDDDDDDMmMMMMMMMWWWgDmdrm.",
-    "...D....DmMMMMMMMDgDddddD.",
-    ".........MMMMMMMMMDDddddD.",
-    "..........DMMMMMMMDDDddd..",
-    "...........DMMMrrD....DD..",
-  ] },
-  9: { px: 24, py: 16, rows: [
-    ".............oo...........",
-    "..........oooWooooDDD.....",
-    ".........oWWWWWWWWoDD.....",
-    "........oWWWWWWWWWWWDD....",
-    "........oWWWWWWWWWWWgMDD..",
-    ".......oWWWWWWWWWWWWWDrD..",
-    "......ooWWWWWWWWWWWWWDmdD.",
-    ".DDDDMDmMDWWWWWWWWWWgDMMm.",
-    "DDDDDmmMMMMMDWWWWWWWgDmrrD",
-    "DDDDDDMMMMMMMMDWWWWWgmmrdD",
-    "DDDDDDDMmMMMMMMDWWWggmmmdD",
-    "........DmMMMMMMDWWgDdMrrD",
-    ".........MMMMMMMMDggddddD.",
-    "..........MrMMMMMMMDddddD.",
-    "...........DMMMMMMDDDddd..",
-    "............DDDDD......D..",
-  ] },
-  12: { px: 24, py: 16, rows: [
-    "...........ooooooo.D......",
-    "..........oWWWWWWooor.....",
-    ".........oWWWWWWWWWWD.....",
-    "........oWWWWWWWWWWWWDD...",
-    ".......ooWWWWWWWWWWWWDdD..",
-    ".......oWWWWWWWWWWWWWgMrD.",
-    ".DDDDDDDDDWWWWWWWWWWWgMmdD",
-    "DDDDDmmMMMMDWWWWWWWWWgmMrD",
-    "DDDDDDDMMMMMMDWWWWWWWgmrrD",
-    ".DDDDDDDmMMMMMMDWWWWgDmrdD",
-    "........DmMMMMMMDWWWgmmmmD",
-    ".........MMMMMMMMDWgDdddrD",
-    "..........MMMMMMMMggddddDD",
-    "..........DMMMMMMMMDddddD.",
-    "............DMMMrDD..DddD.",
-    "..............D........D..",
-  ] },
-  15: { px: 23, py: 16, rows: [
-    "..........oWWWWoooDDD.....",
-    ".........oWWWWWWWWood.....",
-    "........oWWWWWWWWWWWD.....",
-    ".......ogWWWWWWWWWWWgDD...",
-    ".......oWWWWWWWWWWWWgMdD..",
-    "DDDmDMDDDDWWWWWWWWWWWDrD..",
-    "DDDDmmMMMMDWWWWWWWWWgDmdD.",
-    "DDDDDDMMMMMMDWWWWWWWgDMMm.",
-    "DDDDDDDMMMMMMDWWWWWWgmmrr.",
-    ".......DmMMMMMMWWWWggmrMMD",
-    "........DmMMMMMMWWWgDmmmd.",
-    ".........MMMMMMMDWgDdddrD.",
-    ".........DMMMMMMMdgddddmD.",
-    "..........DMMMMMMMDddddD..",
-    "............DDDDD...DddD..",
-    "......................D...",
-  ] },
-  18: { px: 23, py: 16, rows: [
-    "..........oWWWWWWooDDD....",
-    ".........oWWWWWWWWWorD....",
-    ".........gWWWWWWWWWWDD....",
-    ".......ogWWWWWWWWWWWWDD...",
-    ".DDDDDDDDWWWWWWWWWWWWgdD..",
-    "DDDDDmmMMMDWWWWWWWWWWgMrD.",
-    "DDDDDDmmMMMMWWWWWWWWWgMmd.",
-    ".DDDDDDMMMMMMDWWWWWWWgmMrD",
-    ".......DmMMMMMMWWWWWgDmrrD",
-    "........DmMMMMMDWWWggDmrMD",
-    ".........MMMMMMMDWWgDmmmdD",
-    ".........DMMMMMMMDgDddMrr.",
-    "..........DMMMMMMMDddddMD.",
-    "...........DMMMMMDDDdddDD.",
-    "...............D....DddD..",
-  ] },
-  21: { px: 22, py: 16, rows: [
-    ".........oWWWWWWWWoDD....",
-    "........oWWWWWWWWWWoDD...",
-    ".......ogWWWWWWWWWWWDD...",
-    "DDDmDDDDWWWWWWWWWWWWWrD..",
-    "DDDDmmMMMDWWWWWWWWWWWgdD.",
-    "DDDDDDmMMMMDWWWWWWWWWDrD.",
-    ".DDDDDMmMMMMDWWWWWWWgDmdD",
-    ".....DDMmMMMMDWWWWWWgDMMD",
-    ".......DmMMMMMDWWWWggmmrr",
-    "........MMMMMMMDWWWgDmrMD",
-    "........DMMMMMMMWWgDmmmdD",
-    ".........DMMMMMMDgDddMrrD",
-    "..........DMMMMMMDdddddD.",
-    "...........DDDrDDDDddddD.",
-    "...................DDdD..",
-  ] },
-};
-const CAP_INK: Record<string, string> = {
-  W: "#ffffff", g: "#e6e1ec", o: "#516a9b",                                     // its foam front and outline
-  M: "#f1334b", m: "#f44257", r: "#dc2f46", d: "#bf1f3a", D: "#991930", k: "#471724", // its reds, as the sheet has them
-};
-// how far it is tipped (clockwise, its back down; it rocks 9 either way as it bounces), and where its back's point
-// sits, from his top's right corner
-const CAP = { tilt: 12, rock: 9, at: [1, 5] as const };
-type CapPx = { x: number; y: number; c: string }[];
-const capCache = new Map<number, CapPx>();
-/** The cap's pixels at a tilt, relative to his top's right corner (x right, y down). */
-function capPixels(rollExtra: number): CapPx {
-  const t = CAP.tilt + Math.max(-CAP.rock, Math.min(CAP.rock, Math.round(rollExtra / 3) * 3));
-  const hit = capCache.get(t);
-  if (hit) return hit;
-  const { px, py, rows } = CAP_TILTS[t], out: CapPx = [];
-  rows.forEach((row, y) => [...row].forEach((k, x) => { if (k !== ".") out.push({ x: x - px + CAP.at[0], y: y - py + CAP.at[1], c: CAP_INK[k] }); }));
-  capCache.set(t, out);
-  return out;
-}
+// his picture: room round the cube for his squash and hop, and his z's over him; the cube's foot on the bottom row
+export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38 };
 // his faces, on a box 24 across centred on his front (Weave, 18 Dec, redrawn): ink is his dark, as Sr. Cubo's
 const BLUSH = "#ffb3cf";
 const ringEye = (x: number, y: number): R[] => [ink(x + 1, y, 3, 1), ink(x + 1, y + 4, 3, 1), ink(x, y + 1, 1, 3), ink(x + 4, y + 1, 1, 3)];
@@ -504,35 +351,21 @@ export type DriverPose = {
   face: DriverFace; look?: [number, number];
   squash?: number;                                      // + wider and shorter, − taller and narrower, in pixels a side
   hop?: number;                                         // up off the floor, pixels
-  lean?: number;                                        // his face and cap over to a side, pixels
-  capLift?: number; capRoll?: number;                   // the cap off his top, and tipped, as it bounces
+  lean?: number;                                        // his face over to a side, pixels
 };
 /** The driver in a pose, as one picture of DRIVER.w × DRIVER.h. */
 export function driverSvg(p: DriverPose) {
   const { w: W, h: H } = DRIVER, sq = Math.round(p.squash ?? 0), cw = DRIVER.cube + 2 * sq, ch = DRIVER.cubeH - 2 * sq;
   const hop = Math.round(p.hop ?? 0), lean = Math.round(p.lean ?? 0);
-  const left = Math.round((W - cw) / 2) + DRIVER.cx, top = H - ch - hop;
-  const grid: string[] = new Array(W * H).fill(""), cubeAt = new Uint8Array(W * H);
+  const left = Math.round((W - cw) / 2), top = H - ch - hop;
+  const grid: string[] = new Array(W * H).fill("");
   const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < W && y < H) grid[y * W + x] = c; };
   const tone = tones(SHADES.cubo) as Record<string, string>;
-  cubeChars(cw, ch, false).forEach((row, y) => { for (let x = 0; x < cw; x++) if (row[x] !== ".") { put(left + x, top + y, tone[row[x]]); if (top + y >= 0 && top + y < H) cubeAt[(top + y) * W + left + x] = 1; } });
+  cubeChars(cw, ch, false).forEach((row, y) => { for (let x = 0; x < cw; x++) if (row[x] !== ".") { put(left + x, top + y, tone[row[x]]); } });
   // his face: its box 24 across in the middle of his front, its middle two thirds of the way down, leaning with him
   const pal: Record<string, string> = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: BLUSH, blush: BLUSH, tooth: "#ffffff", sweat: SWEAT_C };
   const fx = left + Math.floor((cw - 24) / 2) + lean, fy = top + Math.round((ch * 2) / 3) - 5;
   for (const [x, y, w, h, c] of driverFace(p.face, p.look ?? [0, 0])) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(fx + x + i, fy + y + j, pal[c] ?? c);
-  // the cap on his top's right corner, and its shadow on him
-  const cx = left + cw - 1 + lean, ty = top - Math.round(p.capLift ?? 0);
-  const cap = capPixels(p.capRoll ?? 0), low = new Map<number, number>();
-  for (const q of cap) {
-    const x = Math.round(cx + q.x), y = ty + q.y;
-    put(x, y, q.c);
-    if (x >= 0 && x < W && y >= 0 && y < H) cubeAt[y * W + x] = 0;
-    low.set(x, Math.max(low.get(x) ?? -1, y));
-  }
-  for (const [x, y] of low) for (const [k, t] of [[1, 0.3], [2, 0.15]] as const) {
-    const yy = y + k;
-    if (x >= 0 && x < W && yy >= 0 && yy < H && cubeAt[yy * W + x]) grid[yy * W + x] = mix(grid[yy * W + x], SHADES.cubo.D, t);
-  }
   let body = "";
   for (let y = 0; y < H; y++) body += runs(W, y, (x) => grid[y * W + x]);
   return svg(W, H, body, true);

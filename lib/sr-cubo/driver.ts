@@ -4,8 +4,7 @@
 // could be to one side and bounce, trucker cubi could also have small springy motion to be expressive and bounce a bit
 // when it needs"). The game tells him how things stand (mind) and what just happened (cheer, nope); he picks his face
 // and moves on springs: he squashes and stretches in whole pixels (his cube redrawn wider and shorter, never scaled),
-// hops, leans, and his cap rides his top on a spring of its own, lifting off and tipping a beat behind him. Every frame
-// is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
+// hops and leans; his cap is gone (Marcos, 19 Dec: "Mmm let's remove the cap"). Every frame is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
 import { el } from "./pix";
 import { driverSvg, type DriverFace } from "./skins";
 
@@ -20,9 +19,9 @@ export function mountDriver(cab: HTMLElement) {
   for (let k = 0; k < 3; k++) zz.append(el("i", "sc-z"));
   cab.append(zz, art);
   let mind: Mind = "sleep", now: null | "happy" | "nope" = null, nowT = 0, beat = 0, blinkAt = -9, shown = "";
-  // his springs: squash (+ wide, − tall), hop (up), lean (sideways); the cap's lift and roll, softer, behind him
-  const sq = spring(260, 9), hop = spring(240, 15), lean = spring(200, 11), lift = spring(150, 7), roll = spring(120, 6);
-  const all = [sq, hop, lean, lift, roll];
+  // his springs: squash (+ wide, − tall), hop (up), lean (sideways)
+  const sq = spring(260, 9), hop = spring(240, 15), lean = spring(200, 11);
+  const all = [sq, hop, lean];
   let raf = 0, last = 0, drawn = 0;
   const face = (): { f: DriverFace; look: [number, number] } => {
     if (now === "happy") return { f: "happy", look: [0, 0] };
@@ -34,9 +33,8 @@ export function mountDriver(cab: HTMLElement) {
   };
   const show = () => {
     const { f, look } = face();
-    const pose = { face: f, look, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), lean: Math.round(lean.x),
-      capLift: Math.max(0, Math.round(lift.x)), capRoll: roll.x };
-    const key = JSON.stringify({ ...pose, capRoll: Math.round(roll.x / 3) });
+    const pose = { face: f, look, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), lean: Math.round(lean.x) };
+    const key = JSON.stringify(pose);
     if (key !== shown) { shown = key; art.innerHTML = driverSvg(pose); }
     cab.classList.toggle("sc-asleep", f === "sleep");
   };
@@ -49,9 +47,6 @@ export function mountDriver(cab: HTMLElement) {
       s.v += (-s.k * (s.x - s.to) - s.c * s.v) * dt; s.x += s.v * dt;
       if (Math.abs(s.v) > 0.05 || Math.abs(s.x - s.to) > 0.05) moving = true; else { s.x = s.to; s.v = 0; }
     }
-    // the cap is thrown up as he leaves the floor, and tipped as he leans
-    if (hop.v > 8) lift.v += hop.v * 0.06;
-    roll.v -= lean.v * 0.35;
     if (t - drawn >= 33) { drawn = t; show(); }
     raf = moving ? requestAnimationFrame(tick) : 0;
     if (!moving) show();
@@ -73,11 +68,11 @@ export function mountDriver(cab: HTMLElement) {
     clearTimeout(nowT);
     now = what;
     if (what === "happy") {
-      // a crouch, a hop, the cap flying up a beat behind and landing tipped
+      // a crouch, then a hop
       kick(sq, 18);
-      window.setTimeout(() => { kick(hop, 70); kick(sq, -26); kick(roll, 60); }, 90);
+      window.setTimeout(() => { kick(hop, 70); kick(sq, -26); }, 90);
     } else {
-      // no: his head goes side to side, the cap swinging against it
+      // no: his head goes side to side
       lean.to = 0;
       let k = 0;
       const shake = () => { if (k < 4) { kick(lean, k % 2 ? 46 : -46); k++; window.setTimeout(shake, 130); } };
@@ -93,7 +88,7 @@ export function mountDriver(cab: HTMLElement) {
       if (m === mind) return;
       const was = mind;
       mind = m; beat = 0; lean.to = 0;
-      if (was === "sleep" && m !== "sleep") { kick(sq, -22); kick(lift, 10); }          // waking with a start
+      if (was === "sleep" && m !== "sleep") kick(sq, -22);          // waking with a start
       if (m === "sleep") kick(sq, 10);                                                 // settling down
       show();
     },
