@@ -401,7 +401,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   function how(from: HTMLElement) {
     openPanel("How to play", (body, w) => {
       body.append(label("Turning"));
-      body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it.", w)));
+      body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it. Double tap, or tap and drag, for two lines.", w)));
       body.append(label("Cubos"));
       body.append(card(text("Hold Sr. Cubo: he makes a box of one colour, two by two or bigger. Bigger, more points.", w)));
       body.append(label("Cargo"));
