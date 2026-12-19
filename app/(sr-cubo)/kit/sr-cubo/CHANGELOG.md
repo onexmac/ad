@@ -2,7 +2,7 @@
 
 Sr. Cubo lives at [/kit/sr-cubo](https://magi0s.vercel.app/kit/sr-cubo): a pixel puzzle on black. A warehouse of little
 cubes on conveyor belts turns like a flat Rubik's cube; hold Sr. Cubo, or a cube beside him, and he gathers the biggest
-box of one colour round him into a cubo; load the cubos into the truck, flip to see it, and slide Ship to send it off
+box of one colour round him into a cubo, and a cubo made grows the same way; load the cubos into the truck, flip to see it, and slide Ship to send it off
 for points and time before the clock runs out. Every truck is a level: from truck 6 the driver holds up the colours
 he wants, from 21 the bed comes with stencils, each its colour and size; every truck plays its own chiptune. It grew
 in its eva01 lab as a Claude artifact; the first push carried eva01 to the portal. The game is plain DOM in
@@ -40,11 +40,21 @@ From the lab, before the first push:
   Cubos").
 - **0.1.0** This is our own game: never copy another one's look or rules ("I'm not replicating that other game").
 
-Open:
+- **0.4.1** A cubo takes in everything round it that squares up: the biggest box of its colour, never the one
+  nearest the finger, and a cubo already made is never closed ("Anything surrounding a cubo has to get cubed if it
+  forms a rectangle").
 
-- Marcos, 19 Dec: "Why it didn't merge the two cubes withy he rest of the yellow block?" A cubo once built is closed: two
-  yellow squares beside a yellow 2 × 2 don't join it, though together they'd make a 3 × 2. Letting a built cubo grow
-  (hold it, or a square beside it) is proposed and waits on his call.
+## 0.4.1 · 2026-12-19 08:36
+
+**Claude:** Sr. Cubo stopped being shy. Hold him and he takes the whole box of a colour, not just the corner nearest your thumb; and a cubo you already made isn't done eating.
+
+Marcos, 19 Dec: "When I merged it didn't grabbed the blocks above. Anything surrounding a cubo has to get cubed if it forms a rectangle." Earlier the same day: "Why it didn't merge the two cubes withy he rest of the yellow block?"
+
+- Cause: the hold picked the box whose middle was nearest the finger, and took a bigger one only when its middle was nearly as near; a 2 × 4 reaching two places up lost to the 2 × 2 under the finger. And a cubo once made was closed: squares of its colour beside it could never join it.
+- Don't: choose a cubo's size by the finger. The finger only picks the colour, when Sr. Cubo has more than one round him; of that colour the biggest box wins, the same size, the nearest.
+- Now a hold makes the biggest box of one colour round Sr. Cubo that holds what the finger is on (no bigger than the truck, turned or not).
+- A cubo already made grows: hold it, or a square of its colour beside it, and the squares, and the cubos of its colour lying wholly inside the box, fly into it as it grows. Points come only for the places newly squared.
+- ([#559](https://github.com/onexmac/nerv/pull/559))
 
 ## 0.4.0 · 2026-12-19 08:12
 

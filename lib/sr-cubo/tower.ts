@@ -387,51 +387,63 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     }
   }
 
-  // a hold on Sr. Cubo, or on a square that could go into a cubo with him, makes one: every box of squares all one
-  // colour round a Sr. Cubo that takes in what the finger is on (no bigger than the truck, turned or not). One box,
-  // it; several, the one whose middle is nearest the finger; if others come near as close (within MARGIN of a place),
-  // the biggest of those; the same size, the nearest of them (Marcos, 18 Dec: "Only when there are many mergeable
-  // cubos look for the one closer to the touchpoint, if margin is too small then look for the biggest one, if same
-  // size then go to the marginal difference to merge")
+  // a hold on Sr. Cubo, or on a square that could go into a cubo with him, makes one: the box of one colour round him
+  // that takes in what the finger is on (no bigger than the truck, turned or not), and the biggest such box, so
+  // everything round him that squares up goes in with it (Marcos, 19 Dec: "Anything surrounding a cubo has to get
+  // cubed if it forms a rectangle"). A cubo already made grows the same way: a hold on it, or on a square beside it,
+  // and the squares and cubos of its colour that square up with it join it. Round Sr. Cubo the colour is the one
+  // nearest the finger (the box whose middle is nearest it; within MARGIN of a place, the bigger of those); then, of
+  // that colour, the biggest box, the same size, the nearest.
   const MARGIN = 0.35;
-  type Box = { cubo: Cell; r: number; c: number; w: number; h: number; kind: Square; squares: Cell[]; a: number; d: number };
-  function boxesOf(cubo: Cell, touched: Cell, tx: number, ty: number) {
+  type Box = { into: Cell; r: number; c: number; w: number; h: number; kind: Square; took: Cell[]; a: number; d: number };
+  // every box round `into` (Sr. Cubo, or a cubo made) all one colour, that takes in something new and holds what the
+  // finger is on; a cubo inside it must lie wholly inside
+  function boxesOf(into: Cell, touched: Cell, tx: number, ty: number) {
     const out: Box[] = [];
-    for (let r0 = 0; r0 <= cubo.r; r0++) for (let r1 = cubo.r; r1 < ROWS; r1++) {
-      for (let c0 = 0; c0 <= cubo.c; c0++) for (let c1 = cubo.c + 1; c1 < COLS; c1++) {
+    const R1 = into.r + into.h - 1, C1 = into.c + into.w - 1;
+    for (let r0 = 0; r0 <= into.r; r0++) for (let r1 = R1; r1 < ROWS; r1++) {
+      for (let c0 = 0; c0 <= into.c; c0++) for (let c1 = C1; c1 < COLS; c1++) {
         const w = c1 - c0 + 1, h = r1 - r0 + 1;
         // (two by two at the least: "2x2 is the smaller possible match")
         if (w < 2 || h < 2 || !((w <= TRUCK.cols && h <= TRUCK.rows) || (h <= TRUCK.cols && w <= TRUCK.rows))) continue;
-        let kind: Kind | null = null, ok = true;
-        const squares: Cell[] = [];
+        let kind: Kind | null = into.built ? into.kind : null, ok = true;
+        const took: Cell[] = [];
         for (let r = r0; ok && r <= r1; r++) for (let c = c0; ok && c <= c1; c++) {
           const p = grid[r][c];
-          if (p === cubo) continue;
-          if (!p || p.kind === "cubo" || p.built || (kind && p.kind !== kind)) { ok = false; break; }
+          if (p === into) continue;
+          if (!p || p.kind === "cubo" || (kind && p.kind !== kind)) { ok = false; break; }
+          if (p.built && (p.r < r0 || p.c < c0 || p.r + p.h - 1 > r1 || p.c + p.w - 1 > c1)) { ok = false; break; }
           kind = p.kind;
-          if (!squares.includes(p)) squares.push(p);
+          if (!took.includes(p)) took.push(p);
         }
-        if (!ok || !squares.length || (touched !== cubo && !squares.includes(touched))) continue;
+        if (!ok || !took.length || (touched !== into && !took.includes(touched))) continue;
         const d = Math.hypot(slotX(c0) + (w * step() - gap) / 2 - tx, slotY(r0) + (h * stepY() - gap) / 2 - ty);
-        out.push({ cubo, r: r0, c: c0, w, h, kind: kind as Square, squares, a: w * h, d });
+        out.push({ into, r: r0, c: c0, w, h, kind: kind as Square, took, a: w * h, d });
       }
     }
     return out;
   }
   function boxFor(touched: Cell, tx: number, ty: number) {
-    const cubos = touched.kind === "cubo" ? [touched] : live().filter((p) => p.kind === "cubo");
-    const all = cubos.flatMap((q) => boxesOf(q, touched, tx, ty)).sort((a, b) => a.d - b.d);
+    const intos = touched.kind === "cubo" || touched.built ? [touched]
+      : live().filter((p) => p.kind === "cubo" || (p.built && p.kind === touched.kind));
+    const all = intos.flatMap((q) => boxesOf(q, touched, tx, ty)).sort((a, b) => a.d - b.d);
     if (!all.length) return null;
     const near = all.filter((b) => b.d - all[0].d < MARGIN * step());
-    return near.reduce((best, b) => (b.a > best.a || (b.a === best.a && b.d < best.d) ? b : best));
+    const kind = near.reduce((best, b) => (b.a > best.a ? b : best)).kind;
+    return all.filter((b) => b.kind === kind).reduce((best, b) => (b.a > best.a || (b.a === best.a && b.d < best.d) ? b : best));
   }
   function merge(touched: Cell, tx: number, ty: number) {
     const b = boxFor(touched, tx, ty);
-    if (!b) { if (touched.kind === "cubo") { mood(touched, "sad", 700); haptic.error(); clack(0.6, steps); kick(); } return false; }
-    const cubo = b.cubo;
+    if (!b) {
+      if (touched.kind === "cubo") { mood(touched, "sad", 700); haptic.error(); clack(0.6, steps); kick(); }
+      return false;
+    }
+    const cubo = b.into;
     const cx = slotX(b.c) + (b.w * step() - gap) / 2, cy = slotY(b.r) + (b.h * stepY() - gap) / 2;
-    // the squares fly into him, and he grows into the cubo: his own element, the colour's
-    for (const p of b.squares) p.gone = { x: cx, y: cy };
+    // points for the places newly squared: a cubo it takes in was paid for when it was made
+    const old = (cubo.built ? cubo.w * cubo.h : 0) + b.took.reduce((n, p) => n + (p.built ? p.w * p.h : 0), 0);
+    // the squares (and cubos) fly into him, and he grows into the cubo: his own element, the colour's
+    for (const p of b.took) p.gone = { x: cx, y: cy };
     Object.assign(cubo, { kind: b.kind, built: true, w: b.w, h: b.h, r: b.r, c: b.c });
     cubo.el.classList.remove("sc-cubo");
     shape(cubo); mood(cubo, "happy", 900);
@@ -439,7 +451,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     cubo.pop = { phase: "in", t0: performance.now(), dx: 0, dy: 0, ox: 0, oy: 0 };
     regrid(); lit();
     clack(1.4, steps); haptic.select();
-    addPoints(madePts(b.w * b.h), tx, ty);
+    addPoints(madePts(b.a) - madePts(old), tx, ty);
     kick();
     return true;
   }
@@ -600,9 +612,10 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const p = at(e);
     down = { x: p.x, y: p.y, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0, hold: 0, used: false };
     tower.setPointerCapture(e.pointerId);
-    // on Sr. Cubo, or a square that could go into a cubo with him, a moment's hold makes a cubo
+    // on Sr. Cubo, or a square that could go into a cubo with him, a moment's hold makes a cubo; on a cubo made, or
+    // a square beside one, it grows
     const { r, c } = cellAt(p.x, p.y), under = grid[r][c];
-    if (under && !under.built) {
+    if (under) {
       const d = down;
       d.hold = window.setTimeout(() => { if (down === d && !dragging && (merge(under, p.x, p.y) || under.kind === "cubo")) d.used = true; }, LONG);
     }
