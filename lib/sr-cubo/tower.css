@@ -17,7 +17,9 @@ html, body { margin: 0; background: #000; }
   --pp-ink: #2a1a08; --pp-body: #f6c453; --pp-dot: #eab546; --pp-hi: #fde6a6; --pp-lo: #c98a1f;
   --pp-head: #d08a1c; --pp-head-hi: #e9a73a; --pp-title: #fff3d1; --pp-title-sh: #6b3f08;
   --pp-label: #5a3608; --pp-rule: #b37a1c;
-  --pp-well: #1d1b22; --pp-well-sh: #0e0d12; --pp-well-hi: #34303c; --pp-text: #fff3d1; --pp-text-sh: #0e0d12; --pp-grey: #a59c8a; }
+  --pp-well: #1d1b22; --pp-well-sh: #0e0d12; --pp-well-hi: #34303c; --pp-text: #fff3d1; --pp-text-sh: #0e0d12; --pp-grey: #a59c8a;
+  /* the boards' steel frame: its band, lit and shaded, the vents and the chain cut in it, the double line round the well */
+  --fr: #282a36; --fr-hi: #444859; --fr-lo: #1a1b23; --fr-cut: #0c0d11; --fr-link: #5d6175; --fr-edge: #08080b; }
 
 .sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
@@ -76,7 +78,35 @@ html, body { margin: 0; background: #000; }
 .sc-time.sc-low { --box-line: var(--red-lo); --box-fill: var(--red); }
 .sc-clockcol { display: flex; flex-direction: column; align-items: center; gap: var(--u); }
 .sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
-.sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
+.sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: calc(var(--u) * 5); }
+/* the boards' frame (Marcos, 19 Dec: "Frames could have a little bit of detail like this, also from the game board"):
+   inside the rim a steel band two pixels wide, lit along its top and left, shaded on its right; vents cut in the top
+   rail, a chain running along the foot; inside the band a double line, lit then dark, round the well (.sc-well); a
+   honey clamp bolted over each side at mid-height (.sc-clamp). The corners round in stairs, each drawn from the one
+   outside it (menu.ts: --l1, --l2, --l3) */
+.sc-b .sc-panel::before { z-index: -3; box-shadow: inset 0 var(--u) 0 var(--fr-hi), inset var(--u) 0 0 var(--fr-hi), inset calc(var(--u) * -1) 0 0 var(--fr-lo);
+  background:
+    repeating-linear-gradient(90deg, var(--fr-cut) 0 calc(var(--u) * 2), transparent 0 calc(var(--u) * 4)) left calc(var(--u) * 10) top var(--u) / calc(var(--u) * 14) var(--u) no-repeat,
+    repeating-linear-gradient(90deg, var(--fr-cut) 0 calc(var(--u) * 2), transparent 0 calc(var(--u) * 4)) right calc(var(--u) * 8) top var(--u) / calc(var(--u) * 14) var(--u) no-repeat,
+    repeating-linear-gradient(90deg, var(--fr-link) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 8) bottom var(--u) / calc(100% - var(--u) * 16) var(--u) no-repeat,
+    repeating-linear-gradient(90deg, var(--fr-lo) 0 calc(var(--u) * 3), var(--fr-cut) 0 calc(var(--u) * 4)) left calc(var(--u) * 8) bottom 0 / calc(100% - var(--u) * 16) var(--u) no-repeat,
+    var(--fr); }
+.sc-b .sc-panel::after { content: ""; position: absolute; inset: calc(var(--u) * 3); z-index: -2; background: var(--fr-hi); clip-path: var(--l1); pointer-events: none; }
+.sc-well { position: absolute; inset: calc(var(--u) * 4); z-index: -1; background: var(--fr-edge); clip-path: var(--l2); pointer-events: none; }
+.sc-well::before { content: ""; position: absolute; inset: var(--u); background: var(--well); clip-path: var(--l3); }
+.sc-clamp { position: absolute; top: calc(50% - var(--u) * 6); width: calc(var(--u) * 5); height: calc(var(--u) * 12); pointer-events: none;
+  background:
+    linear-gradient(var(--pp-ink), var(--pp-ink)) calc(var(--u) * 2) calc(var(--u) * 5) / var(--u) calc(var(--u) * 2) no-repeat,
+    linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) 0 calc(100% - var(--u)), var(--honey-lo) 0) var(--u) var(--u) / calc(100% - var(--u) * 2) calc(100% - var(--u) * 2) no-repeat,
+    var(--honey-sh); }
+.sc-clamp-l { left: 0; }
+/* on a pop-up's honey plate the clamps are steel, a honey bolt in each */
+.sc-pclamp { width: calc(var(--u) * 4); z-index: 1;
+  background:
+    linear-gradient(var(--honey), var(--honey)) calc(var(--u) * 2) calc(var(--u) * 5) / var(--u) calc(var(--u) * 2) no-repeat,
+    linear-gradient(var(--fr-hi) 0 var(--u), var(--fr) 0 calc(100% - var(--u)), var(--fr-lo) 0) var(--u) var(--u) / calc(100% - var(--u) * 2) calc(100% - var(--u) * 2) no-repeat,
+    var(--pp-ink); }
+.sc-clamp-r { right: 0; transform: scaleX(-1); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
 /* the two panels: the warehouse, and the truck over it, smaller, standing whole above it (Marcos, 18 Dec: "The whole
    cargo should be visible from above"). Flip moves neither and sizes neither (Marcos, 19 Dec: "on flip the boards keep
@@ -87,7 +117,7 @@ html, body { margin: 0; background: #000; }
 .sc-truck { z-index: 1; transform-origin: 0 0; transform: translate(var(--bl, -50%), var(--by, 0)) scale(var(--bs, 0.75)); filter: brightness(0.7); pointer-events: none; }
 .sc-flipped .sc-truck { z-index: 2; filter: none; pointer-events: auto; }
 .sc-flipped .sc-wh { z-index: 1; filter: brightness(0.7); pointer-events: none; }
-.sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
+.sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); }
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }

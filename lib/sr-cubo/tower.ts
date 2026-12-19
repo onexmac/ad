@@ -215,7 +215,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     // (the full warehouse's, whatever the one on now: the tutorial's smaller one keeps the game's pixel)
     const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
-    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
+    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size

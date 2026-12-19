@@ -15,7 +15,7 @@
 // Colours are tokens in tower.css (.sc-b); text takes a colour class.
 import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
-import { box, el, RADIUS } from "./pix";
+import { box, el, RADIUS, stairs } from "./pix";
 import { buzz, feel } from "./prefs";
 import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
@@ -76,6 +76,8 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
+// the boards' frame, rim to well: the rim, the steel band (2), the double line (2) (tower.css)
+const EDGE = 5;
 /** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
 export const TV_MS = 48 * (8 + 1 + 6 + 1);
 const pad5 = (n: number) => String(n).padStart(5, "0");
@@ -152,7 +154,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // truck is gone (Marcos, 19 Dec: "remove the cubo next to the truck")
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
-  panel.append(tower); stage.append(panel, truck, coachBox);
+  // (each in a steel frame: its well, and a clamp on either side; tower.css)
+  const framed = (p: HTMLElement) => p.append(el("i", "sc-well"), el("i", "sc-clamp sc-clamp-l"), el("i", "sc-clamp sc-clamp-r"));
+  panel.append(tower); framed(panel); framed(truck); stage.append(panel, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
@@ -459,7 +463,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const W = Math.floor((fw - 10 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
     fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
-    inner.append(head, body); pop.append(inner); layer.append(back, pop);
+    // (a steel clamp over either side at mid-height, as the boards have honey ones; tower.css)
+    const clamps = [el("i", "sc-clamp sc-pclamp sc-clamp-l"), el("i", "sc-clamp sc-pclamp sc-clamp-r")];
+    inner.append(head, body); pop.append(inner, ...clamps); layer.append(back, pop);
     inner.style.width = `${W}px`;
     // (rounder now, the plate's corner 4 pixels and its wells' about 3: Marcos, 19 Dec, "radius on the black frames")
     box(pop, all(4), u); box(x.wrap, all(1), u);
@@ -467,6 +473,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     // the body's padding) from a corner of 4
     const ck = Math.max(1, Math.round(harmonics(4 * u, 7 * u, 3 * u) / u));
     for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
+    for (const c of clamps) c.style.top = `${Math.round(inner.offsetHeight / u / 2 - 6) * u}px`;
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
     const to: Rect = { x: snap((fw - W) / 2), y: snap((fh - H) / 2), w: W, h: H };
@@ -777,13 +784,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
 
   return {
     stage, panel, tower, truck, orderBox,
-    edge: { u: 1, px: 0 },
+    edge: { u: EDGE, px: 0 },
     uiW: 70,
     fit(nu, pad) {
       u = nu;
       // the keys at the foot's ends sit in the frame's bottom corners: that corner's curve drawn in by their distance,
       // in stairs; the others keep their own; the wells hold the cubes' step and a rim
-      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
+      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(EDGE + pad / u + 1);
       box(cargo.wrap, [1, 1, 1, kb], u); box(ship.wrap, [1, 1, kb, 1], u);
       cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(mergeKey.wrap, [1, 1, 1, kb], u); box(sendKey.wrap, [1, 1, kb, 1], u); box(doneKey.wrap, [1, 1, kb, 1], u);
@@ -791,7 +798,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       box(tugBar, all(1), u);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
-      box(panel, all(w), u); box(truck, all(w), u);
+      for (const p of [panel, truck]) {
+        box(p, all(w), u);
+        p.style.setProperty("--l1", stairs(all(w - 3), u)); p.style.setProperty("--l2", stairs(all(w - 4), u)); p.style.setProperty("--l3", stairs(all(w - 5), u));
+      }
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
       track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
