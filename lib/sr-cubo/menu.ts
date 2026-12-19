@@ -17,8 +17,10 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { DRIVER, flipCuboSvg, glowKey, LOOK, SHADES, type Mood } from "./skins";
+import { DRIVER, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
+import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
+import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -32,7 +34,11 @@ export type Game = {
   why(): "" | "empty" | "order" | "stencil";               // what holds the truck from shipping, if anything
   jump(n: number): void; level(): number;                 // (eva01's bench) straight to truck n; the truck on now
   refused(): void;                                        // Ship or Flip tried with nothing in the truck
+  // two players (net.ts): a Match, an Async round; a Match's keys; Async's Done
+  match(g: NetGame): void; asyncRound(g: NetGame, round: number): void;
+  merge(): void; send(): void; done(): void;
 };
+export type RoundOver = { round: number; mine: number; theirs: number | null; me: number; they: number; done: boolean; next: boolean };
 export type Chrome = {
   stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; stand: HTMLElement;
   edge: { u: number; px: number };                        // what the panel adds round the tower on each side
@@ -53,7 +59,15 @@ export type Chrome = {
   coach(big: string, small: string, how?: "ok" | "nudge"): void;
   beckon(which: "cargo" | "ship" | null): void;
   shipKey(label: "SKIP" | "SHIP"): void;
-  outro(reset: () => void): void;
+  outro(reset: () => void, word?: string): void;
+  // two players: the screen for a Match or an Async round (null: back to the round's), the bar of how full each side
+  // is, Merge and Ship lit when they'd do something, a merge's burst, a jolt when cubos land, an Async round's end
+  mode(m: Mode | null, top?: string, sub?: string): void;
+  tug(mine: number, theirs: number): void;
+  matchKeys(merge: boolean, send: boolean): void;
+  burst(x: number, y: number, w: number, h: number, kinds: Square[]): void;
+  quake(): void;
+  roundOver(r: RoundOver, next: () => void): void;
 };
 /** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
  * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
@@ -141,7 +155,19 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
   track.append(pixText("◀ SLIDE", { cls: "sc-t-mute", bold: true }));
   slot.append(ship.wrap);
-  foot.append(track, cargo.wrap, flip.wrap, slot);
+  // a Match's keys (Marcos, 19 Dec: "two buttons below one says merge the other says ship"), and Async's Done
+  const mergeKey = honeyKey("MERGE", "Merge", "sc-lamp sc-key-l sc-mkey"), sendKey = honeyKey("SHIP", "Ship your cubos", "sc-lamp sc-key-r sc-mkey");
+  const doneKey = honeyKey("DONE", "Done with this round", "sc-key-r sc-akey");
+  foot.append(track, cargo.wrap, flip.wrap, slot, mergeKey.wrap, sendKey.wrap, doneKey.wrap);
+  mergeKey.key.addEventListener("click", () => { wake(); buzz.select(); game.merge(); });
+  sendKey.key.addEventListener("click", () => { wake(); buzz.select(); game.send(); });
+  doneKey.key.addEventListener("click", () => { wake(); buzz.select(); clack(1.3, true); game.done(); });
+  // the bar at a Match's foot (Marcos, 19 Dec: "a horizontal line that from the left shows how filled is your board,
+  // from the right a bar that grows to indicate how much your opponent is; at certain point they will meet … at that
+  // point the bar it's a percentage of comparison, it starts to glow blip if you are about to lose")
+  const tugBar = el("div", "sc-tug sc-box"), tugMine = el("div", "sc-tug-mine"), tugTheirs = el("div", "sc-tug-theirs"), tugPct = el("div", "sc-tug-pct");
+  tugBar.append(tugMine, tugTheirs, tugPct);
+  stage.append(tugBar);
   page.append(hud, stage, foot);
   frame.append(page);
   // a lamp lit, and Ship ready, glow as a cubo does: their light drawn for the key's size, in pixels
@@ -276,7 +302,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const list = el("nav", "sc-list");
   // (Marcos, 19 Dec: "The items in main screen will be: options, match, async, solo (in that order)"; Match and Async
   // are keys only, for now; Solo is the game)
-  const items: [string, (from: HTMLElement) => void][] = [["OPTIONS", (f) => options(f)], ["MATCH", () => {}], ["ASYNC", () => {}], ["SOLO", () => play()]];
+  const items: [string, (from: HTMLElement) => void][] = [["OPTIONS", (f) => options(f)], ["MATCH", (f) => pairing("match", f)], ["ASYNC", (f) => pairing("async", f)], ["SOLO", () => play()]];
   const rows = items.map(([label, act], i) => {
     const b = el("button", "sc-item"), ptr = pixText("▶", { cls: "sc-t-white", face: "big" });
     ptr.classList.add("sc-ptr");
@@ -425,7 +451,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       body.append(row(label("Score"), pixText(pad5(points), { cls: "sc-t-head", bold: true })));
       body.append(card(
         wide("Resume", () => shut?.()),
-        wide("Restart", () => { shut?.(); later(200, () => game.restart()); }),
+        ...(versus ? [] : [wide("Restart", () => { shut?.(); later(200, () => game.restart()); })]),
         wide("Options", () => options(menuKey.key)),
         wide("Title screen", () => { shut?.(); later(200, toTitle); }),
       ));
@@ -514,6 +540,146 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     return close;
   }
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
+
+  // ---- two players (Marcos, 19 Dec): Match and Async start the same way, a pop-up with my cube code on top (a hold on
+  // it saves it as a picture and opens the phone's sharing) and Flip, a cubo, at its foot: a tap turns the cubo upside
+  // down and turns the code over into the camera, looking for theirs; beside the cubo then, the photos cube, to bring
+  // a picture of their code instead. Whoever reads the other's starts the game; the other, their code still up, is
+  // asked into it. Async keeps its games on the phone, listed over the code, a round to play or theirs to wait for.
+  let versus: Mode | null = null;
+  function tug(mineF: number, theirsF: number) {
+    const W = Math.max(0, tugBar.clientWidth - 2 * u), meet = mineF + theirsF > 1;
+    const share = meet ? mineF / (mineF + theirsF) : 0;
+    const a = meet ? share : Math.min(1, mineF), b = meet ? 1 - share : Math.min(1, theirsF);
+    tugMine.style.width = `${snap(a * W)}px`; tugTheirs.style.width = `${snap(b * W)}px`;
+    tugPct.replaceChildren(...(meet ? [pixText(`${Math.round(share * 100)}%`, { cls: "sc-t-white", bold: true })] : []));
+    tugBar.classList.toggle("sc-meet", meet);
+    tugBar.classList.toggle("sc-danger", mineF >= 0.7 || (meet && share >= 0.6));
+  }
+  function pairing(mode: Mode, from: HTMLElement) {
+    const code = encode(me(), mode);
+    let cam = false, stream: MediaStream | null = null, scanT = 0, pollT = 0, found = false, holdT = 0;
+    const say = el("div", "sc-qsay");
+    const tell = (t: string) => say.replaceChildren(pixText(t, { cls: "sc-t-ink", align: "center" }));
+    const qbox = el("div", "sc-qrc"), art = el("div", "sc-qart"), camBox = el("div", "sc-qcam");
+    const video = document.createElement("video");
+    video.muted = true; video.playsInline = true; video.setAttribute("playsinline", "");
+    art.innerHTML = codeSvg(code);
+    camBox.append(video, el("div", "sc-qfinder"));
+    camBox.hidden = true;
+    qbox.append(art, camBox);
+    const turn = cuboKey("Read their code");
+    const photo = el("button", "sc-key sc-photo");
+    photo.innerHTML = photoCubeSvg(); photo.setAttribute("aria-label", "A photo of their code");
+    const file = document.createElement("input");
+    file.type = "file"; file.accept = "image/*"; file.hidden = true;
+    const qfoot = el("div", "sc-qfoot");
+    qfoot.append(photo, turn.wrap, el("span"), file);
+    const stopCam = () => { clearInterval(scanT); stream?.getTracks().forEach((t) => t.stop()); stream = null; video.srcObject = null; };
+    const startCam = () => {
+      tell("POINT AT THEIR CODE");
+      const md = navigator.mediaDevices;
+      if (!md?.getUserMedia) { tell("NO CAMERA HERE: USE A PHOTO"); return; }
+      md.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then((s) => {
+        if (!cam) { s.getTracks().forEach((t) => t.stop()); return; }
+        stream = s; video.srcObject = s; void video.play();
+        scanT = window.setInterval(() => {
+          if (video.readyState < 2 || !video.videoWidth) return;
+          const got = readFrom(video, video.videoWidth, video.videoHeight);
+          if (got) meet(got.player);
+        }, 280);
+      }).catch(() => tell("NO CAMERA HERE: USE A PHOTO"));
+    };
+    turn.key.addEventListener("click", () => {
+      wake(); buzz.select(); clack(cam ? 0.9 : 1.3, true);
+      cam = !cam;
+      turn.wrap.classList.toggle("sc-on", cam);
+      turn.key.setAttribute("aria-label", cam ? "Show my code" : "Read their code");
+      qbox.classList.remove("sc-qturn"); void qbox.offsetWidth; qbox.classList.add("sc-qturn");
+      // the photos cube spins up on a spring as the cubo flips (Marcos, 19 Dec), and spins back down the same way
+      photo.classList.remove("sc-shown", "sc-going"); void photo.offsetWidth;
+      photo.classList.add(cam ? "sc-shown" : "sc-going");
+      later(160, () => {
+        art.hidden = cam; camBox.hidden = !cam;
+        if (cam) startCam(); else { stopCam(); tell(mode === "match" ? "HOLD YOUR CODE TO SHARE IT" : "HOLD YOUR CODE TO SHARE IT"); }
+      });
+    });
+    photo.addEventListener("animationend", () => photo.classList.remove("sc-going"));
+    photo.addEventListener("click", () => { wake(); buzz.select(); file.click(); });
+    file.addEventListener("change", () => {
+      const f = file.files?.[0];
+      file.value = "";
+      if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.src = url;
+      img.decode().then(() => {
+        const got = readFrom(img, img.naturalWidth, img.naturalHeight);
+        if (got) meet(got.player); else { tell("NO CODE IN THAT PHOTO"); buzz.error(); }
+      }).catch(() => tell("NO CODE IN THAT PHOTO")).finally(() => URL.revokeObjectURL(url));
+    });
+    // a hold on my code: saved as a picture, the phone's sharing opened with it
+    const unhold = () => clearTimeout(holdT);
+    qbox.addEventListener("pointerdown", () => {
+      if (cam) return;
+      holdT = window.setTimeout(() => {
+        buzz.select(); clack(1.6, true);
+        qbox.classList.remove("sc-pop"); void qbox.offsetWidth; qbox.classList.add("sc-pop");
+        void shareCode(code).then((how) => tell(how === "saved" ? "SAVED AS A PICTURE" : how === "shared" ? "SENT!" : "COULDN'T MAKE THE PICTURE"));
+      }, 550);
+    });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) qbox.addEventListener(ev, unhold);
+    qbox.addEventListener("contextmenu", (e) => e.preventDefault());
+    // their code read: a game with them (or, with no server to ask, with the bot)
+    const go = (g: NetGame) => {
+      if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
+      shut?.();
+      later(240, () => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); });
+    };
+    function meet(player: number) {
+      if (found) return;
+      if (player === me()) { tell("THAT'S YOUR OWN CODE"); return; }
+      found = true; stopCam();
+      buzz.select(); clack(1.8, true); tell(`FOUND ${tag(player)}!`);
+      void api.pair(player, mode).then((g) => go(g ?? botGame(mode, player)));
+    }
+    // and while my code is up, someone reading it asks me in
+    const poll = () => { void api.invite().then((g) => { if (g && !found && g.mode === mode) { found = true; tell(`${tag(themOf(g))} READ YOUR CODE!`); later(700, () => go(g)); } }); };
+    // Async: my games, the newest first, a round to play or theirs to wait for
+    const list = el("div", "sc-qlist");
+    const games = mode === "async" ? kept().filter((k) => k.game.mode === "async").slice(0, 3) : [];
+    for (const k of games) {
+      const status = el("span", "sc-qstat"), key = el("span", "sc-qkey");
+      status.append(pixText("...", { cls: "sc-t-grey" }));
+      list.append(row(label(`VS ${rival(k.game)}`), status, key));
+      const show = (mineL: number[], theirsL: number[]) => {
+        const t = tally(mineL, theirsL);
+        status.replaceChildren(pixText(`${t.me} - ${t.they}`, { cls: "sc-t-head", bold: true }));
+        if (t.done) key.replaceChildren(pixText(t.me > t.they ? "YOU WON" : "THEY WON", { cls: "sc-t-grey" }));
+        else if (mineL.length > theirsL.length) key.replaceChildren(pixText("THEIR TURN", { cls: "sc-t-grey" }));
+        else {
+          const k2 = honeyKey(`ROUND ${mineL.length + 1}`, `Play round ${mineL.length + 1}`, "sc-tog");
+          box(k2.wrap, all(1), u);
+          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => { title.hidden = true; game.asyncRound(k.game, mineL.length); }); });
+          key.replaceChildren(k2.wrap);
+        }
+      };
+      if (k.game.bot) show(k.bot?.mine ?? [], k.bot?.theirs ?? []);
+      else void api.async(k.game.id).then((r) => show(r?.mine ?? [], r?.theirs ?? []));
+    }
+    openPanel(mode === "match" ? "Match" : "Async", (body, w) => {
+      if (games.length) body.append(label("Your games"), card(list));
+      // the code as big as the card holds, on whole pixels of the display, and kept to the screen's height
+      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u - (lab.bench ? 26 * u : 0)) * dpr;
+      const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
+      qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
+      body.append(label(games.length ? "A new game" : mode === "match" ? "Play someone here" : "Play someone"), card(qbox, say, qfoot));
+      tell("HOLD YOUR CODE TO SHARE IT");
+      // (eva01's bench: no one to read here, so the bot)
+      if (lab.bench) body.append(card(wide("Play the bot", () => { if (!found) { found = true; go(botGame(mode)); } })));
+    }, from, () => { stopCam(); clearInterval(pollT); unhold(); });
+    pollT = window.setInterval(poll, 2500);
+    poll();
+  }
   // Ship's words: SKIP through the tutorial, SHIP for its last step and the game (one key, its label changing)
   // SKIP is words, no key round them (Marcos, 19 Dec: "just the skip (but as text not a button)"); SHIP the key, and
   // the words turning into it pop as it takes its shape
@@ -543,6 +709,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
       box(cargo.wrap, [1, 1, 1, kb], u); box(ship.wrap, [1, 1, kb, 1], u);
       cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(ship.wrap, [1, 1, kb, 1]);
+      box(mergeKey.wrap, [1, 1, 1, kb], u); box(sendKey.wrap, [1, 1, kb, 1], u); box(doneKey.wrap, [1, 1, kb, 1], u);
+      cuts.set(mergeKey.wrap, [1, 1, 1, kb]); cuts.set(sendKey.wrap, [1, 1, kb, 1]);
+      box(tugBar, all(1), u);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
@@ -584,9 +753,49 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       // (and its words just over it: Marcos, 19 Dec, "On the tutorial, lower the text")
       coachBox.style.top = `${Math.max(0, ty - 8 * u)}px`;
       // the lamps' light, drawn for their size
-      light(cargo); light(ship);
+      light(cargo); light(ship); light(mergeKey); light(sendKey);
     },
     score, time, lamp,
+    mode(m, top, sub) {
+      versus = m;
+      page.classList.toggle("sc-matching", m === "match");
+      page.classList.toggle("sc-asyncing", m === "async");
+      if (m === "match" && top) timeBox.replaceChildren(pixText(top, { cls: "sc-t-white", bold: true }));
+      if (m && sub) levelBox.replaceChildren(pixText(m === "async" && top ? `${top} - ${sub}` : sub, { cls: "sc-t-mute" }));
+      if (!m) tug(0, 0);
+    },
+    tug,
+    matchKeys(m, s) { mergeKey.wrap.classList.toggle("sc-on", m); sendKey.wrap.classList.toggle("sc-on", s); },
+    // a merge's crash: a white flash the cubo's size, a ring running out, and the two cubos' pixels flying apart
+    burst(x, y, w, h, kinds) {
+      const at = (e: HTMLElement, ww: number, hh: number) => { e.style.left = `${snap(x - ww / 2)}px`; e.style.top = `${snap(y - hh / 2)}px`; e.style.width = `${snap(ww)}px`; e.style.height = `${snap(hh)}px`; };
+      const flash = el("div", "sc-flash"), ring = el("div", "sc-ring");
+      at(flash, w, h); at(ring, w, h);
+      tower.append(flash, ring);
+      for (let i = 0; i < 18; i++) {
+        const b = el("div", "sc-shard"), a = (i / 18) * Math.PI * 2 + Math.random() * 0.3, d = (0.6 + Math.random() * 0.7) * Math.max(w, h);
+        const k = SHADES[kinds[i % kinds.length]], n = (2 + (i % 2)) * u;
+        b.style.background = i % 3 ? k.M : k.L;
+        at(b, n, n);
+        b.style.setProperty("--dx", `${snap(Math.cos(a) * d)}px`); b.style.setProperty("--dy", `${snap(Math.sin(a) * d)}px`);
+        tower.append(b);
+        later(620, () => b.remove());
+      }
+      later(620, () => { flash.remove(); ring.remove(); });
+    },
+    quake() { panel.classList.remove("sc-quake"); void panel.offsetWidth; panel.classList.add("sc-quake"); },
+    roundOver(r, next) {
+      let chose = false;
+      openPanel(`Round ${r.round + 1}`, (body, w) => {
+        body.append(row(label("You"), pixText(pad5(r.mine), { cls: "sc-t-head", bold: true })));
+        body.append(row(label("Them"), r.theirs === null ? text("STILL TO PLAY", w / 2) : pixText(pad5(r.theirs), { cls: "sc-t-head", bold: true })));
+        body.append(row(label("Rounds"), pixText(`${r.me} - ${r.they}`, { cls: "sc-t-head", bold: true })));
+        const say = r.done ? (r.me > r.they ? "YOU WIN THE GAME!" : "THEY WIN THE GAME") : r.next ? "THE NEXT ONE'S READY" : "YOUR TURN COMES WHEN THEY'VE PLAYED";
+        body.append(card(text(say, w),
+          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, next); })] : []),
+          wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
+      }, null, () => { if (!chose) later(200, toTitle); });
+    },
     level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
@@ -632,9 +841,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     },
     beckon,
     shipKey: setShip,
-    outro(reset) {
+    outro(reset, word = "GOOD LUCK") {
       shut?.(true);
-      // the page folds down into a line, the line runs in to nothing, and on the black: GOOD LUCK
+      // the page folds down into a line, the line runs in to nothing, and on the black: GOOD LUCK (or, a Match over,
+      // who won)
       page.classList.add("sc-crunch");
       const line = el("div", "sc-crt");
       later(360, () => { page.style.visibility = "hidden"; frame.append(line); clack(0.5, true); });
@@ -642,7 +852,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         line.remove();
         const luck = el("div", "sc-luck"), big = el("div");
         big.style.setProperty("--u", `${u * 2}px`);
-        big.append(pixText("GOOD LUCK", { cls: "sc-t-white", face: "big", bold: true }));
+        big.append(pixText(word, { cls: "sc-t-white", face: "big", bold: true }));
         luck.append(big); frame.append(luck);
         // then the set comes on, the way it went off backwards: a white line runs out from nothing, and the page
         // unfolds from it onto the title (Marcos, 19 Dec: "The same tv off interaction you did for the tutorial inverse

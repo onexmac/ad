@@ -313,13 +313,17 @@ export function flipCuboSvg(m: Mood = "smile") {
  * small as icon so it looks like the photo gallery icon"): a package cube in blue, sky, its front a little picture:
  * the sun up right in honey, a white-capped mountain in green rising from the foot. */
 export function photoCubeSvg() {
-  const k = SHADES.blue, g = SHADES.green, sun = SHADES.gold;
+  // the picture in the cube's own blues (Marcos, 19 Dec: "the mountain and the sun on blueish tones, to match the cube")
+  const k = SHADES.blue;
   const art: R[] = [
-    [10, 6, 2, 2, "sun"], [9, 7, 1, 0, "sun"],
-    [6, 8, 2, 1, "cap"], [5, 9, 4, 1, "cap"], [4, 10, 2, 1, "hill"], [6, 10, 2, 1, "cap"], [8, 10, 1, 1, "hill"],
-    [3, 11, 7, 1, "hill"], [10, 11, 1, 1, "far"], [2, 12, 11, 1, "hill"], [13, 12, 1, 1, "far"], [2, 13, 12, 2, "hill"],
+    // the mountains as Marcos drew them (19 Dec: "it has to feel leftish the mountain not like a pyramid", then "let's
+    // try two peaks"): a tall one off to the left, near-sheer on its left, and past a valley a lower one on the right,
+    // snow on the tall one; the sun a pixel lower
+    [10, 7, 2, 2, "sun"],
+    [4, 8, 1, 1, "cap"], [4, 9, 2, 1, "cap"], [4, 10, 3, 1, "hill"], [10, 10, 1, 1, "hill"],
+    [3, 11, 5, 1, "hill"], [9, 11, 3, 1, "hill"], [3, 12, 10, 1, "hill"], [2, 13, 12, 2, "hill"],
   ];
-  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: sun.M, cap: "#ffffff", hill: g.M, far: g.D }), true);
+  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: k.H, cap: k.H, hill: k.D, far: "#3383e6" }), true);
 }
 
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
