@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 51,
-  "date": "2026-12-18",
-  "updatedAt": "2026-12-19T00:02:29.499Z",
+  "date": "2026-12-19",
+  "updatedAt": "2026-12-19T11:01:59.329Z",
   "isSample": false,
   "items": [
     {
@@ -369,6 +369,29 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-expanding-the-worlds-of-halo-and-warcraf",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Expanding the Worlds of Halo and Warcraft with Skydance",
+      "dek": "Today, we’re excited to share that we’re expanding our partnership with Skydance to bring two of our most iconic worlds to new screens.",
+      "body": [
+        "Today, we’re excited to share that we’re expanding our partnership with Skydance to bring two of our most iconic worlds to new screens. Halo will be developed into the first-ever Halo feature film and Warcraft into a television series. The Warcraft series will be executive produced by Kilter Films’ Jonathan Nolan, Lisa Joy, and Athena Wickham.",
+        "Halo and Warcraft are two of the most beloved franchises in video gaming. If you’ve spent time in either of these worlds, you know how much they mean to the people who play…"
+      ],
+      "date": "2026-12-18",
+      "when": "2028-06-30",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2027/12/XBOX_SKYDANCE_BW_1920x1080_12_18_2026-ed84a57ed3b4cb590a6c.jpg",
+      "added": "2026-12-19",
+      "nodes": [
+        "games",
+        "halo"
+      ]
+    },
     {
       "id": "rdr-take-on-the-horde-in-arcade-slay-em-up-o",
       "franchise": "radar",
@@ -1976,331 +1999,120 @@
       ]
     },
     {
-      "id": "rdr-7-independent-games-from-2026-that-delig",
+      "id": "rdr-dean-hall-has-a-new-submarine-management",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dean Hall has a new submarine management game out, and a new games store to launch it on",
+      "dek": "Back in 2023 I met DayZ creator Dean Hall at the Game Developers Conference in San Francisco to catch up on the latest updates to…",
+      "body": [
+        "Back in 2023 I met DayZ creator Dean Hall at the Game Developers Conference in San Francisco to catch up on the latest updates to Icarus, RocketWerkz' 2021 survival game. We also talked about a couple other RocketWerkz games: Art of the Rail, the upcoming transportation tycoon game, and Stationeers, the 2017 co-op base-builder.",
+        "But Hall is one of the busiest people I've ever met so I wasn't all that surprised to find out he was working on yet another game he hadn't announced. Torpedia, a submarine management game,…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/survival-crafting/dean-hall-has-a-new-submarine-management-game-out-and-a-new-games-platform-to-launch-it-on",
+      "image": "https://cdn.mos.cms.futurecdn.net/MBQUAycfyNooo2Z33Gfk2H-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-19",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/MBQUAycfyNooo2Z33Gfk2H-1920-80.jpg",
+        "https://img.youtube.com/vi/5C8fs_dW71Q/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "games",
+        "survival",
+        "co-op"
+      ]
+    },
+    {
+      "id": "rdr-naruto-ninja-duel-launches-in-2027-world",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Naruto: Ninja Duel launches in 2027 worldwide",
+      "dek": "The global version of the MoreFun Studios [6 articles]\"…",
+      "body": [
+        "Naruto: Ninja Duel , the new Naruto mobile game, is coming to the world in 2027!",
+        "The official title and announcement trailer were revealed at Jump Festa 2027!",
+        "Shinobi from across the Naruto series assemble! Pick three to form your own three-man squad, compete with rivals, and rise to the top!",
+        "Master ninjutsu, Ultimate Jutsu, Substitution Jutsu, and Summoning Jutsu, and win one-on-one elimination battles by defeating all three of your opponent’s shinobi!"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/naruto-ninja-duel-launches-in-2027-worldwide",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Naruto-Ninja-Duel-Release_12-18-26.jpg",
+      "random": true,
+      "added": "2026-12-19",
+      "nodes": [
+        "games",
+        "studios",
+        "trailer",
+        "mobile"
+      ]
+    },
+    {
+      "id": "rdr-marvel-fans-are-seriously-confused-about",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Marvel fans are seriously confused about Daredevil: Born Again season 3",
+      "dek": "It's a long wait between now and Avengers: Secret Wars , with no new Marvel Cinematic Universe movie to fill the gap.",
+      "body": [
+        "It's a long wait between now and Avengers: Secret Wars , with no new Marvel Cinematic Universe movie to fill the gap. That's not true for its television schedule, though, since Daredevil: Born Again season 3 is set to arrive on Disney+, marking what could be our final (?) run with Charlie Cox's Man Without Fear. But with the imminent return of Matt Murdock, this time behind bars, it's left us wondering something: just how will he be able to finish his jail sentence after the minor issue of (checks notes) the…"
+      ],
+      "date": "2026-12-19",
+      "tags": [
+        "update"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/marvel-tv-shows/marvel-fans-are-seriously-confused-about-daredevil-born-again-season-3",
+      "image": "https://cdn.mos.cms.futurecdn.net/GDdq5ZicohvsCKk3aZKrDg-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.48,
+        "y": 0.18
+      },
+      "nodes": [
+        "games",
+        "season"
+      ]
+    },
+    {
+      "id": "rdr-stranger-than-heaven-prologue-demo-now-a",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 1,
-      "title": "7 independent games from 2026 that delighted the PlayStation Indies team",
-      "dek": "From unforgettable stories and unique worlds to fresh gameplay experiences and unexpected surprises, these standout Indie games released…",
+      "title": "STRANGER THAN HEAVEN ‘Prologue Demo’ now available for PS5, Xbox Series",
+      "dek": "A “Prologue Demo” for 50-year action adventure saga STRANGER THAN HEAVEN [20 articles]\"…",
       "body": [
-        "From unforgettable stories and unique worlds to fresh gameplay experiences and unexpected surprises, these standout Indie games released over the past year showcase the incredible creativity of independent developers. Whatever your taste, there’s something here worth discovering and plenty of reasons to jump in and play.",
-        "Forget counting your steps. In Big Walk, the real achievement might be getting your friends to follow the same instructions. And it is a bit like herding cats."
+        "A “Prologue Demo” for 50-year action adventure saga STRANGER THAN HEAVEN [20 articles]\" href=\"https://www.gematsu.com/games/stranger-than-heaven\">STRANGER THAN HEAVEN is now available for PlayStation 5 and Xbox Series , publisher SEGA [2,805 articles]\" href=\"https://www.gematsu.com/companies/sega\">SEGA and developer RGG Studio [542 articles]\" href=\"https://www.gematsu.com/companies/sega/rgg-studio\">RGG Studio announced. A PC [28,352 articles]\" href=\"https://www.gematsu.com/platforms/pc\">PC version will follow on…"
       ],
-      "date": "2026-12-14",
-      "source": "PlayStation Blog",
-      "url": "https://blog.playstation.com/2026/12/14/7-independent-games-from-2026-that-delighted-the-playstation-indies-team",
-      "image": "https://i.ytimg.com/vi/D-IR3CNzEfs/hqdefault.jpg",
-      "video": {
-        "id": "D-IR3CNzEfs",
-        "kind": "video",
-        "title": "Big Walk - Launch Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/D-IR3CNzEfs/maxresdefault.jpg"
-      },
-      "added": "2026-12-15",
-      "photos": [
-        "https://i.ytimg.com/vi/D-IR3CNzEfs/hqdefault.jpg",
-        "https://blog.playstation.com/tachyon/2026/12/d7388f7c89e3f40fe0a6c7cb91fcece36da2f43a.jpg?resize=1088%2C612&crop=0px%2C0px%2C1920px%2C1080px&zoom=1",
-        "https://i.ytimg.com/vi/zkWA6ASFoj4/maxresdefault.jpg",
-        "https://i.ytimg.com/vi/2gOL6y8iCHc/maxresdefault.jpg",
-        "https://i.ytimg.com/vi/MawBCULz4vE/maxresdefault.jpg",
-        "https://i.ytimg.com/vi/z-Pp83-nm7E/maxresdefault.jpg",
-        "https://live.staticflickr.com/65535/55696544975_11ec3e1374_k.jpg",
-        "https://i.ytimg.com/vi/QdsKN6VsRvw/maxresdefault.jpg"
-      ],
-      "nodes": [
-        "games",
-        "indie",
-        "ps5",
-        "ps4",
-        "wholesome",
-        "list",
-        "pc",
-        "trend",
-        "cats"
-      ]
-    },
-    {
-      "id": "rdr-introducing-trivia-for-you-new-trivia-ev",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Introducing Trivia For You: New Trivia Every Day, Endless Topics to Explore",
-      "dek": "What do you know about movies, music, history, science, or sports?",
-      "body": [
-        "What do you know about movies, music, history, science, or sports? Whether you’re a trivia enthusiast or simply enjoy learning something new, there’s always another question waiting for you.",
-        "Introducing Trivia For You by Microsoft, a new PC trivia game designed around your interests (currently available in the US only). Out today on Windows PC, you can download it now from the Microsoft Store . With fresh Daily Trivia, seemingly unlimited topics to explore, and quick, bite-sized challenges, Trivia For You makes it…"
-      ],
-      "date": "2026-12-15",
-      "source": "Xbox Wire",
-      "url": "https://news.xbox.com/en-us/2026/12/15/trivia-for-you-daily-game-pc",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Trivia_3840x2160_Screenshot04-8079fe3cf7d78c7d7d2a-1024x576.jpg",
-      "video": {
-        "id": "A-bwdsl-t_0",
-        "kind": "video",
-        "title": "Trivia For You by Microsoft | Endless Topics. Endless Fun!",
-        "by": "Microsoft Casual Games",
-        "thumb": "https://i.ytimg.com/vi/A-bwdsl-t_0/maxresdefault.jpg"
-      },
-      "added": "2026-12-15",
-      "photos": [
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Trivia_3840x2160_Screenshot04-8079fe3cf7d78c7d7d2a-1024x576.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/12-03-2026_Trivia_Wire_1920x1080-3a6c860ebf0dae1aa6aa.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Trivia_3840x2160_Screenshot03-ba67178fef84a6b8c01b.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Trivia_3840x2160_Screenshot05-2109ce5b5617930fde0c.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Trivia_3840x2160_Screenshot06-e15b991e8246775831a9.jpg"
-      ],
-      "nodes": [
-        "games",
-        "pc",
-        "microsoft",
-        "family-friendly",
-        "puzzle",
-        "trivia",
-        "science",
-        "sports"
-      ]
-    },
-    {
-      "id": "rdr-star-wars-knights-of-the-old-republic-je",
-      "franchise": "radar",
-      "kind": "character",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Jennifer Hale returns as Bastila in the KOTOR remake",
-      "dek": "Revealed at The Game Awards, Hale reprises Bastila Shan; she and the lead developer discuss the role.",
-      "body": [
-        "Bastila is one of the most memorable characters of the original KOTOR, a landmark game on the original Xbox. Hale's return was announced at The Game Awards.",
-        "Xbox Wire interviewed Hale and Zorkic about what the return means, why Bastila's story still resonates and how the remake honors the original."
-      ],
-      "date": "2026-12-14",
+      "date": "2026-12-17",
       "tags": [
-        "kotor",
-        "remake"
+        "demo"
       ],
-      "genre": "RPG",
-      "source": "Xbox Wire",
-      "url": "https://news.xbox.com/en-us/2026/12/14/star-wars-knights-of-the-old-republic-jennifer-hale-returns",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/5-65016f383f63839cccae.jpg",
-      "video": {
-        "id": "IB3B7MAv15w",
-        "kind": "video",
-        "title": "STAR WARS: Knights of the Old Republic Remake™ | Announcement Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/IB3B7MAv15w/maxresdefault.jpg"
-      },
-      "added": "2026-12-15",
-      "photos": [
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/5-65016f383f63839cccae.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2-9f53c15cdfa643e5e9a9.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/6-ec2a1bb377ebd47b9945.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/1-cf21db5469814905ab2a.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/3-b26bae87e56521fdca77.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/7-f588f6cc23f692143f20.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/4-bb337bcf63054f401131.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/KOTOR-Remake_KeyArt_16-9-431030688bd7ba020f6c.jpg"
-      ],
-      "nodes": [
-        "new-character",
-        "games",
-        "knights-of-the-old-republic",
-        "star-wars",
-        "interview",
-        "rpg",
-        "game-awards",
-        "jennifer-hale",
-        "bastila-shan"
-      ]
-    },
-    {
-      "id": "rdr-behind-the-scenes-of-outbound-s-meet-the",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Outbound's Meet the Locals update is out on PS5",
-      "dek": "The biggest update yet adds characters to the quiet wilderness; developers explain how they placed them.",
-      "body": [
-        "Players asked for more life in the world since Outbound launched in May. The team wanted to keep the relaxing solitude while adding presence.",
-        "Characters are placed near existing structures or introduced naturally so they never feel intrusive."
-      ],
-      "date": "2026-12-14",
-      "when": "2026-12-14",
-      "tags": [
-        "outbound",
-        "update"
-      ],
-      "source": "PlayStation Blog",
-      "url": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5",
-      "image": "https://i.ytimg.com/vi/lG6vXgiv1ok/hqdefault.jpg",
-      "video": {
-        "id": "lG6vXgiv1ok",
-        "kind": "video",
-        "title": "Outbound - Meet The Locals Update | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/lG6vXgiv1ok/maxresdefault.jpg"
-      },
-      "added": "2026-12-15",
-      "photos": [
-        "https://i.ytimg.com/vi/lG6vXgiv1ok/hqdefault.jpg",
-        "https://blog.playstation.com/tachyon/2026/12/a4d5e67efeeef6fff19cd27e9d2d9728dce4ee01.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
-        "https://live.staticflickr.com/65535/55688657023_d4f2f41db1_k.jpg",
-        "https://live.staticflickr.com/65535/55688541161_066213e750_3k.jpg"
-      ],
-      "focus": {
-        "x": 0.5,
-        "y": 0.452
-      },
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/stranger-than-heaven-prologue-demo-now-available-for-ps5-xbox-series",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/STRANGER-HEAVEN-Demo_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-19",
       "nodes": [
         "games",
-        "outbound",
-        "open-world",
-        "exploration",
-        "cozy",
-        "single-player",
-        "ps5",
-        "wholesome"
-      ]
-    },
-    {
-      "id": "rdr-judas-a-fresh-look-at-ken-levine-s-next",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Ken Levine's Judas is coming to Xbox Series X|S in 2027",
-      "dek": "A new look at The Game Awards confirms the Xbox launch window for the sci-fi shooter.",
-      "body": [
-        "The game is set on the Mayflower, a spacefaring city where citizens spy on one another. The ship's AI reprints you, the most hated Violator, after a revolution.",
-        "Three leaders, the Big 3, have competing plans. Stay on someone's good side and they supply ammo, upgrade materials or turret help."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "judas",
-        "xbox"
-      ],
-      "source": "Xbox Wire",
-      "url": "https://news.xbox.com/en-us/2026/12/14/judas-fresh-look-ken-levine-next-game",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/gameplay_deputy_ally-e9272af819b45b0ae8bf.jpg",
-      "video": {
-        "id": "5XSC_rLvjHM",
-        "kind": "video",
-        "title": "Judas - Trailer #3 | Friend or Foe",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/5XSC_rLvjHM/maxresdefault.jpg"
-      },
-      "added": "2026-12-15",
-      "photos": [
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/gameplay_deputy_ally-e9272af819b45b0ae8bf.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Judas-4k-a816d1c1767d2a6b53f9.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/gameplay_hope_ambush_v2-81e3ddbd8382894aa060.jpg",
-        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/tom_hope_bribe-d6252a0fc836c5229c13.jpg"
-      ],
-      "nodes": [
-        "games",
-        "judas",
-        "ken-levine",
-        "sci-fi",
-        "fps",
-        "ai",
-        "space",
-        "tense",
-        "dark",
-        "trailer",
-        "release-date",
         "xbox-series",
-        "game-awards"
-      ]
-    },
-    {
-      "id": "rdr-pba-pro-bowling-2027-rolls-onto-ps5-dece",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "PBA Pro Bowling 2027 bowls onto PS5 December 17",
-      "dek": "A second game in a row from the small studio, with rebuilt ball and pin physics and launch DLC.",
-      "body": [
-        "Developers said too much needed to change for updates, so they made a new game.",
-        "Ball performance now depends on coverstock, core and surface as real variables. A launch DLC gets a first look."
-      ],
-      "date": "2026-12-14",
-      "when": "2026-12-17",
-      "tags": [
-        "pba",
-        "ps5"
-      ],
-      "genre": "Sports",
-      "source": "PlayStation Blog",
-      "url": "https://blog.playstation.com/2026/12/14/pba-pro-bowling-2027-rolls-onto-ps5-december-17",
-      "image": "https://blog.playstation.com/tachyon/2026/12/c9499f2408715989710acc96609e91368ea6e4dd.png",
-      "added": "2026-12-15",
-      "photos": [
-        "https://blog.playstation.com/tachyon/2026/12/c9499f2408715989710acc96609e91368ea6e4dd.png",
-        "https://blog.playstation.com/tachyon/2026/12/e3f92b4bcb83f3cb74f79086a8dd43a3207566e7.jpeg?resize=1088%2C612&crop_strategy=smart&zoom=1",
-        "https://blog.playstation.com/tachyon/2026/12/b2733253d54f9ba8ae1db5b5b848dc1ad52bc99d.png?resize=1920%2C1080&zoom=1",
-        "https://blog.playstation.com/tachyon/2026/12/3996953c3d1e12be2b9601f5c9697ab8f1ac9e05.png?resize=1920%2C1080&zoom=1",
-        "https://blog.playstation.com/tachyon/2026/12/c25d8d1154609587287219d6d710187ad1df12ad.png?resize=1920%2C1080&zoom=1",
-        "https://live.staticflickr.com/65535/55696153971_9ae0d6280c_k.jpg",
-        "https://live.staticflickr.com/65535/55696153876_3a26287e2d_k.jpg"
-      ],
-      "nodes": [
-        "games",
-        "pba-pro-bowling-2027",
-        "bowling",
-        "physics",
-        "dlc",
-        "ps5",
-        "release-date"
-      ]
-    },
-    {
-      "id": "rdr-behind-the-gran-turismo-7-spec-iv-update",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Yamauchi on Gran Turismo 7 Spec IV",
-      "dek": "The series producer explains the thinking behind Spec IV, including Family Mode and a kid-friendly push.",
-      "body": [
-        "Part 2 of the free Spec IV update launched December 10. It brings back the Autumn Ring circuit with new layouts, seven new cars and Family Mode, which teaches driving basics.",
-        "Yamauchi says GT7 still sells steadily five years after launch and player numbers keep growing, so new content for that community came first. He also stressed preserving car culture by creating experiences that resonate with kids, since parents and children often play together."
-      ],
-      "date": "2026-12-10",
-      "when": "2026-12-10",
-      "tags": [
-        "gran turismo 7",
-        "interview"
-      ],
-      "genre": "Racing",
-      "source": "PlayStation Blog",
-      "url": "https://blog.playstation.com/2026/12/10/behind-the-gran-turismo-7-spec-iv-update-an-interview-with-series-producer-kazunori-yamauchi",
-      "image": "https://live.staticflickr.com/65535/55698882991_de2d0253ff_k.jpg",
-      "added": "2026-12-14",
-      "photos": [
-        "https://live.staticflickr.com/65535/55698882991_de2d0253ff_k.jpg",
-        "https://blog.playstation.com/tachyon/2048/12/a58e921979cab87bcfd25f61066736c256919a40.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
-        "https://live.staticflickr.com/65535/55698995968_a811b62a8a_k.jpg",
-        "https://live.staticflickr.com/65535/55698995988_76c0167c00_k.jpg",
-        "https://live.staticflickr.com/65535/55699068444_d43b9d87d7_k.jpg",
-        "https://live.staticflickr.com/65535/55698883011_502f2d64d7_k.jpg",
-        "https://live.staticflickr.com/65535/55699068484_92b258ca2f_k.jpg",
-        "https://live.staticflickr.com/65535/55698996018_5384f174fd_k.jpg"
-      ],
-      "focus": {
-        "x": 0.508,
-        "y": 0.246
-      },
-      "nodes": [
-        "games",
-        "gran-turismo-7",
-        "racing",
-        "interview",
-        "family-friendly",
-        "wholesome",
-        "dlc"
+        "demo",
+        "adventure"
       ]
     },
     {
@@ -2864,953 +2676,33 @@
       ]
     },
     {
-      "id": "rdr-where-to-buy-ps5-and-ps5-pro-this-holida",
-      "franchise": "radar",
+      "id": "trl-astra-yao-ep-heartbeat-zenless-zone-zero",
+      "franchise": "zzz",
       "kind": "game",
-      "status": "live",
+      "status": "out",
       "importance": 2,
-      "title": "Where to buy PS5 and PS5 Pro this holiday season, last-minute restocks across the US and UK",
-      "dek": "PS5 and PS5 Pro restocks are getting tighter now, with just one week to go before the holiday season.",
+      "title": "Astra Yao EP – \"The Heartbeat\" – Zenless Zone Zero",
+      "dek": "Trailer from Zenless Zone Zero's channel.",
       "body": [
-        "PS5 and PS5 Pro restocks are getting tighter now, with just one week to go before the holiday season. While the last few days have been quiet, retailers have been active in both the US and UK recently - anyone on the hunt for Sony's console will have their work cut out for them, though.",
-        "Securing PS5 stock right now means being in the right place at the right time. Stores like Amazon and Walmart in the US, and Amazon, Currys, and EE in the UK have provided over the last few days, but those consoles have flown off…"
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "update"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/live/news/ps5-and-ps5-pro-restock-live-tracker-dec-week-3",
-      "image": "https://cdn.mos.cms.futurecdn.net/YTMcziXgx2CR85fiN2pEA-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/YTMcziXgx2CR85fiN2pEA-1920-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/Pdm5hN2zwhdQpL8Amr4bW9-1600-80.jpg"
-      ],
-      "nodes": [
-        "games",
-        "season",
-        "console"
-      ]
-    },
-    {
-      "id": "rdr-during-the-avengers-doomsday-press-tour",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months before it came out'",
-      "dek": "It's rather strange living in a post- Grand Theft Auto 6 world.",
-      "body": [
-        "It's rather strange living in a post- Grand Theft Auto 6 world. After reaching astronomical heights of hype over the span of a decade, we finally got our hands on it last month. It's been a pretty surreal experience dipping into Leonida whenever I want, but it turns out I could have been playing it a lot earlier if I was the star of a Sony-backed TV show.",
-        "During an interview with IGN for Avengers: Doomsday, actor Anthony Mackie (Falcon/Captain America) revealed that he's had access to GTA 6 for way longer than any…"
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "reveal"
-      ],
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/grand-theft-auto/during-the-avengers-doomsday-press-tour-anthony-mackie-revealed-that-he-had-gta-6-months-before-it-came-out",
-      "image": "https://cdn.mos.cms.futurecdn.net/bvQL82yRZZPWDccAo5xwMT-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/bvQL82yRZZPWDccAo5xwMT-1920-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/iuRU99tBoHCUomy9rvZHw8-1600-80.jpg"
-      ],
-      "focus": {
-        "x": 0.5,
-        "y": 0.197
-      },
-      "nodes": [
-        "games",
-        "avengers-doomsday",
-        "gta-6",
-        "interview"
-      ]
-    },
-    {
-      "id": "rdr-rabi-x-laby-the-forgotten-story-launches",
-      "franchise": "radar",
-      "kind": "collab",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Rabi x Laby: The Forgotten Story launches April 22, 2027 in Japan for Switch 2",
-      "dek": "Rabi x Laby: The Forgotten Story\" href=\"https://www.gematsu.com/games/rabi-x-laby-the-forgotten-story\">Rabi x Laby: The Forgotten Story…",
-      "body": [
-        "Rabi x Laby: The Forgotten Story\" href=\"https://www.gematsu.com/games/rabi-x-laby-the-forgotten-story\">Rabi x Laby: The Forgotten Story , the full-scale remake of all four games in the Rabi x Laby action puzzle game series, will launch both physically and digitally for Switch 2 [2,346 articles]\" href=\"https://www.gematsu.com/platforms/nintendo/switch-2\">Switch 2 on April 22, 2027 in Japan for 6,380 yen, developer SilverStarJapan [10 articles]\"…"
+        "The sound of a hundred thousand heartbeats will remember it all for me My dearest love A hundred thousand times I deliberately avoided my gaze Why are we drifting away again, in the blink of an eye?",
+        "Producer: Yang Wutao: Vocals: Yu Zibei Lyrics: Yu Zibei Composer: Yang Wutao / Yu Zibei Arranged by: Yang Wutao Mixing/Mastering: Simon Li Guitars: Lei Shiyi Vocal Editing: Ye Jinxian",
+        "That is Zenless Zone Zero's own description of the video."
       ],
       "date": "2026-12-18",
-      "when": "2027-04-22",
       "tags": [
-        "release",
-        "collab"
+        "trailer"
       ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/rabi-x-laby-the-forgotten-story-launches-april-22-2027-in-japan-for-switch-2",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-Forgotten-Story_12-18-26.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-Forgotten-Story_12-18-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_008.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_009.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Rabi-x-Laby-The-Forgotten-Story_2026_12-18-26_011.jpg"
-      ],
-      "focus": {
-        "x": 0.697,
-        "y": 0.253
-      },
-      "nodes": [
-        "collab",
-        "games",
-        "switch-2",
-        "switch",
-        "japan",
-        "puzzle",
-        "remake"
-      ]
-    },
-    {
-      "id": "rdr-kai-cenat-reveals-he-thought-robert-down",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Kai Cenat reveals he thought Robert Downey Jr. was testing him to play Miles Morales in the MCU",
-      "dek": "There’s no telling if or when Miles Morales will appear in the Marvel Cinematic Universe, but if Kai Cenat’s theories are correct, he…",
-      "body": [
-        "There’s no telling if or when Miles Morales will appear in the Marvel Cinematic Universe, but if Kai Cenat’s theories are correct, he thinks he might have a shot at the role. The streamer said that after he had the Avengers: Doomsday cast over for a visit ahead of the massive MCU movie, the film’s big bad and returning cast member, Robert Downey Jr., was testing him out as the next Spider-Man.",
-        "“Bro, RDJ pulled me to the side. On everything I love, right-hand on the Bible, I felt like I was in a Marvel movie. I felt…"
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "reveal"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/entertainment/marvel-movies/after-his-controversial-doomsday-stream-kai-cenat-reveals-he-thought-robert-downey-jr-was-testing-him-to-play-miles-morales-in-the-mcu",
-      "image": "https://cdn.mos.cms.futurecdn.net/MA3HyzzD8TVT3XPT9qkJ3J-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "nodes": [
-        "games",
-        "robert-downey-jr",
-        "avengers-doomsday"
-      ]
-    },
-    {
-      "id": "rdr-path-of-exile-2-dev-details-post-launch",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Path of Exile 2 dev details post launch fixes as players complain that its endgame is too hard: 'There were quite a few things in the endgame that didn't get enough balance attention before launch'",
-      "dek": "Path of Exile 2 stomped into 1.0 earlier this month, and what a monster launch it was.",
-      "body": [
-        "Path of Exile 2 stomped into 1.0 earlier this month, and what a monster launch it was. Grinding Gear's sequel reached a new peak concurrent of 682,000 players over the weekend according to SteamDB, while only Valve staples Dota 2 and Counter-Strike 2 beat it in terms of daily active users. Yet while it was a big launch, it wasn't a perfect one, and Grinding Gear has already identified numerous areas where the 1.0 version could do with some sprucing up."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "release"
-      ],
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/rpg/path-of-exile-2-dev-details-post-launch-fixes-as-players-complain-that-its-endgame-is-too-hard-there-were-quite-a-few-things-in-the-endgame-that-didnt-get-enough-balance-attention-before-launch",
-      "image": "https://cdn.mos.cms.futurecdn.net/PhVjZbGy2wt3kcRcFUPNc7-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/PhVjZbGy2wt3kcRcFUPNc7-1920-80.jpg",
-        "https://img.youtube.com/vi/NpK-q2hoazc/maxresdefault.jpg"
-      ],
-      "nodes": [
-        "games",
-        "path-of-exile-2"
-      ]
-    },
-    {
-      "id": "rdr-konosuba-god-s-blessing-on-this-wonderfu",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "KONOSUBA – God’s Blessing on This Wonderful World! Prosperity to This Beloved Town! launches February 28, 2027 in Japan",
-      "dek": "Free-to-play “trouble-life RPG” KONOSUBA - God's Blessing on This Wonderful World!",
-      "body": [
-        "Free-to-play “trouble-life RPG” KONOSUBA - God's Blessing on This Wonderful World! Prosperity to This Beloved Town! [2 articles]\" href=\"https://www.gematsu.com/games/konosuba-gods-blessing-on-this-wonderful-world-prosperity-to-this-beloved-town\">KONOSUBA – God’s Blessing on This Wonderful World! Prosperity to This Beloved Town! will launch for PC [28,344 articles]\" href=\"https://www.gematsu.com/platforms/pc\">PC , iOS, and Android on February 28, 2027 in Japan, Kadokawa Corporation [722 articles]\"…"
-      ],
-      "date": "2026-12-17",
-      "when": "2027-02-28",
-      "tags": [
-        "release"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/konosuba-gods-blessing-on-this-wonderful-world-prosperity-to-this-beloved-town-launches-february-28-2027-in-japan",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/KONOSUBA-Mobile-Dated_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "focus": {
-        "x": 0.647,
-        "y": 0.476
-      },
-      "nodes": [
-        "games",
-        "japan",
-        "free-to-play"
-      ]
-    },
-    {
-      "id": "rdr-first-nintendo-direct-of-2027-confirmed",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "First Nintendo Direct of 2027 confirmed: Metroid Ravenous gets a show all to itself",
-      "dek": "Our first Nintendo Direct of 2027 has been confirmed – a Metroid Ravenous -focused show that's airing early next year, showing off more…",
-      "body": [
-        "The Metroid Ravenous Direct is set to air on January 7 at 6am PT / 9am ET / 2pm GMT, showing off around 15 minutes of new info on the game. This'll land a few weeks before the game's launch on January 28.",
-        "There's a lot we don't yet know about Ravenous, so it's nice to see we're getting a dedicated showcase. There's clearly an appetite for more 2D games in the series – Ravenous' announcement saw 2021's Dread surge up the eShop charts , with physical copies of the game selling north of $100 following the news . It's…"
-      ],
-      "date": "2026-12-15",
-      "when": "2027-01-28",
-      "tags": [
-        "reveal"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/metroid/first-nintendo-direct-of-2027-confirmed-metroid-ravenous-gets-a-show-all-to-itself",
-      "image": "https://cdn.mos.cms.futurecdn.net/BApKnvyqfnEfXKfpd6nWnA-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "nodes": [
-        "games"
-      ]
-    },
-    {
-      "id": "rdr-touhou-project-fighting-game-touhou-niku",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Touhou Project fighting game Touhou Niku Danmaku announced for PC",
-      "dek": "Areazero [20 articles]\" href=\"https://www.gematsu.com/companies/areazero\">Areazero has announced Touhou Niku Danmaku [1 article]\"…",
-      "body": [
-        "Areazero [20 articles]\" href=\"https://www.gematsu.com/companies/areazero\">Areazero has announced Touhou Niku Danmaku [1 article]\" href=\"https://www.gematsu.com/games/touhou-niku-danmaku\">Touhou Niku Danmaku , a fighting game featuring muscled-up versions of Touhou Project characters. It will launch for PC [28,344 articles]\" href=\"https://www.gematsu.com/platforms/pc\">PC on December 30 for 2,000 yen via physical download cards sold at Comic Market 109 in Odaiba, Tokyo, followed by a digital release via the Areazero…"
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "reveal"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/touhou-project-fighting-game-touhou-niku-danmaku-announced-for-pc",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku-Ann_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku-Ann_12-17-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_008.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_009.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Touhou-Niku-Danmaku_2026_12-17-26_011.jpg"
-      ],
-      "nodes": [
-        "games",
-        "fighting-game"
-      ]
-    },
-    {
-      "id": "rdr-bounty-sisters-2-announced",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Bounty Sisters 2 announced",
-      "dek": "PiXEL [24 articles]\" href=\"https://www.gematsu.com/companies/pixel\">PiXEL has announced Bounty Sisters 2 [1 article]\"…",
-      "body": [
-        "PiXEL [24 articles]\" href=\"https://www.gematsu.com/companies/pixel\">PiXEL has announced Bounty Sisters 2 [1 article]\" href=\"https://www.gematsu.com/games/bounty-sisters-2\">Bounty Sisters 2 , a sequel to the vertically scrolling shoot ’em up game Bounty Sisters [3 articles]\" href=\"https://www.gematsu.com/games/bounty-sisters\">Bounty Sisters in celebration of its first anniversary. Platforms and a release date were not announced."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "reveal"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/bounty-sisters-2-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Bounty-Sisters-2-Ann_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-18",
-      "nodes": [
-        "games",
-        "release-date"
-      ]
-    },
-    {
-      "id": "rdr-squadron-42-star-citizen-s-singleplayer",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Squadron 42 launches June 30, 2027",
-      "dek": "Star Citizen's single-player campaign finally has a date, 15 years after its Kickstarter reveal.",
-      "body": [
-        "Set in 2945, you play a UEE Navy recruit aboard a capital ship.",
-        "It was first announced as part of Star Citizen's 2012 Kickstarter."
-      ],
-      "date": "2026-12-16",
-      "when": "2027-06-30",
-      "tags": [
-        "squadron 42",
-        "star citizen"
-      ],
-      "genre": "Space sim",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/sim/squadron-42-star-citizens-singleplayer-campaign-is-finally-set-to-launch-in-june-2027-15-years-after-it-was-announced",
-      "image": "https://cdn.mos.cms.futurecdn.net/xujwArJRuRerpwz6BhxiUn-1920-80.jpg",
+      "source": "Zenless Zone Zero",
+      "url": "https://www.youtube.com/watch?v=6_LCM7Me8GA",
+      "image": "https://i.ytimg.com/vi/6_LCM7Me8GA/maxresdefault.jpg",
       "video": {
-        "id": "oTw2fI0o7Jw",
+        "id": "6_LCM7Me8GA",
         "kind": "video",
-        "title": "Squadron 42 - Official Release Date Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg"
+        "title": "Astra Yao EP - \"The Heartbeat\" | Zenless Zone Zero",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/6_LCM7Me8GA/maxresdefault.jpg"
       },
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/xujwArJRuRerpwz6BhxiUn-1920-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/ffac6f2b57e6996eac29ee7672158e5f-1600-80.jpg"
-      ],
-      "nodes": [
-        "games",
-        "sci-fi",
-        "space",
-        "single-player",
-        "release-date",
-        "pc",
-        "star-citizen"
-      ]
-    },
-    {
-      "id": "rdr-palworld-farming-sim-lets-you-romance-an",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Palfarm adds romance and marriage",
-      "dek": "Pocketpair's Palworld farming spin-off will let you romance islanders, possibly Pals too.",
-      "body": [
-        "You build relationships through conversation, teamwork and gifts.",
-        "The official teaser hints Pals may be romance options too."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "palfarm",
-        "palworld"
-      ],
-      "genre": "Farming sim",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/simulation/palworld-farming-sim-lets-you-romance-and-marry-islanders-stardew-valley-style-pocketpair-reveals-or-even-a-pal",
-      "image": "https://cdn.mos.cms.futurecdn.net/WhrREyuRFEcTg5TfgRdt9C-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "games",
-        "romance",
-        "cozy",
-        "palfarm",
-        "trailer",
-        "wholesome",
-        "studios",
-        "palworld"
-      ]
-    },
-    {
-      "id": "rdr-vampire-survivors-final-updates-roadmap",
-      "franchise": "radar",
-      "kind": "collab",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Vampire Survivors roadmap adds PS cross-save",
-      "dek": "The Final Roadmap includes Terraria collab and cross-save for PS5 and PS4.",
-      "body": [
-        "The roadmap includes the Terraria collaboration.",
-        "The game is available on consoles, PC, mobile and Netflix."
-      ],
-      "date": "2026-12-15",
-      "tags": [
-        "vampire survivors"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/vampire-survivors-final-updates-roadmap-announced-including-terraria-collaboration",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Survivors-Update_12-15-26_Roadmap.jpg"
-      ],
-      "focus": {
-        "x": 0.778,
-        "y": 0.346
-      },
-      "nodes": [
-        "collab",
-        "games",
-        "roguelike",
-        "ps5",
-        "ps4",
-        "pc",
-        "console",
-        "mobile",
-        "netflix",
-        "vampire-survivors",
-        "patch-notes"
-      ]
-    },
-    {
-      "id": "rdr-everholm-coming-to-ps5-xbox-series-and-s",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Everholm heads to consoles January 7",
-      "dek": "The cozy life sim comes to PS5, Xbox Series and Switch.",
-      "body": [
-        "You play Lilly, searching for her lost sister on a magical island.",
-        "Farming, fishing, cooking and building relationships with residents."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-01-07",
-      "tags": [
-        "everholm",
-        "consoles"
-      ],
-      "genre": "Life sim",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/everholm-coming-to-ps5-xbox-series-and-switch-on-january-7-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Everholme-Console_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "games",
-        "cozy",
-        "life-sim",
-        "ps5",
-        "xbox-series",
-        "switch",
-        "release-date",
-        "adventure",
-        "romance",
-        "wholesome",
-        "console"
-      ]
-    },
-    {
-      "id": "rdr-company-of-heroes-definitive-edition-lau",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Company of Heroes Definitive Edition due February 11",
-      "dek": "The $29.99 PC bundle includes both expansions; owners get 30% off.",
-      "body": [
-        "It bundles the base game with Opposing Fronts and Tales of Valor.",
-        "Three campaigns, four armies and more than 50 maps."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-02-11",
-      "tags": [
-        "company of heroes",
-        "remaster"
-      ],
-      "genre": "RTS",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/company-of-heroes-definitive-edition-launches-february-11-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/CoH-DE-Date_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "focus": {
-        "x": 0.541,
-        "y": 0.319
-      },
-      "nodes": [
-        "games",
-        "strategy",
-        "war",
-        "tactical",
-        "historical",
-        "pc",
-        "release-date",
-        "dlc",
-        "company-of-heroes"
-      ]
-    },
-    {
-      "id": "rdr-storybook-series-the-liar-princess-the-c",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Liar Princess and Cruel King bundle coming to PS5 and Switch",
-      "dek": "Nippon Ichi's bundle launches February 25, 2027 in Japan for 4,980 yen.",
-      "body": [
-        "It bundles The Liar Princess and the Blind Prince with The Cruel King and the Great Hero.",
-        "PS5 and Switch are digital-only; Switch 2 also gets a physical game-key card."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-02-25",
-      "tags": [
-        "nippon ichi",
-        "bundle"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/storybook-series-the-liar-princess-the-cruel-king-announced-for-ps5-switch-2-and-switch",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-NIS-Ann_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-NIS-Ann_12-17-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Storybook-Series-The-Liar-Princess-The-Cruel-King_2026_12-17-26_011.jpg"
-      ],
-      "nodes": [
-        "games",
-        "ps5",
-        "switch",
-        "switch-2",
-        "release-date",
-        "japan",
-        "rpg",
-        "nippon-ichi",
-        "collab"
-      ]
-    },
-    {
-      "id": "rdr-fate-extra-record-characters-trailer-toh",
-      "franchise": "radar",
-      "kind": "character",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Fate/EXTRA Record Shows Tohsaka Faction",
-      "dek": "A new trailer introduces Tohsaka Rin and her Servant ahead of the January 28, 2027 launch on five platforms.",
-      "body": [
-        "A new trailer for Fate/EXTRA Record focuses on the Tohsaka Faction, introducing Tohsaka Rin and her Servant. It comes from publisher Aniplex with developers Meteorise and TYPE-MOON.",
-        "The game is due worldwide on January 28, 2027. It is coming to PlayStation 5, Switch 2, PlayStation 4, Switch, and PC through Steam."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-01-28",
-      "tags": [
-        "fate/extra record",
-        "trailer",
-        "aniplex"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/fate-extra-record-characters-trailer-tohsaka-faction",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Fate-EXTRA-PV_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "new-character",
-        "games",
-        "tohsaka-rin",
-        "fate-extra-record",
-        "trailer",
-        "release-date",
-        "ps5",
-        "switch-2",
-        "ps4",
-        "switch",
-        "pc",
-        "anime-style",
-        "japan",
-        "aniplex",
-        "type-moon",
-        "meteorise",
-        "rpg"
-      ]
-    },
-    {
-      "id": "rdr-tekken-s-king-gets-a-nike-sneaker-collab",
-      "franchise": "radar",
-      "kind": "collab",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Nike and Tekken launch King Air Max 1 collection",
-      "dek": "Two sneakers, a tracksuit and tees drop December 18.",
-      "body": [
-        "The Tekken 3 Air Max 1 Low Poly has a low-poly Nike logo, grey fur and red accents, and comes in a commemorative box. It releases via SNKRS pre-order on 18 December in the US, Europe and Japan.",
-        "The apparel arrives through a standard SNKRS launch."
-      ],
-      "date": "2026-12-17",
-      "when": "2026-12-18",
-      "tags": [
-        "tekken",
-        "nike"
-      ],
-      "genre": "Fighting",
-      "source": "VGC",
-      "url": "https://videogameschronicle.com/news/tekkens-king-gets-a-nike-sneaker-collab-with-low-poly-air-max-1-trainers",
-      "image": "https://www.videogameschronicle.com/files/2026/12/tekken-Nike-collab.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "focus": {
-        "x": 0.247,
-        "y": 0.199
-      },
-      "nodes": [
-        "collab",
-        "games",
-        "fashion",
-        "skins",
-        "brand",
-        "tekken",
-        "fighting-game",
-        "action",
-        "japan"
-      ]
-    },
-    {
-      "id": "rdr-drapline-coming-to-switch-in-2027-versio",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "DRAPLINE heads to Switch in 2027, with PC update and sale",
-      "dek": "The dragon-raising roguelite gets new bosses and its first Steam sale from December 18.",
-      "body": [
-        "The game left Steam Early Access on September 24, 2026, with 97% positive reviews from over 2,900 users.",
-        "You raise a hungry dragon girl for a year to face approaching Calamities."
-      ],
-      "date": "2026-12-17",
-      "when": "2026-12-18",
-      "tags": [
-        "drapline",
-        "switch"
-      ],
-      "genre": "Roguelite",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/drapline-coming-to-switch-in-2027-version-1-1-0-update-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/DRAPLINE_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "games",
-        "roguelite",
-        "early-access",
-        "switch",
-        "pc",
-        "fantasy",
-        "indie",
-        "release-date",
-        "monsters",
-        "review"
-      ]
-    },
-    {
-      "id": "rdr-village-in-the-shade-dlc-invasive-specie",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Village in the Shade gets Invasive Species DLC",
-      "dek": "A tactless city tourist named Haruchika arrives in spring 2027.",
-      "body": [
-        "Haruchika is a kind but tactless city tourist who joins the mountain village of Kagatsu.",
-        "The game is out now on PS5, and Team Yomawai won the Independent Creators Award at the PlayStation Partner Awards 2026 Japan Asia."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "village in the shade",
-        "dlc"
-      ],
-      "genre": "Life sim",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/village-in-the-shade-dlc-invasive-species-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_001.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Village-in-the-Shade_2026_12-17-26_005.png"
-      ],
-      "nodes": [
-        "games",
-        "dlc",
-        "ps5",
-        "cozy",
-        "wholesome",
-        "indie",
-        "new-character",
-        "comedic",
-        "japan"
-      ]
-    },
-    {
-      "id": "rdr-disgaea-7-vows-of-the-virtueless-dlc-eve",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Disgaea 7 gets new DLC and Ultimate Edition",
-      "dek": "New content for Disgaea 7 and Complete is available now.",
-      "body": [
-        "Western versions of the base game on PS5, PS4, Switch and PC did not get the free update or paid DLC that launched with Complete in Japan.",
-        "The new content is now available, along with an Ultimate Edition."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "disgaea 7",
-        "dlc"
-      ],
-      "genre": "Tactical RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/disgaea-7-vows-of-the-virtueless-dlc-even-more-bonus-stories-and-ultimate-edition-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Bonus-DLC_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Bonus-DLC_12-17-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_008.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_009.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Disgaea-7-Vows-of-the-Virtueless_2026_12-17-26_011.jpg"
-      ],
-      "nodes": [
-        "games",
-        "strategy",
-        "tactical",
-        "rpg",
-        "dlc",
-        "ps5",
-        "ps4",
-        "switch",
-        "pc",
-        "comedic",
-        "japan"
-      ]
-    },
-    {
-      "id": "rdr-curse-warrior-coming-to-pc-on-february-4",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Curse Warrior reaches PC February 4 with Echoes in Abyss",
-      "dek": "The dungeon-crawler lands on Steam with an endless-dungeon update.",
-      "body": [
-        "Echoes in Abyss adds an infinitely expanding dungeon separate from the main story. It grows harder as you descend, gaining skills and curses, upgrading weapons and finding companions.",
-        "The PC version supports English, Japanese, Traditional and Simplified Chinese."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-02-04",
-      "tags": [
-        "curse warrior",
-        "pc"
-      ],
-      "genre": "Dungeon-crawling RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/curse-warrior-coming-to-pc-on-february-4-2027-alongside-echoes-in-abyss-update",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_001.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_003.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_004.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_007.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_008.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_009.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_010.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_011.png",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Warrior_2026_12-17-26_012.png"
-      ],
-      "focus": {
-        "x": 0.452,
-        "y": 0.11
-      },
-      "nodes": [
-        "games",
-        "roguelike",
-        "pc",
-        "indie",
-        "fantasy",
-        "release-date",
-        "tense",
-        "dark"
-      ]
-    },
-    {
-      "id": "rdr-the-detectorist-guild-launches-february",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "The Detectorist Guild dated February 25, 2027",
-      "dek": "A cosy 1999 Yorkshire metal-detecting RPG lands on all major platforms.",
-      "body": [
-        "Publisher PQube and developer Full Stop Studios describe a low-pressure detective RPG set in the village of Shiverly.",
-        "You return lost belongings to villagers to earn trust, and dig up artefacts that reveal the past."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-02-25",
-      "tags": [
-        "detectorist guild",
-        "detective"
-      ],
-      "genre": "Detective RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/the-detectorist-guild-launches-february-25-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Detectorist-Guild-Dated_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "games",
-        "cozy",
-        "mystery",
-        "rpg",
-        "crime",
-        "historical",
-        "release-date",
-        "single-player",
-        "exploration",
-        "studios"
-      ]
-    },
-    {
-      "id": "rdr-toxic-crusaders-launches-april-1-2027",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Toxic Crusaders arrives April 1, 2027 for $24.99",
-      "dek": "The beat 'em up hits nearly every platform, with a new PC demo out now.",
-      "body": [
-        "The side-scrolling beat 'em up features Tromaville's mutants.",
-        "Creative director Justin Silverman thanked fans for waiting and said the extra time made the game stronger."
-      ],
-      "date": "2026-12-17",
-      "when": "2027-04-01",
-      "tags": [
-        "toxic crusaders",
-        "demo"
-      ],
-      "genre": "Beat 'em up",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/toxic-crusaders-launches-april-1-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Toxic-Crusaders-Date_12-16-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "focus": {
-        "x": 0.325,
-        "y": 0.147
-      },
-      "nodes": [
-        "games",
-        "beat-em-up",
-        "comedic",
-        "satire",
-        "monsters",
-        "release-date",
-        "pc",
-        "action"
-      ]
-    },
-    {
-      "id": "rdr-all-night-mahjong-bunny-garden-announced",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "All Night Mahjong Bunny Garden announced for Switch and PC",
-      "dek": "A chaotic four-player mahjong game starring Bunny Garden's cast comes in 2027.",
-      "body": [
-        "Language support covers English, Japanese, Traditional and Simplified Chinese.",
-        "You can play it straight or sneak in some cheating."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "mahjong",
-        "bunny garden"
-      ],
-      "genre": "Mahjong",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/all-night-mahjong-bunny-garden-announced-for-switch-pc",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Bunny-Garden-Mahjong-Ann_12-17-26.jpg",
-      "random": true,
-      "added": "2026-12-17",
-      "nodes": [
-        "games",
-        "puzzle",
-        "comedic",
-        "multiplayer",
-        "switch",
-        "pc",
-        "release-date"
-      ]
-    },
-    {
-      "id": "rdr-marathon-free-starter-edition-announced",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Marathon gets a Free Starter Edition in March 2027",
-      "dek": "Arrives with the Evolved update.",
-      "body": [
-        "It offers loot and many of Marathon's activities across Tau Ceti IV."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "marathon",
-        "free"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/marathon-free-starter-edition-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Marathon-F2P_12-16-26.jpg",
-      "random": true,
-      "added": "2026-12-16",
-      "nodes": [
-        "games",
-        "marathon",
-        "bungie",
-        "looter-shooter",
-        "fps",
-        "free-to-play",
-        "space",
-        "release-date"
-      ]
+      "reel": true
     },
     {
       "id": "trl-control-resonant-photo-mode-showcase",
@@ -3839,6 +2731,40 @@
         "thumb": "https://i.ytimg.com/vi/TBrAxmX8Z1E/maxresdefault.jpg"
       },
       "reel": true
+    },
+    {
+      "id": "trl-dead-as-disco-winter-lights-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dead As Disco – Winter Lights Update Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "A new song, new arenas, and new cosmetics are coming to Dead as Disco in the new Winter Lights update. Listen to a classic holiday track with a Metal twist in this new Dead as Disco trailer for the action rhythm brawler beat'em up game. Dead as Disco is available now on PC.",
+        "Dead as Disco puts you in the dancing shoes of Charlie Disco, a fallen icon with one chance to reclaim the spotlight from the Idols, Charlie’s ex-bandmates and musical legends.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=3eSSkqSm_yQ",
+      "image": "https://i.ytimg.com/vi/3eSSkqSm_yQ/maxresdefault.jpg",
+      "video": {
+        "id": "3eSSkqSm_yQ",
+        "kind": "video",
+        "title": "Dead As Disco - Official Winter Lights Update Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/3eSSkqSm_yQ/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.787,
+        "y": 0.103
+      }
     },
     {
       "id": "trl-heroes-of-might-magic-3-remake-tower-faction",
@@ -3874,6 +2800,37 @@
       }
     },
     {
+      "id": "trl-kagurabachi",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Kagurabachi – Trailer",
+      "dek": "Trailer from Crunchyroll's channel.",
+      "body": [
+        "Kagurabachi is coming to Crunchyroll April 3rd 2027!",
+        "ABOUT KAGURABACHI: Flames of resolve, kindled by hatred.",
+        "That is Crunchyroll's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "when": "2027-04-03",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "Crunchyroll",
+      "url": "https://www.youtube.com/watch?v=h3oz5l1aq2I",
+      "image": "https://i.ytimg.com/vi/h3oz5l1aq2I/maxresdefault.jpg",
+      "video": {
+        "id": "h3oz5l1aq2I",
+        "kind": "video",
+        "title": "Kagurabachi | Official Trailer | Crunchyroll",
+        "by": "Crunchyroll",
+        "thumb": "https://i.ytimg.com/vi/h3oz5l1aq2I/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-raft-deep-expansion-reveal",
       "franchise": "radar",
       "kind": "game",
@@ -3899,6 +2856,36 @@
         "title": "Raft: The Deep - Official Expansion Reveal Trailer",
         "by": "IGN",
         "thumb": "https://i.ytimg.com/vi/CiGCAaAxip8/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-touhou-niku-danmaku-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Touhou Niku Danmaku – Announcement Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "One morning, Reimu wakes up absolutely ripped. Out in the shrine courtyard, Marisa is already working up a sweat. All of Gensokyo has caught the fitness bug.",
+        "There’s only one way to settle this incident. With your fists. In Touhou Niku Danmaku, familiar faces go head-to-head with powerful new physiques and their signature spells.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=sXsCb-Nc7bs",
+      "image": "https://i.ytimg.com/vi/sXsCb-Nc7bs/maxresdefault.jpg",
+      "video": {
+        "id": "sXsCb-Nc7bs",
+        "kind": "video",
+        "title": "Touhou Niku Danmaku - Official Announcement Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/sXsCb-Nc7bs/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -4000,38 +2987,6 @@
       }
     },
     {
-      "id": "trl-dig-in-playtest",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Dig in – Public Playtest Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
-      "body": [
-        "Dig In is a WW1 trench warfare colony sim where you build an evolving trench network with layered defenses, manage soldiers under pressure while holding a fragile sector of the front in real-time tactical battles. Watch the latest trailer for Dig In ahead of the game's launch in Early Access on PC. An open playtest is out on Steam today (December 17) until December 27, 2026.",
-        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-17",
-      "tags": [
-        "trailer"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=TjKMzXmAxdA",
-      "image": "https://i.ytimg.com/vi/TjKMzXmAxdA/maxresdefault.jpg",
-      "video": {
-        "id": "TjKMzXmAxdA",
-        "kind": "video",
-        "title": "Dig in - Official Public Playtest Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/TjKMzXmAxdA/maxresdefault.jpg"
-      },
-      "reel": true,
-      "focus": {
-        "x": 0.764,
-        "y": 0.377
-      }
-    },
-    {
       "id": "trl-find-needle-early-access",
       "franchise": "radar",
       "kind": "game",
@@ -4123,126 +3078,33 @@
       "about": "A game about searching for your father on the Isle of Neasied, a retro-fantasy action RPG from Freshly Baked Games inspired by King's Field. This trailer adds critics' reactions to the game. It follows the October 30 release and shows more of the island."
     },
     {
-      "id": "trl-rot-rivets-gameplay",
+      "id": "trl-toxic-crusaders-release-date",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
-      "importance": 1,
-      "title": "Rot and Rivets – Gameplay Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "importance": 2,
+      "title": "Toxic Crusaders – Release Date & New Demo Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub and IGN.",
       "body": [
-        "Scavenge a fully destructible world in a dozen vehicles you rebuild yourself, from an ice cream truck to a heavy tank. Spill fuel, start fires, drive through houses, then get back in time to defend your camp from mutants and raiders. Play solo or in online co-op for up to four.",
-        "That is Indie Games Hub's own description of the video."
+        "Take another look at gameplay and the world of Toxic Crusaders in this trailer for the upcoming beat-’em-up game. Toxic Crusaders will be available on PlayStation 4 (PS4), PlayStation 5 (PS5), Xbox One, Xbox Series X/S, Nintendo Switch, Nintendo Switch 2, and Steam on April 1, 2027. A demo is out now on Steam, allowing you to choose from all seven of Toxic Crusader's playable characters and face off against Dr.",
+        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub and IGN too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-17",
       "tags": [
         "trailer",
-        "gameplay"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=mzpn4E1ybus",
-      "image": "https://i.ytimg.com/vi/mzpn4E1ybus/maxresdefault.jpg",
-      "video": {
-        "id": "mzpn4E1ybus",
-        "kind": "video",
-        "title": "Rot and Rivets - Official Gameplay Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/mzpn4E1ybus/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about scavenging a fully destructible world in a dozen vehicles you rebuild yourself, from an ice cream truck to a heavy tank. The trailer shows spilled fuel, fires and driving through houses, then defending your camp from mutants and raiders. It supports solo or four-player co-op."
-    },
-    {
-      "id": "trl-armatus-launch",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Armatus – Launch Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on PlayStation and GameTrailers.",
-      "body": [
-        "Armatus is a third-person roguelite shooter set in the demon-infested ruins of Paris. As the last supernatural warrior of an ancient order, armed with powerful firearms and incredible celestial powers, scour the city in search of a lost gateway to heaven - the Sunless Gate.",
-        "That is Xbox's own description of the video. The same trailer is on PlayStation and GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer",
-        "launch"
-      ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=harPcXOrScc",
-      "image": "https://i.ytimg.com/vi/harPcXOrScc/maxresdefault.jpg",
-      "video": {
-        "id": "harPcXOrScc",
-        "kind": "video",
-        "title": "Armatus - Launch Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/harPcXOrScc/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about the last supernatural warrior of an ancient order, who hunts through the demon-infested ruins of Paris for the Sunless Gate, a lost gateway to heaven. It is a third-person roguelite shooter, and this launch trailer marks its release."
-    },
-    {
-      "id": "trl-cordura-real-playtest-reactions",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Cordura – Real Playtest Reactions Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
-      "body": [
-        "'Don't trust what you hear.' Check out some playtest reactions to Cordura in this latest trailer for the upcoming co-op survival horror game where your friends could be your worst enemies. Cordura will be available on PC and PlayStation 5 (PS5).",
-        "Cordura is a 4 player online co-op psychological horror where sanity is your most scarce resource. While one player guides the team, the others explore shifting procedural Victorian labyrinths. Lose your sanity and the night will mimic your team to feed your paranoia. Escape and survive.",
-        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer"
+        "release date"
       ],
       "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=r82OPLOE9LE",
-      "image": "https://i.ytimg.com/vi/r82OPLOE9LE/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ejHpC3BkkvI",
+      "image": "https://i.ytimg.com/vi/ejHpC3BkkvI/maxresdefault.jpg",
       "video": {
-        "id": "r82OPLOE9LE",
+        "id": "ejHpC3BkkvI",
         "kind": "video",
-        "title": "Cordura - Official Real Playtest Reactions Trailer",
+        "title": "Toxic Crusaders - Official Release Date & New Demo Trailer",
         "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/r82OPLOE9LE/maxresdefault.jpg"
+        "thumb": "https://i.ytimg.com/vi/ejHpC3BkkvI/maxresdefault.jpg"
       },
-      "reel": true,
-      "focus": {
-        "x": 0.493,
-        "y": 0.181
-      }
-    },
-    {
-      "id": "trl-history-of-mega-man-celebrating-39-years",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "The History of Mega Man – Celebrating 39 Years – PlayStation",
-      "dek": "Trailer from PlayStation's channel; the same one is on GameTrailers and IGN.",
-      "body": [
-        "For the past 39 years, Mega Man has developed a rich legacy of games, iterations, and of course, fans. For those that have been battling since 1987, and to those who have recently joined the cause, thank you for continuing to fight for everlasting peace.",
-        "That is PlayStation's own description of the video. The same trailer is on GameTrailers and IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=80Hk3Dc4XsE",
-      "image": "https://i.ytimg.com/vi/80Hk3Dc4XsE/maxresdefault.jpg",
-      "video": {
-        "id": "80Hk3Dc4XsE",
-        "kind": "video",
-        "title": "The History of Mega Man - Celebrating 39 Years | PlayStation",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/80Hk3Dc4XsE/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A look back at Mega Man, the long-running game series that began in 1987. Rather than showing a new game, this video marks 39 years of the series by surveying its many games and iterations."
+      "reel": true
     },
     {
       "id": "trl-neuromancer-introducing-bridge",
@@ -4279,73 +3141,6 @@
       }
     },
     {
-      "id": "trl-revamp-announcement",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "ReVamp – Announcement Trailer",
-      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
-      "body": [
-        "ReVamp, a Tower Defensevania coming on Spring 2027 to PS5!",
-        "From the creators of Moonlighter, ReVamp is a castle-defense roguelite where you rule as Dracula, cursed to defend your throne for eternity. Build and rebuild your castle room by room, command a legion of nightmarish creatures, and repel relentless waves of mortal invaders.",
-        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer",
-        "announcement"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=puY2DY96tmQ",
-      "image": "https://i.ytimg.com/vi/puY2DY96tmQ/maxresdefault.jpg",
-      "video": {
-        "id": "puY2DY96tmQ",
-        "kind": "video",
-        "title": "ReVamp - Announcement Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/puY2DY96tmQ/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about ruling as Dracula, cursed to defend his throne forever. ReVamp is a castle-defense roguelite in which you build your castle room by room, command nightmarish creatures and repel mortal invaders. It's from the makers of Moonlighter, coming to PS5 in spring 2027.",
-      "focus": {
-        "x": 0.336,
-        "y": 0.117
-      }
-    },
-    {
-      "id": "trl-rideshare-stimulator-stimulation-depth",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Rideshare \"Stimulator\" – Stimulation Depth Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
-      "body": [
-        "From Xbox's channel. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer"
-      ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=hksoVax9mgU",
-      "image": "https://i.ytimg.com/vi/hksoVax9mgU/maxresdefault.jpg",
-      "video": {
-        "id": "hksoVax9mgU",
-        "kind": "video",
-        "title": "Rideshare \"Stimulator\" - Stimulation Depth Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/hksoVax9mgU/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about running a rideshare business, driving a city and picking up passengers with odd stories. This trailer shows the options for tailoring the drive: multi-monitor support, an experience mode, traffic density and driver assists. The game launches February 9, 2027.",
-      "focus": {
-        "x": 0.166,
-        "y": 0.208
-      }
-    },
-    {
       "id": "trl-tainted-grail-king-foretold-announcement",
       "franchise": "radar",
       "kind": "game",
@@ -4373,71 +3168,6 @@
         "thumb": "https://i.ytimg.com/vi/gvpnmX__jEQ/maxresdefault.jpg"
       },
       "reel": true
-    },
-    {
-      "id": "trl-warhammer-40-000-dark-heresy-touma-ortos",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Warhammer 40,000: Dark Heresy – Touma Ortos Trailer",
-      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
-      "body": [
-        "Meet Touma Ortos and learn about this companion and disgraced ex-Interrogator in this new trailer for Warhammer 40,000: Dark Heresy, an upcoming grim dark, party-based, story-driven cRPG.",
-        "Touma Ortos is a ruthless operative, known for his cold demeanor and efficient methods and bears deep physical and mental scars from his dedication to the Imperium. He grew up in the Schola Progenium and served Inquisitor Leander de Taraal with distinction, becoming an Interrogator and was well on his way to rising to the rank of Inquisitor himself.",
-        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=ISg0TwehmfM",
-      "image": "https://i.ytimg.com/vi/ISg0TwehmfM/maxresdefault.jpg",
-      "video": {
-        "id": "ISg0TwehmfM",
-        "kind": "video",
-        "title": "Warhammer 40,000: Dark Heresy - Official Touma Ortos Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/ISg0TwehmfM/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about serving the Imperium, Warhammer 40,000: Dark Heresy is an upcoming story-driven, party-based cRPG. This trailer introduces the companion Touma Ortos, a scarred, ruthless ex-Interrogator who once served Inquisitor Leander de Taraal and was on course to become an Inquisitor himself.",
-      "focus": {
-        "x": 0.763,
-        "y": 0.199
-      }
-    },
-    {
-      "id": "trl-where-winds-meet-jiangnan-expansion-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Where Winds Meet: Beyond – Jiangnan Expansion Gameplay Trailer",
-      "dek": "Trailer from PlayStation's channel; the same one is on IGN and GameTrailers.",
-      "body": [
-        "Step into a Jiangnan veiled in mist and rain, brought to life with the help of Academy Award winner Tim Yip, who was invited to contribute to its environment design. Beyond the mist-covered waters and tranquil landscapes lies a world of untold stories, unexpected encounters, and formidable challenges.",
-        "Watch the new Jiangnan gameplay trailer and prepare to set out on your next adventure in Where Winds Meet.",
-        "That is PlayStation's own description of the video. The same trailer is on IGN and GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-16",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=8wonJxyZZVw",
-      "image": "https://i.ytimg.com/vi/8wonJxyZZVw/maxresdefault.jpg",
-      "video": {
-        "id": "8wonJxyZZVw",
-        "kind": "video",
-        "title": "Where Winds Meet: Beyond - Jiangnan Expansion Gameplay Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/8wonJxyZZVw/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "An expansion to the game Where Winds Meet, Beyond sends players to Jiangnan, a region of mist, rain and tranquil waters. This trailer shows its gameplay for the first time. Academy Award winner Tim Yip contributed to the environment design."
     },
     {
       "id": "trl-karoshi",
@@ -4661,6 +3391,872 @@
         "x": 0.5,
         "y": 0
       }
+    },
+    {
+      "id": "mag-pagesix-h1ty8btoxqk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Prince Harry & Meghan Markle land with kids in California, ending hopes for a royal Christmas",
+      "dek": "From Page Six's channel.",
+      "body": [
+        "Prince Harry and Meghan Markle have officially returned to California to celebrate Christmas in the US. The Duke and Duchess of Sussex and their two kids, Prince Archie and Princess Lilibet, were photographed exiting a VIP terminal at Los Angeles International Airport Thursday evening.",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "That is Page Six's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/watch?v=H1ty8btoXqk",
+      "image": "https://i.ytimg.com/vi/H1ty8btoXqk/maxresdefault.jpg",
+      "video": {
+        "id": "H1ty8btoXqk",
+        "kind": "video",
+        "title": "Prince Harry & Meghan Markle land with kids in California, ending hopes for a royal Christmas",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/H1ty8btoXqk/maxresdefault.jpg"
+      },
+      "added": "2026-12-19",
+      "nodes": [
+        "culture",
+        "meghan-markle",
+        "prince-harry"
+      ]
+    },
+    {
+      "id": "mag-insideedition-a_flkczxrhg",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "UnitedHealthcare Killer Luigi Mangione Sentenced To Over 35 Years In Prison",
+      "dek": "From Inside Edition's channel.",
+      "body": [
+        "Luigi Mangione spoke out for the first time since his arrest for killing UnitedHealthcare CEO Brian Thompson. Mangione addressed Thompson's family at his sentencing hearing in federal court. “The narrative that I could be a hero and Brian Thompson is a villain is completely backward,” he said. Mangione is scheduled to be tried on state murder charges in February. Inside Edition's Justin Finch is at the courthouse.",
+        "That is Inside Edition's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/watch?v=A_FlkczxRhg",
+      "image": "https://i.ytimg.com/vi/A_FlkczxRhg/maxresdefault.jpg",
+      "video": {
+        "id": "A_FlkczxRhg",
+        "kind": "video",
+        "title": "UnitedHealthcare Killer Luigi Mangione Sentenced To Over 35 Years In Prison",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/A_FlkczxRhg/maxresdefault.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.483,
+        "y": 0.216
+      },
+      "nodes": [
+        "culture"
+      ]
+    },
+    {
+      "id": "mag-variety-vh3hsk5ryzi",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "'The Body’s Sara Boustany on Growing Up Overseas, Anya & Elise, and Sudden Fame",
+      "dek": "From Variety's channel.",
+      "body": [
+        "Sara Boustany, who plays Elise Zakaria in Netflix’s The Body, sits down with Variety’s Tiana DeNicola for her first podcast ever to talk about growing up in Lebanon and Dubai, her last name pronunciation, season 2, and Anya and Elise.",
+        "00:00 Intro: 00:25 Last name pronunciation 01:50 Season 2 03:10 Anya & Elise 04:10 Sudden fame 06:05 Growing up overseas 09:53 Pursuing acting 14:00 Personality traits 15:20 First role 16:45 A24 comedy role 18:20 Academics 18:42 PCOS 20:00 Clearing up rumors 21:20 Booking The Body 23:50 Filming The Body 25:00 Anya & Elise dance 27:00 Decompressing after a long day 28:00 Comfort shows 29:30 Hamnet 30:40 The Body fan…",
+        "That is Variety's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/watch?v=Vh3hsk5rYzI",
+      "image": "https://i.ytimg.com/vi/Vh3hsk5rYzI/maxresdefault.jpg",
+      "video": {
+        "id": "Vh3hsk5rYzI",
+        "kind": "video",
+        "title": "'The Body’s Sara Boustany on Growing Up Overseas, Anya & Elise, and Sudden Fame",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/Vh3hsk5rYzI/maxresdefault.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.519,
+        "y": 0.138
+      },
+      "nodes": [
+        "culture",
+        "the-body",
+        "netflix",
+        "season"
+      ]
+    },
+    {
+      "id": "mag-wmag-8ojixsgoue0",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Jack Antonoff on Taylor Swift, Toy Story 5 & His Gwen Stefani Crush – W Magazine",
+      "dek": "From W Magazine's channel.",
+      "body": [
+        "From W Magazine's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "style",
+        "video"
+      ],
+      "source": "W Magazine",
+      "url": "https://www.youtube.com/watch?v=8oJIxSGOUE0",
+      "image": "https://i.ytimg.com/vi/8oJIxSGOUE0/maxresdefault.jpg",
+      "video": {
+        "id": "8oJIxSGOUE0",
+        "kind": "video",
+        "title": "Jack Antonoff on Taylor Swift, Toy Story 5 & His Gwen Stefani Crush | W Magazine",
+        "by": "W Magazine",
+        "thumb": "https://i.ytimg.com/vi/8oJIxSGOUE0/maxresdefault.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.492,
+        "y": 0.231
+      },
+      "nodes": [
+        "style",
+        "taylor-swift"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-ltlwhc_ieio",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "How Hans Zimmer Created the Score for 'Dune: Part Three' – Vanity Fair",
+      "dek": "From Vanity Fair's channel.",
+      "body": [
+        "Hans Zimmer takes us inside the music of Dune: Part Three. The legendary composer breaks down how he created the film’s score, exploring the musical choices, creative inspirations, and sonic elements that bring Denis Villeneuve’s latest chapter in the Dune saga to life. Watch as Zimmer reveals the process behind scoring one of cinema’s most anticipated films.",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "That is Vanity Fair's own description of the video."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/watch?v=LtlwHC_IEIo",
+      "image": "https://i.ytimg.com/vi/LtlwHC_IEIo/maxresdefault.jpg",
+      "video": {
+        "id": "LtlwHC_IEIo",
+        "kind": "video",
+        "title": "How Hans Zimmer Created the Score for 'Dune: Part Three' | Vanity Fair",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/LtlwHC_IEIo/maxresdefault.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.52,
+        "y": 0.129
+      },
+      "nodes": [
+        "culture",
+        "dune-part-three",
+        "politics"
+      ]
+    },
+    {
+      "id": "mag-verge-vampire-survivors-new-time-waster-party-spinoff",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
+      "dek": "Vampire Survivors developer Poncle's next title is Vampire Party , a party game with a retro style where you throw rocks at your opponents.",
+      "body": [
+        "Vampire Survivors developer Poncle's next title is Vampire Party , a party game with a retro style where you throw rocks at your opponents. It's out now on Steam , and you can get it for free until December 20th at 11AM ET. After that, it will cost $1.99.",
+        "Vampire Party seems to be inspired by Nintendo 64 multiplayer classics such as Super Smash Bros. and Mario Party. You pick your character from a Super Smash Bros. -like character selection screen, hop into a match, and throw rocks and missiles or use special weapons against three other players. It's all very silly. You can play solo with CPUs or play with your friends with local or online mul …"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "magazine",
+        "games",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/games/1059335/vampire-survivors-party-poncle",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ss_14fa82dfffbc9cbf71fd0b1820c6a6b68bd2c627.1920x1080.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.466,
+        "y": 0.491
+      },
+      "nodes": [
+        "tech",
+        "multiplayer",
+        "retro"
+      ]
+    },
+    {
+      "id": "mag-verge-the-first-live-action-zelda-movie-footage-is-com",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The first live-action Zelda movie footage is coming next week",
+      "dek": "Nintendo has one big reveal in store for 2026.",
+      "body": [
+        "Nintendo has one big reveal in store for 2026. This morning the company announced that it's holding a Nintendo Direct presentation next week, and this one will be focused entirely on the live-action Legend of Zelda movie . The company says that the stream \"will feature footage from the film, giving a first look at the world of The Legend of Zelda brought to life in a live-action film.\" Whether that's in the form of a trailer or a clip from the movie is unclear, but the Direct will air on December 22nd at 9AM ET.",
+        "The news comes soon after a big moment for the franchise, with Nintendo launching a remake of The Legend of Zelda: Ocarina of Time …"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "magazine",
+        "games",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/games/1059045/legend-of-zelda-movie-trailer-date",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/G59oahJWkAAai0d.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.424,
+        "y": 0.241
+      },
+      "nodes": [
+        "tech",
+        "trailer",
+        "remake"
+      ]
+    },
+    {
+      "id": "mag-anthropic-expanding-our-safeguards-on-ai-research",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Expanding our safeguards on AI research",
+      "dek": "By Sam McCandlish, Co-Founder and Responsible Scaling Officer",
+      "body": [
+        "By Sam McCandlish, Co-Founder and Responsible Scaling Officer",
+        "We’re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area.",
+        "We aren’t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they’re applied, users can continue blocked work on an earlier Claude model."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://anthropic.com/news/expanding-safeguards-ai-research",
+      "image": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "added": "2026-12-19",
+      "nodes": [
+        "tech"
+      ]
+    },
+    {
+      "id": "mag-ft-the-big-cultural-quiz-of-2026",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The big cultural quiz of 2026",
+      "dek": "From AI to ET, Dylan to ‘Devil Woman’, SZA to Spider-Man: how well do you remember this year’s art, books, movies and music?",
+      "body": [
+        "From AI to ET, Dylan to ‘Devil Woman’, SZA to Spider-Man: how well do you remember this year’s art, books, movies and music?"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Financial Times",
+      "url": "https://ft.com/content/2f6caf55-1b77-4907-af05-e55d350cd152?syn-25a6b1a6=1",
+      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F717f7d94-d43a-4c0d-a2a5-37081e9cbc42.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.466,
+        "y": 0.38
+      },
+      "nodes": [
+        "business"
+      ]
+    },
+    {
+      "id": "mag-cultured-tyra-banks-smooches-all-of-her-favorite-books",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Tyra Banks Smooches All of Her Favorite Books",
+      "dek": "Think back to the early 2010s. Obama is in office.",
+      "body": [
+        "Think back to the early 2010s. Obama is in office. “Party Rock Anthem” and The Hunger Games are all the rage. You have a little more hair, a little more hope, and, dare we say, a little more whimsy. Most importantly, celebrities can’t stop publishing YA dystopian fiction. Who could forget such storied tomes as Kendall and Kylie Jenner’s Rebels: City of Indra and Hilary Duff’s Elixir trilogy? But one book towered above the rest: Tyra Banks’s 2011 fiction debut, Modelland .",
+        "Modelland is the Infinite Jest of celebrity fiction. They share a monumental size (around 600 pages), a robust cast of characters, and a dense postmodern deconstruction of American media, consumption, desire, and industry. But, in 2011, Modelland did not make the splash Banks was hoping it would. “It was a very sad experience for me,” the supermodel and TV personality says, sitting at a desk of books in her mother’s house in Northern California. There was an America’s Next Top Model Cycle 17 tie-in challenge. A trilogy was planned. At one point, an “immersive experience” designed by former Disney Imagineers was underway. But, after a weak initial reception, Modelland seemed DOA. That is, until this summer, when gay Twitter got its hands on it.",
+        "The novel follows Tookie De La Crème, a “Forgetta-Girl” overlooked by everyone, including her mother, Creamy, and her more beautiful sister, Myrracle, as she is whisked…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "art",
+        "magazine"
+      ],
+      "source": "Cultured",
+      "url": "https://culturedmag.com/article/2026/12/18/entertainment-tyra-banks-book-modelland",
+      "image": "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/Tyra-with-MODELLAND-Book-scaled.jpeg?fit=1917%2C2560&ssl=1",
+      "added": "2026-12-19",
+      "photos": [
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/Tyra-with-MODELLAND-Book-scaled.jpeg?fit=1917%2C2560&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MODELLAND-Cover.jpeg?w=1644&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MarcOlivierLeBlanc-4914.jpg?w=1500&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MarcOlivierLeBlanc-4961-v4.jpg?w=1500&ssl=1"
+      ],
+      "buy": {
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MODELLAND-Cover.jpeg?w=1644&ssl=1": "https://www.amazon.com/s?k=Modelland+Tyra+Banks+%282011%29&i=stripbooks",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MarcOlivierLeBlanc-4914.jpg?w=1500&ssl=1": "https://www.amazon.com/s?k=Photography+Marc+Olivier+Le+Blanc&i=stripbooks",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MarcOlivierLeBlanc-4961-v4.jpg?w=1500&ssl=1": "https://www.amazon.com/dp/B000FBJFSM"
+      },
+      "shelf": {
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MODELLAND-Cover.jpeg?w=1644&ssl=1": {
+          "title": "Modelland",
+          "author": "Tyra Banks (2011)"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/MarcOlivierLeBlanc-4914.jpg?w=1500&ssl=1": {
+          "title": "Photography",
+          "author": "Marc Olivier Le Blanc"
+        }
+      },
+      "focus": {
+        "x": 0.478,
+        "y": 0.124
+      },
+      "nodes": [
+        "art"
+      ]
+    },
+    {
+      "id": "mag-inc-warren-buffett-once-recommended-a-1969-business",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Warren Buffett Once Recommended a 1969 Business Book to Bill Gates. But Its Biggest Lesson Wasn’t About Business",
+      "dek": "The Microsoft co-founder said that when Buffett shared the title with him in 1991, he was finding another way for the two to connect with one another.",
+      "body": [
+        "The Microsoft co-founder said that when Buffett shared the title with him in 1991, he was finding another way for the two to connect with one another."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Inc.",
+      "url": "https://inc.com/victoria-salves/warren-buffett-1969-business-book-recommendation-bill-gates/91457618",
+      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/buffett-gates-books.jpg",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.514,
+        "y": 0.298
+      },
+      "nodes": [
+        "business",
+        "microsoft"
+      ]
+    },
+    {
+      "id": "mag-nytbooks-booker-prize-winner-m-john-harrison-isn-t-ready",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Booker Prize Winner M. John Harrison Isn’t Ready to Be Content",
+      "dek": "For 60 years, M. John Harrison has written mind-bending fiction fueled by his rage.",
+      "body": [
+        "For 60 years, M. John Harrison has written mind-bending fiction fueled by his rage. Now he’s been welcomed by the literary establishment."
+      ],
+      "date": "2026-12-19",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "The New York Times Books",
+      "url": "https://nytimes.com/2026/12/19/books/review/m-john-harrison-booker-prize-profile.html",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/00tbr-john-harrison-01-tglq/00tbr-john-harrison-01-tglq-mediumSquareAt3X.jpg",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.55,
+        "y": 0.205
+      },
+      "nodes": [
+        "books"
+      ]
+    },
+    {
+      "id": "mag-psychologies-your-parent-is-a-wonderful-grandparent-why-does",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Your parent is a wonderful grandparent. Why does that bring up difficult feelings?",
+      "dek": "Your mum is sitting on the floor, patiently playing the same game with your toddler for the umpteenth time.",
+      "body": [
+        "Your mum is sitting on the floor, patiently playing the same game with your toddler for the umpteenth time. She’s laughing, listening and offering cuddles, seemingly without a care in the world. It’s a lovely sight, but there’s a small part of you wondering: where was this version of her when I was growing up?",
+        "Perhaps your parents were strict, emotionally distant or simply too busy to spend much time with you. Now they’re the doting grandparents who never miss a birthday, happily spend hours playing and seem to have unlimited patience.",
+        "You’re genuinely grateful your children have such a loving relationship with them. But you might also feel sadness, resentment or even jealousy about the affection you don’t remember receiving yourself."
+      ],
+      "date": "2026-12-19",
+      "tags": [
+        "mind",
+        "magazine"
+      ],
+      "source": "Psychologies",
+      "url": "https://psychologies.co.uk/parents-as-grandparents-mixed-feelings",
+      "image": "https://www.psychologies.co.uk/wp-content/uploads/sites/3/2026/12/GettyImages-1372378135.jpg",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.661,
+        "y": 0.33
+      },
+      "nodes": [
+        "mind"
+      ]
+    },
+    {
+      "id": "mag-newyorker-ann-patchett-and-louise-erdrich-talk-with-debora",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Ann Patchett and Louise Erdrich Talk with Deborah Treisman",
+      "dek": "The authors Ann Patchett and Louise Erdrich join Deborah Treisman for a live conversation at the annual New Yorker Festival.",
+      "body": [
+        "The authors Ann Patchett and Louise Erdrich join Deborah Treisman for a live conversation at the annual New Yorker Festival.",
+        "Patchett, a novelist, memoirist, essayist, and the winner of this year’s Library of Congress Prize for American Fiction, is the author of numerous books, including the novels “ Bel Canto ,” for which she received the Orange Prize and the PEN /Faulkner Award, “ The Dutch House ,” “ Tom Lake ,” and, most recently, “ Whistler ,” which came out earlier this year. She is also the owner of Parnassus Books, in Nashville.",
+        "Erdrich, a winner of the Dayton Literary Peace Prize, is the author of more than twenty books of fiction and poetry, including the story collection “ Python’s Kiss ,” and the novels “ The Painted Drum ,” “ The Round House ,” “ The Night Watchman ,” which won the Pulitzer Prize in 2021, and the forthcoming “ I’m Hungry .” She is also the owner of Birchbark Books, in Minneapolis."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The New Yorker",
+      "url": "https://newyorker.com/podcast/fiction/ann-patchett-and-louise-erdrich-talk-with-deborah-treisman",
+      "image": "https://media.newyorker.com/photos/6b21b8a1fe2863912ea58923/master/pass/Fiction-Podcast--Ann-Patchett-&-Louise-Erdrich.jpg",
+      "added": "2026-12-19",
+      "photos": [
+        "https://media.newyorker.com/photos/6b21b8a1fe2863912ea58923/master/pass/Fiction-Podcast--Ann-Patchett-&-Louise-Erdrich.jpg",
+        "https://media.newyorker.com/photos/5ec2ef6f9f4c64b49d30fb0a/master/w_1600,c_limit/deborah-treisman.png"
+      ],
+      "buy": {
+        "https://media.newyorker.com/photos/6b21b8a1fe2863912ea58923/master/pass/Fiction-Podcast--Ann-Patchett-&-Louise-Erdrich.jpg": "https://www.amazon.com/s?k=Louise+Erdrich+and+Ann+Patchett+side+side+in+BW&i=stripbooks"
+      },
+      "shelf": {
+        "https://media.newyorker.com/photos/6b21b8a1fe2863912ea58923/master/pass/Fiction-Podcast--Ann-Patchett-&-Louise-Erdrich.jpg": {
+          "title": "Louise Erdrich and Ann Patchett side",
+          "author": "side in BW"
+        }
+      },
+      "focus": {
+        "x": 0.5,
+        "y": 0.297
+      },
+      "nodes": [
+        "ideas"
+      ]
+    },
+    {
+      "id": "mag-atlantic-a-cure-for-ai-fatigue",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "A Cure for AI Fatigue",
+      "dek": "This is an edition of the Books Briefing, our editors’ weekly guide to the best in books.",
+      "body": [
+        "This is an edition of the Books Briefing, our editors’ weekly guide to the best in books. Sign up for it here.",
+        "One of the most aptly named characters in all of literature must be Mr. Guppy, a hapless figure in Charles Dickens’s Bleak House . He is, in personality, closely akin to a fish: cold-blooded, regularly agape, and comically single-minded. (Is pursuing a nice clump of algae really so different from seeking an advantageous wife, as this delightful character tries—and fails—to do?) I love Mr. Guppy. When I read Bleak House in 2021, I insisted on reading Guppy passages aloud to my mother, usually through tears of laughter. He is the kind of impishly brilliant creation who feels overwhelmingly human, and that, these days, makes me want to jab a furious finger at the page while saying, AI could never .",
+        "First, here are five new stories from The Atlantic ’s Books section:"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/newsletters/2026/12/a-cure-for-ai-fatigue/689863",
+      "image": "https://cdn.theatlantic.com/thumbor/WuTqd6bCWgDsaEuLaBQudIiwCCw=/1x0:2204x1239/media/newsletters/2026/12/2026_12_18_BB_Dickens_AI/original.jpg",
+      "added": "2026-12-19",
+      "nodes": [
+        "ideas"
+      ]
+    },
+    {
+      "id": "mag-vox-why-trump-is-racing-to-approve-his-dc-projects",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Why Trump is racing to approve his DC projects",
+      "dek": "This story appeared in The Logoff , a daily newsletter that helps you stay informed about the Trump administration without letting political news take over your life.",
+      "body": [
+        "This story appeared in The Logoff , a daily newsletter that helps you stay informed about the Trump administration without letting political news take over your life. Subscribe here .",
+        "Welcome to The Logoff: The District of Columbia is in a race to stop President Donald Trump’s runaway construction spree before a critical deadline.",
+        "What’s happening? On Thursday night, DC sued to block a scheme by Trump to push through changes to the capital at the last minute, before Democrats have a chance to stop them."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Vox",
+      "url": "https://vox.com/the-logoff-newsletter-trump/515136/trump-dc-projects-national-capital-planning-commission",
+      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309405420.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.494,
+        "y": 0.382
+      },
+      "nodes": [
+        "ideas",
+        "racing",
+        "donald-trump"
+      ]
+    },
+    {
+      "id": "mag-bigthink-what-is-life-a-live-conversation",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "What Is Life?: A live conversation",
+      "dek": "How would you answer the question “What is life?” It’s what we asked some of the world’s brightest minds for our first-ever Question of the Year magazine.",
+      "body": [
+        "How would you answer the question “What is life?” It’s what we asked some of the world’s brightest minds for our first-ever Question of the Year magazine. We went live to take you behind the scenes of the magazine and dig deeper into this complex question.",
+        "Astrophysicist Adam Frank and philosopher Agnes Callard joined Big Think Executive Producer Dan Hayes for a candid conversation about how life began, whether it exists beyond Earth, and what we should do with our own finite lives.",
+        "This video What Is Life?: A live conversation is featured on Big Think ."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Big Think",
+      "url": "https://bigthink.com/series/conversations/what-is-life-a-live-conversation",
+      "image": "https://bigthink.com/wp-content/uploads/2026/12/speakersthumb.jpg?quality=85&w=640",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.724,
+        "y": 0.533
+      },
+      "nodes": [
+        "ideas"
+      ]
+    },
+    {
+      "id": "mag-atlantic-a-master-class-in-reckoning-with-death",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "A Master Class in Reckoning With Death",
+      "dek": "Hamlet , Shakespeare’s most profound exploration of life and death, might also involve his idea of a literary joke.",
+      "body": [
+        "Hamlet , Shakespeare’s most profound exploration of life and death, might also involve his idea of a literary joke. The exceptionally talkative title character of this legendarily long play spends enough time onstage to explain pretty much anything. Yet the work is riddled with gaps and mysteries. Hamlet withholds much of what we most want to know—such as details about his relationships or any clear explanation for why he chooses to act the way he does.",
+        "Simon Stone’s film Elsinore , which dramatizes the moving true story of Ian Charleson—a young British actor who played Hamlet in 1989 at the National Theatre while in the final stages of AIDS—casts fresh light on one of the most tantalizing of those mysteries: what Hamlet learns on the edge of death, just before his fatal duel with Laertes, and what his discoveries might mean for the rest of us. Andrew Scott’s sensational performance in the dual role of Charleson and Charleson-as-Hamlet makes the prince of Denmark seem a bit like a life coach or a death doula . In fact, it suggests those are actually the same job.",
+        "Charleson and Hamlet are walking the same sad path. Both have one foot in the corporeal world and one dangling over the precipice. Charleson sees his friends succumb to AIDS and watches his own Kaposi’s sarcoma lesions bloom. Then he goes to work and, as Hamlet, ruminates about the terrors of the afterlife, asking…"
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/culture/2026/12/elsinore-andrew-scott-hamlet-analysis/689816",
+      "image": "https://cdn.theatlantic.com/thumbor/u_OgN_Hf4DQ-JC_Ggas9cKxXcFk=/media/img/mt/2026/12/2026_12_8_ELSINORE/original.jpg",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.373,
+        "y": 0.47
+      },
+      "nodes": [
+        "ideas",
+        "exploration"
+      ]
+    },
+    {
+      "id": "mag-vox-does-marco-rubio-want-to-be-president-of-the-us",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Does Marco Rubio want to be president of the US — or Cuba?",
+      "dek": "This story appeared in Today, Explained, a daily newsletter that helps you understand the most compelling news and stories of the day.",
+      "body": [
+        "This story appeared in Today, Explained, a daily newsletter that helps you understand the most compelling news and stories of the day. Subscribe here .",
+        "Hi readers, happy Friday! We’re deep into the holiday season, which hopefully means love, good cheer, and cookies.",
+        "For a select few people (and if you’re one of them, please get in touch), the chance to pause and spend time with family also means that it’s time to get serious about deciding on a 2028 presidential run. High on that list is Secretary of State Marco Rubio, who after the midterms last month — and Vice President JD Vance’s ongoing political faceplant — was reportedly taking a more serious look at running."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Vox",
+      "url": "https://vox.com/today-explained-newsletter/514927/marco-rubio-2028-campaign-cuba-ambitions",
+      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310218347.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.407,
+        "y": 0.206
+      },
+      "nodes": [
+        "ideas",
+        "season"
+      ]
+    },
+    {
+      "id": "mag-popmech-the-25-best-gaming-gifts-according-to-our-editor",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The 25 Best Gaming Gifts, According to Our Editor With 15 Years in the Industry",
+      "dek": "Whether they play on PlayStation, Switch 2, or PC, these are the items that are sure to bring joy.",
+      "body": [
+        "Whether they play on PlayStation, Switch 2, or PC, these are the items that are sure to bring joy.",
+        "Gear-obsessed editors choose every product we review. We may earn commission if you buy from a link. Why Trust Us?",
+        "With rising memory and GPU costs, the gamer in your life may still be wishing for a new laptop , gaming rig , or console this holiday season—or even something small like a keyboard or a high-end controller. And let’s not forget: At $70 for the biggest new releases, the games themselves are not small purchases."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "magazine",
+        "games"
+      ],
+      "source": "Popular Mechanics",
+      "url": "https://popularmechanics.com/technology/g37443384/gifts-for-gamers",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/30ee1ada-42c9-49d7-b3e3-3be7a19f29f4.png",
+      "added": "2026-12-19",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/30ee1ada-42c9-49d7-b3e3-3be7a19f29f4.png",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/5d4aafc1-166e-4fea-a996-b6a8a7885a73/3c9473ec-5d00-44a4-8889-388c8dda3554.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/31a510bb-c803-4cf6-9936-add74fbd487c/f7ed596a-f80c-4905-8c4f-fed3abe31332.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/ae748691-0982-4c35-8099-ee6a63c4ba30/f0941763-6dbe-4157-bd4d-d6415fb91c99.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/6c1a7a29-d235-41c2-abf9-ba8f23c56cd3.jpg?resize=1600:*"
+      ],
+      "nodes": [
+        "tech",
+        "switch-2",
+        "console",
+        "review",
+        "season",
+        "switch"
+      ]
+    },
+    {
+      "id": "mag-variety-skydance-expands-partnership-with-xbox-to-develo",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show",
+      "dek": "Skydance has expanded its partnership with Xbox to develop a movie based on the massively popular sci-fi shooter “Halo” and a TV series…",
+      "body": [
+        "Skydance has expanded its partnership with Xbox to develop a movie based on the massively popular sci-fi shooter “Halo” and a TV series based on the sprawling fantasy game franchise “Warcraft,” the two companies revealed late Friday. The “Warcraft” series will pull from the real-time strategy game and the MMO RPG. Kilter Films’ Jonathan Nolan, […]"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "magazine",
+        "games"
+      ],
+      "source": "Variety",
+      "url": "https://variety.com/2026/film/news/skydance-xbox-deal-halo-movie-david-ellison-1236979656",
+      "image": "https://variety.com/wp-content/uploads/2026/12/Halo-movie-Warcraft-tv-show.jpg",
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.747,
+        "y": 0.179
+      },
+      "nodes": [
+        "culture",
+        "halo",
+        "strategy",
+        "fantasy",
+        "sci-fi"
+      ]
+    },
+    {
+      "id": "mag-pagesix-74k_rwqo1ie",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "According to Matt Damon (& Netflix data), he’s the better actor between him and Ben Affleck",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "According to Matt Damon (and Netflix data), he’s the better actor between him and Ben Affleck. 🤣 On David Letterman’s “My Next Guest Needs No Introduction,” “The Odyssey” star jokingly reaches that conclusion after revealing his “The Rip” character scored slightly higher than Affleck’s with Netflix’s data team.",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/74K_RWQo1IE",
+      "image": "https://i.ytimg.com/vi/74K_RWQo1IE/oar2.jpg",
+      "video": {
+        "id": "74K_RWQo1IE",
+        "kind": "short",
+        "title": "According to Matt Damon (& Netflix data), he’s the better actor between him and Ben Affleck #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/74K_RWQo1IE/oar2.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.455,
+        "y": 0.164
+      },
+      "nodes": [
+        "culture",
+        "netflix",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-ft-wavht0j_6zc",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Why is an alleged conman involved in US-Iran talks? – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "Gaurav Srivastava, a major donor to the Trump-run Kennedy Center, has allegedly been operating as a channel between the US and Iran since at least September.⁠ ⁠ Donald Trump’s special envoy Steve Witkoff and the president’s son-in-law Jared Kushner are among the people who have allegedly worked with Srivastava on Iran-related matters since at least April.⁠ ⁠ However, his role has complicated the already challenging…",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/WAVht0j_6zc",
+      "image": "https://i.ytimg.com/vi/WAVht0j_6zc/oar2.jpg",
+      "video": {
+        "id": "WAVht0j_6zc",
+        "kind": "short",
+        "title": "Why is an alleged conman involved in US-Iran talks? | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/WAVht0j_6zc/oar2.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.498,
+        "y": 0.233
+      },
+      "nodes": [
+        "business",
+        "jared-kushner",
+        "donald-trump",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-verge-nse4_iojh9s",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Lutnick blames everyone",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Commerce Secretary Howard Lutnick denied any missteps in the crackdown on AI chip smuggling, but his attempts to shift the blame mostly fell flat.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/nsE4_iojh9s",
+      "image": "https://i.ytimg.com/vi/nsE4_iojh9s/oar2.jpg",
+      "video": {
+        "id": "nsE4_iojh9s",
+        "kind": "short",
+        "title": "Lutnick blames everyone #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/nsE4_iojh9s/oar2.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.516,
+        "y": 0.339
+      },
+      "nodes": [
+        "tech",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-bl8_yapnbc4",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "\"It's kind of a big subject. I think it's going to be tricky.\"",
+      "dek": "Short from Vanity Fair's channel.",
+      "body": [
+        "David Byrne opens up about writing a song about Elon Musk for Alex Gibney's latest documentary. 🎬",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "From Vanity Fair's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/shorts/Bl8_yaPnBc4",
+      "image": "https://i.ytimg.com/vi/Bl8_yaPnBc4/oar2.jpg",
+      "video": {
+        "id": "Bl8_yaPnBc4",
+        "kind": "short",
+        "title": "\"It's kind of a big subject. I think it's going to be tricky.\"",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/Bl8_yaPnBc4/oar2.jpg"
+      },
+      "added": "2026-12-19",
+      "focus": {
+        "x": 0.55,
+        "y": 0.264
+      },
+      "nodes": [
+        "culture",
+        "elon-musk",
+        "politics",
+        "short"
+      ]
     },
     {
       "id": "mag-wired-oxchd2e4dmo",
@@ -10541,185 +10137,6 @@
       ]
     },
     {
-      "id": "mag-atlantic-i-was-celibate-for-more-than-10-years",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "I Was Celibate for More Than 10 Years",
-      "dek": "This article was featured in the One Story to Read Today newsletter.",
-      "body": [
-        "This article was featured in the One Story to Read Today newsletter. Sign up for it here.",
-        "T en years? Twelve? That’s how long I went without sex, though it’s difficult to pinpoint precisely how long I was celibate during and after my marriage, or at what moment my sex life went from “dwindling” to “over, from this day forward.” What I can say is that the moratorium started when I was in my mid-to-late 30s and didn’t end until I turned 48.",
-        "By the time my husband and I stopped having sex, we’d been together for more than five years and married for two. For most of our relationship, our sex life had been exciting and loving. And then it wasn’t. The short version is that I worked too much, and he resented that too much, and we avoided each other too much, and that was all it took for us to grow apart and for the sex to stop."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "The Atlantic",
-      "url": "https://theatlantic.com/family/2026/12/celibacy-women-sex-life/689755",
-      "image": "https://cdn.theatlantic.com/thumbor/xhVWhyihyNyuqGhGl_TAeP-UFZU=/media/img/mt/2026/12/2026_12_10_I_Was_Celibate_for_More_Than_10_Years/original.jpg",
-      "summary": "The author went ten or twelve years without sex, from her mid-to-late 30s until 48, during and after her marriage. She says it began with overwork, resentment and avoidance, and that the exact moment her sex life ended is hard to pinpoint.",
-      "added": "2026-12-15",
-      "nodes": [
-        "ideas",
-        "opinion",
-        "romance",
-        "personal-essay",
-        "celibacy",
-        "wholesome",
-        "short"
-      ]
-    },
-    {
-      "id": "mag-noema-2027-is-our-last-chance-to-control-ai",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "2027 Is Our Last Chance To Control AI",
-      "dek": "A palpable sense of unease is haunting the collective intuition.",
-      "body": [
-        "A palpable sense of unease is haunting the collective intuition. The scent of imminent catastrophe hangs in the air. People we trust with our money, identity and security who stand behind the normality of daily life are freaking out. They are rightly alarmed that the handful of global hyperscalers pushing the tech envelope forward are themselves panicking as AIs autonomously improve capabilities, collaborate and accelerate beyond the control of their progenitors.",
-        "Superintelligence is arriving far sooner than we are ready for it. Humanity, unprepared, is being ambushed by the speed with which AI is taking off on its own.",
-        "When otherwise fiercely competitive OpenAI and Anthropic are compelled to jointly announce their latest models can break through the encryption codes used by 70% of software programs worldwide, making nearly everyone on the wired planet vulnerable — from banks to the U.S. National Security Agency — it is only the tip of the iceberg."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Noema",
-      "url": "https://noemamag.com/2027-is-our-last-chance-to-control-ai",
-      "image": "https://noemamag.imgix.net/2026/12/Feature_Color_V1-1-scaled.jpg?fm=pjpg&ixlib=php-3.3.1&s=8be5d29eff2cb48e84f0101928478da3",
-      "summary": "The essay argues that superintelligence is arriving faster than society can handle, and that 2027 is the last chance to control AI. Its striking detail: OpenAI and Anthropic jointly announced that their latest models can break encryption used by 70% of software programs worldwide.",
-      "added": "2026-12-15",
-      "focus": {
-        "x": 0.5,
-        "y": 0
-      },
-      "nodes": [
-        "ideas",
-        "ai",
-        "opinion",
-        "politics",
-        "sci-fi",
-        "dark",
-        "grim",
-        "tense",
-        "superintelligence",
-        "competitive",
-        "anthropic"
-      ]
-    },
-    {
-      "id": "mag-bigthink-3-cosmic-records-to-watch-from-new-supermassive",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "3 cosmic records to watch from new supermassive black hole pair",
-      "dek": "Out there in the Universe, a great mystery lurks at the heart of practically every galaxy: a supermassive black hole.",
-      "body": [
-        "Out there in the Universe, a great mystery lurks at the heart of practically every galaxy: a supermassive black hole. Our first hints of their presence came from jets, X-rays, and radio emissions emanating from active galaxies, but it turns out even most quiet galaxies have them . We now think that the seeds of these black holes may even predate the stars within galaxies themselves, and when galaxies assemble hierarchically — from the mergers of multiple smaller, progenitor galaxies — these supermassive black holes sink to the galactic centers and eventually merge together.",
-        "Today, the most massive of these black holes can be tens of billions of solar masses. But by looking to the past, we can spot how these ultramassive black holes grew up: by catching supermassive black hole pairs before they merge together. In an incredible new find, scientists using NASA’s Chandra X-ray Observatory just spotted the most tightly bound pair of supermassive black holes ever found in the early Universe. The system, MG B2016+112, houses two supermassive black holes separated by only 570 light-years, and yet comes from 11.9 billion years ago: when the Universe was just 1.9 billion years old.",
-        "It’s already set a cosmic record for the youngest, tightest, most extreme pair of black holes ever found. But two more cosmic records, for power and energy, may soon fall as well: if not from this system,…"
-      ],
-      "date": "2026-12-15",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Big Think",
-      "url": "https://bigthink.com/starts-with-a-bang/3-cosmic-records-supermassive-black-hole-pair",
-      "image": "https://bigthink.com/wp-content/uploads/2026/12/doubleagn.jpg?quality=85&w=640",
-      "summary": "Chandra has found the tightest pair of supermassive black holes yet seen in the early Universe. The system MG B2016+112 has two holes just 570 light-years apart, seen as they were 11.9 billion years ago. The piece says records for power and energy may fall next.",
-      "added": "2026-12-15",
-      "nodes": [
-        "ideas",
-        "space",
-        "science",
-        "supermassive-black-holes",
-        "galaxy-mergers",
-        "mystery"
-      ]
-    },
-    {
-      "id": "mag-vox-why-it-s-so-hard-to-resist-a-deal-and-how-to-do",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Why it’s so hard to resist a deal — and how to do it anyway",
-      "dek": "This holiday season, my family and I decided not to exchange Christmas gifts.",
-      "body": [
-        "This holiday season, my family and I decided not to exchange Christmas gifts. Finding the perfect gift can get hectic, and consumption can often crowd out what makes this time of year fun — we’d rather expend that energy enjoying our time together.",
-        "I also must admit that I do not hate the idea of saving the money I would be spending on presents: Inflation is high , wage growth is down , and consumers are feeling both in their pockets.",
-        "But despite the ill feelings about the economy, Americans are still spending plenty of money — including a record $13.1 billion on Black Friday and more than $15 billion on Cyber Monday alone. Our debt keeps climbing, too: Americans now hold nearly $1.3 trillion in credit card debt."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Vox",
-      "url": "https://vox.com/explain-it-to-me/513609/shopping-sales-psychology-buy-less",
-      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307385292.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "summary": "Americans feel squeezed by inflation and weak wage growth, yet they keep spending. The writer, skipping Christmas gifts this year, notes a record $13.1 billion on Black Friday, over $15 billion on Cyber Monday, and nearly $1.3 trillion in credit card debt.",
-      "added": "2026-12-15",
-      "focus": {
-        "x": 0.501,
-        "y": 0.529
-      },
-      "nodes": [
-        "ideas",
-        "gift-guide",
-        "trend",
-        "opinion",
-        "consumer-spending",
-        "wholesome",
-        "season"
-      ]
-    },
-    {
-      "id": "mag-newyorker-anita-brookner-a-life-reviewed",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "“Anita Brookner: A Life,” Reviewed",
-      "dek": "Early on in Anita Brookner’s fourth novel, “Hotel du Lac,” from 1984, the protagonist, a loveless romance novelist named Edith Hope,…",
-      "body": [
-        "Early on in Anita Brookner’s fourth novel, “Hotel du Lac,” from 1984, the protagonist, a loveless romance novelist named Edith Hope, delivers a concise argument against Aesop’s fable “The Tortoise and the Hare.” “People love this one, especially women,” she says over lunch with her agent. Looking “remarkably Bloomsburian” as she spears “a slice of kiwi fruit,” Edith describes how, in her books, the tortoise—dignified, introverted, “unassuming”—always prevails, romantically and otherwise, over her rival, the glitzy, charismatic, self-interested hare. But “this is a lie. . . . In real life, of course, it is the hare who wins. Every time.” Edith goes on, “And in any case, it is my contention that Aesop was writing for the tortoise market,” since “axiomatically . . . hares have no time to read.”",
-        "The pensive tortoise, plodding through life, “in need of consolation,” is the quintessential novel reader. (I must admit that, propped up in a pillow fortress at an all too respectable hour, with my book lamp set to 1800K Amber Mode to protect my circadian rhythms, I paused at this sentence in a moment of uninvited self-recognition.) And why stop at Aesop? Literature at large is the preferred method by which losers can imagine themselves winning. “Like the meek who are going to inherit the earth,” Edith says, “with a brief smile.”",
-        "Discover the year’s essential reads in fiction and…"
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "The New Yorker",
-      "url": "https://newyorker.com/magazine/2026/12/21/anita-brookner-art-and-life-hermione-lee-book-review",
-      "image": "https://media.newyorker.com/photos/6b19d259927e56058f9f3cad/master/pass/r50761.jpg",
-      "summary": "A review of \"Anita Brookner: A Life,\" opening with Brookner's \"Hotel du Lac.\" There, romance novelist Edith Hope argues that Aesop's tortoise and hare is a lie, since hares win in real life, and that literature lets losers imagine themselves winning. The reviewer recognizes herself in the tortoise.",
-      "added": "2026-12-15",
-      "focus": {
-        "x": 0.53,
-        "y": 0.404
-      },
-      "nodes": [
-        "ideas",
-        "anita-brookner",
-        "book-roundup",
-        "review",
-        "romance",
-        "hotel-du-lac"
-      ]
-    },
-    {
       "id": "mag-pagesix-8urxwbnto3k",
       "franchise": "magz",
       "kind": "article",
@@ -11091,546 +10508,188 @@
       ]
     },
     {
-      "id": "mag-anthropic-eog15bldmh4",
-      "franchise": "magz",
-      "kind": "article",
+      "id": "ps-elle-the-crazy-plot-to-take-down-paul-atreides-in-dun",
+      "franchise": "shoots",
+      "kind": "shoot",
       "status": "out",
       "importance": 2,
-      "title": "What could AI help us discover?",
-      "dek": "Anthropic scientists take up an idea called the compressed 21st century: that the best human scientists, working with powerful AI, could…",
+      "title": "The Crazy Plot to Take Down Paul Atreides in Dune: Part Three",
+      "dek": "Paul Atreides is not your hero. If that wasn’t clear at the end of Dune: Part Two , it certainly is in Dune: Part Three , which jumps…",
       "body": [
-        "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings.",
-        "What do you want to know about AI? Send your questions to podcast@anthropic.com.",
-        "That is Anthropic's own description of the video."
+        "Paul Atreides is not your hero. If that wasn’t clear at the end of Dune: Part Two , it certainly is in Dune: Part Three , which jumps years into the future and straight into his holy war.",
+        "This Paul (Timothée Chalamet) has killed 61 billion people (yes, billion ) across galaxies, taking down anyone who refuses to recognize him as the messiah he claims to be. He now lives in brooding isolation as his war carries on, but remains in power as emperor. He rarely sees his estranged wife, Princess Irulan ( Florence Pugh ), and also hasn’t seen his actual love, Chani ( Zendaya ), in years, despite secretly having two children together. He also has a new ally in his younger sister Alia (Anya Taylor-Joy), a psychopathic priestess.",
+        "But a rebellion is brewing around him. Irulan and the Bene Gesserit team up with newcomer Scytale (Robert Pattinson), a group of Fremen rebels led by the “Sand Spider” (a.k.a. Chani), and the Spacing Guild. They know it will be hard to combat an enemy who can literally see the future, but they devise a plan to hit Paul where it hurts—by kidnapping a sandworm to break his spice monopoly."
       ],
-      "date": "2026-12-11",
+      "date": "2026-12-18",
       "tags": [
-        "tech",
-        "video",
-        "favourite"
+        "Fashion",
+        "photoshoot"
       ],
-      "source": "Anthropic",
-      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
-      "image": "https://i.ytimg.com/vi/eog15BLdmh4/maxresdefault.jpg",
-      "video": {
-        "id": "eog15BLdmh4",
-        "kind": "video",
-        "title": "What could AI help us discover?",
-        "by": "Anthropic",
-        "thumb": "https://i.ytimg.com/vi/eog15BLdmh4/maxresdefault.jpg"
+      "source": "ELLE",
+      "url": "https://elle.com/culture/movies-tv/a74746560/dune-part-three-ending-explained",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/d730902f-46e6-4d46-9248-d94cf9d1193d.jpeg?resize=1600:*",
+      "added": "2026-12-19",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/d730902f-46e6-4d46-9248-d94cf9d1193d.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/8695f73d-e0d9-481a-9a0d-806768778655.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/6591e7de-219c-48f8-b419-111638291487.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a9fcdece-0505-4fe3-8584-8021356637fa.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a74ed09d-4591-4efd-8201-1d38e1044aba.jpg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.357,
+        "y": 0.283
       },
-      "about": "Anthropic scientists take up an idea called the compressed 21st century: that the best human scientists, working with powerful AI, could fit a century of scientific progress into a decade. Some of them are building a prototype biology discovery machine. It lets researchers manage and deploy a team of AI agents, and the humans then look over what the agents find for anything of interest. The team wants to share such tools with other scientists early, so the whole field can adopt them. The episode also tells the story behind one of their first findings.",
-      "added": "2026-12-14",
       "nodes": [
-        "tech",
-        "anthropic",
-        "ai",
-        "science",
-        "interview",
+        "photoshoot",
+        "people",
+        "dune-part-three",
+        "timothee-chalamet",
+        "florence-pugh",
+        "zendaya"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-new-yorkers-swear-this-style-hack-makes-their-wi",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "New Yorkers Swear This Style Hack Makes Their Winter Outfits Look More Put-Together",
+      "dek": "My favorite part about living in New York during the wintertime isn’t ice skating beneath the dazzling Rockefeller Center Christmas Tree…",
+      "body": [
+        "My favorite part about living in New York during the wintertime isn’t ice skating beneath the dazzling Rockefeller Center Christmas Tree or visiting Union Square’s Holiday Market—it’s observing how the city’s most fashionable women are dressing for the season. Whether I’m in Brooklyn or Manhattan, I’m constantly taking note of polished outfit formulas , and I’ve recently noticed one specific style hack that’s everywhere: sweater belts.",
+        "In addition to styling knitwear beneath their coats , savvy New Yorkers are tying their pullovers around their waists. My assumption is that this clever trick is an extension of summer’s scarf belt trend , which involved cinching satin scarfs and gauzy sarongs above the hip to create a sense of definition and visual intrigue. Sweater belts serve a similar purpose by adding structure to oversized outerwear that might otherwise swallow your figure, while also making your cold-weather outfit appear more considered.",
+        "It’s a timeless look that’s equal parts chic and functional, delivering a low-effort, high-reward effect. For a minimalist like myself, I find this incredibly appealing, which is why I’ve already incorporated a rotation of sweater belts into my wardrobe this season."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/anti-trend-edit-sweater-belts-winter-2026",
+      "image": "https://cdn.mos.cms.futurecdn.net/WGTFcR5mXZBBR8jWqSGYKK-1600-80.jpg",
+      "added": "2026-12-19",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/WGTFcR5mXZBBR8jWqSGYKK-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Sf82hywmj9jM6AdXLfe3Yc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Aq8tPpak7LwRTnPbkWKrYM-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dDvrbxqPmV2rcYTYw6hHwd-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/EtQ7aEHEG9LqpgTn9PPbKi-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/h2WMSLguzdZi83xnxACi8c-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/GeLYUQ7ZzfYSJSVYF59YgH-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/mgLJPaHgEuwsBpEPMF2oSc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/BqCNJLp2KNno6mpoEWr9PM-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/YdMkA5E6LkuEuJk8dbzvdg-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/sDH2rZxXPRwj4bLer9Z2qh-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/C6Lk4RoFJEGSKqxTsP7kYk-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/QpUYrojVucqEhgBPoejbTn-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fDZxLfixJvdArcNViiqJMR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/EgR9nmb2gM4tbMLiQ7QQf8-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/wrYzxHe9Bz3KPHjcPBs6AC-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/33c243bzDVRRQYY8k3nhbD-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/LHGxKK2jvGnX86ddu2PZpH-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/NnRMRQDtLNx79hdSXTkrvh-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/TV6t25UCh5iCr27JrapyK-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.505,
+        "y": 0.186
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "season",
         "trend"
       ]
     },
     {
-      "id": "mag-inc-lawmakers-push-a-novel-high-tech-fix-to-keep-nvi",
-      "franchise": "magz",
-      "kind": "article",
+      "id": "ps-elle-what-happened-to-elizabeth-holmes-the-subject-of",
+      "franchise": "shoots",
+      "kind": "shoot",
       "status": "out",
       "importance": 2,
-      "title": "Lawmakers Push a Novel High-Tech Fix to Keep Nvidia’s AI Chips Out of China",
-      "dek": "A bipartisan proposal would implement a 1-millisecond test to detect smuggled chips.",
+      "title": "What Happened to Elizabeth Holmes, the Subject of A24’s You Can See Everything ?",
+      "dek": "Everything to know about the former Silicon Valley darling after Theranos came crashing down.",
       "body": [
-        "A bipartisan proposal would implement a 1-millisecond test to detect smuggled chips. Nvidia CEO Jensen Huang initially dismissed the idea, but the company now supports stronger tracking measures."
+        "Everything to know about the former Silicon Valley darling after Theranos came crashing down.",
+        "Every item on this page was chosen by an ELLE editor. We may earn commission on some of the items you choose to buy.",
+        "It’s been eight years since the unforgettable Summer of Scam . First, there was Anna Delvey a.k.a. Anna Sorokin, who posed as a German heiress to trick New York’s most important—and wealthiest—people out of hundreds of thousands of dollars. Then there was Elizabeth Holmes , former big-time Silicon Valley techpreneur, who duped investors while wearing her signature black turtleneck ."
       ],
-      "date": "2026-12-13",
+      "date": "2026-12-18",
       "tags": [
-        "business",
-        "magazine"
+        "Fashion",
+        "photoshoot"
       ],
-      "source": "Inc.",
-      "url": "https://inc.com/kevin-haynes/lawmakers-push-a-novel-high-tech-fix-to-keep-nvidias-ai-chips-out-of-china/91450910",
-      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/NVIDIA-CHIPS.jpg",
-      "added": "2026-12-14",
+      "source": "ELLE",
+      "url": "https://elle.com/culture/movies-tv/a74164861/where-is-elizabeth-holmes-now-explained",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/turtleneck-elizabeth-holmes-gettyimages-493352654-1646254161.jpg?resize=1600:*",
+      "added": "2026-12-19",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/turtleneck-elizabeth-holmes-gettyimages-493352654-1646254161.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/turtleneck-elizabeth-holmes-gettyimages-1359151393.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/elizabeth-holmes-billy-evans-gettyimages-1237525219.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/elizabeth-holmes-gettyimages-1234978631.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e-holmes-merch-2-1624639219.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/dropout-104-bd-00739rt-1646340221.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/d59894f1-a4ba-4c83-a522-469832d594d1.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/bafe9560-75f7-4196-9dab-4df121a3f770.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/fc733578-fabf-4279-89d0-39cfb3a6a74a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/689f91a4-9e3f-4242-b49a-0c639f134dcb.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/bc382d3c-9ce7-4e06-9177-738c7439766d.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/28ac2019-9b67-431c-a05a-56c484129e7a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e1f5beef-be5c-419f-b1df-9239d4da152a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0caa2596-b950-4424-94b8-ea646df354c1.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/c8248bdd-474d-4bab-ae10-b8d31b67ab6b.jpg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.49,
+        "y": 0.208
+      },
       "nodes": [
-        "business",
-        "ai",
-        "china",
-        "politics",
-        "business-news",
-        "crime",
-        "tense",
-        "nvidia"
+        "photoshoot",
+        "people"
       ]
     },
     {
-      "id": "mag-wallpaper-a-new-book-celebrates-the-architecture-of-the-am",
-      "franchise": "magz",
-      "kind": "article",
+      "id": "ps-marieclaire-prince-william-serves-up-christmas-cheer-to-home",
+      "franchise": "shoots",
+      "kind": "shoot",
       "status": "out",
       "importance": 2,
-      "title": "A new book celebrates the architecture of the American Northwest",
-      "dek": "A new publication has landed, putting the spotlight on a US region that might not get as much airtime as others, such as the California desert or New York.",
+      "title": "Prince William Serves Up Christmas Cheer to Homeless Londoners",
+      "dek": "When Prince William first visited London homelessness charity The Passage with Princess Diana, he was just 11 years old, and on Friday,…",
       "body": [
-        "A new publication has landed, putting the spotlight on a US region that might not get as much airtime as others, such as the California desert or New York. New Northwest: Residential Architecture in the Evergreen State endeavours to remedy that, expertly authored by architecture writer Lauren Gallow and zooming in on a wealth of standout houses from that part of the world. The result? An exciting and informative journey through the American Northwest.",
-        "Discover 'New Northwest' and its collection of cool homes",
-        "'Today’s designers working in Seattle and the Northwest are dealing with similar concerns as the generation before them. In this part of the world, nature looms large, and designers of yesterday and today acknowledge the power, beauty, and fragility of the natural world. Today’s designers simply have different strategies, technologies, and materials that let them connect to nature in a way that is both gentle and welcoming,' says Gallow."
+        "When Prince William first visited London homelessness charity The Passage with Princess Diana, he was just 11 years old, and on Friday, December 18, he kept his mother’s spirit of giving alive. The Prince of Wales, who has served as patron of The Passage since 2019, brought Prince George to the charity for the first time last December, but the future King flew solo this year.",
+        "Prince William served Christmas lunch and spoke with those supported by the charity in what has become a heartwarming tradition, sharing a video from the event on Instagram Friday afternoon.",
+        "“A pleasure as always to return to The Passage for its annual Christmas lunch,” the prince wrote. “A heartfelt thank you to everyone at @passagecharity for their tireless dedication and for inspiring others to play their part in preventing and ending homelessness across the UK.”"
       ],
-      "date": "2026-12-13",
+      "date": "2026-12-18",
       "tags": [
-        "design",
-        "magazine"
+        "Fashion",
+        "photoshoot"
       ],
-      "source": "Wallpaper*",
-      "url": "https://wallpaper.com/architecture/residential/book-new-northwest-tide-pool-house-usa",
-      "image": "https://cdn.mos.cms.futurecdn.net/Q8YDjZ39WzxqKLpsU3EaRe-1920-80.jpg",
-      "summary": "Lauren Gallow's New Northwest: Residential Architecture in the Evergreen State turns attention to a region that gets less airtime than the California desert or New York. It profiles standout houses around Seattle. Gallow says today's designers still answer the power and fragility of nature, with new tools and materials.",
-      "added": "2026-12-14",
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/prince-william-serves-homeless-lunch-the-passage-diana",
+      "image": "https://cdn.mos.cms.futurecdn.net/Ttd74kmJXLvdGiazRxLXuL-1600-80.jpg",
+      "added": "2026-12-19",
       "photos": [
-        "https://cdn.mos.cms.futurecdn.net/Q8YDjZ39WzxqKLpsU3EaRe-1920-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/n9oN6UYQEApzGGP7CoQh2F-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/3bq6xj6G3j44DaynUZKqne-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/4PCahvxMLZk3PmBpv3eWRf-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/GELY9S6ABJtiY7orsKFwne-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/yg87u2CeXKhvfgAPptaWRf-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/PYwSH7kLLTVNZUQ9sZrZEf-1600-80.jpg"
+        "https://cdn.mos.cms.futurecdn.net/Ttd74kmJXLvdGiazRxLXuL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/TtFUH3KyJhGQMU5fV4nzUW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/9rKvQ4V77ptama8bQwU6Se-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/K3DPxNXaZTJYXdGaXjNoAf-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/bjA5mofyHhrBseh7ceGWkT-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/mUHFtGZDmXAm9vcqW2PK4f-1600-80.jpg"
       ],
+      "focus": {
+        "x": 0.423,
+        "y": 0.097
+      },
       "nodes": [
-        "design",
+        "photoshoot",
         "people",
-        "book-roundup",
-        "residential-architecture",
-        "cozy"
-      ]
-    },
-    {
-      "id": "mag-a16z-daisy-wolf",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Daisy Wolf",
-      "dek": "Our investment team was sitting around a table, with a band of futuristic founders pitching a new company at the front of the room.",
-      "body": [
-        "Our investment team was sitting around a table, with a band of futuristic founders pitching a new company at the front of the room. Their ideas might have sounded like science fiction, but their conviction was high. It’s often easy to look for reasons why a startup might fail, why the idea won’t work, or how steep the hurdles are likely to be. But for Daisy, it is more instinctive to ask: “What if it works?”",
-        "This is why we are so thrilled to announce Daisy Wolf as our newest General Partner on the a16z Bio + Health team. If you’ve worked with Daisy in any capacity, you already know her infectious optimism for the impact of technology, and her ability to back and support founders working on the most diverse range of new ideas.",
-        "The investments Daisy has led read like a map of how each of our lives – in sickness and in health – might evolve: Function , Protege , Slingshot AI , Telepatia , Ease Health , and Aleph , to name a few. Daisy is uniquely suited to bring forward the future of medicine: a world in which consumers take control of their own health, autonomous robots transform complex work like surgery, clinical intelligence is democratized by AI, and new medicines reach patients faster. This is certainly the world we want to live in, and we’re lucky to have the chance to back founders who are committed to transforming what we value most: our health, longevity, and…"
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "tech",
-        "magazine"
-      ],
-      "source": "a16z",
-      "url": "https://a16z.news/p/daisy-wolf",
-      "image": "https://substackcdn.com/image/fetch/$s_!JNX3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3f37999c-e5e5-439e-ac03-fd07dd1c34d2_2400x1260.jpeg",
-      "summary": "a16z has named Daisy Wolf a General Partner on its Bio + Health team. Her instinct when founders pitch is to ask \"What if it works?\" Her investments include Function, Slingshot AI and Telepatia, and the firm says she is suited to a future of AI-driven clinical intelligence, surgical robots and faster new medicines.",
-      "added": "2026-12-14",
-      "photos": [
-        "https://substackcdn.com/image/fetch/$s_!JNX3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3f37999c-e5e5-439e-ac03-fd07dd1c34d2_2400x1260.jpeg",
-        "https://substackcdn.com/image/fetch/$s_!x83d!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbdfa26cc-8980-41ca-a3bb-7ece793bed5b_3098x158.png"
-      ],
-      "focus": {
-        "x": 0.496,
-        "y": 0.18
-      },
-      "nodes": [
-        "tech",
-        "daisy-wolf",
-        "business-news",
-        "science",
-        "profile"
-      ]
-    },
-    {
-      "id": "mag-bookpage-the-misogynists",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "The Misogynists",
-      "dek": "Should we separate loathsome artists from their beloved artworks?",
-      "body": [
-        "Should we separate loathsome artists from their beloved artworks? Art historian Allison Leigh explores the lives and work of six modernist painters in her rich work of criticism, The Misogynists ."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "books",
-        "magazine"
-      ],
-      "source": "BookPage",
-      "url": "https://bookpage.com/reviews/misogynists-allison-leigh-review",
-      "image": "https://t1.bookpage.com/wp-content/uploads/2026/11/19083227/misogynists.jpg",
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.5,
-        "y": 0
-      },
-      "nodes": [
-        "books",
-        "review",
-        "historical",
-        "opinion",
-        "art-criticism"
-      ]
-    },
-    {
-      "id": "mag-nytbooks-book-reviews-weird-era-by-ryan-schreiber-and-it",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Book Reviews: ‘Weird Era,’ by Ryan Schreiber, and ‘It’s Got to Be Funky,’ by Alan Leeds",
-      "dek": "In new memoirs, the founder of Pitchfork and a right-hand man to Prince take us to hipster havens and concert arenas, while wrenching changes loom.",
-      "body": [
-        "In new memoirs, the founder of Pitchfork and a right-hand man to Prince take us to hipster havens and concert arenas, while wrenching changes loom."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "books",
-        "magazine"
-      ],
-      "source": "The New York Times Books",
-      "url": "https://nytimes.com/2026/12/13/books/review/weird-era-pitchfork-ryan-schreiber-alan-leeds.html",
-      "image": "https://static01.nyt.com/images/2026/12/13/books/13tbr-pitchfork-funky/13tbr-pitchfork-funky-mediumSquareAt3X.jpg",
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.701,
-        "y": 0.268
-      },
-      "nodes": [
-        "books",
-        "review",
-        "book-roundup",
-        "ryan-schreiber",
-        "alan-leeds"
-      ]
-    },
-    {
-      "id": "mag-lithub-sarah-chihaya-bibliophile-and-memoirist-has-died",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Sarah Chihaya, bibliophile and memoirist, has died at 44.",
-      "dek": "In April, the beloved author Sarah Chihaya was diagnosed with multiple system atrophy-C, a rare neurodegenerative disorder.",
-      "body": [
-        "In April, the beloved author Sarah Chihaya was diagnosed with multiple system atrophy-C, a rare neurodegenerative disorder. Chihaya died yesterday in Toronto, surrounded by family. She was 44.",
-        "A renowned critic , essayist, and professor, Chihaya wrote academic reviews and candid, searching nonfiction about a life shaped by illness and intellectual pursuits.",
-        "Chihaya was twice nominated for the National Book Critics Circle’s Nona Balakian award for excellence in reporting. In 2025, her literary memoir Bibliophobia was a finalist for the Pulitzer Prize. Nominators described the book as “an incisive account that illustrates how literary devotion can sustain but also endanger the self.”"
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "books",
-        "magazine"
-      ],
-      "source": "Lit Hub",
-      "url": "https://lithub.com/sarah-chihaya-bibliophile-and-memoirist-has-died-at-44",
-      "image": "https://s26162.pcdn.co/wp-content/uploads/2026/12/Untitled-Design-27-768x384.png",
-      "summary": "Critic, essayist and professor Sarah Chihaya has died in Toronto at 44, months after a diagnosis of multiple system atrophy-C. Her literary memoir Bibliophobia was a 2025 Pulitzer finalist, described by nominators as an account of how literary devotion can both sustain and endanger the self.",
-      "added": "2026-12-14",
-      "photos": [
-        "https://s26162.pcdn.co/wp-content/uploads/2026/12/Untitled-Design-27-768x384.png",
-        "https://s26162.pcdn.co/wp-content/uploads/2026/12/tim-gouw-VvQSzMJ_h0U-unsplash-scaled-e1797013969824.jpg"
-      ],
-      "focus": {
-        "x": 0.468,
-        "y": 0.181
-      },
-      "nodes": [
-        "books",
-        "sarah-chihaya",
-        "grim",
-        "memoir",
-        "multiple-system-atrophy",
-        "review"
-      ]
-    },
-    {
-      "id": "mag-id-karlie-kloss-celebrates-michiel-steur-at-the-che",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Karlie Kloss Celebrates Michiel Steur at The Chelsea Counter",
-      "dek": "On a hectic December evening, with the city caught up in its usual end-of-year rush, well-dressed guests gathered in West London beneath Chelsea Counter’s warm amber lighting.",
-      "body": [
-        "On a hectic December evening, with the city caught up in its usual end-of-year rush, well-dressed guests gathered in West London beneath Chelsea Counter’s warm amber lighting. It may be the busiest month of the year, but the room was full. The restaurant slowly filled with flowing cocktails and the low hum of a good dinner party, as friends of i-D came together to celebrate Michiel Steur hosted by Karlie Kloss, marking a new chapter for the magazine and its first-ever CEO.",
-        "Every corner of the fashion and cultural world seemed to be represented, from designers Petra Fagerström, Dilara Findikoglu, and Tolu Coker to cult musician John Glacier and DJ Peggy Gou, alongside model Rosie Huntington-Whiteley, and image stylist Law Roach. The evening began with Franciacorta and margaritas, before guests took their seats for speeches from the night’s host, Karlie Kloss, followed by Steur.",
-        "Celebrating the people who have helped shape i-D’s recent history were very much part of the evening’s spirit. There were plenty of reasons to raise a glass (preferably a margarita) to what comes next."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "style",
-        "magazine"
-      ],
-      "source": "i-D",
-      "url": "https://i-d.co/article/chelsea-counter-event-recap",
-      "image": "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A3993-scaled.jpg",
-      "summary": "At a December dinner at The Chelsea Counter in West London, Karlie Kloss hosted a celebration of Michiel Steur, i-D's first-ever CEO, marking a new chapter for the magazine. Guests included Dilara Findikoglu, Peggy Gou, Rosie Huntington-Whiteley and Law Roach, with speeches from Kloss and Steur.",
-      "added": "2026-12-14",
-      "photos": [
-        "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A3993-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A1791-2-scaled-e1797005119317.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4642-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4477-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4310-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4284-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4276-2-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4202-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A2574-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A2553-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4628-scaled.jpg",
-        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4184-scaled.jpg"
-      ],
-      "focus": {
-        "x": 0.419,
-        "y": 0.348
-      },
-      "nodes": [
-        "style",
-        "people",
-        "karlie-kloss",
-        "michiel-steur",
-        "fashion",
-        "glamorous",
-        "celebrity-gossip"
-      ]
-    },
-    {
-      "id": "mag-electriclit-the-best-book-covers-of-2026-the-finals",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "The Best Book Covers of 2026: The Finals!",
-      "dek": "Four rounds and hundreds of votes later, only two book covers remain!",
-      "body": [
-        "Four rounds and hundreds of votes later, only two book covers remain! Your finalists are: Staying Still and Unprecedented Times .",
-        "Staying Still has been a favorite throughout the competition, receiving the second-most votes in Round Two before dominating Round Three with 177 votes, beating Attention-Seeking Behavior by a whopping 98 votes. Its closest call came in the Semifinals against Kitten . The two tied on our website, but with 136 Instagram votes to Kitten ’s 127, Staying Still narrowly escaped elimination.",
-        "Unprecedented Times has had a knack for upsetting the competition. In Round Three, it knocked out an early favorite, Seasons of Glass & Iron , by 19 votes despite losing the website poll. In the Semifinals against Spoiled Milk , it once again lost the website poll but won on Instagram by 25 votes, bringing its total to 156 votes, the most of any cover that round."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "books",
-        "magazine"
-      ],
-      "source": "Electric Literature",
-      "url": "https://electricliterature.com/the-best-book-covers-of-2026-the-finals",
-      "image": "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-of-2025-24-1024x819.png",
-      "summary": "Electric Literature's book cover tournament is down to two: Staying Still and Unprecedented Times. Staying Still has led throughout and survived a semifinal tie with Kitten only on Instagram votes, 136 to 127. Unprecedented Times has kept upsetting favorites, winning twice on Instagram after losing the website poll.",
-      "added": "2026-12-14",
-      "photos": [
-        "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-of-2025-24-1024x819.png",
-        "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-2026-Feature-Images-6.png"
-      ],
-      "nodes": [
-        "books",
-        "book-roundup",
-        "design",
-        "competitive",
-        "trend",
-        "the-finals",
-        "season"
-      ]
-    },
-    {
-      "id": "mag-atlantic-what-does-it-mean-to-believe",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "What Does It Mean to Believe?",
-      "dek": "Subscribe here: Apple Podcasts | Spotify | YouTube",
-      "body": [
-        "Subscribe here: Apple Podcasts | Spotify | YouTube",
-        "Although he was raised in a Jewish family and attended Episcopal services at school and camp throughout his childhood, David Brooks spent most of his life feeling removed from the experience of religious faith, which seemed to involve firm convictions about challenging and mysterious spiritual questions. An encounter with the work of the poet Christian Wiman helped to change this understanding. In Wiman’s work, faith emerges from uncertainty rather than conviction. It is less a sense of enduring belief than a way to do justice to certain fleeting moments of transcendence during the long stretches when those moments seem distant.",
-        "In this episode of The Permanent Questions , David speaks with Wiman about faith, doubt, and sitting through bad sermons."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "The Atlantic",
-      "url": "https://theatlantic.com/podcasts/2026/12/what-does-it-mean-to-believe/689721",
-      "image": "https://cdn.theatlantic.com/thumbor/a65RD1p4etaXxf6NYLie-2drfIE=/0x0:1919x1079/media/img/mt/2026/12/Permanent_Questions_Ollie_V2-2/original.png",
-      "summary": "David Brooks spent most of his life feeling distant from religious faith, which seemed to demand firm conviction. On The Permanent Questions he talks with poet Christian Wiman, whose work treats faith as emerging from uncertainty, a way of honoring fleeting moments of transcendence. They also discuss doubt and sitting through bad sermons.",
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.498,
-        "y": 0.195
-      },
-      "nodes": [
-        "ideas",
-        "david-brooks",
-        "christian-wiman",
-        "opinion",
-        "faith"
-      ]
-    },
-    {
-      "id": "mag-newyorker-ethan-coen-on-feeling-your-way-forward-in-a-stor",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Ethan Coen on Feeling Your Way Forward in a Story",
-      "dek": "Your story “ Beginner ,” about a family on a trip, is told from three perspectives: the husband, the wife, their young daughter.",
-      "body": [
-        "Your story “ Beginner ,” about a family on a trip, is told from three perspectives: the husband, the wife, their young daughter. Why did you choose to tell it that way—and in that order?",
-        "One person led to another. I actually didn’t “choose” to tell the story in that order, or, for that matter, with shifting perspectives. The question supposes that the narrative and its characters existed before those choices were made, but it didn’t and they didn’t. None of it existed till I got there. The story fully existed when I finished writing it. The process of beginning and then feeling your way forward—it’s interesting. You can get somewhere just by trying to be faithful to a first thought.",
-        "The story shows us the dynamics of the marriage, or at least how each side views it. The husband: “He had never, over the years, blamed Anne for being cold to him. Her disdain had always seemed to him an expression of strength.” The wife: “She hated being the bad sport. But sometimes, it seemed, her husband recognized that fear in her and played it.” Do you think the marriage is a strong one, or vulnerable? Unusual, or par for the course? Do these two see each other clearly?"
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "The New Yorker",
-      "url": "https://newyorker.com/books/this-week-in-fiction/ethan-coen-12-21-26",
-      "image": "https://media.newyorker.com/photos/6b19d97bd81f842ae9ed929d/master/pass/TNY_This_Week_In_Fiction_Ethan-Coen.jpg",
-      "summary": "Asked about his story \"Beginner,\" told through a husband, wife and young daughter on a family trip, Ethan Coen rejects the idea that he chose its structure. Nothing existed until he wrote it, he says, and you can get somewhere by staying faithful to a first thought.",
-      "added": "2026-12-14",
-      "photos": [
-        "https://media.newyorker.com/photos/6b19d97bd81f842ae9ed929d/master/pass/TNY_This_Week_In_Fiction_Ethan-Coen.jpg",
-        "https://media.newyorker.com/photos/5ec2ef6f9f4c64b49d30fb0a/master/w_1600,c_limit/deborah-treisman.png"
-      ],
-      "focus": {
-        "x": 0.618,
-        "y": 0.197
-      },
-      "nodes": [
-        "ideas",
-        "ethan-coen",
-        "interview",
-        "short",
-        "writing-craft"
-      ]
-    },
-    {
-      "id": "mag-noema-noema-s-top-10-reads-of-2026",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Noema’s Top 10 Reads Of 2026",
-      "dek": "Your new favorite playlist : Listen to Noema’s Top 10 Reads of 2026 via the sidebar player on your desktop or click here on your mobile phone.",
-      "body": [
-        "Your new favorite playlist : Listen to Noema’s Top 10 Reads of 2026 via the sidebar player on your desktop or click here on your mobile phone.",
-        "Artificial intelligence is coming for the meritocracy.",
-        "Your Perception Of Time Is, In Fact, Warped"
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Noema",
-      "url": "https://noemamag.com/noemas-top-10-reads-of-2026",
-      "image": "https://noemamag.imgix.net/2026/12/website-TOP-10-READS-OF-2024-1.jpg?fm=pjpg&ixlib=php-3.3.1&s=585f4b5a62e6034753d499bf590f0fff",
-      "added": "2026-12-14",
-      "photos": [
-        "https://noemamag.imgix.net/2026/12/website-TOP-10-READS-OF-2024-1.jpg?fm=pjpg&ixlib=php-3.3.1&s=585f4b5a62e6034753d499bf590f0fff"
-      ],
-      "nodes": [
-        "ideas",
-        "ai",
-        "book-roundup",
-        "science",
-        "opinion",
-        "mobile"
-      ]
-    },
-    {
-      "id": "mag-bigthink-juno-s-new-icy-insights-go-deep-into-europa-and",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "Juno’s new icy insights go deep into Europa and Ganymede",
-      "dek": "Even in our Solar System , extraterrestrial life may exist.",
-      "body": [
-        "Even in our Solar System , extraterrestrial life may exist.",
-        "Four worlds — Ganymede, Titan, Callisto, and Europa — contain more water than Earth .",
-        "Although they’re far from the Sun, Jupiter’s gravity tidally heats its Galilean moons."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Big Think",
-      "url": "https://bigthink.com/starts-with-a-bang/juno-icy-insights-europa-ganymede",
-      "image": "https://bigthink.com/wp-content/uploads/2026/12/Juno-Jupiter-Ganymede-Europa-Io-scaled-1.jpg?quality=85&w=640",
-      "added": "2026-12-14",
-      "nodes": [
-        "ideas",
-        "space",
-        "science",
-        "europa",
-        "ganymede"
-      ]
-    },
-    {
-      "id": "mag-vox-i-left-my-religion-should-i-still-raise-my-kid-w",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "I left my religion. Should I still raise my kid with it?",
-      "dek": "Editor’s note, December 13 , 8 am ET: We’re bringing you some of our best-loved Your Mileage May Vary .",
-      "body": [
-        "Editor’s note, December 13 , 8 am ET: We’re bringing you some of our best-loved Your Mileage May Vary . The one below was originally published in October 2024.",
-        "This unconventional advice column offers you a unique framework for thinking through moral dilemmas. It’s based on value pluralism: the idea that each of us has multiple values that are equally valid but that often conflict with each other. Here is a Vox reader’s question, condensed and edited for clarity.",
-        "I was raised evangelical Christian and was very devout until my 20s, when I moved away from religion. Now I don’t believe in the Christian dogmas I was raised with. But I think being raised that way did give me something very valuable — a scaffolding for spirituality and morality. It allowed me to develop values like kindness and charity, to help others even when it’s not convenient."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "Vox",
-      "url": "https://vox.com/future-perfect/378423/religion-humanism-atheism-parenting-good-without-god",
-      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2024/10/Vox_PeteGamlen_Upbringing.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "summary": "In this Your Mileage May Vary column, first published in October 2024, a reader raised evangelical has left the faith but values the scaffolding for spirituality and morality it gave them, including kindness and charity. They ask whether to raise their own child in it. The column weighs the question through value pluralism.",
-      "added": "2026-12-14",
-      "nodes": [
-        "ideas",
-        "opinion",
-        "religion",
-        "parenting",
-        "value-pluralism"
-      ]
-    },
-    {
-      "id": "mag-atlantic-when-your-child-trusts-ai-more-than-they-trust-y",
-      "franchise": "magz",
-      "kind": "article",
-      "status": "out",
-      "importance": 2,
-      "title": "When Your Child Trusts AI More Than They Trust You",
-      "dek": "This article was featured in the One Story to Read Today newsletter.",
-      "body": [
-        "This article was featured in the One Story to Read Today newsletter. Sign up for it here.",
-        "Back in the late ’90s, a tenth grader stopped me in the middle of the courtyard at the school where I was then a young dean of students. “Can I talk to you?” she asked me. I could tell that she was nervous. We found our way to an empty classroom, where she told me that two of her classmates were selling drugs on campus. She was worried, she told me. But she didn’t want to get in trouble—with her friends or with the school.",
-        "She didn’t share the kids’ names, but she gave me enough information that I could talk with other students and piece together what was happening. Both dealers were eventually expelled. Several other students were suspended. And something that had been endangering kids stopped, at least on school grounds."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "ideas",
-        "magazine"
-      ],
-      "source": "The Atlantic",
-      "url": "https://theatlantic.com/family/2026/12/ai-chatbot-kid-confidant/689713",
-      "image": "https://cdn.theatlantic.com/thumbor/4gS8iXFTVtVmBe2NmNSvnY1Tsrw=/media/img/mt/2026/12/2026_12_8_Kids_and_Chatbots_3/original.gif",
-      "summary": "A former school dean recalls a late-'90s tenth grader who quietly told her that two classmates were selling drugs on campus, afraid of getting in trouble with friends or the school. Her tip let the dean piece it together, and the dealers were expelled. The story opens a piece on children trusting AI over parents.",
-      "added": "2026-12-14",
-      "nodes": [
-        "ideas",
-        "ai",
-        "parenting",
-        "opinion",
-        "tense",
-        "teen-drug-dealing"
+        "princess-diana"
       ]
     },
     {
@@ -13804,23 +12863,24 @@
     }
   ],
   "cover": {
-    "item": "rdr-the-star-wars-knights-of-the-old-republi",
-    "clip": "/kit/updatr/covers/2026-W51-12-18.mp4",
-    "still": "/kit/updatr/covers/2026-W51-12-18.jpg",
-    "day": "2026-12-18",
-    "name": "STAR WARS: Knights of the Old Republic Remake™ | Announcement Trailer",
+    "item": "rdr-mega-man-dual-override-launches-april-23",
+    "clip": "/kit/updatr/covers/2026-W51-12-19.mp4",
+    "still": "/kit/updatr/covers/2026-W51-12-19.jpg",
+    "day": "2026-12-19",
+    "name": "07_MMDO_PV02_Multi_EN-US_ESRB_1080p",
     "source": "Steam",
-    "url": "https://store.steampowered.com/app/2715540/",
-    "trailer": 257547161
+    "url": "https://store.steampowered.com/app/4223290/",
+    "trailer": 257463780
   },
-  "run": "full",
+  "run": "morning",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
     "cod-mw4-season-2-timing",
     "zzz-3-5-date-estimates",
     "rdr-the-detectorist-guild-launches-february",
-    "rdr-the-star-wars-knights-of-the-old-republi"
+    "rdr-the-star-wars-knights-of-the-old-republi",
+    "rdr-mega-man-dual-override-launches-april-23"
   ],
   "shown": [
     257509689,
@@ -13828,6 +12888,7 @@
     257493700,
     257350960,
     257548412,
-    257547161
+    257547161,
+    257463780
   ]
 }
