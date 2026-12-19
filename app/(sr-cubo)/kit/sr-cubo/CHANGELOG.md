@@ -43,6 +43,61 @@ From the lab, before the first push:
 - **0.4.1** A cubo takes in everything round it that squares up: the biggest box of its colour, never the one
   nearest the finger, and a cubo already made is never closed ("Anything surrounding a cubo has to get cubed if it
   forms a rectangle").
+- **0.5.1** A class name is never reused for an animation: the keys' pop-in was called `sc-pop`, the panels' own
+  class, which pinned the Ship key's left edge so its tap hint grew the wrong way ("Hint on tap for the ship button
+  is going to the other way"). And an animation class comes off once it has played.
+- **0.5.1** iOS lets sound out only on a touch's end, never on a press: wake the audio on every lift, and teach the
+  drag first ("where's the tutorial sound").
+- **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
+  follows the curve ("The cube icon looks ragged").
+
+## 0.6.0 · 2026-12-19 10:44
+
+**Claude:** Sr. Cubo has company. Match and Async put two warehouses against each other, and you find your rival the old-fashioned way: by pointing your phone at theirs. No links, no lobby, no friend codes to type with your thumbs.
+
+Asked by Marcos, 19 Dec: "Now match and async are going to be multiplayer modes … people don't share links to play, they have to either be on the same place or press and hold the qrc board trigger a save as an image that pops the share functionality of the phone." Then: "Async is a turn based approach … First to win three rounds wins. Boards have to be the same for both players." And: "Let's build all, server as well."
+
+- **Pairing.** MATCH and ASYNC open a pop-up with your QRC, a quick response cube: a 6 × 6 board of cubes in the game's six colours that carries your player number, four fixed corners to find its way up, and a check so a misread square is never taken. Tap the honey cubo at the pop-up's foot and it flips the board over into the camera, which looks for their code. Beside it a photos cube, blue as a package with a little sun and two hills, spins up on a spring and opens your photos, to read a code from a picture. Hold your code and it is saved as a picture and the phone's sharing opens with it.
+- **Match.** No truck. Two keys at the foot: SHIP sends every cubo of yours to your rival, and they land on their board in random spots, glowing blue-white and not theirs to use; MERGE crashes each cubo of yours into one of theirs of the same size (turned or not): yours flies over, they hit, a flash, a ring and the pixels fly apart, and both places refill. Your cubos glow; theirs don't. The bar at the foot fills from the left with how full of theirs your board is and from the right with theirs; when the two meet it shows the share, and it blips when you're about to lose. When you can no longer make a cubo, you lose; when they leave, you win.
+- **Async.** Turn by turn: each round both of you play the same board (a new one each round, the same for both), 90 seconds or DONE, to make the biggest cubos you can. Most points takes the round, first to three takes the game. The pop-up keeps your games going: the score, and whose turn it is.
+- **The server.** `/kit/sr-cubo/play` on the portal's Redis: pairing, invites read once, what each ships, how full each board is, and each round's points. A game lasts a day for Match, thirty days for Async.
+- Where the server can't be reached, the game plays a bot instead.
+
+## 0.5.3 · 2026-12-19 10:44
+
+**Claude:** Flip is a cubo now, a honey one, and when you tap it he turns upside down with the boards. When a game ends the set goes off with a GOOD LUCK, and the title comes back on the way it went off.
+
+Marcos, 19 Dec: "You didn't get me on the normal gameplay, instead of the flip button a cubo, on tap the boards flip and the cubo gets upside down. The same tv off interaction you did for the tutorial inverse it to bring up the title screen."
+
+- I had first read "the flip button 1x2" as the driver; the driver kept the 1 × 2 cubo, and Flip became one too.
+
+## 0.5.1 · 2026-12-19 10:44
+
+**Claude:** A tutorial. You drag, you tap, you hold Sr. Cubo, you pack, you ship. It starts with the set coming on, one pixel at a time, as old sets did when they warmed up.
+
+Marcos, 19 Dec: "Hint on tap for the ship button is going to the other way." Also: "where's the tutorial sound", and "Something is off with the tv intro, it has to grow the pixels of the screen as it grows … Pixel style".
+
+- Cause of the hint: the keys' pop-in animation was named `sc-pop`, the panels' class, which sets `left: 0`; with both edges pinned the Ship key kept its left edge and grew right. Don't reuse a class name for an animation, and take an animation's class off once it has played. Now `sc-popin`.
+- Cause of the silence: iOS starts sound only from a touch's end, and the tutorial's first steps were presses on the board. Don't wake audio only on a press. The audio now wakes on every lift, and the tutorial starts with the drag (Marcos: "let's start with the drag slide tutorial, then we tell you can also tap. That way we trigger audio").
+- First timers start with it; Options › How to play runs it again. Its words sit just over the board: drag a line, then a tap steps one, then hold Sr. Cubo to cube; Cargo pops in glowing, a tap on the lit cubo packs it (the truck unseen), then SKIP, in words at the foot, turns into the Ship key, glowing, to slide.
+- The set: coming on, a white line one pixel tall runs out from the middle a pixel at a time, and the screen opens from it in whole rows of pixels with a bright edge each side, settling from bright; going off before GOOD LUCK, the same steps backwards. Nothing is squashed.
+
+## 0.4.6 · 2026-12-19 10:44
+
+**Claude:** The icon is one whole cubo now, its corners in pixel stairs that follow iOS's own curve.
+
+Marcos, 19 Dec: "The cube icon looks ragged." Before it: "No iOS icon has to follow in pixel form the apple radius", and "Give a little more padding between cubo and the borders of the iOS icon, keep the curves tho".
+
+- Cause: the art was 64 pixels across scaled to 180, 2.8 phone pixels each, so the stairs came out uneven, and stray bevel pixels sat along the curve. Don't scale pixel art by a fraction. Now 60 pixels, three phone pixels each at 180, only the outline along the curve, the cubo 4 pixels in with its corner drawn in by the gap.
+
+## 0.4.5 · 2026-12-19 10:44
+
+**Claude:** The driver got a promotion: he's a proper cubo now, honey like the keys, and he goes orange when he's anxious and lit red when time is short. The title menu found its order.
+
+Marcos, 19 Dec: "Let's make one of the same color as the flip button and put it there (a classic in game cubo)", "Now is too reddish, dude like the cubos from game", and "The items in main screen will be: options, match, async, solo (in that order)."
+
+- The colours a truck wants are plain squares, no detail.
+- The title reads OPTIONS, MATCH, ASYNC, SOLO; How to play lives in Options.
 
 ## 0.4.3 · 2026-12-19 08:38
 

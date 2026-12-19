@@ -676,6 +676,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // the title's song, from the first touch (iOS plays nothing before one)
   let titleSong = false;
   frame.addEventListener("pointerdown", () => { if ((state === "title" || state === "tour") && !titleSong) { titleSong = true; music.start(0); } }, { capture: true });
+  // iOS lets sound out only on a touch's end (a press isn't enough), and the tutorial's first steps are taps and drags
+  // on the board, so the audio wakes on every lift too (Marcos, 19 Dec: "where's the tutorial sound")
+  for (const ev of ["pointerup", "touchend", "click"]) frame.addEventListener(ev, wake, { capture: true, passive: true });
   tower.addEventListener("pointerdown", (e) => {
     if (down || !playing() || flipped || merging) return;
     wake();
@@ -833,14 +836,16 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
     ui.tour(true); ui.tvOn();
-    ui.coach("TAP NEAR AN EDGE", "ITS LINE STEPS THAT WAY");
+    ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER");
     mind();
   }
   // what the player just did: praised, and on to the next step once the praise has been read
   function tourDid(what: "tap" | "drag" | "cube" | "cargo-on" | "cargo-off" | "load") {
     if (state !== "tour") return;
-    if (tour === 1 && (what === "tap" || what === "drag")) praise(2, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
-    else if (tour === 2 && what === "drag") praise(3, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
+    // the drag first, then the tap (Marcos, 19 Dec: "let's start with the drag slide tutorial, then we tell you can also
+    // tap. That way we trigger audio")
+    if (tour === 1 && what === "drag") praise(2, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
+    else if (tour === 2 && what === "tap") praise(3, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
     else if (tour === 3 && what === "cube") praise(4, "YOU CUBED IT!", "BIGGER CUBOS, MORE POINTS");
     else if (tour === 4 && what === "cargo-on") { ui.beckon(null); ui.coach("TAP THE LIT CUBO", "PACK IT IN THE TRUCK"); }
     else if (tour === 4 && what === "cargo-off") { ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
@@ -854,7 +859,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     ui.coach(big, small, "ok");
     tourT = window.setTimeout(() => {
       tour = next;
-      if (next === 2) ui.coach("NOW DRAG A LINE", "IT FOLLOWS YOUR FINGER");
+      if (next === 2) ui.coach("YOU CAN ALSO TAP", "NEAR AN EDGE: A STEP THAT WAY");
       if (next === 3) { setBoard(TOUR_B, true); ui.coach("HOLD SR. CUBO", "HE CUBES THE COLOUR ROUND HIM"); }
       if (next === 4) { ui.cargoKey("in"); ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
       if (next === 5) { ui.shipKey("SHIP"); ui.beckon("ship"); ui.coach("SLIDE SHIP", "SEND THE TRUCK OFF"); }

@@ -100,7 +100,11 @@ function cuboKey(aria: string) {
   wrap.append(key);
   return { wrap, key };
 }
-const pop = (e: HTMLElement) => { e.classList.remove("sc-pop"); void e.offsetWidth; e.classList.add("sc-pop"); };
+// (the pop-in is sc-popin, not sc-pop, which is the panels' own class; it comes off once it's played)
+const pop = (e: HTMLElement) => {
+  e.classList.remove("sc-popin"); void e.offsetWidth; e.classList.add("sc-popin");
+  e.addEventListener("animationend", () => e.classList.remove("sc-popin"), { once: true });
+};
 const nope = (e: HTMLElement) => { e.classList.remove("sc-nope"); void e.offsetWidth; e.classList.add("sc-nope"); };
 
 /** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
@@ -332,19 +336,50 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
 
   function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
   // (at once, when the set coming on is what brings it)
-  // the set comes on: on the black, a white line runs out from nothing and what's shown unfolds from it
-  function tvOn(els: HTMLElement[], wait = 0) {
-    for (const e of els) e.style.visibility = "hidden";
-    later(wait, () => {
-      const on = el("div", "sc-crt sc-crt-on");
-      frame.append(on); clack(0.5, true);
-      later(380, () => {
-        on.remove();
-        for (const e of els) { e.style.visibility = ""; e.classList.add("sc-unfold"); }
-        later(360, () => { for (const e of els) e.classList.remove("sc-unfold"); });
+  // the set, pixel by pixel (Marcos, 19 Dec: "it has to grow the pixels of the screen as it grows … Pixel style"):
+  // nothing is squashed. Coming on, a white line a pixel tall runs out from the middle a pixel at a time, then the
+  // screen opens from it in rows of whole pixels, a bright pixel edge on each side of the opening and the picture
+  // settling from bright; going off, the same steps backwards
+  function tv(els: HTMLElement[], on: boolean, done?: () => void) {
+    const W = frame.clientWidth, H = frame.clientHeight, cy = Math.round(H / 2 / u) * u;
+    const LINE = 6, OPEN = 8, T = 48;
+    const line = el("div", "sc-tvline"), top = el("div", "sc-tvedge"), bot = el("div", "sc-tvedge");
+    const halfW = (k: number) => Math.max(u, Math.ceil(((W / 2 - 4 * u) * k) / u) * u);
+    const half = (k: number) => Math.ceil(((cy + u) * (1 - (1 - k) * (1 - k))) / u) * u;
+    const drawLine = (k: number) => { const w = halfW(k); line.style.left = `${W / 2 - w}px`; line.style.width = `${2 * w}px`; line.style.top = `${cy - u / 2}px`; };
+    const drawOpen = (k: number) => {
+      const h = half(k), clip = `inset(${Math.max(0, cy - h)}px 0 ${Math.max(0, H - cy - h)}px 0)`;
+      for (const e of els) { e.style.clipPath = clip; e.style.filter = `brightness(${(1 + 1.4 * (1 - k)).toFixed(2)})`; }
+      top.style.top = `${cy - h - u}px`; bot.style.top = `${cy + h}px`;
+    };
+    const clear = () => { for (const e of els) { e.style.clipPath = ""; e.style.filter = ""; } top.remove(); bot.remove(); };
+    const lineSteps = (from: number, to: number, then: () => void) => {
+      frame.append(line); clack(0.5, true);
+      for (let i = 0; i <= LINE; i++) later(i * T, () => drawLine(from + ((to - from) * i) / LINE));
+      later((LINE + 1) * T, then);
+    };
+    const openSteps = (from: number, to: number, then: () => void) => {
+      frame.append(top, bot);
+      for (let i = 0; i <= OPEN; i++) later(i * T, () => drawOpen(from + ((to - from) * i) / OPEN));
+      later((OPEN + 1) * T, then);
+    };
+    if (on) {
+      for (const e of els) e.style.visibility = "hidden";
+      lineSteps(0, 1, () => {
+        line.remove();
+        for (const e of els) e.style.visibility = "";
+        openSteps(0, 1, () => { clear(); done?.(); });
       });
-    });
+    } else {
+      openSteps(1, 0, () => {
+        clear();
+        for (const e of els) e.style.visibility = "hidden";
+        lineSteps(1, 0, () => { line.remove(); done?.(); });
+      });
+    }
   }
+  const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
+  const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
   function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
@@ -637,7 +672,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       if (cam) return;
       holdT = window.setTimeout(() => {
         buzz.select(); clack(1.6, true);
-        qbox.classList.remove("sc-pop"); void qbox.offsetWidth; qbox.classList.add("sc-pop");
+        pop(qbox);
         void shareCode(code).then((how) => tell(how === "saved" ? "SAVED AS A PICTURE" : how === "shared" ? "SENT!" : "COULDN'T MAKE THE PICTURE"));
       }, 550);
     });
@@ -859,11 +894,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       shut?.(true);
       // the page folds down into a line, the line runs in to nothing, and on the black: GOOD LUCK (or, a Match over,
       // who won)
-      page.classList.add("sc-crunch");
-      const line = el("div", "sc-crt");
-      later(360, () => { page.style.visibility = "hidden"; frame.append(line); clack(0.5, true); });
-      later(360 + 380, () => {
-        line.remove();
+      tv([page], false);
+      later(TV_OFF, () => {
         const luck = el("div", "sc-luck"), big = el("div");
         big.style.setProperty("--u", `${u * 2}px`);
         big.append(pixText(word, { cls: "sc-t-white", face: "big", bold: true }));
@@ -874,7 +906,6 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         later(1700, () => fade(luck, 1, 0, () => {
           luck.remove();
           reset();
-          page.classList.remove("sc-crunch");
           toTitle(true);
           tvOn([page, title]);
         }));

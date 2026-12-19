@@ -238,8 +238,8 @@ html, body { margin: 0; background: #000; }
 /* the tutorial's foot: SKIP in words, no key round them; a key arriving pops in */
 .sc-ship.sc-plain::before, .sc-ship.sc-plain .sc-key::before { display: none; }
 .sc-b .sc-slot .sc-ship.sc-plain .sc-key { background: none; clip-path: none; justify-content: flex-end; }
-.sc-pop { animation: sc-pop 0.3s steps(5, end); }
-@keyframes sc-pop { 0% { scale: 0.4; } 60% { scale: 1.12; } 100% { scale: 1; } }
+.sc-popin { animation: sc-popin 0.3s steps(5, end); }
+@keyframes sc-popin { 0% { scale: 0.4; } 60% { scale: 1.12; } 100% { scale: 1; } }
 .sc-touring .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
 .sc-coach-in { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); animation: sc-say-in 0.2s steps(3, end); }
 .sc-coach.sc-nudge { animation: sc-nope 0.12s steps(2, end) 3; }
@@ -251,11 +251,6 @@ html, body { margin: 0; background: #000; }
 @keyframes sc-come { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 /* how it ends: the page folds down to a line about its middle, brightening; a white line runs in to nothing; on the
    black, GOOD LUCK */
-.sc-page.sc-crunch { transform-origin: 50% 50%; animation: sc-crunch 0.36s steps(6, end) forwards; }
-@keyframes sc-crunch { to { transform: scale(1, 0.01); filter: brightness(2.2); } }
-.sc-crt { position: absolute; z-index: 8; left: calc(var(--u) * 6); right: calc(var(--u) * 6); top: 50%; height: var(--u); background: var(--white);
-  animation: sc-crt 0.38s steps(6, end) forwards; }
-@keyframes sc-crt { to { transform: scaleX(0); } }
 .sc-luck { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; animation: sc-say-in 0.2s steps(3, end); }
 
 /* ---- Flip, a cubo (menu.ts, cuboKey): the game's 1 x 2 cubo at the game's pixel, no key round it; with the truck in
@@ -266,10 +261,8 @@ html, body { margin: 0; background: #000; }
 .sc-cubok-art svg { display: block; width: 100%; height: 100%; }
 .sc-cubok.sc-on .sc-cubok-art { transform: rotate(180deg); }
 /* the title coming on after GOOD LUCK: the tutorial's going off, backwards */
-.sc-crt.sc-crt-on { animation: sc-crt-on 0.38s steps(6, end) forwards; }
-@keyframes sc-crt-on { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.sc-unfold { transform-origin: 50% 50%; animation: sc-unfold 0.36s steps(6, end); }
-@keyframes sc-unfold { from { transform: scale(1, 0.01); filter: brightness(2.2); } to { transform: none; filter: none; } }
+.sc-tvline, .sc-tvedge { position: absolute; z-index: 8; height: var(--u); background: var(--white); pointer-events: none; }
+.sc-tvedge { left: 0; right: 0; opacity: 0.85; }
 
 /* ---- two players (menu.ts, tower.ts). A Match: no truck, no driver, no clock or score; the warehouse in the middle;
    Merge and Ship at the foot; the bar of how full each side is under the warehouse. Async: no truck; the clock and the
