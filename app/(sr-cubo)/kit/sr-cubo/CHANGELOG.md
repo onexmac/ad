@@ -57,15 +57,116 @@ From the lab, before the first push:
 - **0.7.3** Flip swaps the boards; "keep their size" never meant keep their places. And whatever scales a panel
   scales it about its own middle, with its place set apart from the scale, or a shrink drifts to one side ("flip flips
   the truck with the warehouse, what happened here?", "Why the trucks shrinks into one side? Center dude").
-- **0.7.5** A drag is never a tap to iOS: sound opens only on a tap, so a screen that starts with a drag (the
-  tutorial, its Skip slider) must ask for a tap first, and play something silent inside it ("There's no sound in the
-  tutorial, everywhere else yes").
+- **0.9.2** A drag is never a tap to iOS: sound opens only on a tap. So the tutorial's first move is a tap, which moves
+  a line and opens the sound in one go; never a screen that asks for a tap just to start the sound ("There's no sound
+  in the tutorial, everywhere else yes"; "No tap to start music. Tap to move the cubes and by doing so we start the
+  music without telling the user he is helping us there").
+- **0.7.9** A new warehouse for every round, mixed from a seed of its own: never the one built at load ("I feel like
+  solo starts with the same board").
+- **0.9.1** Switching the TV off hides whatever is on screen: going anywhere means switching it on again with that
+  screen, never just un-hiding the screen ("Tapping title screen in the menu doesn't take me there").
+- **0.8.2** The details are for the boards and the cards inside the menus, never the menus' own borders: the menus
+  stay soft ("I don't want the ui to feel that mechanical, board ok, not menus").
 - **0.7.7** The shadow round the icon's face on a home screen is iOS 26's glass: it takes the colour at a web icon's
   edge for the background and lifts every other shape off it with a bevel and a shadow. Keep one colour all round the
   very edge (a hairline of honey) and leave the face alone; making it bigger was the wrong fix ("Don't change the face.
   I just need the shadow to be gone").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.9.2 · 2026-12-19 14:26
+
+**Claude:** The tutorial no longer asks for a tap to start the sound. It asks you to move a line with a tap, and while you're busy being good at it, the speaker quietly opens behind your back.
+
+Asked by Marcos, 19 Dec: "No tap to start music. Tap to move the cubes and by doing so we start the music without telling the user he is helping us there".
+
+- The TAP TO START screen (0.7.5) is gone. The tutorial opens on its first move: "TAP NEAR AN EDGE / THE LINE TAKES A STEP THAT WAY". That tap moves the line, clacks, and opens the sound, without a word about it.
+- The order of the first two steps turns round: the tap first ("THIS IS A CLACK"), then "NOW DRAG A LINE / IT FOLLOWS YOUR FINGER" ("SMOOTH. NICE!"); then holding Sr. Cubo, Cargo and Ship as before.
+- Don't: a step that's only there for the sound.
+
+## 0.9.1 · 2026-12-19 14:26
+
+**Claude:** The pause menu's Title screen works again. It used to switch the set off and then forget to switch it back on.
+
+Bug reported by Marcos, 19 Dec: "Tapping title screen in the menu doesn't take me there. I couldn't hear anything. How can we fix this?"
+
+- Cause: switching the TV off leaves what was on screen hidden; Title screen only showed the title again and never switched the set back on, so the screen stayed black and the title's theme never started.
+- Now it switches the TV off on the game and on again with the title, and the title's theme comes on with it.
+- Don't: un-hide a screen after the TV went off; switch it on with that screen.
+
+## 0.9.0 · 2026-12-19 14:26
+
+**Claude:** The cube code went on a small diet. Same squares, same reading, a bit more card round it.
+
+Asked by Marcos, 19 Dec: "Make the cubo code a bit smaller".
+
+- The cube code in Match and Async takes about three quarters of its card's width, not all of it.
+
+## 0.8.9 · 2026-12-19 14:26
+
+**Claude:** Sr. Cubo got a lullaby. The title screen now plays a slow tune in F, written note by note, with no drums to wake anyone.
+
+Asked by Marcos, 19 Dec: "We need a calm title screen theme".
+
+- A theme of its own for the title, written by hand: F major, 76 beats a minute, a little swing, a soft arpeggio, a quiet bass, a gentle lead, and no drums.
+- It starts on the first touch on the title, as before.
+
+## 0.8.7 · 2026-12-19 14:26
+
+**Claude:** Spring cleaning. The jukebox, the trucks list and the bots are out the back door.
+
+Asked by Marcos, 19 Dec: "No bots", "What is trucks?", "No. And no jukebox".
+
+- Options no longer has the jukebox or the trucks list; the title no longer offers Play the bot.
+- When pairing can't reach the other player, there's no bot standing in: it says "CAN'T REACH THEM. TRY AGAIN".
+
+## 0.8.6 · 2026-12-19 14:26
+
+**Claude:** Every On/Off is one key now, drawn as one of the game's blocks: honey and ON when on, dark and OFF when off.
+
+Asked by Marcos, 19 Dec: "On/off is a single button in the ui, use our block visual approach but for the buttons, on lighter, off dark".
+
+- Clacks, Music and Taps each have a single key, a block like the game's cubes: lit honey with ON on its front when on, the wells' dark with OFF when off. A tap turns it over.
+
+## 0.8.5 · 2026-12-19 14:26
+
+**Claude:** The boards went to the foundry. The warehouse and the truck sit in steel frames now, with vents on top, a chain on the foot, and honey clamps holding them on each side.
+
+Asked by Marcos, 19 Dec: "Frames could have a little bit of detail like this, also from the game board", then "No symmetrical this details, cargo and ship buttons a tad bigger so the words can breath", "the loading bar ont be right doesn't feel Like part of the same gizmo truck".
+
+- The warehouse and the truck each sit in a steel frame: a band with bevels, vents along the top rail, a chain along the foot, a double line round the well, and two honey clamps at mid-height, one each side, the same on both.
+- The truck's gauge is a channel cut into the truck's own steel, beside its bed, so it reads as part of the truck.
+- Cargo and Ship are a tad bigger, so their words have room.
+
+## 0.8.2 · 2026-12-19 14:26
+
+**Claude:** The pop-ups got some love: a honey plate with grain and a bit of volume, dark wells with round corners, dotted leaders, and a fine line inside every card. The menus stay soft; only the boards got the heavy metal.
+
+Asked by Marcos, 19 Dec: "Let's add some love to our ui. Look how crispy the other one is, all the tiny details, section breaks with style color not white ui, radius on the black frames. Volumes, different textures", "All the pop ups not just this one. And let's reduce the spring at the end, it bounces too much", then "the details for the frames on the ui are for inner frames not for the borders rever the borders".
+
+- Every pop-up: a honey plate with grain and volume, its head dithering into it, dark wells with round corners, dotted leaders between a name and its value, section breaks in the plate's own colour; the cube code's frame round.
+- The cards inside get a fine inner line; the pop-ups' own borders stay as they were, with no clamps.
+- The drop-in's spring at the end is calmer, with less bounce.
+- Don't: put the boards' mechanical details on the menus' borders.
+
+## 0.7.9 · 2026-12-19 14:26
+
+**Claude:** Solo stopped serving yesterday's warehouse. Every round mixes a new one.
+
+Bug reported by Marcos, 19 Dec: "Also do we have a randomizer for the matches and the solos? And all the modes? I feel like solo starts with the same board."
+
+- Cause: Solo played the warehouse built when the page loaded, mixed from a fixed seed, so every first round looked the same.
+- Now every round builds its own warehouse from a random seed. Match and Async keep the seed both players share, so both get the same warehouse.
+- Don't: build the board once at load and reuse it.
+
+## 0.7.8 · 2026-12-19 14:26
+
+**Claude:** Between screens the set now switches off and on like an old TV, and the warehouse comes on empty before its cubes drop in, row by row.
+
+Bug reported by Marcos, 19 Dec: "Channel swap didn't work. Let's do tv on and off, empty board appears first then cubes and cubos drop in."
+
+- The channel swap is gone. Going from one screen to another switches the TV off to a line and back on with the new screen.
+- A new warehouse shows empty first, then its cubes and cubos drop into place, from the bottom row up.
 
 ## 0.7.7 · 2026-12-19 13:37
 
