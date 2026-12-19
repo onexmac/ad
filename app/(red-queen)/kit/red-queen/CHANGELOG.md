@@ -55,12 +55,24 @@ The Cubes' (Marcos, 18 Dec: "Our changelog has to be funny like the cubes"): wha
 - **0.7.2** Nothing in the game selects as text: a long press or a sweep never selects the whole screen.
 - **0.7.5** The songs are andante (74 to 88 beats a minute, a little faster as you play): never a march.
 
+- **1.0.3** Eva's key (the hint) lives only in the labs: never on magi0s. A bench tool is marked as the lab's, never
+  carried by the page the app serves.
 - **0.8.2** vvt: the box scrolls on under the status bar and off the screen's top. Never start a vvt page's scroller
   below the status bar's padding: it reads as a mask at the top.
 
 Open:
 - vvv on the iPhone home screen: every screenshot so far shows iOS's own black bar above the page. Needs a look from an
   icon added after 0.2.5.
+
+## 1.0.3 · 2026-12-19 07:11
+
+**Claude:** Eva has left the building. She was never meant to be on stage: she is the workshop's helper, and she stays in the workshop now. The puzzles are yours alone again. No peeking.
+
+- **Bug fix.** Marcos, 19 Dec: "Remove the Eva button! That one lives only on eva01. Never on magi0s"
+  - Cause: Eva's key was part of the page itself, so the app carried it from the lab when eva01 went live.
+  - Don't: ship a lab's bench tool in the page the app serves; mark it as the lab's and let the app leave it out.
+- Eva's key shows only in a lab: a lab's build marks its page (`data-lab`) and the app's page has no such mark, so the
+  key is gone from magi0s and stays in eva01.
 
 ## 1.0.2 · 2026-12-19 07:06
 
