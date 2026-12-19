@@ -27,6 +27,7 @@ import { BACK, cubeDesk, GAP, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
+import * as music from "./music";
 import { clack, wake } from "./sound";
 import { mountTruck } from "./truck";
 
@@ -74,17 +75,18 @@ function mulberry(seed: number) {
   };
 }
 
-export function mountTower(host: HTMLElement, release?: Release): { stop(): void } {
+/** lab: what only a lab (eva01) carries, its bench tools (the jukebox in Options). */
+export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: boolean } = {}): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
   const ui = cubeDesk(frame, {
-    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; mind(); },
+    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; mind(); music.start(0); },
     cargo: (v) => { cargoOn = v; lit(); mind(); },
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
     ship, canShip: () => state === "play" && fill(occ) > 0,
     refused: () => view.driver.nope(),
-  }, release);
+  }, release, lab);
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);
@@ -437,6 +439,8 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     const f = fill(occ);
     if (state !== "play" || f <= 0) return;
     shipped++;
+    // the cargo-sent jingle, then the next truck's own song (one a truck: truck n plays song n)
+    music.shipped(shipped + 1);
     const pts = shipPts(placed, f), more = shipTime(f);
     left += more;
     points += pts; ui.score(points);
@@ -464,13 +468,14 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   function tickClock() {
     const now = performance.now(), dt = (now - tickAt) / 1000;
     tickAt = now;
+    music.hold(state === "play" && ui.busy());
     if (state === "play" && !ui.busy()) {
       left -= dt; crateIn -= dt;
       if (crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
       ui.time(left);
       mind();
       if (left <= 0) {
-        state = "over"; mind();
+        state = "over"; mind(); music.stop();
         const b = Math.max(best(), points);
         try { localStorage.setItem("sr-cubo-best", String(b)); } catch { /* (a private window keeps none) */ }
         haptic.error(); clack(0.5, steps);
@@ -485,6 +490,8 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   const ANXIOUS = 25, TENSE = 10;
   function mind() {
     view.driver.mind(state !== "play" ? "sleep" : left <= TENSE ? "tense" : left <= ANXIOUS ? "anxious" : cargoOn ? "awake" : "sleep");
+    // the music with him: calm, anxious from ANXIOUS, frenzy from TENSE (the clock in its red box)
+    if (state === "play") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
   }
   function begin(fresh: boolean) {
     if (fresh) build(Math.floor(Math.random() * 1e9));
@@ -494,6 +501,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     ui.score(0); ui.time(left);
     tickAt = performance.now();
     state = "play";
+    music.start(1);
     mind();
   }
   // the warehouse made and mixed: sixty moves from the bands, the same mix for the same seed
@@ -545,6 +553,9 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     }
     if (!col) for (const r of l.idx) roll(r, off, true);
   }
+  // the title's song, from the first touch (iOS plays nothing before one)
+  let titleSong = false;
+  frame.addEventListener("pointerdown", () => { if (state === "title" && !titleSong) { titleSong = true; music.start(0); } }, { capture: true });
   tower.addEventListener("pointerdown", (e) => {
     if (down || state !== "play" || flipped) return;
     wake();

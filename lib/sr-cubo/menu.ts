@@ -18,6 +18,7 @@ import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
 import { DRIVER, glowKey, LOOK, SHADES, type Mood } from "./skins";
+import * as music from "./music";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -79,7 +80,7 @@ export function parseLog(text: string): Entry[] {
   return out;
 }
 
-export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chrome {
+export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab: { bench?: boolean } = {}): Chrome {
   let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
@@ -93,7 +94,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // ---- play, on black: the menu key, the time, the score
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
-  const timeBox = el("div", "sc-time"), scoreBox = el("div", "sc-score");
+  const timeBox = el("div", "sc-time sc-box"), scoreBox = el("div", "sc-score");
   hud.append(menuKey.wrap, timeBox, scoreBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
@@ -161,7 +162,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     scoreBox.replaceChildren(pixText("SCORE", { cls: "sc-t-mute" }), pixText(pad5(n), { cls: "sc-t-white", bold: true }));
   };
   const time = (secs: number) => {
-    timeBox.replaceChildren(pixText(clock(Math.max(0, Math.ceil(secs))), { cls: secs <= 10 ? "sc-t-honey" : "sc-t-white", bold: true }));
+    // the last ten seconds: the clock in a red box, its figures white (Marcos, 19 Dec: "clock goes into a red box with
+    // white text")
+    timeBox.replaceChildren(pixText(clock(Math.max(0, Math.ceil(secs))), { cls: secs <= 10 ? "sc-t-onred" : "sc-t-white", bold: true }));
     timeBox.classList.toggle("sc-low", secs <= 10 && secs > 0);
   };
 
@@ -420,10 +423,33 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       for (const x of saids) x.style.display = "none";
     }).catch(() => {});
   }
+  // eva01's bench: any song, in any of its three moods, to hear them all (never in the app)
+  function jukebox(body: HTMLElement, w: number) {
+    let n = Math.max(1, music.playingNow().n), m: music.Tension = music.playingNow().mood;
+    const name = el("span", "sc-jb-name");
+    const show = () => name.replaceChildren(text(`Song ${String(n).padStart(3, "0")}`, w - 60));
+    const go = () => { show(); music.start(n, m); };
+    const step = (d: number) => { const k = honeyKey(d < 0 ? "◀" : "▶", d < 0 ? "Song before" : "Next song", "sc-tog"); k.key.addEventListener("click", () => { n = Math.max(0, n + d); buzz.select(); go(); }); return k.wrap; };
+    const keys = el("div", "sc-toggle");
+    keys.append(step(-1), step(1));
+    const moods = (["calm", "anxious", "frenzy"] as const).map((x) => {
+      const k = honeyKey(x[0].toUpperCase() + x.slice(1), x, "sc-tog");
+      k.key.addEventListener("click", () => { m = x; buzz.select(); lit(); go(); });
+      return k;
+    });
+    const lit = () => moods.forEach((k, i) => k.wrap.classList.toggle("sc-dim", ["calm", "anxious", "frenzy"][i] !== m));
+    const row3 = el("div", "sc-toggle"); row3.append(...moods.map((k) => k.wrap)); lit();
+    body.append(label("Jukebox"), card(row(name, keys), row3));
+    show();
+  }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
       body.append(label("Sound"));
-      body.append(card(row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }))));
+      body.append(card(
+        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
+        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); })),
+      ));
+      if (lab.bench) jukebox(body, w);
       body.append(label("Haptics"));
       body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }))));
     }, from);
@@ -455,7 +481,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
       cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(flip.wrap, all(1)); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(track, [1, 1, kb, kb], u);
-      box(menuKey.wrap, all(1), u);
+      box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;

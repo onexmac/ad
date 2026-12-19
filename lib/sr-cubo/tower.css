@@ -51,6 +51,7 @@ html, body { margin: 0; background: #000; }
 .sc-t-white { --tf: var(--white); --ts: var(--white-sh); }
 .sc-t-mute { --tf: var(--mute); --ts: var(--mute-sh); }
 .sc-t-honey { --tf: var(--honey); --ts: var(--honey-sh); }
+.sc-t-onred { --tf: var(--white); --ts: var(--red-lo); }
 .sc-t-key { --tf: var(--hp-ink); --ts: transparent; }
 .sc-t-head { --tf: var(--hp-ink); --ts: var(--hp-line); }
 .sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
@@ -60,12 +61,12 @@ html, body { margin: 0; background: #000; }
 /* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
    Ship below */
 .sc-b { --key-shadow: var(--honey-sh);
-  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
+  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-lo: #a3172b; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
 .sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
-.sc-time { display: flex; }
-.sc-time.sc-low { animation: sc-blink 0.5s steps(1, end) infinite; }
+/* the clock: in a box that shows only for the last ten seconds, red with the figures white (no blink: the box says it) */
+.sc-time { display: flex; padding: calc(var(--u) * 2) calc(var(--u) * 3); --box-line: transparent; --box-fill: transparent; }
+.sc-time.sc-low { --box-line: var(--red-lo); --box-fill: var(--red); }
 .sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
-@keyframes sc-blink { 50% { opacity: 0.35; } }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
 /* the two panels: the warehouse in front, the truck behind it, smaller and dimmed, standing whole above it (Marcos, 18
@@ -204,6 +205,7 @@ html, body { margin: 0; background: #000; }
 .sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 5); }
 .sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
+.sc-card > .sc-toggle { justify-content: flex-end; }
 .sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
 .sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
 /* the menus' keys blown up (Marcos, 18 Dec: "the height bigger buttons … same design but a bit more margin, and blown up
