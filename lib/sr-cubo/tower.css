@@ -77,7 +77,7 @@ html, body { margin: 0; background: #000; }
   transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
 .sc-wh { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
 .sc-flipped .sc-truck, .sc-flipped .sc-stand { z-index: 2; transform: translate(calc(-50% + var(--gx, 0px) * var(--fs, 1)), var(--fy, 0)) scale(var(--fs, 1)); filter: none; pointer-events: auto; }
-.sc-truck, .sc-stand, .sc-flipped .sc-wh { z-index: 1; transform: translate(calc(-50% + var(--gx, 0px) * var(--bs, 0.8)), var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
+.sc-truck, .sc-stand, .sc-flipped .sc-wh { z-index: 1; transform: translate(calc(-50% + var(--bx, 0px)), var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
 /* (the driver, on his stand by the truck, keeps his own white behind) */
 .sc-stand, .sc-flipped .sc-stand { filter: none; pointer-events: none; }
 .sc-recede { animation: sc-recede 0.32s steps(8, end); }

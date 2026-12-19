@@ -43,7 +43,10 @@ export type Chrome = {
 };
 /** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
  * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
-export const BACK = 0.6, GAP = 4;
+// the size of whichever panel stands behind; the truck behind the warehouse is drawn bigger when the stage has the
+// room, the warehouse going lower for it (Marcos, 19 Dec: "lower the warehouse a little bit that way the cargo (not
+// sr. Cubo) be a bit bigger visually"); its driver keeps BACK
+export const BACK = 0.6, TRUCK_BACK = 0.75, GAP = 4;
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -465,17 +468,27 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       const pair = truck.offsetWidth + DRIVER.w * u, room = stage.clientWidth - 8 * u;
       const fs = pair <= room ? 1 : Math.max(1, Math.floor(u * (room / pair) * dpr)) / dpr / u;
       const fh = (e: HTMLElement) => e.offsetHeight * (e === truck ? fs : 1);
-      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - fh(f) - G - b.offsetHeight * bs) / 2);
+      // (the truck behind: as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
+      const TW = truck.offsetWidth, TH = truck.offsetHeight, roomT = (S - fh(panel) - G) / TH;
+      const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
+      const back = (e: HTMLElement) => (e === truck ? bt : bs);
+      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - fh(f) - G - b.offsetHeight * back(b)) / 2);
       for (const [e, o] of [[panel, truck], [truck, panel]]) {
         e.style.setProperty("--fs", String(e === truck ? fs : 1));
-        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * bs + G)}px`);
+        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * back(o) + G)}px`);
         e.style.setProperty("--by", `${snap(top(o, e))}px`);
-        e.style.setProperty("--bs", String(bs));
+        e.style.setProperty("--bs", String(back(e)));
       }
-      // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver
-      stand.style.width = `${truck.offsetWidth}px`; stand.style.height = `${truck.offsetHeight}px`;
-      for (const k of ["--fy", "--by", "--bs", "--fs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
-      for (const e of [truck, stand]) e.style.setProperty("--gx", `${snap((DRIVER.w * u) / 2)}px`);
+      // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver.
+      // Behind, the stand keeps the driver's size and moves so its foot and left side are the truck's.
+      const gx = snap((DRIVER.w * u) / 2), by = parseFloat(truck.style.getPropertyValue("--by"));
+      stand.style.width = `${TW}px`; stand.style.height = `${TH}px`;
+      for (const k of ["--fy", "--fs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
+      for (const e of [truck, stand]) e.style.setProperty("--gx", `${gx}px`);
+      truck.style.setProperty("--bx", `${gx * bt}px`);
+      stand.style.setProperty("--bs", String(bs));
+      stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
+      stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
       // the lamps' light, drawn for their size
       light(cargo); light(flip); light(ship);
     },

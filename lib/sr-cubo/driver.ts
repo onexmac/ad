@@ -3,14 +3,17 @@
 // when time is running short, but before that it starts to look a bit anxious looking left up and right"; then "Hat
 // could be to one side and bounce, trucker cubi could also have small springy motion to be expressive and bounce a bit
 // when it needs"). The game tells him how things stand (mind) and what just happened (cheer, nope); he picks his face
-// and moves on springs: he squashes and stretches in whole pixels (his cube redrawn wider and shorter, never scaled),
-// hops and leans; his cap is gone (Marcos, 19 Dec: "Mmm let's remove the cap"). Every frame is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
+// and moves on springs (Marcos, 19 Dec: "make the sr. Cubo outside the cargo (not the face) squish a little when it
+// makes sense to convey emotion, and the whole sr. Cubo can also jump or sway a little when it makes sense too"): his
+// cube squashes and stretches in whole pixels (redrawn wider and shorter, never scaled; his face keeps its size), all
+// of him hops and sways, and his face slides about his front to look; his cap is gone (Marcos, 19 Dec: "Mmm let's remove the cap"). Every frame is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
 import { el } from "./pix";
 import { driverSvg, type DriverFace } from "./skins";
 
 export type Mind = "sleep" | "awake" | "anxious" | "tense";
-// where his eyes go when anxious, a beat each: left, ahead, up, ahead, right, ahead
-const LOOKS: [number, number][] = [[-1, 0], [-1, 0], [-1, 0], [0, 0], [0, -1], [0, -1], [0, -1], [0, 0], [1, 0], [1, 0], [1, 0], [0, 0]];
+// where he looks when anxious, a beat each: left, ahead, up, ahead, right, ahead; his face goes there (x right, y up)
+const LOOKS: [number, number][] = [[-1, 0], [-1, 0], [-1, 0], [0, 0], [0, 1], [0, 1], [0, 1], [0, 0], [1, 0], [1, 0], [1, 0], [0, 0]];
+const LOOK_X = 4, LOOK_Y = 3;                           // how far his face goes, pixels
 type Spring = { x: number; v: number; to: number; k: number; c: number };
 const spring = (k: number, c: number): Spring => ({ x: 0, v: 0, to: 0, k, c });
 
@@ -19,21 +22,22 @@ export function mountDriver(cab: HTMLElement) {
   for (let k = 0; k < 3; k++) zz.append(el("i", "sc-z"));
   cab.append(zz, art);
   let mind: Mind = "sleep", now: null | "happy" | "nope" = null, nowT = 0, beat = 0, blinkAt = -9, shown = "";
-  // his springs: squash (+ wide, − tall), hop (up), lean (sideways)
-  const sq = spring(260, 9), hop = spring(240, 15), lean = spring(200, 11);
-  const all = [sq, hop, lean];
+  // his springs: squash (+ wide, − tall), hop (up) and sway (sideways) for all of him, lean and rise for his face
+  const sq = spring(260, 9), hop = spring(240, 15), sway = spring(180, 10), lean = spring(200, 11), rise = spring(200, 11);
+  const all = [sq, hop, sway, lean, rise];
   let raf = 0, last = 0, drawn = 0;
-  const face = (): { f: DriverFace; look: [number, number] } => {
-    if (now === "happy") return { f: "happy", look: [0, 0] };
-    if (now === "nope") return { f: "confused", look: [0, 0] };
-    if (mind === "sleep") return { f: "sleep", look: [0, 0] };
-    if (mind === "tense") return { f: "tense", look: [0, 0] };
-    if (mind === "anxious") return { f: "anxious", look: LOOKS[beat % LOOKS.length] };
-    return { f: beat === blinkAt ? "blink" : "smile", look: [0, 0] };
+  const face = (): DriverFace => {
+    if (now === "happy") return "happy";
+    if (now === "nope") return "confused";
+    if (mind === "sleep") return "sleep";
+    if (mind === "tense") return "tense";
+    if (mind === "anxious") return "anxious";
+    return beat === blinkAt ? "blink" : "smile";
   };
   const show = () => {
-    const { f, look } = face();
-    const pose = { face: f, look, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), lean: Math.round(lean.x) };
+    const f = face();
+    const pose = { face: f, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), sway: Math.round(sway.x),
+      lean: Math.round(lean.x), rise: Math.round(rise.x) };
     const key = JSON.stringify(pose);
     if (key !== shown) { shown = key; art.innerHTML = driverSvg(pose); }
     cab.classList.toggle("sc-asleep", f === "sleep");
@@ -54,28 +58,37 @@ export function mountDriver(cab: HTMLElement) {
   const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const kick = (s: Spring, v: number) => { s.v += v; go(); };
 
-  // a beat every 220 ms: his eyes move on when anxious, he blinks now and then when awake, breathes when asleep, and
-  // shivers when tense
+  // a beat every 220 ms: he blinks now and then when awake, breathes when asleep; anxious, his face goes where he
+  // looks, a little squish and his body after it each time it moves on; tense, he shivers and clenches
   const timer = window.setInterval(() => {
     beat++;
     if (mind === "awake" && beat > blinkAt + 2 && Math.random() < 0.08) blinkAt = beat + 1;
     if (mind === "sleep" && !now && beat % 8 === 0) kick(sq, 7);                          // a slow breath
-    if (mind === "anxious" && !now) { lean.to = LOOKS[beat % LOOKS.length][0]; go(); }   // he leans where he looks
-    if (mind === "tense" && !now) { lean.to = beat % 2 ? 1 : 0; go(); }                  // a shiver
+    if (mind === "anxious" && !now) {
+      const [x, y] = LOOKS[beat % LOOKS.length], [px, py] = LOOKS[(beat + LOOKS.length - 1) % LOOKS.length];
+      lean.to = x * LOOK_X; rise.to = y * LOOK_Y; sway.to = x; go();
+      if (x !== px || y !== py) kick(sq, 6);
+    }
+    if (mind === "tense" && !now) {
+      sway.to = beat % 2 ? 1 : 0; go();                                                  // a shiver
+      if (beat % 4 === 0) kick(sq, 10);                                                  // a clench
+    }
     show();
   }, 220);
   const moment = (what: "happy" | "nope", ms: number) => {
     clearTimeout(nowT);
     now = what;
     if (what === "happy") {
-      // a crouch, then a hop
+      // a crouch, a hop, and a little one after it
+      lean.to = 0; rise.to = 0; sway.to = 0;
       kick(sq, 18);
       window.setTimeout(() => { kick(hop, 70); kick(sq, -26); }, 90);
+      window.setTimeout(() => { kick(sq, 10); kick(hop, 38); kick(sq, -12); }, 520);
     } else {
-      // no: his head goes side to side
-      lean.to = 0;
+      // no: his face goes side to side, his body swaying a little with it
+      lean.to = 0; rise.to = 0; sway.to = 0;
       let k = 0;
-      const shake = () => { if (k < 4) { kick(lean, k % 2 ? 46 : -46); k++; window.setTimeout(shake, 130); } };
+      const shake = () => { if (k < 4) { kick(lean, k % 2 ? 46 : -46); kick(sway, k % 2 ? 16 : -16); k++; window.setTimeout(shake, 130); } };
       shake(); kick(sq, -8);
     }
     show();
@@ -87,8 +100,10 @@ export function mountDriver(cab: HTMLElement) {
     mind(m: Mind) {
       if (m === mind) return;
       const was = mind;
-      mind = m; beat = 0; lean.to = 0;
-      if (was === "sleep" && m !== "sleep") kick(sq, -22);          // waking with a start
+      mind = m; beat = 0; lean.to = 0; rise.to = 0; sway.to = 0;
+      if (was === "sleep" && m !== "sleep") { kick(sq, -22); kick(hop, 32); }           // waking with a start, a jump
+      if (m === "anxious") kick(sq, 8);                                                // a gulp
+      if (m === "tense") { kick(sq, 16); kick(sway, 12); }                             // a flinch
       if (m === "sleep") kick(sq, 10);                                                 // settling down
       show();
     },
