@@ -21,7 +21,7 @@ import { DRIVER, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, ty
 import * as music from "./music";
 import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
-import { clack, hiss, wake } from "./sound";
+import { bwip, clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
@@ -349,7 +349,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const blinkHero = () => { face("blink"); later(150, () => face("smile")); later(1600 + Math.random() * 2400, blinkHero); };
   later(1800, blinkHero);
 
-  function play() { channel(() => { game.start(); title.hidden = true; }); }
+  function play() { channel([title], [page], () => { game.start(); title.hidden = true; }); }
   // (at once, when the set coming on is what brings it)
   // the set, pixel by pixel (Marcos, 19 Dec: "it has to grow the pixels of the screen as it grows … Pixel style"):
   // nothing is squashed. Coming on, a white line a pixel tall runs out from the middle a pixel at a time, then the
@@ -393,37 +393,28 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       });
     }
   }
-  // an old set changing channel, in pixels (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when user
-  // press solo or when a mode starts"): snow in blocks of two game pixels, a bright band rolling down it, the new
-  // screen put in under the snow, and the snow thinning off it; a hiss with it
-  function channel(swap: () => void) {
-    const W = frame.clientWidth, H = frame.clientHeight, px = 2 * u;
-    const cw = Math.ceil(W / px), ch = Math.ceil(H / px);
-    const cv = el("canvas", "sc-static") as HTMLCanvasElement;
-    cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
-    const cx = cv.getContext("2d");
-    if (!cx) { swap(); return; }
-    const css = getComputedStyle(frame), tone = [0, 1, 2, 3].map((i) => css.getPropertyValue(`--snow-${i}`).trim());
-    const rgb = tone.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
-    const img = cx.createImageData(cw, ch), d = img.data;
-    const snow = (keep: number, band: number) => {
-      for (let y = 0; y < ch; y++) {
-        const inBand = Math.abs(y - band) < ch * 0.06;
-        for (let x = 0; x < cw; x++) {
-          const i = (y * cw + x) * 4;
-          if (Math.random() > keep) { d[i + 3] = 0; continue; }
-          let k = Math.random() < 0.5 ? 0 : Math.random() < 0.55 ? 1 : Math.random() < 0.7 ? 2 : 3;
-          if (inBand) k = Math.min(3, k + 1);
-          const c = rgb[k];
-          d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
-        }
-      }
-      cx.putImageData(img, 0, 0);
+  // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
+  // user press solo or when a mode starts", then "No, more cartoony channel switch, less noisy, and only distort the
+  // leaving elements into the upcoming ones"): no snow. What's leaving wobbles sideways and rolls up out of the frame,
+  // what's coming rolls up in from below wobbling the other way and settles; every step in whole game pixels, a
+  // chip "bwip" with it. What leaves and what comes can be the same element (a new round's board)
+  function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
+    const H = frame.clientHeight, T = 45;
+    const OUT: [number, number][] = [[0, 6], [0.06, -8], [0.16, 11], [0.32, -13], [0.55, 9]];      // (rise, skew)
+    const IN: [number, number][] = [[-0.5, -12], [-0.28, 10], [-0.12, -6], [-0.04, 3], [0, -1], [0, 0]];
+    const put = (els: HTMLElement[], [rise, skew]: [number, number]) => {
+      for (const e of els) e.style.transform = rise || skew ? `translateY(${snap(-rise * H)}px) skewX(${skew}deg)` : "";
     };
-    const KEEP = [1, 1, 1, 1, 1, 0.75, 0.45, 0.2], T = 45;
-    frame.append(cv); hiss(T * (KEEP.length + 1) / 1000);
-    KEEP.forEach((keep, i) => later(i * T, () => { snow(keep, ((i + 1) / KEEP.length) * ch * 1.2 - ch * 0.1); if (i === 2) swap(); }));
-    later(KEEP.length * T, () => cv.remove());
+    const coming0 = coming.filter((e) => !leaving.includes(e));
+    for (const e of coming0) e.style.visibility = "hidden";
+    bwip();
+    OUT.forEach((f, i) => later(i * T, () => put(leaving, f)));
+    later(OUT.length * T, () => {
+      put(leaving, [0, 0]);
+      swap();
+      for (const e of coming0) e.style.visibility = "";
+      IN.forEach((f, i) => later(i * T, () => put(coming, f)));
+    });
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
   const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
@@ -729,7 +720,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const go = (g: NetGame) => {
       if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
       shut?.();
-      later(240, () => channel(() => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); }));
+      later(240, () => channel([title], [page], () => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); }));
     };
     function meet(player: number) {
       if (found) return;
@@ -755,7 +746,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         else {
           const k2 = honeyKey(`ROUND ${mineL.length + 1}`, `Play round ${mineL.length + 1}`, "sc-tog");
           box(k2.wrap, all(1), u);
-          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => channel(() => { title.hidden = true; game.asyncRound(k.game, mineL.length); })); });
+          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => channel([title], [page], () => { title.hidden = true; game.asyncRound(k.game, mineL.length); })); });
           key.replaceChildren(k2.wrap);
         }
       };
@@ -888,7 +879,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         body.append(row(label("Rounds"), pixText(`${r.me} - ${r.they}`, { cls: "sc-t-head", bold: true })));
         const say = r.done ? (r.me > r.they ? "YOU WIN THE GAME!" : "THEY WIN THE GAME") : r.next ? "THE NEXT ONE'S READY" : "YOUR TURN COMES WHEN THEY'VE PLAYED";
         body.append(card(text(say, w),
-          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, () => channel(next)); })] : []),
+          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, () => channel([page], [page], next)); })] : []),
           wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
       }, null, () => { if (!chose) later(200, toTitle); });
     },

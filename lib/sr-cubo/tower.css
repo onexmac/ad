@@ -261,9 +261,6 @@ html, body { margin: 0; background: #000; }
 .sc-cubok-art svg { display: block; width: 100%; height: 100%; }
 .sc-cubok.sc-on .sc-cubok-art { transform: rotate(180deg); }
 /* the title coming on after GOOD LUCK: the tutorial's going off, backwards */
-/* a channel switch: the snow, in pixels of two game pixels, over everything (menu.ts channel()) */
-.sc-b { --snow-0: #000000; --snow-1: #3a3d4e; --snow-2: #8a8ea0; --snow-3: #ffffff; }
-.sc-static { position: absolute; left: 0; top: 0; z-index: 9; image-rendering: pixelated; pointer-events: auto; }
 .sc-tvline, .sc-tvedge { position: absolute; z-index: 8; height: var(--u); background: var(--white); pointer-events: none; }
 .sc-tvedge { left: 0; right: 0; opacity: 0.85; }
 
