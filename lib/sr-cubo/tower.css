@@ -226,3 +226,26 @@ html, body { margin: 0; background: #000; }
 /* the menus' keys blown up (Marcos, 18 Dec: "the height bigger buttons … same design but a bit more margin, and blown up
    the buttons"): tall, their words in the big letters */
 .sc-b .sc-wide .sc-key { padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 9); justify-content: center; }
+
+/* ---- the tutorial (tower.ts, menu.ts): its words over the bar's middle, the bar's own pieces hidden under them; a key
+   that isn't the step's dimmed; the key that calls the finger glowing, coming and going */
+.sc-b .sc-hud { position: relative; }
+.sc-coach { position: absolute; left: 0; right: 0; top: calc(var(--u) * 3); bottom: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.sc-touring .sc-coach { display: flex; }
+.sc-touring .sc-hud > :not(.sc-coach) { visibility: hidden; }
+.sc-coach-in { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); animation: sc-say-in 0.2s steps(3, end); }
+.sc-coach.sc-nudge { animation: sc-nope 0.12s steps(2, end) 3; }
+.sc-bar .sc-keyw.sc-off { opacity: 0.4; }
+.sc-lamp.sc-beckon .sc-key::after { content: ""; position: absolute; inset: var(--u); z-index: -1; clip-path: var(--in); pointer-events: none;
+  background: var(--glow-fill) 0 0 / 100% 100%; animation: sc-come 1.6s steps(8, end) infinite; }
+.sc-lamp.sc-beckon::after { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: calc(var(--u) * -3);
+  background: var(--glow-rings) 0 0 / 100% 100%; animation: sc-come 1.6s steps(8, end) infinite; }
+@keyframes sc-come { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* how it ends: the page folds down to a line about its middle, brightening; a white line runs in to nothing; on the
+   black, GOOD LUCK */
+.sc-page.sc-crunch { transform-origin: 50% 50%; animation: sc-crunch 0.36s steps(6, end) forwards; }
+@keyframes sc-crunch { to { transform: scale(1, 0.01); filter: brightness(2.2); } }
+.sc-crt { position: absolute; z-index: 8; left: calc(var(--u) * 6); right: calc(var(--u) * 6); top: 50%; height: var(--u); background: var(--white);
+  animation: sc-crt 0.38s steps(6, end) forwards; }
+@keyframes sc-crt { to { transform: scaleX(0); } }
+.sc-luck { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; animation: sc-say-in 0.2s steps(3, end); }

@@ -25,6 +25,8 @@ type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
 export type Game = {
   start(): void; restart(): void; quit(): void;
+  tour(): void;                                           // the tutorial, from the top
+  allows(k: "cargo" | "flip"): boolean;                   // (the tutorial: a key that isn't the step's does nothing)
   cargo(on: boolean): void; flip(on: boolean): void;
   ship(): void; canShip(): boolean;
   why(): "" | "empty" | "order" | "stencil";               // what holds the truck from shipping, if anything
@@ -44,6 +46,13 @@ export type Chrome = {
   float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
   busy(): boolean;                                        // the title or a pop-up is up: the clock stops
   over(score: number, best: number): void;
+  // the tutorial: its bar of words on top in place of the clock, Ship turned Skip, a key glowing to call the finger,
+  // and how it ends (the screen folds into a line, GOOD LUCK, the title; `reset` runs while the screen is black)
+  tour(on: boolean): void;
+  coach(big: string, small: string, how?: "ok" | "nudge"): void;
+  beckon(which: "cargo" | "ship" | null): void;
+  shipKey(label: "SKIP" | "SHIP"): void;
+  outro(reset: () => void): void;
 };
 /** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
  * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
@@ -101,7 +110,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // the truck's number under the clock: the level
   const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level");
   clockCol.append(timeBox, levelBox);
-  hud.append(menuKey.wrap, clockCol, scoreBox);
+  // the tutorial's words, over the bar's middle while it runs (the bar's own pieces hidden under it)
+  const coachBox = el("div", "sc-coach");
+  hud.append(menuKey.wrap, clockCol, scoreBox, coachBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
@@ -140,9 +151,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       stage.classList.toggle("sc-flipped", v);
     }
   };
-  cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
+  const refuse = () => { buzz.error(); clack(0.6, true); coachBox.classList.remove("sc-nudge"); void coachBox.offsetWidth; coachBox.classList.add("sc-nudge"); };
+  cargo.key.addEventListener("click", () => { wake(); if (!game.allows("cargo")) { refuse(); return; } buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
   flip.key.addEventListener("click", () => {
     wake();
+    if (!game.allows("flip")) { refuse(); return; }
     if (!on.flip && game.why() === "empty") { empty(); return; }
     buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
   });
@@ -456,8 +469,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
-      // how to play lives here (Marcos, 19 Dec: "Just make the button but don't add anything yet")
-      body.append(card(wide("How to play", () => {})));
+      // how to play lives here (Marcos, 19 Dec): the tutorial, from the top
+      body.append(card(wide("How to play", () => { shut?.(); later(220, () => game.tour()); })));
       body.append(label("Sound"));
       body.append(card(
         row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
@@ -482,6 +495,18 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     return close;
   }
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
+  // Ship's words: SKIP through the tutorial, SHIP for its last step and the game (one key, its label changing)
+  function setShip(t: "SKIP" | "SHIP") {
+    if (ship.key.getAttribute("aria-label")?.startsWith(t === "SKIP" ? "Skip" : "Ship")) return;
+    ship.key.replaceChildren(pixText(t, { cls: "sc-t-key", bold: true, shadow: false }));
+    ship.key.setAttribute("aria-label", `${t === "SKIP" ? "Skip" : "Ship"} (slide left)`);
+    ship.wrap.style.width = ""; slot.style.width = `${ship.wrap.offsetWidth}px`; light(ship);
+  }
+  // a key calling the finger: its glow coming and going (Marcos: "light up with a glow that comes and goes")
+  function beckon(which: "cargo" | "ship" | null) {
+    cargo.wrap.classList.toggle("sc-beckon", which === "cargo");
+    ship.wrap.classList.toggle("sc-beckon", which === "ship");
+  }
 
   return {
     stage, panel, tower, truck, stand,
@@ -556,6 +581,44 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       later(50 * STEPS.length, () => f.remove());
     },
     busy: () => !title.hidden || layer.classList.contains("sc-up"),
+    tour(v) {
+      page.classList.toggle("sc-touring", v);
+      flip.wrap.classList.toggle("sc-off", v);
+      setShip(v ? "SKIP" : "SHIP");
+      beckon(null);
+      if (v) { title.hidden = true; title.style.opacity = "0"; } else coachBox.replaceChildren();
+    },
+    coach(big, small, how) {
+      if (how === "nudge") { refuse(); return; }
+      const say = el("div", "sc-coach-in");
+      say.append(pixText(big, { cls: "sc-t-honey", face: "big", bold: true }));
+      if (small) say.append(pixText(small, { cls: "sc-t-white" }));
+      coachBox.replaceChildren(say);
+      coachBox.classList.toggle("sc-praise", how === "ok");
+      if (how === "ok") { buzz.select(); clack(1.5, true); }
+    },
+    beckon,
+    shipKey: setShip,
+    outro(reset) {
+      shut?.(true);
+      // the page folds down into a line, the line runs in to nothing, and on the black: GOOD LUCK
+      page.classList.add("sc-crunch");
+      const line = el("div", "sc-crt");
+      later(360, () => { page.style.visibility = "hidden"; frame.append(line); clack(0.5, true); });
+      later(360 + 380, () => {
+        line.remove();
+        const luck = el("div", "sc-luck"), big = el("div");
+        big.style.setProperty("--u", `${u * 2}px`);
+        big.append(pixText("GOOD LUCK", { cls: "sc-t-white", face: "big", bold: true }));
+        luck.append(big); frame.append(luck);
+        later(1700, () => fade(luck, 1, 0, () => {
+          luck.remove();
+          reset();
+          page.classList.remove("sc-crunch"); page.style.visibility = "";
+          toTitle();
+        }));
+      });
+    },
     over,
     stop() { for (const t of timers) clearTimeout(t); timers.clear(); shut?.(true); },
   };
