@@ -94,7 +94,8 @@ function mulberry(seed: number) {
   };
 }
 
-/** lab: what only a lab (eva01) carries, its bench tools (none in Options now: no jukebox, no trucks, no bot; Marcos, 19 Dec). */
+/** lab: what only a lab (eva01) carries, its bench tools (none in Options now: no jukebox, no trucks, no bot; Marcos, 19 Dec;
+ * Solo from truck 6). */
 export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: boolean } = {}): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
@@ -623,8 +624,11 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function begin(after: number) {
     build(Math.floor(Math.random() * 1e9));
     dropIn(after);
-    points = 0; left = TIME; occ = emptyOcc(); placed = 0; shipped = 0; crateIn = 20 + rnd() * 12;
-    view.leave(); setLevel(1); truckChanged();
+    // (eva01's bench: Solo starts on truck 6, the first that wants colours, so the order slip can be tried; the app
+    // starts on truck 1)
+    const first = lab.bench ? 6 : 1;
+    points = 0; left = TIME; occ = emptyOcc(); placed = 0; shipped = first - 1; crateIn = 20 + rnd() * 12;
+    view.leave(); setLevel(first); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
     ui.score(0); ui.time(left);
     tickAt = performance.now();

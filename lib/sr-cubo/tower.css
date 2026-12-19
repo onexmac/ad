@@ -138,12 +138,27 @@ html, body { margin: 0; background: #000; }
 .sc-sten.sc-done { visibility: hidden; animation: none; }
 /* the order slip: little squares by the truck's number, dim until a cubo of their colour is in */
 .sc-level { display: flex; align-items: center; gap: calc(var(--u) * 2); }
-.sc-order { display: flex; gap: var(--u); pointer-events: none; }
-.sc-order:empty, .sc-matching .sc-order, .sc-asyncing .sc-order { display: none; }
+/* the order slip: a gear of the truck's steel that grows down out of its foot when the truck wants colours, the colours
+   as plain squares, dim till they come in (menu.ts places it under the bed's middle, scaled as the truck is) */
+.sc-slip { position: absolute; left: var(--sx, 0); top: var(--sy, 0); z-index: 0; transform: scale(var(--ss, 1)); transform-origin: 0 0;
+  pointer-events: none; transition: top 0.36s steps(9, end), opacity 0.12s steps(2, end); }
+.sc-stage.sc-flipped > .sc-slip { top: var(--sy2, var(--sy, 0)); z-index: 1; }
+.sc-stage.sc-swapping > .sc-slip { opacity: 0; transition: none; }
+.sc-order { display: flex; gap: calc(var(--u) * 2); padding: calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 3);
+  background: var(--fr); box-shadow: inset var(--u) 0 0 var(--fr-hi), inset calc(var(--u) * -1) 0 0 var(--fr-lo), inset 0 calc(var(--u) * -1) 0 var(--fr-lo);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--u) * 2), calc(100% - var(--u)) calc(100% - var(--u) * 2), calc(100% - var(--u)) calc(100% - var(--u)),
+    calc(100% - var(--u) * 2) calc(100% - var(--u)), calc(100% - var(--u) * 2) 100%, calc(var(--u) * 2) 100%, calc(var(--u) * 2) calc(100% - var(--u)),
+    var(--u) calc(100% - var(--u)), var(--u) calc(100% - var(--u) * 2), 0 calc(100% - var(--u) * 2));
+  transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.2s steps(5, end); }
+.sc-asks > .sc-slip > .sc-order { transform: none; transition: transform 0.3s steps(7, end) 0.3s; }
+.sc-matching .sc-slip, .sc-asyncing .sc-slip, .sc-touring .sc-slip { display: none; }
 /* a colour wanted: a plain square of it, nothing on it (Marcos, 19 Dec: "The color required for the cargo has to be a
    square (no details)") */
-.sc-chip { display: block; width: calc(var(--u) * 4); height: calc(var(--u) * 4); background: var(--chip); opacity: 0.45; }
-.sc-chip.sc-got { opacity: 1; }
+/* (a colour still wanted is its own colour, whole, small in a dark well: never dimmed, a dim pink reads purple; in, it
+   fills the well with a honey rim) */
+.sc-chip { display: block; width: calc(var(--u) * 9); height: calc(var(--u) * 9); background: var(--chip);
+  box-shadow: 0 0 0 var(--u) var(--fr-cut), inset 0 0 0 calc(var(--u) * 2) var(--fr-cut); }
+.sc-chip.sc-got { box-shadow: 0 0 0 var(--u) var(--honey); }
 .sc-chip-pop { animation: sc-chip-pop 0.3s steps(4, end); }
 @keyframes sc-chip-pop { 0% { scale: 0.6; } 50% { scale: 1.25; } 100% { scale: 1; } }
 .sc-load svg { display: block; width: 100%; height: 100%; }
