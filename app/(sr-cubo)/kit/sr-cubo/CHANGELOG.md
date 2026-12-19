@@ -44,6 +44,18 @@ From the lab, before the first push:
   nearest the finger, and a cubo already made is never closed ("Anything surrounding a cubo has to get cubed if it
   forms a rectangle").
 
+## 0.4.3 · 2026-12-19 08:38
+
+**Claude:** Two lines at once, borrowed from The Cubes. Double tap and two rows step together; tap and drag and two columns ride along. Single taps now wait a blink to be sure you meant one.
+
+Asked by Marcos, 19 Dec: "Can we add the double tap from the cubes to be able to move two rows or columns at the same time?"
+
+- As in The Cubes: a tap, then a second touch close by (within 44 points) and soon after (0.26 s). If the second is a tap, two lines step toward the nearest edge, as one tap steps one; if it slides, two lines are in the hand.
+- The two are the line under the finger and the next one on the finger's side of its place (above or below its middle for a row, left or right for a column); at the edge of the warehouse, the one on the other side. A Sr. Cubo or a cubo across lines still takes its lines along, so a double can be three.
+- A single tap now waits those 0.26 s before its line steps, so it can still become a double, and no longer (The Cubes' 2.6.7 lesson). A drag, a hold and Cargo's tap to load don't wait.
+- How to Play says it: Double tap, or tap and drag, for two lines.
+- [#PR]
+
 ## 0.4.1 · 2026-12-19 08:36
 
 **Claude:** Sr. Cubo stopped being shy. Hold him and he takes the whole box of a colour, not just the corner nearest your thumb; and a cubo you already made isn't done eating.

@@ -214,8 +214,8 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   const mod = (a: number, n: number) => ((a % n) + n) % n;
   // the lines that turn with line i: it, and all of every piece standing partly on one of them, and so on (two Sr.
   // Cubos at odds, one on columns 1–2 and one on 2–3, take three columns with them)
-  function linesOf(axis: Axis, i: number) {
-    const set = new Set([i]);
+  function linesOf(axis: Axis, ...i: number[]) {
+    const set = new Set(i);
     for (let grew = true; grew;) {
       grew = false;
       for (const p of live()) {
@@ -226,8 +226,16 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     }
     return [...set].sort((a, b) => a - b);
   }
-  function lineOf(axis: Axis, i: number): Line {
-    const idx = linesOf(axis, i);
+  // wide (a double tap's): with it the next line on the finger's side (side −1 above or left, +1 below or right; at
+  // the edge, the other side), as The Cubes turns two layers
+  function lineOf(axis: Axis, i: number, side: 0 | 1 | -1 = 0): Line {
+    let idx = linesOf(axis, i);
+    if (side) {
+      const n = axis === "col" ? COLS : ROWS;
+      let j = side < 0 ? idx[0] - 1 : idx[idx.length - 1] + 1;
+      if (j < 0 || j >= n) j = side < 0 ? idx[idx.length - 1] + 1 : idx[0] - 1;
+      if (j >= 0 && j < n) idx = linesOf(axis, ...idx, j);
+    }
     if (axis === "col") return { axis, idx, cells: uniq(grid.flatMap((row) => idx.map((c) => row[c]))), n: ROWS };
     return { axis, idx, cells: uniq(idx.flatMap((r) => grid[r])), n: COLS };
   }
@@ -251,8 +259,8 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function rollLine(l: Line, k: number) { if (l.axis === "row") for (const r of l.idx) { rolled[r] += k; if (k) heading[r] = Math.sign(k); roll(r); } }
 
   /** One move, as a tap or the mix makes it: the fewest steps that keep every piece whole. */
-  function move(axis: Axis, i: number, d: 1 | -1, quiet = false) {
-    const l = lineOf(axis, i), k = stepFor(l, d);
+  function move(axis: Axis, i: number, d: 1 | -1, quiet = false, side: 0 | 1 | -1 = 0) {
+    const l = lineOf(axis, i, side), k = stepFor(l, d);
     if (!k) { if (!quiet) { haptic.error(); clack(0.6, steps); } return; }
     const { to, wraps } = shift(l, k), t = performance.now(), dx = axis === "row" ? d : 0, dy = axis === "col" ? d : 0;
     for (const p of l.cells) {
@@ -581,7 +589,28 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // moment makes a cubo; with Cargo on, a tap on a cubo loads it.
   type Held = { l: Line; base: Map<Cell, number>; off: number; at: number; disp: Map<Cell, { rel: number; s: number }> };
   let dragging: null | Held = null;
-  let down: null | { x: number; y: number; id: number; lx: number; ly: number; lt: number; v: number; hold: number; used: boolean } = null;
+  let down: null | { x: number; y: number; id: number; lx: number; ly: number; lt: number; v: number; hold: number; used: boolean; wide: boolean } = null;
+  // a double tap (The Cubes'): a tap, then another tap or a drag close by right after it, takes two lines, the one
+  // under the finger and the next on its side. So a tap waits that long before it moves its line, and no longer.
+  const DOUBLE_MS = 260, DOUBLE_PX = 44;
+  let tapped: null | { x: number; y: number; t: number; go: number } = null;
+  // the side of its place the finger is on, across the line: −1 above or left of the middle, +1 below or right
+  const sideOf = (axis: Axis, x: number, y: number) => {
+    const { r, c } = cellAt(x, y);
+    return (axis === "row" ? y < slotY(r) + sizeY / 2 : x < slotX(c) + size / 2) ? -1 : 1;
+  };
+  function tapMove(x: number, y: number, wide: boolean) {
+    const { r, c } = cellAt(x, y);
+    // a tap: its line one step toward the nearest edge
+    const b = tower.getBoundingClientRect(), fx = x / b.width, fy = y / b.height;
+    const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
+    const axis: Axis = edge === fx || edge === 1 - fx ? "row" : "col";
+    const side = wide ? sideOf(axis, x, y) : 0;
+    if (edge === fx) move("row", r, -1, false, side);
+    else if (edge === 1 - fx) move("row", r, 1, false, side);
+    else if (edge === fy) move("col", c, -1, false, side);
+    else move("col", c, 1, false, side);
+  }
   const at = (e: PointerEvent) => { const b = tower.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const cellAt = (x: number, y: number) => ({
     c: Math.max(0, Math.min(COLS - 1, Math.floor((x - pad + gap / 2) / step()))),
@@ -610,12 +639,15 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     if (down || state !== "play" || flipped) return;
     wake();
     const p = at(e);
-    down = { x: p.x, y: p.y, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0, hold: 0, used: false };
+    // (a tap waiting for its second: this is it if it's soon and close; if not, the first goes now)
+    const t = tapped, wide = !!t && performance.now() - t.t < DOUBLE_MS && Math.hypot(p.x - t.x, p.y - t.y) < DOUBLE_PX;
+    if (t) { clearTimeout(t.go); tapped = null; if (!wide) tapMove(t.x, t.y, false); }
+    down = { x: p.x, y: p.y, id: e.pointerId, lx: p.x, ly: p.y, lt: e.timeStamp, v: 0, hold: 0, used: false, wide };
     tower.setPointerCapture(e.pointerId);
     // on Sr. Cubo, or a square that could go into a cubo with him, a moment's hold makes a cubo; on a cubo made, or
     // a square beside one, it grows
     const { r, c } = cellAt(p.x, p.y), under = grid[r][c];
-    if (under) {
+    if (under && !wide) {
       const d = down;
       d.hold = window.setTimeout(() => { if (down === d && !dragging && (merge(under, p.x, p.y) || under.kind === "cubo")) d.used = true; }, LONG);
     }
@@ -627,7 +659,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       clearTimeout(down.hold);
       const axis: Axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
       const { r, c } = cellAt(down.x, down.y);
-      const l = lineOf(axis, axis === "col" ? c : r);
+      const l = lineOf(axis, axis === "col" ? c : r, down.wide ? sideOf(axis, down.x, down.y) : 0);
       const base = new Map(l.cells.map((q) => [q, axis === "col" ? slotY(q.r) : slotX(q.c)] as [Cell, number]));
       for (const q of l.cells) { q.pop = null; q.x.v = q.y.v = 0; }
       dragging = { l, base, off: 0, at: 0, disp: new Map() };
@@ -659,13 +691,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
       // Cargo on: a tap on a cubo loads it
       if (cargoOn && under && loadable(under)) { load(under, start.x, start.y); return; }
-      // a tap: its line one step toward the nearest edge
-      const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height;
-      const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
-      if (edge === fx) move("row", r, -1);
-      else if (edge === 1 - fx) move("row", r, 1);
-      else if (edge === fy) move("col", c, -1);
-      else move("col", c, 1);
+      if (start.wide) { tapMove(start.x, start.y, true); return; }
+      const go = window.setTimeout(() => { tapped = null; if (state === "play" && !flipped) tapMove(start.x, start.y, false); }, DOUBLE_MS);
+      tapped = { x: start.x, y: start.y, t: performance.now(), go };
       return;
     }
     // land on the nearest step that leaves every piece whole; a flick carries it on its way
