@@ -316,14 +316,14 @@ export function photoCubeSvg() {
   // the picture in the cube's own blues (Marcos, 19 Dec: "the mountain and the sun on blueish tones, to match the cube")
   const k = SHADES.blue;
   const art: R[] = [
-    // the mountains as Marcos drew them (19 Dec: "it has to feel leftish the mountain not like a pyramid", then "let's
-    // try two peaks"): a tall one off to the left, near-sheer on its left, and past a valley a lower one on the right,
-    // snow on the tall one; the sun a pixel lower
+    // two mountains (Marcos, 19 Dec: "let's try two peaks", then "no snowy peak and more symmetrical the cones, and
+    // different sizes. Left taller"): two even cones, the tall one on the left and a smaller one on the right; the sun
+    // a pixel lower
     [10, 7, 2, 2, "sun"],
-    [4, 8, 1, 1, "cap"], [4, 9, 2, 1, "cap"], [4, 10, 3, 1, "hill"], [10, 10, 1, 1, "hill"],
-    [3, 11, 5, 1, "hill"], [9, 11, 3, 1, "hill"], [3, 12, 10, 1, "hill"], [2, 13, 12, 2, "hill"],
+    [5, 9, 1, 1, "hill"], [4, 10, 3, 1, "hill"], [10, 10, 1, 1, "hill"], [3, 11, 5, 1, "hill"], [9, 11, 3, 1, "hill"],
+    [2, 12, 11, 1, "hill"], [2, 13, 12, 2, "hill"],
   ];
-  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: k.H, cap: k.H, hill: k.D, far: "#3383e6" }), true);
+  return svg(16, 18, cube(16, k) + rects(art.filter(([, , w, h]) => w && h), { sun: k.H, hill: k.D }), true);
 }
 
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
