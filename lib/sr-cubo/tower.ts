@@ -70,7 +70,7 @@ const shipPts = (placed: number, f: number) => 15 * placed + Math.round(400 * f 
 const shipTime = (f: number) => Math.round(6 + 24 * f);
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
-const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], FLY = [300, 23], FALL = [520, 14];
+const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], FLY = [300, 23], FALL = [520, 38];
 
 type Spring = { v: number; x: number };
 type Cell = {

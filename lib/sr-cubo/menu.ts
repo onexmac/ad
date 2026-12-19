@@ -461,9 +461,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
-    box(pop, all(2), u); box(x.wrap, all(1), u);
-    // the cards inside: a corner of their own, as harmonics has it for one 6 pixels in from a corner of 2
-    const ck = Math.max(1, Math.round(harmonics(2 * u, 6 * u, u) / u));
+    // (rounder now, the plate's corner 4 pixels and its wells' about 3: Marcos, 19 Dec, "radius on the black frames")
+    box(pop, all(4), u); box(x.wrap, all(1), u);
+    // the cards inside: a corner of their own, as harmonics has it for one 7 pixels in (the plate's outline, its rim,
+    // the body's padding) from a corner of 4
+    const ck = Math.max(1, Math.round(harmonics(4 * u, 7 * u, 3 * u) / u));
     for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
@@ -501,7 +503,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
 
   // the pieces a pop-up is made of
-  const label = (t: string) => pixText(t, { cls: "sc-t-accent", bold: true });
+  // (a label leads on in dots, to what it names in a row or to the edge: tower.css, .sc-sec)
+  const label = (t: string) => { const s = el("span", "sc-sec"); s.append(pixText(t, { cls: "sc-t-accent", bold: true }), el("i")); return s; };
   const card = (...kids: HTMLElement[]) => { const c = el("div", "sc-card sc-box"); c.append(...kids); return c; };
   const text = (t: string, maxW: number) => pixText(t, { cls: "sc-t-ink", maxW });
   const row = (...kids: HTMLElement[]) => { const r = el("div", "sc-row"); r.append(...kids); return r; };
@@ -744,6 +747,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u - (lab.bench ? 26 * u : 0)) * dpr;
       const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
       qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
+      // (its black frame round in stairs, a rim of black round the code so no corner of the code is cut)
+      box(qbox, all(3), u);
       body.append(label(games.length ? "A new game" : mode === "match" ? "Play someone here" : "Play someone"), card(qbox, say, qfoot));
       tell("HOLD YOUR CODE TO SHARE IT");
       // (eva01's bench: no one to read here, so the bot)
