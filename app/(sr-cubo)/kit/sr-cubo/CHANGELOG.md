@@ -72,7 +72,7 @@ Asked by Marcos, 19 Dec: "Also remove the cubo next to the truck".
 Asked by Marcos, 19 Dec: "And on flip the boards keep their size".
 
 - Flip moves nothing and resizes nothing: the truck stays on top and the warehouse below, each at its size. The one in hand is lit, the other dimmed, in four steps.
-- With nothing to swap, the truck is drawn as big as the stage holds, up to the warehouse's own pixel (on an iPhone 13 that's the same size: one place in the truck is one place in the warehouse).
+- With nothing to swap, the truck is drawn as big as the room over the warehouse holds, up to the warehouse's own size (on an iPhone 13, about seven tenths of it).
 
 ## 0.6.7 · 2026-12-19 11:18
 
