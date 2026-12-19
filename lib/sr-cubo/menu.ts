@@ -21,7 +21,7 @@ import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Squar
 import * as music from "./music";
 import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
-import { bwip, clack, wake } from "./sound";
+import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
@@ -76,6 +76,8 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
+/** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
+export const TV_MS = 48 * (8 + 1 + 6 + 1);
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -388,86 +390,19 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       });
     }
   }
-  // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
-  // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
-  // ones"; "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"; "noise pixel breakup only
-  // between changing elements not in the black"; then "it should happen from below, it just switches"): nothing rolls.
-  // The pieces on screen (pictures, words, keys) break up in heavy snow from the bottom up, blocks of three game pixels
-  // with white zigzags rising through it, what's leaving wobbling sideways as it goes; covered, the screen switches;
-  // then the snow clears off the new pieces from the bottom up, their wobble dying away. The black between pieces stays
-  // black. A chip "bwip" over the snow's crackle. What leaves and what comes can be the same element (a new round's board)
+  // a change of screen: the set goes off on what's showing and comes back on with the new one (Marcos, 19 Dec:
+  // "Channel swap didn't work. Let's do tv on and off"; the channel switch, snow and zigzags, is gone). What leaves
+  // and what comes can be the same element (a new round's board)
   function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
-    const W = frame.clientWidth, H = frame.clientHeight, T = 45;
-    const SKEW_OUT = [4, -6, 8, -9, 7], SKEW_IN = [-7, 5, -3, 2, -1, 0];
-    const skew = (els: HTMLElement[], d: number) => { for (const e of els) e.style.transform = d ? `skewX(${d}deg)` : ""; };
-    const px = 3 * u, cw = Math.ceil(W / px), ch = Math.ceil(H / px);
-    const cv = el("canvas", "sc-static") as HTMLCanvasElement;
-    cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
-    const cx = cv.getContext("2d");
-    const css = getComputedStyle(frame);
-    const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
-    const img = cx?.createImageData(cw, ch);
-    const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
-    // where the snow may fall: the boxes of the drawn pieces of what's on screen now, measured each step so they follow
-    // the wobble; anything as big as the screen is a backdrop, left out
-    const fr = frame.getBoundingClientRect(), mask = new Uint8Array(cw * ch);
-    const measure = (els: HTMLElement[]) => {
-      mask.fill(0);
-      for (const root of els) for (const e of root.querySelectorAll<Element>("svg, canvas, img, .sc-tx, .sc-key")) {
-        if (e.parentElement?.closest("svg, .sc-tx")) continue;
-        const r = e.getBoundingClientRect();
-        if (!r.width || !r.height || r.width * r.height > W * H * 0.5) continue;
-        const x0 = Math.max(0, Math.floor((r.left - fr.left) / px)), x1 = Math.min(cw, Math.ceil((r.right - fr.left) / px));
-        const y0 = Math.max(0, Math.floor((r.top - fr.top) / px)), y1 = Math.min(ch, Math.ceil((r.bottom - fr.top) / px));
-        for (let y = y0; y < y1; y++) mask.fill(1, y * cw + x0, y * cw + x1);
-      }
-    };
-    // a step: the snow on the pieces of what's showing, from row `from` down to `to` (the rest of the picture left clear)
-    const snow = (els: HTMLElement[], from: number, to: number, step: number) => {
-      if (!cx || !img) return;
-      measure(els);
-      const d = img.data;
-      const on = (x: number, y: number) => x >= 0 && y >= from && x < cw && y < to && y < ch && mask[y * cw + x];
-      const set = (x: number, y: number, k: number) => {
-        if (!on(x, y)) return;
-        const i = (y * cw + x) * 4, c = rgb[k];
-        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
-      };
-      for (let i = 3; i < d.length; i += 4) d[i] = 0;
-      for (let y = Math.max(0, from); y < Math.min(ch, to); y++) for (let x = 0; x < cw; x++) {
-        if (Math.random() < 0.08) continue;
-        const r = Math.random();
-        set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
-      }
-      // the zigzags: white, two blocks thick, a grey edge under them, rising a step at a time
-      for (const l of lines) {
-        const y0 = Math.floor((((l.y - step * ch * 0.09) % ch) + ch) % ch);
-        for (let x = 0; x < cw; x++) {
-          const ph = (x + step) % (2 * l.per), tri = ph < l.per ? ph : 2 * l.per - ph;
-          const y = y0 + Math.round((tri / l.per) * 2 * l.amp) - l.amp;
-          set(x, y, 3); set(x, y + 1, 3); set(x, y + 2, 2);
-        }
-      }
-      cx.putImageData(img, 0, 0);
-    };
     const coming0 = coming.filter((e) => !leaving.includes(e));
     for (const e of coming0) e.style.visibility = "hidden";
-    frame.append(cv); bwip();
-    // going: the snow climbs from the foot to the top over what's leaving, which wobbles
-    const N = SKEW_OUT.length;
-    SKEW_OUT.forEach((k, i) => later(i * T, () => { skew(leaving, k); snow(leaving, Math.round(ch * (1 - (i + 1) / N)), ch, i); }));
-    later(N * T, () => {
-      skew(leaving, 0);
+    tv(leaving, false, () => {
       swap();
-      for (const e of coming0) e.style.visibility = "";
-      // coming: the snow clears from the foot up off the new pieces, their wobble dying away
-      const M = SKEW_IN.length;
-      SKEW_IN.forEach((k, i) => later(i * T, () => { skew(coming, k); snow(coming, 0, Math.round(ch * (1 - (i + 1) / M)), N + i); }));
-      later(M * T, () => { skew(coming, 0); cv.remove(); });
+      tv(coming, true);
     });
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
-  const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
+  const TV_OFF = TV_MS;
   function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
