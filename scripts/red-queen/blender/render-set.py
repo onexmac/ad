@@ -112,6 +112,11 @@ def wood(name, base, dark, rough=.52, grain=.5, sheen=.18):
 BOX = wood('Boxwood', (.78, .55, .26), (.66, .43, .18), grain=.25)
 CRIMSON = wood('Crimson stain', (.74, .07, .02), (.56, .045, .014), rough=.55, grain=.2)
 EBONY = wood('Ebonised boxwood', (.016, .012, .010), (.008, .006, .005), rough=.48, grain=.2, sheen=.2)
+# two players, a crowned queen each, on par (Marcos, 19 Dec: "one have white red queen be a bit lighter and blacks be
+# darker crimson"): the same crimson stain, over boxwood it comes out scarlet, over ebonised wood garnet. The bead says
+# whose she is: boxwood for white, ebony for black.
+SCARLET = wood('Scarlet stain', (.88, .15, .05), (.70, .09, .03), rough=.55, grain=.2)
+GARNET = wood('Garnet stain', (.30, .022, .026), (.19, .012, .016), rough=.46, grain=.2, sheen=.24)
 
 # ---------- geometry ----------
 root = None; mat = None
@@ -689,6 +694,7 @@ if 'pieces' in WHAT:
     FRAMES = [('front', 0), ('left', -29), ('right', 31)]
     jobs = [('p', BOX, BOX, 'p'), ('r', BOX, BOX, 'r'), ('b', BOX, BOX, 'b'), ('n', BOX, BOX, 'n'),
             ('q', CRIMSON, BOX, 'red-q'),
+            ('q', SCARLET, BOX, 'red-q-light'), ('q', GARNET, EBONY, 'black-red-q'),
             ('q', BOX, BOX, 'q'),   # white's own queen, which the puzzles have had in 3D only; eva02's picker needs her sprite
             ('r', EBONY, EBONY, 'black-r'), ('b', EBONY, EBONY, 'black-b'), ('n', EBONY, EBONY, 'black-n'),
             ('q', EBONY, BOX, 'black-q')]
@@ -697,7 +703,7 @@ if 'pieces' in WHAT:
     for kind, m, accent, name in jobs:
         r = make(kind, m, accent); kids = list(r.children)
         for fr, angle in FRAMES:
-            if name.startswith('black-') and fr != 'front': continue
+            if (name.startswith('black-') or os.environ.get('RS_FRONT')) and fr != 'front': continue
             r.rotation_euler.z = math.radians(angle)
             shoot(kids, f'{name}-{fr}', shadow=fr == 'front')
         for c in kids: bpy.data.objects.remove(c, do_unlink=True)

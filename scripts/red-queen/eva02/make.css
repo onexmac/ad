@@ -23,9 +23,10 @@
 .mk .cell.carried .figure,.mk .cell.carried .shade{opacity:.25}
 
 /* the header: which sketch, and whether it is saved */
-.sk{display:flex;align-items:baseline;gap:8px;padding:6px 4px}
+.mk .top{white-space:nowrap}
+.sk{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:4px}
 .sk b{font:600 12px/1 var(--ui);letter-spacing:.16em;color:var(--ink)}
-.sk small{font:600 10px/1 var(--ui);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.sk small{font:600 8px/1 var(--ui);letter-spacing:.16em;color:var(--mute);text-transform:uppercase;min-height:8px}
 .sk small.warn{color:var(--crimson)}
 .mk .eva svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
@@ -33,17 +34,17 @@
    padding asks 11 of a key */
 .mk-bar{padding:8px}
 .picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.pick{position:relative;height:56px;border-radius:11px;display:block;transition:background .2s,box-shadow .2s;touch-action:none}
+.pick{position:relative;height:66px;border-radius:11px;display:block;transition:background .2s,box-shadow .2s;touch-action:none}
 .pick:active{background:var(--key)}
 .pick[aria-pressed="true"]{background:var(--key);box-shadow:inset 0 0 0 1.5px var(--crimson)}
 /* a piece in its key stands on a small square of its own, the board's sprite rules at a smaller size */
-.pick .pc{position:absolute;left:50%;bottom:7px;width:30px;height:calc(30px * var(--k));translate:-50% 0;container-type:size;pointer-events:none}
+.pick .pc{position:absolute;left:50%;bottom:21px;width:26px;height:calc(26px * var(--k));translate:-50% 0;container-type:size;pointer-events:none}
 .pick .pc .figure,.pick .pc .shade{transition:none}
 .pick .pc .shade{opacity:.7}
-.pick .pc.tile{border-radius:3px;background:var(--goal) 0 0/100% 100% no-repeat;bottom:14px}
-.pick svg.ic{position:absolute;left:50%;top:50%;width:24px;height:24px;translate:-50% -50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pick .pc.tile{border-radius:3px;background:var(--goal) 0 0/100% 100% no-repeat;bottom:24px}
+.pick svg.ic{position:absolute;left:50%;top:calc(50% - 7px);width:24px;height:24px;translate:-50% -50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .pick:disabled{opacity:.3}
-.pick .nm{position:absolute;left:0;right:0;top:5px;text-align:center;font:600 8px/1 var(--ui);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;pointer-events:none}
+.pick .nm{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 8px/1 var(--ui);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;pointer-events:none}
 
 /* a piece in the hand: the same sprite, a square's size, its foot a little above the finger */
 .held{position:fixed;z-index:50;pointer-events:none;container-type:size;translate:-50% -100%;filter:drop-shadow(0 10px 8px color-mix(in srgb,var(--drop) 40%,transparent))}
