@@ -55,9 +55,125 @@ The Cubes' (Marcos, 18 Dec: "Our changelog has to be funny like the cubes"): wha
 - **0.7.2** Nothing in the game selects as text: a long press or a sweep never selects the whole screen.
 - **0.7.5** The songs are andante (74 to 88 beats a minute, a little faster as you play): never a march.
 
+- **0.8.2** vvt: the box scrolls on under the status bar and off the screen's top. Never start a vvt page's scroller
+  below the status bar's padding: it reads as a mask at the top.
+
 Open:
 - vvv on the iPhone home screen: every screenshot so far shows iOS's own black bar above the page. Needs a look from an
   icon added after 0.2.5.
+
+## 1.0.2 · 2026-12-19 07:06
+
+**Claude:** Black studies faster now, and does its homework ahead. Its defence book for the next puzzle is written while you play this one, so it is usually waiting at the door. The thickest books still take a few seconds the first time. Black reads slowly; we are working on it.
+
+Came with 1.0.0's 200 puzzles: the biggest of them made black think for up to ten seconds before its first answer.
+
+- Black's table (the whole game solved backwards, which it defends from) is worked out by distance instead of sweeping
+  every position once per move: the same answers, and no longer the slow part.
+- The next puzzle's table is built in the background while the current one is played, by a second worker; a builder
+  still on a puzzle you left is stopped, and only this puzzle's table and the next one's are kept in memory.
+- Opening a big puzzle cold (straight from the box, not from the one before it) can still make black wait a few
+  seconds on your first move, longer on a phone.
+
+## 1.0.0 · 2026-12-19 07:06
+
+**Claude:** Two hundred puzzles. Ten chapters. Kinder has crayons, Grandmaster has a black queen behind a wall of stones. Every single one proved winnable against black's best, by a solver that does not get tired or bored, unlike the one writing this. (1.0.0 is where the count landed, not a milestone anyone named. Yet.)
+
+Asked by Marcos, 18 Dec: "Let's make 200 puzzles first sections are kinder. School. University. Then each section is by theme. And again it mixed up every 20 puzzles into a similar difficulty of a different variation. And then it bumps difficulty and add 4 more variants of similar difficulty."
+
+- 200 puzzles in ten chapters of twenty: Kinder, School, University, Pairs, Intrigue, Pressure, Crowds, Hunters,
+  Gridlock and Grandmaster. Each chapter is four themes of four puzzles, easiest first, and closes on a Mix of the four;
+  each chapter brings four new themes.
+- Every puzzle is a forced win (white wins whatever black does) with every white piece needed, proved on the whole game
+  from its start. They are made and laid out by `scripts/red-queen/puzzles` (`themes.mjs`, `gen.mjs`, `assemble.mjs`);
+  the nine made by hand on 17 Dec keep their places in their themes.
+- Difficulty is the moves the win takes and how narrow its way is. The chapters climb (medians 10.8, 15.5, 19.0, 21.6,
+  22.1, 23.1, 23.5, 25.6, 27.2), except Grandmaster, at 26.4 a little under Gridlock: its themes found the fewest
+  winnable setups.
+- The box shows each chapter's number and name, each theme's name over its row, and three-digit puzzle numbers; the
+  names have their Spanish.
+- Saved progress starts over (a new save): the old numbers don't fit the new puzzles.
+
+## 0.9.3 · 2026-12-19 07:06
+
+**Claude:** The band learned three new pieces: a minuet, a gavotte and a barcarolle, all in G, all with their own ending. Four times the songs to draw from. The flute player asked for a raise.
+
+Asked by Marcos, 18 Dec: "Let's quadruple the pool it can choose from."
+
+- Three new base pieces (minuet, gavotte, barcarolle), each with its A, B and ending sections. A puzzle's song picks a
+  base piece, a section from it, one from any of the four and an ending of its own piece: four times the songs there were.
+
+## 0.9.0 · 2026-12-19 07:06
+
+**Claude:** Once the pawn is crowned, the band exhales. The tune comes back slower, sunnier and sung longer, with a little celesta on the beats. She made it. The song knows. The black pieces are not invited to the reprise.
+
+Asked by Marcos, 18 Dec: "Also mood should feel calmer, slower joyful version of the main puzzle melody after we have a red queen."
+
+- With the red queen on the board, the tempo eases to four fifths of the song's over a few seconds, never a jump.
+- The left hand keeps its gait but never gets busy: no shaker, no pizzicato.
+- No wandering and no minor, even with black about: the tune is held longer, a touch softer, and the celesta rings its
+  beats an octave up. The fanfare plays as before when she reaches the red square.
+
+## 0.8.8 · 2026-12-19 07:06
+
+**Claude:** The music now watches the board. Stay on the pawn's road and the tune plays straight. Wander off and so does the tune. Let black eye the road, or a block get ready to pop, and a small cloud rolls over the song. Mild suspense. Nobody faints.
+
+Asked by Marcos, 18 Dec: "Song. Main tune lives on the pawn path, we should mixed it up when action happens on other squares, when a black threatens a square for the pawn or a block is about to burst the tune should switch up a little bit into a slightly tense melody (not too much, more like mild suspense)."
+
+- The pawn's path is the column ahead of it (the queen's, the way to the red square). A move off it makes the tune
+  wander a third higher over the same chords, its notes on the beat pulled to the chord.
+- A black piece attacking a square of the path, or a block rising on the next move, turns the song to its minor: the
+  third and sixth of the key go down a half step, the leading tone stays. The tune plays a little softer over a quiet
+  timpani heartbeat, and the celesta rests.
+- Each change comes in on the next beat, and only while a puzzle is played.
+
+## 0.8.6 · 2026-12-19 07:06
+
+**Claude:** These notes were too polite. Every one has been rewritten by someone who has read The Cubes' changelog. Twice. Including this one, recursively.
+
+Asked by Marcos, 18 Dec: "Our changelog has to be funny like the cubes."
+
+- Every entry's opening line rewritten in the voice of early game-dev release notes, the joke after the plain fact; the
+  rule is written into this file's head.
+
+## 0.8.5 · 2026-12-19 07:06
+
+**Claude:** Next is gold now. Not orange. Gold. We checked with the jeweller.
+
+Asked by Marcos, 18 Dec: "Next has to be the accent color, what is it an orange?"
+
+- The Next key wears the accent: gold (#C08A24 in light, #E2B04A in dark), with its text in the colour that sits on gold.
+
+## 0.8.4 · 2026-12-19 07:06
+
+**Claude:** Changing the language now flips every word like a station board. Out right to left, in left to right. Quietly: we asked the flaps not to clack.
+
+Asked by Marcos, 18 Dec: "And the change language should flap out the text right to left"
+
+- On a language change each word flaps out from its last letter to its first, then the new one flaps in from its
+  first; turning letters keep to their own kind (capitals, small letters, figures) so none spills over its neighbour.
+- The menu's keys refit their widths once the new words have landed.
+
+## 0.8.3 · 2026-12-19 07:06
+
+**Claude:** Losing still sighs, but now in time. It waits for the next beat and walks down in the puzzle's own left-hand gait: a waltz sighs in three. Very dignified, for a loss.
+
+Asked by Marcos, 18 Dec: "The losing jingle should match the rythm of each puzzle."
+
+- The losing figure starts on the next beat, at the song's tempo, its notes spaced in the gait of the puzzle's left
+  hand (waltz, broken chord, Alberti or chorale): a falling line from a chord tone, with a soft piano root under its
+  last note.
+
+## 0.8.2 · 2026-12-19 07:06
+
+**Claude:** The box no longer stops at an invisible ceiling. The puzzles scroll up under the clock and off the top of the glass, the way a tall frame should. The ceiling has been fired.
+
+- **Bug fix.** Marcos, 18 Dec, on an iPhone screenshot: "No mask frame on top, content just flushes away from the screen"
+  - Cause: the frame runs to the screen's top (vvt) and keeps the status bar's height as padding, and the box scrolled
+    inside that padding, so the puzzles were cut by a flat band under the status bar.
+  - Don't: let a vvt page's scroller start below the status bar's padding; it reads as a mask at the top.
+- The box reaches up through the padding and pads its own content back down, so it scrolls on under the status bar and
+  off the screen's edge.
 
 ## 0.8.1 · 2026-12-18 09:15
 
