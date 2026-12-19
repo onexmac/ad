@@ -264,20 +264,24 @@ export const LOOK = cubes;
  * Sr. Cubo's app icon: one whole cubo in the keys' honey, laughing (Marcos, 19 Dec: "Let's change the iOS icon let's
  * have it be a whole cubo"), filling the icon to its edges, its outline the icon's own corner drawn in pixels (Marcos,
  * 19 Dec: "iOS icon has to follow in pixel form the apple radius"). 64 pixels square, each a sixteenth of the 1024
- * icon. iOS rounds the icon at about 22.37 % of its side; the cubo's rows run out to that curve, a touch inside it so
- * the mask never cuts the outline, its stairs the outline, its bevels following them in.
+ * icon. iOS rounds the icon at about 22.37 % of its side; the cubo stands P pixels in from the edges (Marcos, 19 Dec:
+ * "a little more padding between cubo and the borders of the iOS icon, keep the curves tho"), its corner the icon's
+ * drawn in by that gap (harmonics: the same centre, R − P), its rows running out to that curve, its stairs the
+ * outline, its bevels following them in.
  */
 export function iconSvg() {
-  const N = 64, R = N * 0.2237 + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
+  const N = 64, P = 4, R = N * 0.2237 - P + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
   const inMask = (x: number, y: number) => {
-    if (x < 0 || y < 0 || x >= N || y >= N) return false;
-    const cx = Math.min(Math.max(x + 0.5, R), N - R), cy = Math.min(Math.max(y + 0.5, R), N - R);
+    if (x < P || y < P || x >= N - P || y >= N - P) return false;
+    const cx = Math.min(Math.max(x + 0.5, P + R), N - P - R), cy = Math.min(Math.max(y + 0.5, P + R), N - P - R);
     return Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= R - 0.5;
   };
   // each row as a cube's (the readout's, its flat front stretched to the height), laid between that row's ends on the
   // curve: its edge pixels at the ends, without the cube's own little cut corners, which the curve takes over
-  const ROWS = [...ROWS_B.slice(0, 7), ...Array.from({ length: N - 18 + 9 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
-  const grid = ROWS.map(([l, m, r], y) => {
+  const ROWS = [...ROWS_B.slice(0, 7), ...Array.from({ length: N - 2 * P - 18 + 9 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
+  const pad = Array.from({ length: P }, () => ["", "", ""]);
+  const grid = [...pad, ...ROWS, ...pad].map(([l, m, r], y) => {
+    if (y < P || y >= N - P) return ".".repeat(N);
     let xl = 0; while (xl < N && !inMask(xl, y)) xl++;
     const xr = N - 1 - xl, L = l.replace(/^\.+/, ""), Rr = r.replace(/\.+$/, "");
     return ".".repeat(xl) + L + m.repeat(Math.max(0, xr - xl + 1 - L.length - Rr.length)) + Rr + ".".repeat(xl);
@@ -290,7 +294,7 @@ export function iconSvg() {
     const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => out(x + dx, y + dy));
     return tone[edge ? "D" : grid[y][x]];
   });
-  body += rects(lowFace("happy", N, N, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H });
+  body += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P);
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
