@@ -269,25 +269,25 @@ export const LOOK = cubes;
  * drawn in by that gap (harmonics: the same centre, R − P), its rows running out to that curve, its stairs the
  * outline, its bevels following them in.
  */
-export function iconSvg(round = false) {
+/** How far the icon's highlight line drops at its ends, in the icon's pixels. */
+export const ICON_DROP = 3;
+export function iconSvg(round = false, drop = ICON_DROP) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
-  // (Marcos, 19 Dec: "remove the outer pixel border of the iOS icon. Let's do that part vector"). Inside, pixels: its
-  // top in light, the line where the top meets the front, the front, his face. round: the same curve drawn here, for
-  // the icons no one masks (icon.png).
-  const N = 60, P = 4, k = SHADES.gold;
-  const band = (y: number) => (y < 4 ? k.L : y === 4 ? k.H : k.M);
-  let pix = "";
-  for (let y = 0; y < N; y++) if (y === 0 || band(y) !== band(y - 1)) {
-    let h = 1; while (y + h < N && band(y + h) === band(y)) h++;
-    pix += `<rect y="${y}" width="${N}" height="${h}" fill="${band(y)}"/>`;
-  }
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P);
-  const R = +(N * 0.2237).toFixed(3);
-  const body = round
-    ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${R}"/></clipPath><g clip-path="url(#sc-icon-r)" shape-rendering="crispEdges">${pix}</g>`
-    : `<g shape-rendering="crispEdges">${pix}</g>`;
+  // (Marcos, 19 Dec: "remove the outer pixel border of the iOS icon. Let's do that part vector"). The line where the
+  // top meets the front is vector too, edge to edge, flat across and bending down a little into each corner, the top in
+  // light above it ("curve a little bit the highlight line of the face border so it feels right"; "In vector and all
+  // the way"). Only his face is pixels. round: the icon's curve drawn here, for the icons no one masks (icon.png).
+  const N = 60, P = 4, k = SHADES.gold, Y = 4.5, C = +(N * 0.2237).toFixed(3);
+  // (the line's middle on the old pixel row; each end a quarter of an ellipse, the corner's width across, drop down)
+  const line = `M0 ${Y + drop}A${C} ${drop} 0 0 1 ${C} ${Y}H${N - C}A${C} ${drop} 0 0 1 ${N} ${Y + drop}`;
+  let pix = `<rect width="${N}" height="${N}" fill="${k.M}"/>`
+    + `<path d="${line}V0H0Z" fill="${k.L}"/>`
+    + `<path d="${line}" fill="none" stroke="${k.H}" stroke-width="1"/>`
+    + '<g shape-rendering="crispEdges">';
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P) + "</g>";
+  const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 

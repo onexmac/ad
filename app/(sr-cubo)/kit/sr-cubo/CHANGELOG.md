@@ -57,6 +57,16 @@ From the lab, before the first push:
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
 
+## 0.7.1 · 2026-12-19 11:36
+
+**Claude:** The icon's top edge learned some manners: it bows into the corners instead of running straight into them. Drawn as a real curve, not a staircase.
+
+Asked by Marcos, 19 Dec: "Can we curve a little bit the highlight line of the face border so it feels right", then, of three pixel bends: "Nooo. In vector and all the way, c is closer".
+
+- The white line where the cubo's top meets its front is vector now, edge to edge: flat across the middle, each end a quarter of an ellipse bending down 3 of the icon's pixels into the corner, where iOS's curve cuts it off.
+- The light top above it is vector too, following the same line. Only his face is pixels.
+- Tried in the lab as pixel bends first (round the corner, half of it, a flat drop), then in vector with three drops (2, 3, 4.5); 3 went out.
+
 ## 0.7.0 · 2026-12-19 11:30
 
 **Claude:** The icon took off its pixel belt. The cubo now fills the whole tile and iOS rounds the corners with its own smooth curve; only the face and the top's light stay in pixels.
