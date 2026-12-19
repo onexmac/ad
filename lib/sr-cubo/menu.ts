@@ -194,9 +194,36 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const lamp = (which: "cargo" | "flip", v: boolean) => {
     on[which] = v;
     (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
-    // (both stay put at their size: the one in hand lit, the other dimmed, in steps)
-    if (which === "flip") stage.classList.toggle("sc-flipped", v);
+    if (which === "flip") swapBoards(v);
   };
+  // Flip swaps the boards, each at its own size (Marcos, 19 Dec: "Dude truck from behind like before! Shrink fade out
+  // into the back of the warehouse and the warehouse up and fade in grow from below the warehouse"): the truck shrinks
+  // and fades toward the warehouse, behind it; the warehouse slides to its new place; the truck grows in on its other
+  // side, out of it. Back the same way round (both ways)
+  let swapT: number[] = [], swapA: Animation[] = [];
+  function swapBoards(v: boolean) {
+    if (stage.classList.contains("sc-flipped") === v) return;
+    swapT.forEach(clearTimeout); swapA.forEach((a) => a.cancel()); swapT = []; swapA = [];
+    const toward = (v ? 1 : -1) * Math.round(truck.offsetHeight * 0.3);   // from where the truck is, to the warehouse
+    truck.style.zIndex = "0";
+    swapA.push(truck.animate([{ opacity: 1, scale: "1", translate: "0 0" }, { opacity: 0, scale: "0.6", translate: `0 ${toward}px` }],
+      { duration: 200, easing: "steps(5, end)", fill: "forwards" }));
+    swapT.push(window.setTimeout(() => {
+      truck.style.transition = "none";
+      stage.classList.toggle("sc-flipped", v);
+      void truck.offsetWidth;
+      truck.style.transition = "";
+    }, 200));
+    swapT.push(window.setTimeout(() => {
+      swapA.forEach((a) => a.cancel());
+      swapA = [truck.animate([
+        { opacity: 0, scale: "0.6", translate: `0 ${-toward}px` },
+        { opacity: 1, scale: "1.03", translate: "0 0", offset: 0.75 },
+        { opacity: 1, scale: "1", translate: "0 0" },
+      ], { duration: 300, easing: "steps(8, end)" })];
+      swapT.push(window.setTimeout(() => { truck.style.zIndex = ""; }, 300));
+    }, 200 + 300));
+  }
   const refuse = () => { buzz.error(); clack(0.6, true); coachBox.classList.remove("sc-nudge"); void coachBox.offsetWidth; coachBox.classList.add("sc-nudge"); };
   cargo.key.addEventListener("click", () => { wake(); if (!game.allows("cargo")) { refuse(); return; } buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
   flip.key.addEventListener("click", () => {
@@ -778,16 +805,20 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       slot.style.width = `${ship.wrap.offsetWidth}px`;
       track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
       // the two panels' places: the truck over the warehouse, smaller, on a whole pixel, the pair in the middle of the
-      // stage; Flip moves neither (as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
+      // stage; Flip swaps their places, sizes kept (as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
       const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
       const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
       const TH = truck.offsetHeight, PH = panel.offsetHeight, roomT = (S - PH - G) / TH;
       const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
       const top = snap(Math.max(0, (S - PH - G - TH * bt) / 2));
       truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
-      // (its bed over the warehouse, edge to edge at the same pixel; the gauge out to the right)
-      truck.style.setProperty("--bl", `${-snap((panel.offsetWidth * bt) / 2)}px`);
+      // (in the middle, over the warehouse's middle, gauge and all, its edge on a whole pixel: Marcos, 19 Dec, "And
+      // center the truck with the warehouse"; it scales about its top middle)
+      const L = stage.clientWidth / 2, TW = truck.offsetWidth;
+      truck.style.setProperty("--bl", `${Math.round((L - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2}px`);
       panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
+      // (flipped: the warehouse up top, the truck below it)
+      panel.style.setProperty("--fy2", `${top}px`); truck.style.setProperty("--by2", `${snap(top + PH + G)}px`);
       // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
       const ty = snap(Math.max(0, (S - panel.offsetHeight) / 2));
       panel.style.setProperty("--ty", `${ty}px`);
