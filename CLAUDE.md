@@ -74,8 +74,20 @@
     `npm i --no-save esbuild@0.24.2`, then
     `node scripts/updatr/artifact/build.mjs <outDir>`, and publish `updatr.html`
     with its `img/` files, and its `covers/` ones when an issue has a cover clip.
+- **Checklist** (Marcos, 18 Dec, dogma): `docs/checklist.md` before anything
+  else in a session that touches an app, and its preflight before a build
+  reaches him. Gates hold Claude to it (`scripts/eva/gate.mjs`): app code
+  can't be written until the checklist was read, and an app's artifact can't
+  go out until that file passed `node scripts/eva/preflight.mjs <slug> <file>`.
+  The hooks load from the session's settings, not this repo's (sessions run
+  from the folder above both repos): `node scripts/eva/install-hooks.mjs` puts
+  them there; `/magi0s` runs it at boot.
 - New app? Read `docs/ux-playbook.md` first: the UX learnings from Updatr
   (principles, patterns with their code and values, iOS traps, QA).
+- **Canvas** (Marcos, 18 Dec): where things are placed freely, they snap to a
+  grid and never overlap (one that grows pushes its neighbour; one let go
+  takes the nearest free place), and there is one focus, so one caret on
+  screen (playbook, Principles 10 and 11; Cal35 is the worked case).
 - **harmonics** (Eva lingo: the sync between pilot and Eva, the most
   important thing). The first check on any UI, and the mistake Claude makes
   most: every corner that sits inside another corner is drawn from it, never
@@ -164,6 +176,12 @@
   centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
+- **LCL** (Eva lingo: Liquid Center Link; Marcos, 18 Dec: "it is volume that
+  centers"). Centring is by volume: the ink's, and the space it makes around
+  it, weighed by area on every side, never by the box or by equal distances.
+  A shape inside a container sits on the container's area centre (`lcl()` in
+  `lib/lcl.ts`), then is checked by eye. core weighs the ink; LCL is the whole
+  rule. Cal35's delete key is the worked case (playbook, Principles 8).
 - **eva01** and **eva02** (Eva lingo; once the Sidecar and the Sidebar,
   Marcos, 1 Dec): an app's labs, builds for trying things before they reach
   the app. Each is shown as an artifact (the `dummy` way, whatever the mode),
@@ -211,6 +229,14 @@
   is cut (a footer with a button, a fixed bar), a line marks the cut,
   so the content reads as sliding under it. It need not reach the edges
   (playbook, "Layout and chrome").
+- **Strips** (Marcos, 18 Dec: "Don't mask scrolls like that. Look how I like
+  to do it on other apps"): whatever scrolls sideways runs to the edges of the
+  surface it sits on (the card, the frame, the screen), with its first item on
+  the layout's gutter by padding inside the scroller, so it slides off under
+  that edge. Never a strip boxed in mid-layout, cut by a line, a fade or a
+  mask; the line above is for chrome, not for strips. If a strip can't reach
+  the edges where it is, it gets its own row. Preflight checks it (playbook,
+  "Layout and chrome"; KPI's chips and Cal35's version tags).
 - Outlines and zoom: a key's ring or drop shadow sits outside its box, so an
   `overflow: hidden` ancestor clips it into an uneven stroke; give the wrapper
   a padded rim, taken back with a negative margin. Check edges and corners in

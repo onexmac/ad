@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "./sheet.css";
+@source "../../../../components/cal35";
+@source "../../../../components/vvv";
+
+/* Cal35: a calculator on an open canvas, reading Adelante's data with its metadata.
+   VOICE: a site office's tool: plain, exact, calm. Hunny's air, not its warmth.
+   PICTURE: a paper canvas in a tall rounded frame on black (vvt); Red Queen's chrome, a floating bar at the foot.
+   TYPE: Inter, tabular figures for every number; JetBrains Mono for the small labels.
+   COLOUR: the AD Visual file. Paper and ink; the grey keys and slate operators of its Graveyard frames;
+           Adelante green (the brick) for a number that came from the system; blue for a link. Tokens below.
+   LAYOUT: the canvas scrolls both ways inside the frame; everything you touch sits at the bottom. */
+
+:root {
+  --paper: #f7f7f4;
+  --ink: #191c22;
+  --mute: #868b93;
+  --faint: #b9bcc1;
+  --line: #e2e3de;
+  --panel: #ffffff;
+  --key: #eef0ec;
+  --key-edge: #dcdfd8;
+  --slate: #4b525c;
+  --on-slate: #ffffff;
+  --green: #add010;
+  --green-hi: #d6ec6a; /* the brick's lit top */
+  --green-deep: #91ab25;
+  --green-ink: #5c7000;
+  --green-soft: #f1f8cf;
+  --blue: #2f7cf6;
+  --blue-soft: #e6effe;
+  --halo: rgb(47 124 246 / .2);
+  --amber: #b97a00;
+  --amber-soft: #fdf0d2;
+  --red: #d9482b;
+  --drop: 25 28 34;
+  --ui: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body { background: #000; }
+
+.cal-frame { background: var(--paper); overflow: hidden !important; }
+.cal { position: relative; height: 100%; display: flex; flex-direction: column; font-family: var(--ui); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+.cal-card { display: contents; } /* the canvas and its label: a card of its own only when inverted (below) */
+
+/* ----- top: Red Queen's label, and the bench ----- */
+.cal-top { flex: none; padding: 10px 18px 0; position: relative; z-index: 4; }
+.cal-label { display: flex; align-items: center; gap: 10px; height: 34px; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.cal-label i { flex: 1; height: 1px; background: var(--line); }
+.cal-demo, .cal-eva { font: 600 9.5px/1 var(--mono); letter-spacing: .16em; padding: 5px 8px; border-radius: 9px; }
+.cal-demo { background: var(--amber-soft); color: var(--amber); }
+.cal-eva { border: 1px solid var(--line); color: var(--mute); }
+.cal-bench { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.cal-bench span { font: 600 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--faint); flex: none; }
+.cal-bench button { flex: none; font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--key-edge); background: transparent; }
+.cal-snaphead { display: flex; align-items: center; gap: 10px; height: 34px; }
+.cal-back { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; background: var(--key); color: var(--ink); flex: none; }
+.cal-snapname { font: 600 15px/1.2 var(--ui); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* the name gives way, with an ellipsis, to the version tags */
+.cal-snapname.two { display: flex; flex-direction: column; gap: 3px; line-height: 1.1; flex: none; } /* the model name is short: it keeps its width, the tags scroll */
+.cal-snapname.two small { font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+/* a sideways strip runs to the card's edges, its first chip on the header's gutter by padding inside the scroller: the card's edge is the only cut, never a line or a box in mid-layout (CLAUDE.md, Strips) */
+.cal-strip { margin-inline: -18px; padding-inline: 18px 0; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 18px; overscroll-behavior-x: contain; }
+.cal-strip::-webkit-scrollbar { display: none; }
+.cal-strip::after { content: ""; flex: none; width: 12px; } /* the end gutter (12 + the 6 gap): Safari drops a scroller's end padding */
+.cal-versions { display: flex; gap: 6px; margin-top: 8px; padding-block: 1px; }
+.cal-versions > :first-child { margin-left: auto; } /* few tags sit at the right, under the dots; more scroll from there */
+
+/* ----- the canvas ----- */
+.cal-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; isolation: isolate; } /* what flies on the canvas (a link, its arrow) passes under the bar, never over it */
+.cal-scroll::-webkit-scrollbar { display: none; }
+.cal-board { position: relative; touch-action: pan-x pan-y; padding-bottom: 360px; }
+.cal-board.snapping { cursor: crosshair; }
+.cal-hint { position: absolute; left: 24px; top: 40px; font: 400 15px/1.5 var(--ui); color: var(--faint); pointer-events: none; }
+
+.cal-line { position: absolute; left: 0; top: 0; padding: 6px; margin: -6px; border-radius: 15px; transition: background .2s; } /* harmonics, solved for the outer: its tokens' own 9 + the 6 gap = 15. Its place is a transform (motion values): a spring carries it to its row, a move drag writes it from the finger */
+.cal-line.moving { will-change: transform; }
+.cal-line.active { background: color-mix(in srgb, var(--blue-soft) 55%, transparent); }
+.cal-line.moving { background: var(--panel); box-shadow: 0 12px 28px rgb(var(--drop) / .14); z-index: 5; }
+/* the label sits in the gap above its row, so every row lines up on the grid with or without one */
+.cal-linelabel { position: absolute; left: 10px; bottom: calc(100% - 2px); font: 500 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); white-space: nowrap; pointer-events: none; }
+.cal-row { display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 500 22px/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cal-op { color: var(--mute); font-weight: 400; padding: 0 1px; }
+.cal-num { position: relative; padding: 4px 3px; border-radius: 9px; touch-action: none; }
+.cal-num.editing { background: var(--panel); box-shadow: 0 0 0 1.5px var(--blue); }
+/* a number tapped and not yet typed into is selected whole: the first key replaces it. One shape, nothing nested */
+.cal-num.editing.fresh { background: var(--blue-soft); }
+.cal-caret { display: inline-block; width: 2px; height: 22px; margin-left: 1px; vertical-align: -3px; background: var(--blue); animation: cal-blink 1s steps(1) infinite; }
+@keyframes cal-blink { 50% { opacity: 0; } }
+.cal-empty { display: inline-flex; height: 30px; align-items: center; }
+.cal-ref { touch-action: none; padding: 4px 8px; border-radius: 9px; background: var(--blue-soft); color: var(--blue); }
+.cal-cap { touch-action: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border-radius: 9px; background: var(--green-soft); color: var(--ink); position: relative; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); }
+.cal-cap.frozen { background: #eceef0; box-shadow: inset 0 0 0 1px var(--key-edge); }
+.cal-cap.frozen svg { color: var(--slate); }
+.cal-src { font: 700 9px/1 var(--mono); letter-spacing: .08em; padding: 4px 4px; border-radius: 5px; background: var(--green); color: var(--ink); }
+.cal-cap.frozen .cal-src { background: var(--slate); color: var(--on-slate); }
+.cal-driftmark { position: absolute; left: 0; top: calc(100% + 4px); font: 600 10.5px/1 var(--mono); font-style: normal; color: var(--amber); background: var(--amber-soft); padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+.cal-cap.drift { box-shadow: inset 0 0 0 1.5px var(--amber); }
+.cal-eq { color: var(--mute); font-weight: 400; padding: 4px 4px; cursor: grab; touch-action: none; border-radius: 9px; }
+.cal-res { font-weight: 650; padding: 4px 8px; border-radius: 9px; touch-action: none; cursor: grab; transition: background .2s, color .2s, box-shadow .2s; }
+.cal-res.picked, .cal-handle.picked { background: var(--ink); color: var(--paper); }
+.cal-res.lifted { opacity: .35; }
+.cal-handle { width: 22px; height: 22px; border-radius: 11px; background: var(--key); box-shadow: inset 0 0 0 1px var(--key-edge); touch-action: none; position: relative; }
+.cal-handle::after { content: ""; position: absolute; inset: 7px; border-radius: 4px; background: var(--faint); }
+.cal-handle.picked::after { background: var(--paper); }
+.cal-ghost { translate: -50% 0; position: absolute; z-index: 9; pointer-events: none; font: 650 22px/1 var(--ui); font-variant-numeric: tabular-nums; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); box-shadow: 0 14px 30px rgb(var(--drop) / .28); }
+
+.cal-snap { position: absolute; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--panel); box-shadow: 0 1px 0 var(--key-edge), 0 8px 22px rgb(var(--drop) / .08); border: 1px solid var(--line); }
+.cal-snap-ic { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: var(--slate); color: var(--on-slate); } /* harmonics: 16 − 1 − 8 = 7, under half of 16, so 8; its own 9 */
+.cal-snap-tx { display: flex; flex-direction: column; gap: 5px; }
+.cal-snap-tx b { font: 600 15px/1 var(--ui); }
+.cal-snap-tx span { font: 500 11px/1 var(--mono); color: var(--mute); }
+.cal-snaprect { position: absolute; border: 1.5px dashed var(--slate); background: color-mix(in srgb, var(--green) 10%, transparent); border-radius: 12px; pointer-events: none; z-index: 3; }
+
+.cal-banner { position: absolute; left: 14px; right: 14px; top: 58px; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--slate); color: var(--on-slate); font: 500 13px/1.2 var(--ui); }
+.cal-banner button { padding: 8px 12px; border-radius: 7px; background: rgb(255 255 255 / .14); font: 600 12px/1 var(--ui); }
+.cal-toast { position: absolute; left: 50%; translate: -50% 0; top: 58px; z-index: 7; max-width: calc(100% - 40px); padding: 10px 14px; border-radius: 14px; background: var(--ink); color: var(--paper); font: 500 13px/1.3 var(--ui); box-shadow: 0 10px 24px rgb(var(--drop) / .25); animation: cal-in .32s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes cal-in { from { opacity: 0; scale: .92; } }
+
+/* ----- menu: Tydlig's, so it feels at home. A dark strip of segments over the item, its point on it ----- */
+.cal-scrim { position: fixed; inset: 0; z-index: 8; }
+.cal-menu { position: fixed; z-index: 9; translate: 0 -100%; filter: drop-shadow(0 10px 22px rgb(var(--drop) / .28)); animation: cal-pop .32s cubic-bezier(.3, 1.35, .5, 1); max-width: calc(100vw - 16px); }
+.cal-menu.below { translate: 0 0; }
+.cal-menu::after { content: ""; position: absolute; left: var(--tip); top: 100%; width: 16px; height: 9px; translate: -50% -1px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.cal-menu.below::after { top: auto; bottom: 100%; translate: -50% 1px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+@keyframes cal-pop { from { opacity: 0; scale: .7; } }
+.cal-menu-in { display: flex; height: 46px; border-radius: 12px; background: var(--ink); overflow-x: auto; scrollbar-width: none; }
+.cal-mi { flex: none; min-width: 48px; height: 46px; padding: 0 13px; display: grid; place-items: center; color: #fff; border-left: 1px solid rgb(255 255 255 / .16); transition: background .15s; }
+.cal-mi:first-child { border-left: 0; }
+.cal-mi.word { font: 500 16px/1 var(--ui); padding: 0 18px; }
+.cal-mi svg { width: 21px; height: 21px; }
+.cal-mi:active { background: rgb(255 255 255 / .14); }
+.marked { box-shadow: 0 0 0 1.5px var(--blue) !important; } /* the ring follows the element's own corner, never a radius of its own */
+
+/* ----- the bar: Red Queen's chrome; the keypad and the sheets it becomes ----- */
+.cal-bar { position: absolute; left: 8px; right: 8px; bottom: calc(8px + var(--vvv-kb, 0px)); z-index: 6; border-radius: 20px; background: color-mix(in srgb, var(--panel) 97%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(var(--drop) / .12); overflow: hidden; } /* height: a spring (motion), not a CSS timeline. No blur: repainting it under a moving bar cost frames, and at 97% nothing shows through. No transition on transform: the finger owns it */
+.cal-bar-in { padding: 6px 8px 8px; }
+.cal-swap { animation: cal-fade .3s ease; }
+@keyframes cal-fade { from { opacity: 0; } }
+.cal-grip { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); margin: 0 auto 7px; touch-action: none; position: relative; }
+.cal-grip::before { content: ""; position: absolute; inset: -12px -30px; } /* a finger-sized hold */
+/* on the keypad the grip is its page dots: three pills, the page you're on the long one */
+.cal-grip:has(i) { background: none; display: flex; justify-content: center; gap: 4px; }
+.cal-grip i { display: block; height: 5px; border-radius: 3px; background: var(--key-edge); }
+
+/* ----- Calcbot's keypad: the tape, the keys and more keys on one strip that lands on a page ----- */
+.cal-pad { overflow: hidden; touch-action: pan-y; }
+.cal-pages { display: flex; }
+.cal-page { flex: none; width: 100%; position: relative; }
+.cal-key sup { font-size: .58em; vertical-align: .62em; line-height: 0; margin-left: 1px; }
+.cal-key-tc { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cal-key-tc small { font: 600 8.5px/1 var(--mono); letter-spacing: .06em; color: var(--mute); }
+.cal-fn { padding: 0; margin-right: -5px; }
+.cal-pct { padding: 0; margin-left: -6px; }
+
+.cal-tape { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.cal-tape-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding: 4px 0; } /* the lines above and below mark where the list is cut */
+.cal-tape-list::-webkit-scrollbar { display: none; }
+.cal-tape-list > :first-child { margin-top: auto; } /* newest at the foot, by the search bar */
+.cal-tape-empty { font: 400 13px/1.45 var(--ui); color: var(--mute); padding: 10px 8px; text-align: center; }
+.cal-tape-row { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 11px; background: var(--key); text-align: left; transition: transform .12s; }
+.cal-tape-row:active { transform: scale(.98); }
+.cal-tape-l { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cal-tape-l small { display: flex; align-items: center; gap: 6px; font: 500 10px/1 var(--mono); letter-spacing: .04em; color: var(--mute); }
+.cal-tape-l small .cal-src { padding: 3px 4px; font-size: 8px; }
+.cal-tape-l > span { font: 500 13px/1.2 var(--ui); color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.cal-tape-row em { flex: none; font: 650 19px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cal-tape-foot { flex: none; display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cal-tape-find { flex: 1; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 11px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--key-edge); color: var(--mute); }
+.cal-tape-find:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.cal-tape-find input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 16px/1 var(--ui); color: var(--ink); user-select: text; -webkit-user-select: text; }
+.cal-tape-bc { flex: none; height: 44px; padding: 0 14px; border-radius: 11px; background: var(--green); box-shadow: inset 0 -2px 0 var(--green-deep); font: 600 13px/1 var(--ui); color: var(--ink); }
+.cal-folded { display: flex; align-items: center; gap: 10px; }
+.cal-folded .cal-key { width: 54px; height: 44px; flex: none; }
+.cal-folded span { flex: 1; font: 400 12.5px/1.3 var(--ui); color: var(--mute); text-align: center; }
+.cal-close { display: block; width: 100%; height: 46px; margin-top: 8px; border-radius: 11px; background: var(--key); font: 600 13px/1 var(--ui); letter-spacing: .04em; color: var(--ink); }
+
+/* Tydlig's keypad in Cal35's dress: a header row of quieter keys (brackets, search, delete) with ÷ at its end, heading
+   the operations; under it the digits in three columns, and × − + = in the fourth, as tall as the digits' rows and
+   = a tad taller (1.15), so the column and the digits end together */
+.cal-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } /* minmax(0): a long key (a function's name) never widens its column into the next */
+.cal-keys-head { display: contents; }
+.cal-keys-body { grid-column: 1 / 4; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cal-keys-ops { grid-column: 4; grid-row: 2; display: flex; flex-direction: column; gap: 6px; }
+.cal-keys-ops .cal-key { height: auto; flex: 1 1 0; min-height: 0; }
+.cal-keys-ops .cal-key.eq { flex-grow: 1.15; }
+.cal-key { height: 50px; border-radius: 11px; background: var(--key); box-shadow: inset 0 -1px 0 var(--key-edge); font: 500 22px/1 var(--ui); color: var(--ink); display: grid; place-items: center; transition: transform .12s, background .15s; } /* harmonics: 20 − 1 − 8 = 11 */
+.cal-key:active { transform: scale(.95); }
+.cal-key { position: relative; }
+.cal-key::after { content: ""; position: absolute; inset: -3px; border-radius: 14px; border: 3px solid var(--halo); opacity: 0; pointer-events: none; transition: opacity 180ms ease-out 120ms; } /* the press contract's halo (Losa Flotante): in 80 ms, held 120, out 180. harmonics: around a key of 11, 3 out = 14; 3 a side meets the next halo in the 6 gap, never over it */
+.cal-key.down::after { opacity: 1; transition: opacity 80ms ease-out; }
+.cal-key.op { background: var(--slate); color: var(--on-slate); box-shadow: none; font-size: 24px; }
+.cal-key.eq { background: var(--green); color: var(--ink); box-shadow: inset 0 -2px 0 var(--green-deep); font-weight: 600; font-size: 24px; }
+.cal-key.fn { color: var(--slate); font-size: 19px; }
+.cal-key.find { color: var(--slate); }
+.cal-keys-head > .cal-key, .cal-keys-pair > .cal-key { height: 44px; }
+/* the brackets, each its own key, share the first place of the header */
+.cal-keys-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* ± as Tydlig writes it: + over the slash, − under it */
+.cal-pm { display: inline-flex; align-items: center; font-size: 20px; letter-spacing: -.02em; }
+.cal-pm sup, .cal-pm sub { font-size: .72em; line-height: 0; }
+.cal-pm sup { vertical-align: .55em; margin-right: -1px; }
+.cal-pm sub { vertical-align: -.35em; margin-left: -1px; }
+.cal-key.head { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; }
+
+.cal-sheet-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.2 var(--ui); padding: 2px 4px 10px; }
+.cal-search { display: flex; flex-direction: column; gap: 10px; }
+.cal-input { width: 100%; resize: none; padding: 12px; border-radius: 11px; border: 1px solid var(--key-edge); background: var(--panel); font: 400 16px/1.35 var(--ui); color: var(--ink); outline: none; user-select: text; -webkit-user-select: text; }
+.cal-input:focus { border-color: var(--blue); }
+.cal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-chip { padding: 7px 10px; border-radius: 9px; background: var(--key); font: 500 12px/1 var(--ui); color: var(--ink); box-shadow: inset 0 0 0 1px var(--key-edge); white-space: nowrap; }
+.cal-chip.on { background: var(--slate); color: var(--on-slate); box-shadow: none; }
+.cal-found { display: flex; flex-direction: column; gap: 6px; }
+.cal-hit { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 11px; background: var(--green-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent); text-align: left; }
+.cal-hit span { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.cal-hit b { font: 600 14px/1 var(--ui); }
+.cal-hit small { font: 500 10.5px/1.2 var(--mono); color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
+.cal-hit em { font: 650 18px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
+.cal-primary { height: 48px; border-radius: 11px; background: var(--ink); color: var(--paper); font: 600 14px/1 var(--ui); }
+.cal-note { font: 400 12px/1.4 var(--ui); color: var(--mute); padding: 0 4px; }
+
+.cal-seal { font: 600 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 5px 7px; border-radius: 7px; }
+.cal-seal.ok { background: var(--green-soft); color: var(--green-ink); }
+.cal-seal.bad { background: #fde3dc; color: var(--red); }
+.cal-log-list { max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.cal-entry { padding: 12px 4px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+.cal-entry-top { display: flex; justify-content: space-between; font: 600 13.5px/1 var(--ui); }
+.cal-entry-top span { font: 500 11px/1 var(--mono); color: var(--mute); }
+.cal-entry-v { font: 600 18px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.cal-entry-meta, .cal-entry-q, .cal-entry-from, .cal-entry-seal { font: 500 11px/1.35 var(--mono); color: var(--mute); }
+.cal-entry-q { color: var(--slate); }
+.cal-entry-seal { color: var(--faint); }
+
+/* a presupuesto from AD (a double tap on its number): versions as tags at the upper right, the three dots at the far
+   right, its lines under them (Marcos, 18 Dec) */
+.cal-bud { display: flex; flex-direction: column; gap: 10px; }
+.cal-chip.def { display: inline-flex; align-items: center; gap: 5px; }
+.cal-chip.def::before { content: ""; width: 5px; height: 5px; border-radius: 3px; background: var(--green); } /* the default: a dot by its name, clear of the corners */
+.cal-chip.arch.on { opacity: 1; }
+.cal-chip svg { width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
+.cal-bud-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-chip.draft { background: transparent; border: 0; outline: 1px dashed var(--slate); outline-offset: -1px; box-shadow: none; color: var(--slate); }
+.cal-chip.arch { opacity: .7; }
+.cal-bud-more { margin-left: auto; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--ink); }
+.cal-bud-more:active { background: var(--key); }
+.cal-bud-arch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 0 4px; }
+.cal-bud-archt { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 8px 6px 8px 0; }
+.cal-bud-menu { display: flex; flex-direction: column; gap: 6px; }
+.cal-bud-menu > button:not(.cal-primary) { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px; border-radius: 11px; background: var(--key); box-shadow: inset 0 0 0 1px var(--key-edge); text-align: left; }
+.cal-bud-menu > button b { font: 600 14px/1.1 var(--ui); }
+.cal-bud-menu > button small { font: 400 12px/1.35 var(--ui); color: var(--mute); }
+.cal-bud-menu > button:disabled { opacity: .45; }
+.cal-bud-pick.on { box-shadow: inset 0 0 0 2px var(--slate) !important; }
+.cal-primary:disabled { opacity: .4; }
+
+/* the link's arrow: a hairline from the source's foot to the finger */
+.cal-arrow { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 8; }
+.cal-arrow path { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+.cal-arrow circle { fill: var(--blue); }
+
+/* Tydlig's slider: a hairline track under the line, a thumb that follows the finger, the reach at each end */
+.cal-slider { position: absolute; z-index: 4; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(var(--drop) / .12); touch-action: none; animation: cal-pop .28s cubic-bezier(.3, 1.3, .5, 1); }
+.cal-slider-track { position: relative; flex: 1; height: 2px; background: var(--key-edge); }
+.cal-slider-mid { position: absolute; left: 50%; top: -4px; width: 1px; height: 10px; background: var(--slate); }
+.cal-slider-thumb { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--blue); box-shadow: 0 2px 6px rgb(var(--drop) / .25); }
+.cal-slider-end { font: 500 10px/1 var(--mono); color: var(--slate); white-space: nowrap; min-width: 0; }
+
+/* ----- inverted (eva04): the canvas is a card on black, the numpad under it on the black, in dark keys (after an
+   iOS reply sheet over its keyboard) ----- */
+.cal-frame.inv { background: #000; }
+.inv .cal-card { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--paper); border-radius: 0 0 28px 28px; overflow: hidden; position: relative; z-index: 5; } /* vvt: runs to the screen's top, rounded at its foot like the frame. Above the keypad: pulled, its foot comes down over the keys (a negative margin, from the grip) */
+.inv .cal-board { padding-bottom: 120px; }
+.inv .cal-bar { position: relative; z-index: 4; left: auto; right: auto; bottom: auto; flex: none; margin-bottom: calc(var(--kbm, 0) * 1px); background: transparent; border: 0; box-shadow: none; overflow: visible; }
+.inv .cal-bar-in { position: relative; padding: 10px 8px 8px; }
+.inv .cal-bar:not(.sheet) {
+  --key: #2b2d31; --key-edge: #1d1e21; --ink: #f2f3ef; --panel: #1b1c1f; --line: #2a2c30; --mute: #8f949b; --faint: #5d6269;
+  --slate: #59616c; --on-slate: #ffffff; --halo: rgb(255 255 255 / .18);
+}
+.inv .cal-bar:not(.sheet) .cal-key.fn, .inv .cal-bar:not(.sheet) .cal-key.find { color: #b4bac1; }
+.inv .cal-bar:not(.sheet) .cal-key { box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
+.inv .cal-bar:not(.sheet) .cal-key.op { background: var(--slate); }
+.inv .cal-bar:not(.sheet) .cal-key.eq { box-shadow: inset 0 -2px 0 var(--green-deep); }
+/* a sheet comes back as a light card under the canvas card */
+.inv .cal-bar.sheet { background: var(--panel); border-radius: 20px; margin: 8px 8px calc(8px + var(--kbm, 0) * 1px); overflow: hidden; } /* 8 in from the frame like the floating bar: its foot takes the frame's curve drawn in (inline) */
+.inv .cal-bar.sheet .cal-bar-in { padding-top: 6px; }
+/* the handle is the card's own foot: one pill in it, the strip around it the hold, edge to edge. It sits over the
+   canvas (no background), so lines pass under it and nothing is cut. The keypad's grip goes. */
+.cal-foot { display: none; }
+/* a: the card's foot. Its grip reaches 58 px up into the card, the pill in its lowest 30: covered, the foot lies on
+   the frame's foot, where iOS's own swipe up from the bottom edge can take a touch that starts too low */
+.inv .cal-foot { display: grid; place-items: center; box-sizing: border-box; position: relative; flex: none; height: 44px; z-index: 3; touch-action: none; cursor: grab; } /* its own strip under the canvas, never over it: a number at the canvas's foot is a number, not the handle; 44, a finger's height, the pill on its middle (Marcos, 18 Dec: "a tad smaller and center the handle on it") */
+.inv .cal-foot::before { content: ""; position: absolute; top: 0; left: 64px; right: 64px; height: 1px; background: var(--line); } /* the canvas is cut here: a line marks it, short of the edges */
+.inv .cal-foot > i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
+.inv .cal-bar:not(.sheet) .cal-grip { display: none; }
+/* b: the keypad's band, its top 28 px (BAND in Cal35.tsx) over the bar's own padding: the keys slide down out of the
+   frame, all but this, and it stays to be grabbed back */
+.cal-kgrip { display: none; }
+/* folded, the calculator key in the card's lower right corner: stroked, no fill of its own; its corner toward the
+   card's is drawn from it (CALC_CORNER, inline), the rest its own 12. Over the foot's grip */
+.cal-calc { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--faint); background: var(--paper); color: var(--slate); }
+.cal-calc:active { background: var(--key); }
+.inv .cal-kgrip { display: grid; place-items: center; height: 28px; margin: 0 -8px; touch-action: none; cursor: grab; }
+.inv .cal-kgrip i { width: 40px; height: 5px; border-radius: 3px; background: var(--faint); }
+/* the keys by the frame's corners take its curve, drawn inward by their distance (vvv) */
+.inv .cal-bar:not(.sheet) :is(.cal-key.bl, .cal-folded > .cal-key:first-child, .cal-tape-foot > :first-child) { border-bottom-left-radius: var(--kc, 11px); }
+.inv .cal-bar:not(.sheet) :is(.cal-key.br, .cal-folded > .cal-key:last-child, .cal-tape-foot > :last-child) { border-bottom-right-radius: var(--kc, 11px); }

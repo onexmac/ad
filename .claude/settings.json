@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|mcp__claude-artifacts__publish_files|mcp__claude-artifacts__publish_version",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/nerv\" \"$HOME/nerv\" /home/user/nerv /home/claude/nerv; do [ -f \"$d/scripts/eva/gate.mjs\" ] && exec node \"$d/scripts/eva/gate.mjs\" pre; done; exit 0"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/nerv\" \"$HOME/nerv\" /home/user/nerv /home/claude/nerv; do [ -f \"$d/scripts/eva/gate.mjs\" ] && exec node \"$d/scripts/eva/gate.mjs\" post; done; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

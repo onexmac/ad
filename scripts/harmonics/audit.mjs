@@ -8,10 +8,17 @@
 // A corner counts when the inner shape's corner is within twice the outer radius of the outer's corner, on both
 // axes; it is in harmony when it is within 1.5 px (or 12%) of what harmonics asks on each axis. A circle or pill
 // is in harmony when it is at least that round (Marcos, 29 Nov). Not counted: hidden shapes (by themselves or an
-// ancestor), marks under 10 px (dots, pips), and content passing a scroller's bottom edge (pinned bars count).
+// ancestor), marks under 10 px (dots, pips), content passing a scroller's bottom edge (pinned bars count), and
+// content in a scroller nested inside the rounded box (it slides under the corner).
 // Prints a level per page (corners in harmony / corners checked, identical repeats once) and every miss.
+//
+// States: the first screen never shows a menu, a sheet or a line being edited, and that is where corners go wrong
+// (Cal35, 18 Dec). An app that has them keeps `scripts/harmonics/states/<slug>.mjs`: its default export gets the
+// page and `check(name)`, drives the page into each state and calls check in it. The slug is the path's last part
+// (`/kit/cal35` or a local `/cal35.html`).
 import { createRequire } from "node:module";
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
@@ -89,6 +96,14 @@ const AUDIT = () => {
         for (let e = el; e && e !== A.el; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') { pinned = true; break; } }
         if (!pinned) continue;
       }
+      // ...nor content in a scroller inside it (a canvas in a rounded card): it slides under the corner, unpinned.
+      let inner = false;
+      for (let e = el.parentElement; e && e !== A.el; e = e.parentElement) {
+        const c = getComputedStyle(e);
+        if (c.position === 'fixed' || c.position === 'sticky') break;
+        if ((/auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 1) || (/auto|scroll/.test(c.overflowX) && e.scrollWidth > e.clientWidth + 1)) { inner = true; break; }
+      }
+      if (inner) continue;
       nested[k] = { R, gx: Math.max(0, gx), gy: Math.max(0, gy), A };
     }
     const keys = Object.keys(nested);
@@ -109,6 +124,33 @@ const AUDIT = () => {
   return rows;
 };
 
+// Strips (CLAUDE.md, Strips; Marcos, 18 Dec: "Don't mask scrolls like that"): whatever scrolls sideways and has
+// more than fits runs to the edges of the surface that clips it (a card, the frame, the screen), so that edge is the
+// only cut. A strip boxed in mid-layout, cut by a line, a fade or a mask, is a miss. A strip that is a surface of
+// its own (its own ground and corners, a menu pill) is its own edge.
+const STRIPS = () => {
+  const rows = [];
+  const desc = (el) => el.tagName.toLowerCase() + (el.classList.length ? "." + [...el.classList].slice(0, 2).join(".") : "");
+  for (const el of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(el);
+    if (!/auto|scroll/.test(cs.overflowX) || el.scrollWidth <= el.clientWidth + 1) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 40 || r.height < 10 || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    if (el.offsetParent === null && cs.position !== "fixed") continue;
+    if (el.scrollHeight > el.clientHeight + 40 && r.height > innerHeight * 0.4) continue; // a page or a canvas, not a strip
+    const masked = cs.maskImage !== "none" && cs.maskImage || cs.webkitMaskImage !== "none" && cs.webkitMaskImage;
+    const own = cs.backgroundColor !== "rgba(0, 0, 0, 0)" && parseFloat(cs.borderTopLeftRadius) > 0;
+    let a = el.parentElement;
+    while (a && a !== document.body && getComputedStyle(a).overflowX === "visible") a = a.parentElement;
+    const ar = a && a !== document.body ? a.getBoundingClientRect() : { left: 0, right: innerWidth };
+    const left = Math.max(ar.left, 0), right = Math.min(ar.right, innerWidth);
+    const lined = parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderRightWidth) > 0;
+    const short = r.left > left + 1 || r.right < right - 1;
+    if (masked || lined || (short && !own)) rows.push(`${desc(el)}  ${masked ? "masked" : lined ? "cut by a line" : `stops at ${Math.round(r.left)}–${Math.round(r.right)}, its surface ${Math.round(left)}–${Math.round(right)}`}`);
+  }
+  return rows;
+};
+
 const browser = await chromium.launch();
 let misses = 0;
 for (const path of PAGES) {
@@ -117,10 +159,11 @@ for (const path of PAGES) {
   await p.goto(BASE + path, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
   await p.waitForFunction(() => !document.querySelector("[data-skeleton-gate]"), null, { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(3500);
-  const seen = new Map();
+  const seen = new Map(), strips = new Map();
   for (let pass = 0; pass < 5; pass++) {
     const rows = await p.evaluate(AUDIT).catch((e) => (console.log(path, "audit error", e.message), []));
     for (const r of rows) seen.set(`${r.inner}|${r.outer}|${r.corner}|${r.r}|${r.want}`, r);
+    for (const r of await p.evaluate(STRIPS).catch(() => [])) strips.set(r, "");
     const moved = await p
       .evaluate(() => {
         const cands = [document.querySelector("[data-vvv]"), ...document.querySelectorAll("main, [class*=overflow-y-auto], [class*=overflow-auto]"), document.scrollingElement];
@@ -133,12 +176,26 @@ for (const path of PAGES) {
     if (!moved) break;
     await p.waitForTimeout(1100);
   }
+  const slug = path.split("/").filter(Boolean).pop()?.replace(/\.html$/, "");
+  const statesFile = new URL(`./states/${slug}.mjs`, import.meta.url);
+  if (slug && fs.existsSync(statesFile)) {
+    const drive = (await import(pathToFileURL(statesFile.pathname).href)).default;
+    await drive(p, async (name) => {
+      const rows = await p.evaluate(AUDIT).catch((e) => (console.log(path, name, "audit error", e.message), []));
+      for (const r of rows) seen.set(`${r.inner}|${r.outer}|${r.corner}|${r.r}|${r.want}`, { ...r, state: name });
+      for (const r of await p.evaluate(STRIPS).catch(() => [])) if (!strips.has(r)) strips.set(r, name);
+    }).catch((e) => console.log(path, "states error", e.message));
+  }
   const rows = [...seen.values()];
   const ok = rows.filter((r) => r.ok).length;
   console.log(`${path.padEnd(16)} ${rows.length ? Math.round((100 * ok) / rows.length) + "%" : " n/a"}  (${ok}/${rows.length})`);
   for (const r of rows.filter((r) => !r.ok)) {
     misses++;
-    console.log(`  ${r.corner}  ${r.inner}  in  ${r.outer}  R ${r.R}  gap ${r.gap}  r ${r.r}  wants ${r.want}`);
+    console.log(`  ${r.state ? `[${r.state}] ` : ""}${r.corner}  ${r.inner}  in  ${r.outer}  R ${r.R}  gap ${r.gap}  r ${r.r}  wants ${r.want}`);
+  }
+  for (const [r, state] of strips) {
+    misses++;
+    console.log(`  strip ${state ? `[${state}] ` : ""}${r}: a sideways strip runs to its surface's edges, never boxed, lined or masked (CLAUDE.md, Strips)`);
   }
   await ctx.close();
 }

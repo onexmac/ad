@@ -1,0 +1,355 @@
+/* Cal35's sheet (Marcos, 19 Dec): a presupuesto as a spreadsheet, Numbers' way, in Cal35's dress. Paper ground, the
+   tables white with hairline rules, the header row and column on the key grey, a number from AD marked by a small
+   green square in its corner (slate when a lock holds it, amber when AD has moved since). A formula's references
+   each in their own colour, in the cell and in the bar alike. */
+
+:root {
+  --ref1: #2f7cf6;
+  --ref2: #d9482b;
+  --ref3: #8a5cf6;
+  --ref4: #0d9488;
+  --ref5: #c27c0e;
+  --sh-head: #f1f2ee;
+  --sh-stripe: #fafaf8;
+  --sh-rule: #e6e7e2;
+  --sh-rule-hi: #cfd2ca;
+  /* a cell's fill and ink (the swipr's Celda and Texto), the sheet's own: the dark keypad never re-tints them */
+  --fill-green: #eef6cf;
+  --fill-amber: #fdf0d2;
+  --fill-blue: #e6effe;
+  --fill-red: #fde3dc;
+  --fill-slate: #e9ebee;
+  --tone-green: #5c7000;
+  --tone-amber: #b97a00;
+  --tone-blue: #2f7cf6;
+  --tone-red: #d9482b;
+  --tone-slate: #4b525c;
+  --on-green: #191c22;
+}
+
+/* ----- a table ----- */
+.sh-table { position: relative; width: max-content; }
+.sh-tname { display: flex; align-items: center; gap: 8px; height: 28px; font: 600 13px/1 var(--ui); color: var(--ink); white-space: nowrap; }
+.sh-table.desk .sh-tname { cursor: grab; }
+.sh-table.tabs .sh-tname { margin-bottom: 22px; } /* the column letters' room, kept when they're not shown: picking a table moves nothing */
+.sh-body { position: relative; isolation: isolate; font: 400 13px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--panel); box-shadow: 0 0 0 1px var(--sh-rule-hi); touch-action: pan-x pan-y; }
+.sh-table.phone .sh-body { font-size: 14px; }
+.sh-row { display: flex; }
+.sh-gap { flex: none; }
+.sh-cell { flex: none; position: relative; box-sizing: border-box; display: flex; align-items: center; height: 100%; padding: 0 8px; background: var(--panel); border-right: 1px solid var(--sh-rule); border-bottom: 1px solid var(--sh-rule); white-space: nowrap; overflow: hidden; }
+.sh-cell > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sh-cell.num { justify-content: flex-end; }
+.sh-cell.al-l { justify-content: flex-start; }
+.sh-cell.al-c { justify-content: center; }
+.sh-cell.al-r { justify-content: flex-end; }
+.sh-cell.b > span { font-weight: 650; }
+.sh-cell.err > span { color: var(--red); font: 600 11px/1 var(--mono); }
+.sh-cell.i > span { font-style: italic; }
+.sh-cell.u > span { text-decoration: underline; text-underline-offset: 2px; }
+.sh-cell.s > span { text-decoration: line-through; }
+.sh-cell.u.s > span { text-decoration: underline line-through; }
+.sh-cell.wrap > span { white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* the header column holds to the left as the table slides sideways, the header row to the top as it scrolls */
+.sh-cell.hc { position: sticky; left: 0; z-index: 2; font-weight: 500; }
+.sh-cell.hc-end { border-right-color: var(--sh-rule-hi); }
+.sh-row.head { position: sticky; top: 0; z-index: 3; }
+.sh-row.head .sh-cell { background: var(--sh-head); font: 600 11.5px/1 var(--ui); color: var(--slate); border-bottom-color: var(--sh-rule-hi); }
+.sh-row.head .sh-cell.hc { z-index: 4; }
+.sh-row.stripe .sh-cell { background: var(--sh-stripe); }
+.sh-row.foot .sh-cell { background: var(--sh-head); font-weight: 600; border-top: 1px solid var(--sh-rule-hi); }
+.sh-table.stick .sh-row.foot { position: sticky; bottom: 0; z-index: 3; }
+.sh-row.group .sh-cell { background: var(--green-soft); font-weight: 600; color: var(--green-ink); }
+.sh-row.group .sh-cell b { margin-left: 8px; font: 600 10px/1 var(--mono); color: var(--green-ink); opacity: .7; }
+/* a fill or an ink picked in the swipr: after the stripes and the header, so the cell's own look wins */
+.sh-cell.fill-green { background: var(--fill-green); }
+.sh-cell.fill-amber { background: var(--fill-amber); }
+.sh-cell.fill-blue { background: var(--fill-blue); }
+.sh-cell.fill-red { background: var(--fill-red); }
+.sh-cell.fill-slate { background: var(--fill-slate); }
+.sh-cell.ink-green > span { color: var(--tone-green); }
+.sh-cell.ink-amber > span { color: var(--tone-amber); }
+.sh-cell.ink-blue > span { color: var(--tone-blue); }
+.sh-cell.ink-red > span { color: var(--tone-red); }
+.sh-cell.ink-slate > span { color: var(--tone-slate); }
+/* a number from AD: a small square in the corner, never a radius of its own */
+.sh-ad { position: absolute; left: 3px; top: 3px; width: 4px; height: 4px; background: var(--green); }
+.sh-ad.held { background: var(--slate); }
+.sh-ad.moved { background: var(--amber); }
+
+/* ----- the selection and the references, over the cells, under the header that holds ----- */
+.sh-sel, .sh-ref, .sh-fillto { position: absolute; pointer-events: none; z-index: 1; box-sizing: border-box; }
+.sh-sel { box-shadow: inset 0 0 0 2px var(--blue); }
+.sh-sel.range { background: color-mix(in srgb, var(--blue) 8%, transparent); }
+.sh-sel.top { z-index: 5; }
+.sh-sel.editing { z-index: 5; display: flex; align-items: center; padding: 0 8px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--blue), 0 4px 14px rgb(var(--drop) / .12); overflow: hidden; white-space: nowrap; }
+.sh-sel.editing.num { justify-content: flex-end; }
+.sh-fillto { box-shadow: inset 0 0 0 1.5px var(--blue); background: color-mix(in srgb, var(--blue) 5%, transparent); outline: 1px dashed var(--blue); outline-offset: -4px; }
+.sh-ref { box-shadow: inset 0 0 0 1.5px var(--rc); background: color-mix(in srgb, var(--rc) 10%, transparent); }
+.t1 { --rc: var(--ref1); } .t2 { --rc: var(--ref2); } .t3 { --rc: var(--ref3); } .t4 { --rc: var(--ref4); } .t5 { --rc: var(--ref5); }
+.sh-tok { color: var(--rc); font-weight: 600; }
+.sh-tok.ad { --rc: var(--green-ink); padding: 3px 6px; margin: 0 1px; border-radius: 6px; background: var(--green-soft); font: 600 12px/1 var(--ui); }
+/* the knob: a fill on the desktop, the selection's (or the last reference's) reach on the phone */
+.sh-fill { position: absolute; z-index: 6; width: 8px; height: 8px; margin: -5px 0 0 -5px; background: var(--blue); border: 1px solid var(--panel); cursor: crosshair; }
+.sh-knob { position: absolute; z-index: 6; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--rc, var(--blue)); border: 2px solid var(--panel); box-shadow: 0 1px 4px rgb(var(--drop) / .3); touch-action: none; }
+.sh-knob::before { content: ""; position: absolute; inset: -16px; } /* a finger's hold */
+.sh-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -.2em; background: var(--blue); animation: sh-blink 1s steps(1) infinite; }
+@keyframes sh-blink { 50% { opacity: 0; } }
+
+/* ----- column letters and row numbers (desktop, the table picked) ----- */
+.sh-letters { position: absolute; left: 0; bottom: 100%; height: 20px; margin-bottom: 2px; display: flex; }
+.sh-letter { position: relative; flex: none; display: grid; place-items: center; font: 600 10px/1 var(--mono); color: var(--mute); background: var(--sh-head); box-shadow: inset -1px 0 0 var(--sh-rule); cursor: pointer; }
+.sh-letter.on { background: var(--blue); color: var(--panel); }
+.sh-resize { position: absolute; right: -4px; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 1; }
+.sh-numbers { position: absolute; right: 100%; top: 0; width: 26px; margin-right: 2px; }
+.sh-numbers button { position: absolute; left: 0; right: 0; display: grid; place-items: center; font: 600 10px/1 var(--mono); color: var(--mute); background: var(--sh-head); box-shadow: inset 0 -1px 0 var(--sh-rule); }
+.sh-numbers button.on { background: var(--blue); color: var(--panel); }
+
+/* ----- the editor in place (desktop): a native field, its text drawn by the mirror under it ----- */
+.sh-editor { position: absolute; z-index: 7; box-sizing: border-box; background: var(--panel); box-shadow: inset 0 0 0 2px var(--blue), 0 6px 18px rgb(var(--drop) / .14); }
+.sh-editor > * { position: absolute; inset: 0; box-sizing: border-box; padding: 0 8px; font: 400 13px/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: pre; display: flex; align-items: center; }
+.sh-mirror { color: var(--ink); pointer-events: none; }
+.sh-mirror .sh-tok { font-weight: 400; } /* the mirror keeps the input's widths: colour only */
+.sh-editor input { width: 100%; border: 0; outline: none; background: transparent; color: transparent; caret-color: var(--ink); user-select: text; -webkit-user-select: text; }
+.sh-editor.num > * { justify-content: flex-end; text-align: right; }
+.sh-editor.formula { box-shadow: inset 0 0 0 2px var(--ref1), 0 6px 18px rgb(var(--drop) / .14); }
+
+/* ----- the phone: the sheet inside Cal35's card ----- */
+.sh-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: relative; }
+.sh-scroll::-webkit-scrollbar { display: none; }
+.sh-page { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; width: max-content; min-width: 100%; box-sizing: border-box; padding: 12px 18px 28px; }
+.sh-addrow { height: 40px; padding: 0 14px; margin-top: -14px; border-radius: 0 0 11px 11px; font: 600 13px/1 var(--ui); color: var(--slate); border: 1px dashed var(--key-edge); border-top: 0; background: transparent; }
+.sh-addrow:active { background: var(--key); }
+
+/* the formula bar, at the card's foot: right on the keypad, riding with it */
+.sh-fbar { position: relative; width: 100%; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; box-sizing: border-box; font: 500 16px/1 var(--ui); color: var(--ink); }
+.sh-fbar > * { order: 2; }
+.sh-fname { order: 0; flex: none; min-width: 40px; height: 28px; display: grid; place-items: center; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: var(--key); font: 600 11px/1 var(--mono); color: var(--slate); text-align: center; }
+.sh-ftext { order: 1; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; font: 400 16px/1 var(--ui); } /* 16 px: iOS never zooms into it */
+.sh-ftext.on { position: static; flex: 1; min-width: 0; width: auto; height: 36px; opacity: 1; pointer-events: auto; padding: 0 10px; border-radius: 10px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--blue); color: var(--ink); outline: none; user-select: text; -webkit-user-select: text; }
+.sh-fspace { display: none; }
+.sh-fline { flex: 1; min-width: 0; display: flex; align-items: center; height: 36px; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: left; }
+.sh-fline > :first-child { margin-left: 0; }
+.sh-fline.peek { color: var(--slate); }
+.sh-fresh { background: var(--halo); color: inherit; padding: 2px 1px; } /* the value the first key will replace */
+.sh-fline.peek i, .sh-fhint { font: 400 13px/1.3 var(--ui); font-style: normal; color: var(--mute); }
+.sh-fhint { flex: 1; text-align: center; }
+.sh-fline.instant { overflow: hidden; }
+/* the card's two corner keys, a pair: ⋮ (what the chrome held) at the lower left, the keys' key at the lower right,
+   where the canvas keeps its own (.cal-calc): stroked, 44, their own 12, the corner toward the card's drawn from it
+   (28 − 12 = 16, harmonics). Writing, the right one is ✓, filled */
+.sh-more, .sh-key { flex: none; width: 44px; height: 44px; display: grid; place-items: center; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--faint); background: transparent; color: var(--slate); }
+.sh-more { order: -1; border-bottom-left-radius: 16px; }
+.sh-key { order: 3; border-bottom-right-radius: 16px; }
+.sh-more:active, .sh-key:active { background: var(--key); }
+.sh-key.ok { background: var(--slate); border-color: var(--slate); color: var(--on-slate); }
+/* inverted (handle a): the card's foot is the formula bar, its pill on top; a drag up or down still moves the foot */
+.inv .cal-foot.bar { display: block; place-items: normal; height: auto; padding-top: 10px; padding-bottom: 10px; cursor: auto; touch-action: pan-x; }
+.inv .cal-foot.bar > i { position: absolute; top: 4px; left: 50%; margin-left: -18px; width: 36px; height: 4px; }
+.inv .cal-foot.bar::before { left: 0; right: 0; }
+.cal-hojafoot { flex: none; position: relative; }
+.cal-hojafoot::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+
+/* instant calculations */
+.sh-instant { display: flex; gap: 14px; align-items: center; white-space: nowrap; font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums; overflow: hidden; }
+.sh-instant span { display: inline-flex; align-items: baseline; gap: 5px; }
+.sh-instant small { font: 500 9.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+
+/* ----- panels: AD's figures, the functions, the tools ----- */
+.sh-pick { display: flex; flex-direction: column; gap: 8px; }
+.sh-pick-tabs { display: flex; gap: 6px; }
+.sh-pick-list { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.sh-pick-list button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 11px; background: var(--key); text-align: left; font: 500 14px/1.2 var(--ui); color: var(--ink); }
+.sh-pick-list button b { font: 600 14px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.sh-pick-list.fx button { flex-direction: column; align-items: flex-start; gap: 4px; }
+.sh-pick-list.fx button span { font: 400 13px/1.2 var(--mono); color: var(--slate); }
+.sh-pick-list.fx button span b { font: 600 13px/1.2 var(--mono); color: var(--ink); }
+.sh-pick-list.fx button small { font: 400 12px/1.3 var(--ui); color: var(--mute); }
+.sh-pick-list button:active { background: var(--key-edge); }
+.sh-tools { display: flex; flex-direction: column; gap: 14px; }
+.sh-tools section { display: flex; flex-direction: column; gap: 6px; }
+.sh-tools h4, .sh-origin h4 { margin: 0; font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.sh-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.sh-seg button { flex: 1 0 auto; min-height: 36px; padding: 0 10px; border-radius: 11px; /* 8 in from the sheet (20) beside, 34 below its top: 12 and 10 asked, 11 meets both */ background: var(--key); font: 500 13px/1 var(--ui); color: var(--ink); }
+.sh-seg button.on { background: var(--slate); color: var(--on-slate); }
+.sh-seg button:disabled { opacity: .4; }
+.sh-origin { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.sh-origin div { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 11px; background: var(--green-soft); font: 400 12px/1.3 var(--ui); color: var(--green-ink); }
+.sh-origin b { font: 600 13px/1.2 var(--ui); color: var(--ink); }
+.sh-origin .moved { color: var(--amber); font-weight: 600; }
+
+/* ----- the desktop ----- */
+.sh-desk-frame { background: var(--paper); overflow: clip !important; } /* clip, not hidden: nothing (a focus, a scroll into view) can slide the frame sideways */
+.sh-desk { position: relative; height: 100%; display: flex; flex-direction: column; font-family: var(--ui); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.sh-dhead { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 48px; padding: 10px 18px 0; box-sizing: border-box; } /* a narrow window wraps it, never widens the page */
+.sh-dtitle { display: flex; flex-direction: column; gap: 3px; }
+.sh-dtitle small { font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.sh-dtitle b { font: 600 17px/1.1 var(--ui); }
+.sh-adchip { font: 600 9.5px/1 var(--mono); letter-spacing: .14em; padding: 5px 7px; border-radius: 9px; background: var(--green-soft); color: var(--green-ink); }
+.sh-dbench { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-dbench button { white-space: nowrap; }
+.sh-dbench button { font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 9px; border: 1px dashed var(--key-edge); }
+.sh-dicon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--ink); }
+.sh-dhead > .sh-dicon:last-child { margin-left: auto; }
+.sh-dbench + .sh-dicon { margin-left: 0; }
+.sh-dicon.on, .sh-dicon:hover { background: var(--key); }
+/* the versions on a row of their own, edge to edge (CLAUDE.md, Strips) */
+.sh-dtags { flex: none; display: flex; gap: 6px; padding: 8px 0 2px 18px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sh-dtags::-webkit-scrollbar { display: none; }
+.sh-dtags::after { content: ""; flex: none; width: 12px; }
+.sh-dtools { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.sh-dtools button { flex: none; height: 32px; min-width: 32px; padding: 0 10px; display: grid; place-items: center; border-radius: 9px; font: 500 13px/1 var(--ui); color: var(--ink); }
+.sh-dtools button:hover:not(:disabled) { background: var(--key); }
+.sh-dtools button.on { background: var(--slate); color: var(--on-slate); }
+.sh-dtools button.ad { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: var(--green-ink); }
+.sh-dtools button.ad.on { background: var(--green-soft); }
+.sh-dtools button:disabled { opacity: .35; }
+.sh-dtools > i { flex: none; width: 1px; height: 20px; margin: 0 6px; background: var(--line); }
+.sh-dgrow { flex: 1; }
+.sh-dmain { flex: 1; min-height: 0; display: flex; position: relative; }
+.sh-dcanvas { flex: 1; min-width: 0; overflow: auto; position: relative; overscroll-behavior: contain; }
+.sh-dpage { position: relative; }
+.sh-desk.lite .sh-dpage { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; width: max-content; padding: 24px 56px 80px; }
+.sh-insp { flex: none; overflow: hidden; border-left: 1px solid var(--line); background: var(--panel); }
+.sh-insp-in { width: 300px; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 16px; }
+.sh-pop { position: absolute; right: 12px; top: 10px; z-index: 20; width: 340px; max-height: calc(100% - 20px); box-sizing: border-box; overflow: hidden auto; padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 16px 40px rgb(var(--drop) / .16); display: flex; flex-direction: column; gap: 10px; }
+.sh-pop .cal-close { border-radius: 9px; } /* 13 in from the popover's 18: half of it, the floor */
+.sh-dfoot { flex: none; display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 56px 4px; border-top: 1px solid var(--line); background: var(--panel); }
+.sh-dpages { flex: none; display: flex; gap: 6px; }
+.sh-dcell { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; font: 500 13px/1 var(--ui); }
+.sh-dcell > b { flex: none; padding: 6px 8px; border-radius: 9px; background: var(--key); font: 600 11px/1 var(--mono); color: var(--slate); }
+.sh-dcell i { font-style: normal; color: var(--mute); }
+.sh-dcell > span { overflow: hidden; text-overflow: ellipsis; }
+
+/* the canvas under the sheet: laid out still (its lines keep their measured widths, its scroll its place), unseen */
+.cal-scroll.away { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.sh-to { display: inline-block; vertical-align: -1px; margin: 0 2px; }
+
+/* ----- the swipr: keyboards and Numbers' format sidebar as pages a swipe apart, in the keypad's dark ----- */
+/* Apple's grouped lists: rows on the keys' grey, rounded as a group (the keys' 11), hairlines between them inset to
+   the text, small labels between groups; a switch, a stepper, a check on the right. Black between, as between keys. */
+.inv .cal-bar:not(.sheet) { --sw-sep: rgb(255 255 255 / .08); --sw-fill: rgb(255 255 255 / .1); --sw-press: #35383d; --sw-thumb: #ffffff; --red: #ff6a4d; }
+.cal-keys .cal-key.word { font: 600 12px/1 var(--ui); letter-spacing: 0; padding: 0 4px; overflow: hidden; } /* over .cal-key.fn, which comes later */
+/* the pager runs to the frame's edges, each page back on the 8 px gutter (CLAUDE.md, Strips) */
+.cal-pad.sw { margin: 0 -8px; }
+.cal-pad.sw .cal-page { padding: 0 8px; box-sizing: border-box; }
+.sw-dots { display: flex; justify-content: center; height: 14px; margin: -8px 0 4px; }
+.sw-dots button { display: grid; place-items: center; height: 14px; padding: 0 2.5px; }
+.sw-dots i { display: block; height: 5px; border-radius: 3px; background: var(--ink); }
+/* a menu page takes the keypad's height, never its own: turning to it moves nothing (zero jerks) */
+.sw-page { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.sw-head { flex: none; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 2px; box-sizing: border-box; white-space: nowrap; overflow: hidden; touch-action: pan-y; }
+.sw-head b { flex: none; font: 600 15px/1 var(--ui); color: var(--ink); }
+.sw-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 500 11.5px/1 var(--mono); color: var(--mute); }
+.sw-done { flex: none; margin-left: auto; height: 26px; padding: 0 12px; border-radius: 13px; background: var(--green); color: var(--on-green); font: 600 13px/1 var(--ui); }
+/* the panel scrolls under the head: the line marks the cut */
+.sw-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; /* up and down are its own; sideways turns the page */ padding: 8px 8px 0; border-top: 1px solid var(--line); }
+.sw-panel::-webkit-scrollbar { display: none; }
+.sw-panel::after { content: ""; display: block; height: 8px; }
+.sw-panel.still { overflow: hidden; }
+.sw-sec { margin: 0; padding: 14px 12px 7px; font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.sw-panel > .sw-sec:first-child { padding-top: 6px; }
+.sw-row { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 9px 12px; box-sizing: border-box; background: var(--key); color: var(--ink); text-align: left; font: 400 15px/1.2 var(--ui); }
+button.sw-row:active:not(:disabled) { background: var(--sw-press); }
+.sw-row + .sw-row::before { content: ""; position: absolute; top: 0; left: 12px; right: 0; height: 1px; background: var(--sw-sep); }
+/* a group: from a label (or the panel's top, or a strip) to the next label */
+:is(.sw-panel > .sw-row:first-child, .sw-sec + .sw-row, .sw-chips + .sw-row, .sw-tools + .sw-row) { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+:is(.sw-sec + .sw-row, .sw-chips + .sw-row, .sw-tools + .sw-row)::before { display: none; }
+:is(.sw-panel > .sw-row:last-child, .sw-row:has(+ .sw-sec), .sw-row:has(+ .sw-tools)) { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
+.sw-label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sw-label small { font: 400 12px/1.2 var(--ui); color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
+.sw-value { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 15px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--mute); }
+.sw-check { flex: none; width: 20px; display: grid; place-items: center; color: var(--green); }
+.sw-row.danger .sw-label { color: var(--red); }
+.sw-row.off > :not(.sw-check) { opacity: .4; }
+.sw-lock { margin-right: 6px; vertical-align: -1px; color: var(--mute); }
+/* Apple's switch, in the brick's green */
+.sw-switch { flex: none; position: relative; width: 50px; height: 30px; border-radius: 15px; background: var(--sw-fill); transition: background .2s; }
+.sw-switch.on { background: var(--green); }
+.sw-switch i { position: absolute; left: 2px; top: 2px; width: 26px; height: 26px; border-radius: 13px; background: var(--sw-thumb); box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
+.sw-switch:disabled { opacity: .4; }
+.sw-step { flex: none; display: flex; align-items: center; height: 32px; border-radius: 16px; background: var(--sw-fill); }
+.sw-step button { width: 44px; height: 32px; display: grid; place-items: center; color: var(--ink); }
+.sw-step button:disabled { opacity: .3; }
+.sw-step i { width: 1px; height: 16px; background: var(--sw-sep); }
+/* the text's tools: two bars of their own on the black, as tall as a header key */
+.sw-row.sw-tools { background: none; padding: 0; gap: 8px; min-height: 40px; margin-bottom: 8px; }
+.sw-seg { flex: 1.4; display: flex; height: 40px; border-radius: 11px; background: var(--key); }
+.sw-seg button { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; color: var(--ink); }
+.sw-seg:not(.one) button:first-child { border-radius: 11px 0 0 11px; }
+.sw-seg:not(.one) button:last-child { border-radius: 0 11px 11px 0; }
+.sw-seg:not(.one) button + button { box-shadow: inset 1px 0 0 var(--sw-sep); }
+.sw-seg:not(.one) button.on { background: var(--slate); color: var(--on-slate); }
+.sw-seg button:disabled { opacity: .4; }
+.sw-seg.one { flex: 1; position: relative; }
+.sw-thumb { position: absolute; left: 0; top: 0; bottom: 0; box-sizing: border-box; border: 3px solid transparent; border-radius: 11px; background: var(--slate); background-clip: padding-box; } /* seen 3 in: its curve 8, the bar's 11 drawn in (harmonics) */
+.sw-seg.one button[aria-checked="true"] { color: var(--on-slate); }
+.sw-glyph { font: 600 16px/1 var(--ui); }
+b.sw-glyph { font-weight: 800; }
+i.sw-glyph { font-style: italic; font-weight: 500; font-family: Georgia, serif; }
+u.sw-glyph { text-underline-offset: 3px; }
+.sw-type { color: var(--ink); }
+.sw-type svg { flex: none; color: var(--green); }
+/* colour wells */
+.sw-swatches { flex: 1; display: flex; justify-content: space-between; align-items: center; height: 52px; }
+.sw-sw { flex: none; width: 30px; height: 30px; border-radius: 15px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); }
+.sw-sw.on { box-shadow: 0 0 0 2px var(--key), 0 0 0 4px var(--ink); }
+.sw-sw:disabled { opacity: .4; }
+.sw-sw.fill-none, .sw-sw.ink-none { background: linear-gradient(135deg, transparent calc(50% - 1px), var(--red) calc(50% - 1px), var(--red) calc(50% + 1px), transparent calc(50% + 1px)); box-shadow: inset 0 0 0 1.5px var(--mute); }
+.sw-sw.fill-none.on, .sw-sw.ink-none.on { box-shadow: inset 0 0 0 1.5px var(--mute), 0 0 0 2px var(--key), 0 0 0 4px var(--ink); }
+.sw-sw.fill-green { background: var(--fill-green); } .sw-sw.fill-amber { background: var(--fill-amber); } .sw-sw.fill-blue { background: var(--fill-blue); } .sw-sw.fill-red { background: var(--fill-red); } .sw-sw.fill-slate { background: var(--fill-slate); }
+.sw-sw.ink-green { background: var(--tone-green); } .sw-sw.ink-amber { background: var(--tone-amber); } .sw-sw.ink-blue { background: var(--tone-blue); } .sw-sw.ink-red { background: var(--tone-red); } .sw-sw.ink-slate { background: var(--tone-slate); }
+/* a name, written in place: 16 px, so iOS never zooms */
+label.sw-row .sw-label { flex: none; }
+.sw-input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; background: none; text-align: right; font: 400 16px/1 var(--ui); color: var(--ink); caret-color: var(--green); user-select: text; -webkit-user-select: text; touch-action: pan-y; }
+.sw-input:focus { color: var(--ink); }
+/* AD's groups: a strip to the frame's edges, its first chip on the gutter */
+.sw-chips { display: flex; gap: 6px; margin: 0 -8px 8px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; }
+.sw-chips::-webkit-scrollbar { display: none; }
+.sw-chips::after { content: ""; flex: none; width: 2px; }
+.sw-chips button { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--key); font: 500 13px/1 var(--ui); color: var(--ink); white-space: nowrap; }
+.sw-chips button.on { background: var(--ink); color: var(--panel); }
+
+/* the double stack: the phone's keyboard is up for a page's words. Only the row being written stays, on the keyboard */
+.cal-pad.typing .cal-page:not(.on) > * { display: none; }
+.cal-pad.typing .cal-page.on .sw-page { position: relative; inset: auto; }
+.cal-pad.typing .sw-head { display: none; }
+.cal-pad.typing .sw-panel { flex: none; overflow: visible; padding-top: 0; border-top: 0; }
+.cal-pad.typing .sw-panel::after { display: none; }
+.cal-pad.typing .sw-panel > :not(.sw-keep) { display: none; }
+.cal-pad.typing .sw-row.sw-keep { margin: 0; border-radius: 11px; }
+.cal-pad.typing .sw-row.sw-keep::before { display: none; }
+
+/* editing the pages, the home screen's way: tiles that wobble, dragged into order, a check to show or hide */
+.sw-page.sw-edit { position: relative; inset: auto; height: 278px; } /* the keypad's height and its dots': editing moves nothing */
+.sw-edit .sw-head { padding: 0 4px 2px; }
+.sw-edit .sw-panel { padding: 10px 0 0; }
+.sw-tiles { position: relative; }
+.sw-tile { position: absolute; left: 0; top: 0; touch-action: none; }
+.sw-tin { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 10px; border-radius: 11px; background: var(--key); color: var(--ink); animation: sw-jiggle .26s ease-in-out infinite alternate; transition: scale .2s, box-shadow .2s; }
+@keyframes sw-jiggle { from { rotate: -1.1deg; } to { rotate: 1.1deg; } }
+@media (prefers-reduced-motion: reduce) { .sw-tin { animation: none; } }
+.sw-tile.lifted .sw-tin { animation: none; scale: 1.07; box-shadow: 0 14px 30px rgb(0 0 0 / .6); }
+.sw-tile.off .sw-ticon, .sw-tile.off .sw-tname { opacity: .4; }
+.sw-ticon { height: 22px; display: flex; align-items: center; color: var(--ink); }
+.sw-tname { font: 500 12px/1.1 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
+.sw-tglyph { font: 600 16px/1 var(--ui); color: var(--ink); }
+.sw-tglyph.fx { font: italic 600 17px/1 Georgia, serif; }
+.sw-tglyph.ad { font: 700 10px/1 var(--mono); letter-spacing: .08em; padding: 4px 4px; background: var(--green); color: var(--on-green); }
+.sw-tcheck { position: absolute; right: 8px; top: 8px; width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--mute); color: var(--on-green); }
+.sw-tcheck.on { background: var(--green); box-shadow: none; }
+.sw-tcheck.fixed { opacity: .45; }
+.sw-tcheck svg { width: 12px; height: 12px; }
+
+/* ⋮: Apple's menu over the card, grown from the key; groups split by a band, the lab's bench at its foot */
+.sw-scrim { position: absolute; inset: 0; z-index: 29; }
+.sw-menu { position: absolute; left: 12px; z-index: 30; width: 250px; max-width: calc(100% - 24px); overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 16px 44px rgb(var(--drop) / .24); }
+.sw-msec + .sw-msec { border-top: 6px solid var(--key); }
+.sw-mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; box-sizing: border-box; text-align: left; font: 400 15px/1.2 var(--ui); color: var(--ink); }
+.sw-mi + .sw-mi { box-shadow: inset 0 1px 0 var(--line); }
+.sw-mi:active { background: var(--key); }
+.sw-mi > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-mi em { flex: none; font: 500 12px/1 var(--mono); font-style: normal; color: var(--mute); }
+.sw-mi.danger { color: var(--red); }
+.sw-mcheck { flex: none; width: 16px; display: grid; place-items: center; color: var(--ink); }
+.sw-msec.bench { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 12px; }
+.sw-msec.bench button { font: 500 11.5px/1 var(--ui); color: var(--slate); padding: 7px 10px; border-radius: 7px; border: 1px dashed var(--key-edge); }

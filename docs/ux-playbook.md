@@ -143,6 +143,23 @@ matched; when they differ, Updatr is the newer and better-tested one.
      `lib/noticss/wordmark.ts`). The N's body sits on the card's optical
      middle; the curl is left out and runs two thirds of its width off the
      card, white on the black.
+   - **LCL: the volume centres** (Eva lingo: Liquid Center Link; Marcos, 18
+     Dec: "The proper way a human brain centers things is by volume both in
+     the centered elements as in the white space they create … they know it
+     doesn't look right but they cannot understand why if it is software
+     centered"). core weighs the ink; LCL is the whole rule. The eye balances
+     two volumes: the ink, and the space it leaves on each side. Software
+     centres the box and counts a shape's empty corners as filled; equal
+     distances can still hold unequal space, and that is the "something's
+     off" nobody can name.
+   - A shape inside a container (a cross in a key cap, a triangle in a circle,
+     an icon in a squircle) sits on the container's area centre, not its box's
+     middle: `lcl(points)` in `lib/lcl.ts`. Then look at it.
+   - Worked case: Cal35's delete key. The cap's flat body runs 8–21 and its
+     point reaches 3, so its box middle is 12 and its body's 14.5; the cross
+     first sat at 14.5 and read right ("Move the x a little to the left, it
+     doesn't feel centered there"). The cap's area centre is 13.2, and that is
+     where the cross went.
 9. **harmonics: a corner inside a corner is drawn from it** (Eva lingo: the
    sync between pilot and Eva; when Marcos says harmonics, this is it). The
    first thing to check on any UI. Marcos, 29 Nov: "It's gotta be strong and
@@ -182,6 +199,24 @@ matched; when they differ, Updatr is the newer and better-tested one.
 | Gap (outer 12, own 12) | 0 | 4 | 6 | 9 | 15 | 20 | 24 | 30 |
 |---|---|---|---|---|---|---|---|---|
 | Inner radius | 12 | 8 | 6 | 6 | 6 | 9.3 | 12 | 12 |
+
+10. **A canvas: places, not coordinates** (Marcos, 18 Dec, on Cal35: "numbers
+    cannot overlap like your screen, they need to snap into place").
+    - Where things are placed freely (Cal35's lines), they sit on a grid: rows
+      a line's pitch apart, left edges on columns. A label sits in the gap
+      above its row, so a row lines up with or without one.
+    - Nothing overlaps. One that grows into its neighbour pushes it on (down a
+      row) and the push carries on down. One let go, dropped or newly placed
+      takes the nearest free place, on a spring, never where it was dropped
+      if that place is taken.
+    - Code: `freeRow`, `arrange` and `land` in `components/cal35/Cal35.tsx`;
+      the layout pass runs after every render, the line being written placed
+      first.
+11. **One focus** (Marcos, 18 Dec: "I got like three blinking texts at once").
+    - One caret on screen, ever: only the thing being written shows one. An
+      empty thing that loses focus goes, whatever took the focus away.
+    - Most stray carets came from taps on pointerup (Principles 6): every
+      touch that stopped a scroll started a line.
 
 ## Patterns and where they live
 
@@ -390,6 +425,19 @@ matched; when they differ, Updatr is the newer and better-tested one.
   content to visually disappear into the nothing". (The Cubes:
   `.log-foot`, the line above CLOSE. Its title bar scrolls with the list: a
   header that stays put was not asked for, and Marcos turned it down.)
+- **Don't box a strip.** Whatever scrolls sideways runs to the edges of the
+  surface that clips it (a card, the frame, the screen) and slides off under
+  that edge; the layout's gutter is padding inside the scroller, so the first
+  item lines up with everything above it at rest and the strip still bleeds.
+  Never a strip that stops in mid-layout, cut by a hairline, a fade or a mask
+  (the line for a cut scroll is for chrome on the same ground, not for
+  strips). A strip that can't reach the edges where it sits gets its own row.
+  Safari drops a scroller's end padding: close it with a `::after` as wide as
+  the gutter less the gap. Marcos, 18 Dec, on Cal35's version tags boxed
+  beside the name, cut by a line: "Don't mask scrolls like that. Look how I
+  like to do it on other apps." (KPI: `.chips`, `.chipbar-in`; Cal35:
+  `.cal-strip`.) Preflight finds them: `STRIPS` in
+  `scripts/harmonics/audit.mjs`, in every state.
 - **Don't put a navigation bar at the top.** And don't leave a full-width
   transparent wrapper fixed at the bottom either: Safari tints its toolbar
   from it.
@@ -410,8 +458,9 @@ matched; when they differ, Updatr is the newer and better-tested one.
   Draw them as SVG.
 - **Don't add ©/® or other decoration to wordmarks** unless asked.
 - **Don't add inline colours.** Use the tokens.
-- **Don't centre an odd shape by its bounding box.** Centre it on its core
-  (Principles, 8): the N with a curl first sat off to the right.
+- **Don't centre an odd shape by its bounding box.** Centre it on its core,
+  with the space around it balanced by area (Principles 8, core and LCL): the
+  N with a curl first sat off to the right; Cal35's delete cross, read right.
 - **Don't fill empty states with nothing.** Say what to do, and use the real
   icon.
 
