@@ -31,12 +31,15 @@ import { Flap, setQuiet } from "./Flap";
 import { currencies, depths, draftValue, fmt, fmtCur, inputsOf, results, TC, uid, wantsValue, type Cur, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
-import * as box from "@/lib/cal35/containers";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import * as tm from "@/lib/cal35/telemetry";
 import { track, type Track } from "@/lib/cal35/track";
+import { modelName, presupuesto, seal as sealBook, type Book } from "@/lib/cal35/sheet/book";
+import { driftOf, useBook } from "./sheet/state";
+import { FormulaBar, HojaBody, putAd, putFn, sheetKey } from "./sheet/Phone";
+import { AdPicker, FnList, Tools, Versions } from "./sheet/Panels";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
@@ -62,7 +65,10 @@ type Sheet =
   | { kind: "search"; cx?: number; cy?: number; text: string }
   | { kind: "log"; node: string; title: string; snap?: string }
   | { kind: "label"; line: string; text: string }
-  | { kind: "versions"; snap: string }
+  | { kind: "hojav" } // the sheet's versions
+  | { kind: "ad" } // AD's figures, into a formula
+  | { kind: "fx" } // the functions
+  | { kind: "tools" } // the table's tools
   | null;
 
 const STORE = "cal35.doc";
@@ -76,11 +82,26 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
 /** `lab`: the Eva this build is (its label). `inverted`: the canvas as a card on black and the numpad under it on
  *  the black, dark keys (eva04's trial, after an iOS reply sheet over its keyboard). */
-export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench?: boolean; lab?: string; inverted?: boolean }) {
+/** `hoja`: open straight on the presupuesto's sheet, full or streamlined (the sheet's own artifacts). */
+export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hojaStart }: { bench?: boolean; lab?: string; inverted?: boolean; hoja?: "full" | "lite" }) {
   const [doc, setDoc] = useState<Doc>(EMPTY);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<{ snap: string; version: string } | null>(null);
   const [who, setWho] = useState("Marcos");
+  // ----- the presupuesto as a sheet (components/cal35/sheet): one book per house model, kept on the device -----
+  const [books, setBooks] = useState<Record<string, Book>>({});
+  const [hojaM, setHojaM] = useState<string | null>(null);
+  const [hojaForm, setHojaForm] = useState<"full" | "lite">(() => {
+    if (hojaStart) return hojaStart;
+    try { return typeof window !== "undefined" && localStorage.getItem("cal35.hojaform") === "lite" ? "lite" : "full"; } catch { return "full"; }
+  });
+  const [epoch, setEpoch] = useState(0);
+  const [typing, setTyping] = useState(false); // a text cell being written with the phone's own keyboard
+  const txt = useRef<HTMLInputElement>(null);
+  const [spare] = useState(() => presupuesto("burgos")); // the hook needs a book while none is open
+  const hojaBook = hojaM ? books[hojaM] : undefined;
+  const hoja = useBook(hojaBook ?? spare, (b) => setBooks((x) => ({ ...x, [b.model]: b })), who, { onlyMain: hojaForm === "lite", epoch });
+  const drift = useMemo(() => driftOf(hoja), [hoja.ver, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   // the line being written; `tok` the number being edited, `draft` its text, `fresh` until the first key replaces it
   const [active, setActive] = useState<{ line: string; tok?: string; draft?: string; fresh?: boolean } | null>(null);
   const [picked, setPicked] = useState<string | null>(null); // a result picked for linking
@@ -111,6 +132,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   const keysScale = useTransform(recede, (p) => 1 - 0.08 * p);
   const keysFade = useTransform(recede, (p) => 1 - 0.5 * p);
   const footSkip = useRef(false);
+  const kbWas = useRef(false);
   // eva04's two handles, side by side on the bench (Marcos, 18 Dec: "an abc and b has the inverted handle approach"):
   //   a: the card's foot is the handle; it comes down over the keys, which lie still and recede.
   //   b: inverted, the handle is the keypad's: a band on its top. The keys slide down out of the frame, all but that
@@ -160,18 +182,6 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
           if (s.id !== open.snap) return s;
           const vid = forks.current.get(`${open.version}/${who}`) ?? open.version;
           const v = s.versions.find((x) => x.id === vid)!;
-          // a container from AD: an edit to a version already sealed (or someone else's) is a new version, dated,
-          // the default from now on; the one it came from stays as it was
-          if (s.ad && (v.sealed || v.who !== who) && !noFork) {
-            const tag = box.tagFor(s.versions.map((x) => x.t));
-            const nv: Version = { ...clone(v), ...fn(clone(v)), id: uid("v"), who, t: Date.now(), parent: v.id, tag, sealed: false, archived: undefined, locked: undefined };
-            forks.current.set(`${open.version}/${who}`, nv.id);
-            window.setTimeout(() => {
-              setOpen({ snap: s.id, version: nv.id });
-              say(`Nueva versión: ${tag}`);
-            });
-            return { ...s, versions: [...s.versions, nv], current: nv.id };
-          }
           if (v.who !== who && !noFork) {
             const fork: Version = { ...clone(v), ...fn(clone(v)), id: uid("v"), who, t: Date.now(), parent: v.id };
             forks.current.set(`${open.version}/${who}`, fork.id);
@@ -274,9 +284,13 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     tm.start();
     let d = EMPTY;
     try { d = prune(packDoc({ ...EMPTY, ...JSON.parse(localStorage.getItem(STORE) || "null") }, unpack)); } catch {}
-    d = sealDrafts(d); // a version still open when the page went is sealed: the next edit makes a new one
+    d = { ...d, snaps: d.snaps.filter((s) => !s.ad) }; // the presupuestos open as sheets now (lib/cal35/sheet): the old line containers go
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the canvas lives on the device: read once, on mount
     setDoc(d);
+    try {
+      const b = JSON.parse(localStorage.getItem(`cal35.hoja.${lab}`) || "null") as Record<string, Book> | null;
+      if (b) setBooks(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, sealBook(v)])));
+    } catch {}
     setLate(sys.lateCount());
     setReady(true);
     window.setTimeout(() => refresh(null), 450);
@@ -406,6 +420,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
 
   const press = (k: string) => {
     setMenu(null);
+    if (hojaBook) { sheetKey(hoja, k, () => setSheet({ kind: "ad" })); return; }
     const cur = active ? lineOf(active.line) : undefined;
     const last = cur?.toks[cur.toks.length - 1];
     const ended = !!cur && !wantsValue(last); // the line being written ends in a value
@@ -789,8 +804,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       const t = line.toks.find((x) => x.id === tg.tok)!;
       commit();
       setPicked(null);
-      // a double tap on a number from AD opens what it comes from: its presupuesto, all its lines, and its versions
-      if (t.k === "cap" && double && space.caps[t.cap]) { tm.log("container", "open"); openContainer(sys.modelOf(space.caps[t.cap].q)); return; }
+      // a double tap on a number from AD opens what it comes from: its presupuesto, as a spreadsheet, with its versions
+      if (t.k === "cap" && double && space.caps[t.cap]) { tm.log("container", "open"); openHoja(sys.modelOf(space.caps[t.cap].q)); return; }
       if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
       else setActive({ line: line.id });
       return;
@@ -881,10 +896,41 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     window.setTimeout(() => refresh({ snap: id, version: v.id }), 420);
   };
 
-  // ----- containers from AD: a presupuesto, opened from one of its numbers -----
+  // ----- the presupuesto behind a number from AD: a spreadsheet (Marcos, 19 Dec: "when we open the budget
+  // presupuesto details it opens on a real spreadsheet"), Numbers' way, versioned the Babychain way -----
+  const openHoja = (model: string) => {
+    commit();
+    setActive(null);
+    setPicked(null);
+    setSheet(null);
+    setMenu(null);
+    // a draft left from before is sealed as it opens: the next edit makes a new version
+    setBooks((x) => ({ ...x, [model]: x[model] ? sealBook(x[model]) : presupuesto(model) }));
+    setHojaM(model);
+    hoja.setPg(0);
+    hoja.setSel(null);
+    setEpoch((e) => e + 1); // opening is the update: AD's figures are read again
+    haptic.select();
+  };
+  // the sheet's own artifacts open straight on it, once the canvas has loaded
+  const started = useRef(false);
+  useEffect(() => {
+    if (!ready || !hojaStart || started.current) return;
+    started.current = true;
+    openHoja("burgos");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+  const closeHoja = () => {
+    hoja.commit("stay");
+    hoja.leave();
+    hoja.setSel(null);
+    txt.current?.blur();
+    setHojaM(null);
+    setSheet(null);
+  };
   // the version on screen is always in sight in the tag strip: the newest sits at its far end
   const tagStrip = useRef<HTMLDivElement>(null);
-  const tagCount = snapOpen?.versions.length ?? 0;
+  const tagCount = hojaBook?.versions.length ?? 0;
   // Measured on screen, against the strip's gutter (it runs to the card's edges): the tag lands whole on the gutter.
   useLayoutEffect(() => {
     const el = tagStrip.current, on = el?.querySelector<HTMLElement>(".cal-chip.on");
@@ -893,119 +939,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const over = c.right - (v.right - pad), under = v.left + pad - c.left;
     if (over > 0) el.scrollBy({ left: over, behavior: "smooth" });
     else if (under > 0) el.scrollBy({ left: -under, behavior: "smooth" });
-  }, [open?.version, tagCount]);
-  /** The presupuesto of a house model as AD has it: one line per partida, typed in by the system, and their total
-   *  as a formula, so it reads like any Cal35 sheet and takes formulas, AD numbers and locks the same way. */
-  const makeContainer = (model: string): Snap => {
-    const rows = box.originalLines(model);
-    const ref = (p: string) => `AD-PRE-${model.toUpperCase()}.0/${p.toUpperCase()}`;
-    const lines: Line[] = [];
-    const chains: Record<string, Chain> = {};
-    rows.forEach((r, i) => {
-      const tok: Tok = { k: "num", id: uid("n"), v: r.v };
-      chains[tok.id] = append([], { t: Date.now(), who: "AD · sincronización", v: r.v, why: "posted", src: "AD", q: `Presupuesto · ${box.modelName(model)} · ${r.name}`, ref: ref(r.id) });
-      lines.push({ id: uid("l"), x: LEFT, y: ry(i), toks: [tok], label: r.name, as: "CRC" });
-    });
-    const toks: Tok[] = lines.flatMap((l, i) => [...(i ? [{ k: "op", id: uid("o"), op: "+" } as Tok] : []), { k: "ref", id: uid("r"), to: l.id } as Tok]);
-    lines.push({ id: uid("l"), x: LEFT, y: ry(rows.length + 1), toks, label: "Total por casa", as: "CRC" });
-    const v: Version = { id: uid("v"), who: "AD · sincronización", t: 0, tag: "original", sealed: true, lines, caps: {}, chains };
-    return { id: uid("s"), name: `Presupuesto · ${box.modelName(model)}`, x: 0, y: 0, owner: "AD", versions: [v], current: v.id, ad: { model }, chain: append([], { t: Date.now(), who: "AD · sincronización", why: "posted", src: "AD", q: `Presupuesto · modelo ${box.modelName(model)}`, ref: `AD-PRE-${model.toUpperCase()}.0` }) };
-  };
-  const leave = () => { setDoc(sealDrafts); forks.current.clear(); };
-  const openContainer = (model: string) => {
-    commit();
-    setActive(null);
-    setPicked(null);
-    setSheet(null);
-    setMenu(null);
-    let s = doc.snaps.find((x) => x.ad?.model === model);
-    if (!s) { s = makeContainer(model); const made = s; setDoc((d) => ({ ...d, snaps: [...d.snaps, made] })); }
-    else leave();
-    const vid = s.current ?? s.versions[0].id;
-    const sid = s.id;
-    setOpen({ snap: sid, version: vid });
-    haptic.select();
-    window.setTimeout(() => refresh({ snap: sid, version: vid }), 420);
-  };
-  /** Shows one version of the open container (archived ones too: they are kept, only out of sight). */
-  const showVersion = (id: string) => {
-    if (!open) return;
-    leave();
-    setActive(null);
-    setPicked(null);
-    setOpen({ snap: open.snap, version: id });
-    window.setTimeout(() => refresh({ snap: open.snap, version: id }), 420);
-  };
-  /** Delete, which only archives: the version leaves the tags and stays, sealed, for whatever reads it. */
-  const archiveVersion = (sid: string, id: string) => {
-    let next: string | undefined;
-    setDoc((d0) => {
-      const d = sealDrafts(d0);
-      return {
-        ...d,
-        snaps: d.snaps.map((s) => {
-          if (s.id !== sid) return s;
-          const live = s.versions.filter((v) => !v.archived);
-          const gone = s.versions.find((v) => v.id === id);
-          if (!gone || live.length < 2 || gone.archived) return s;
-          const versions = s.versions.map((v) => (v.id === id ? { ...v, archived: { t: Date.now(), why: "archived" as const } } : v));
-          const n = box.houses(s.ad!.model, s.versions.map((v) => v.t), gone.t);
-          let chain = append(s.chain, { t: Date.now(), who, why: "archived", src: "Cal35", note: `${gone.tag}: archivada, no borrada${n ? ` · la siguen usando ${n} casas` : ""}` });
-          let current = s.current;
-          if (current === id) {
-            current = [...versions].sort((a, b) => b.t - a.t).find((v) => !v.archived)!.id;
-            chain = append(chain, { t: Date.now(), who, why: "defaulted", src: "Cal35", note: versions.find((v) => v.id === current)!.tag });
-          }
-          next = current;
-          return { ...s, versions, current, chain };
-        }),
-      };
-    });
-    window.setTimeout(() => { if (next && open?.version === id) setOpen({ snap: sid, version: next }); });
-    haptic.select();
-  };
-  /** Merge: the version picked is the default; every other one in sight is archived, named in the entry. */
-  const mergeVersions = (sid: string, keep: string) => {
-    setDoc((d0) => {
-      const d = sealDrafts(d0);
-      return {
-        ...d,
-        snaps: d.snaps.map((s) => {
-          if (s.id !== sid) return s;
-          const kept = s.versions.find((v) => v.id === keep)!;
-          const others = s.versions.filter((v) => !v.archived && v.id !== keep);
-          const versions = s.versions.map((v) => (others.includes(v) ? { ...v, archived: { t: Date.now(), why: "merged" as const } } : v));
-          let chain = append(s.chain, { t: Date.now(), who, why: "merged", src: "Cal35", note: `${others.map((v) => v.tag).join(", ") || "nada"} → ${kept.tag}` });
-          chain = append(chain, { t: Date.now(), who, why: "defaulted", src: "Cal35", note: kept.tag });
-          return { ...s, versions, current: keep, chain };
-        }),
-      };
-    });
-    forks.current.clear();
-    setOpen({ snap: sid, version: keep });
-    setSheet(null);
-    haptic.select();
-  };
-  /** A lock holds the AD numbers inside one version at their value today. Only inside it: the sources go on changing
-   *  in AD, and every other version and the canvas keep reading them live. */
-  const lockVersion = (sid: string, id: string, on: boolean) => {
-    setDoc((d) => ({
-      ...d,
-      snaps: d.snaps.map((s) => {
-        if (s.id !== sid) return s;
-        const v0 = s.versions.find((v) => v.id === id)!;
-        const versions = s.versions.map((v) => {
-          if (v.id !== id) return v;
-          const caps: Caps = {};
-          for (const [k, c] of Object.entries(v.caps)) caps[k] = c.frozen === on ? c : { ...c, frozen: on, drift: on ? c.drift : undefined, chain: append(c.chain, { t: Date.now(), who, v: c.v, why: on ? "frozen" : "unfrozen", src: "Cal35", note: on ? `con la versión ${v.tag}` : undefined }) };
-          return { ...v, caps, locked: on ? Date.now() : undefined };
-        });
-        const n = Object.keys(v0.caps).length;
-        return { ...s, versions, chain: append(s.chain, { t: Date.now(), who, why: on ? "frozen" : "unfrozen", src: "Cal35", note: `${v0.tag}: ${n} ${n === 1 ? "número de AD" : "números de AD"} ${on ? "con su valor de hoy; en AD siguen cambiando" : "vuelven a leer AD"}` }) };
-      }),
-    }));
-    haptic.select();
-  };
+  }, [hoja.vid, tagCount]);
 
   // ----- search -----
   const openSearch = (cx?: number, cy?: number, text = "conciliación de costos de los Burgos de los últimos 3 meses en Castilla") => {
@@ -1115,6 +1049,28 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   // a: down this far, the foot reaches the frame's foot and the keys are covered. b: the keys go down this far,
   // leaving their band in the frame
   const footMax = () => (handle === "b" ? barH.current + 2 - BAND : barH.current + 2);
+  // The keyboard's height, on a spring: the keys (and the card's foot on them, with the formula bar) rise over it and
+  // come back down with it, never in one jump. holdVvv writes it on the frame's ground (--vvv-kb).
+  const kbm = useMotionValue(0);
+  const calRef = useRef<HTMLDivElement>(null);
+  const [kbOn, setKbOn] = useState(false);
+  useEffect(() => {
+    const ground = calRef.current?.closest("[data-vvv]")?.parentElement;
+    if (!ground) return;
+    let target = 0, run: { stop: () => void } | null = null;
+    const read = () => {
+      const k = parseFloat(ground.style.getPropertyValue("--vvv-kb")) || 0;
+      if (k === target) return;
+      target = k;
+      run?.stop();
+      run = animate(kbm, k, springs.snappy);
+      setKbOn(k > 40);
+    };
+    const mo = new MutationObserver(read);
+    mo.observe(ground, { attributes: true, attributeFilter: ["style"] });
+    read();
+    return () => { mo.disconnect(); run?.stop(); };
+  }, [kbm]);
   // folded or not (a tap on the canvas opens the keys; a sheet needs them open) moves the foot on a spring; a
   // release of the foot has already set its own spring going, carrying the finger's speed
   useEffect(() => {
@@ -1122,9 +1078,55 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     if (footSkip.current) { footSkip.current = false; return; }
     tm.busy("card-foot");
     const max = handle === "b" ? barH.current + 2 - BAND : barH.current + 2; // footMax(), for this handle
-    const c = animate(lift, folded && !sheet ? max : 0, springs.expanding);
+    // The phone's keyboard up: the keys fold under the card as it rises, on its spring, so the card's foot (and the
+    // formula bar on it) goes from the keys to the keyboard in one move, and back the same way as it goes down
+    const c = animate(lift, (folded || kbOn) && !sheet ? max : 0, kbOn !== kbWas.current ? springs.snappy : springs.expanding);
+    kbWas.current = kbOn;
     return () => c.stop();
-  }, [folded, sheet, inverted, lift, handle]);
+  }, [folded, sheet, inverted, lift, handle, kbOn]);
+  // The formula bar is handle a's foot: a press that turns up or down (more than sideways) takes the foot along, a tap
+  // stays the bar's (its keys, its text). The pill, on its top edge, is the handle as before.
+  const soft = useRef<{ id: number; x: number; y: number; on: boolean } | null>(null);
+  const softDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("input")) return;
+    const onPill = e.clientY - e.currentTarget.getBoundingClientRect().top < 12;
+    soft.current = { id: e.pointerId, x: e.clientX, y: e.clientY, on: onPill };
+    if (onPill) footDown(e);
+  };
+  const softMove = (e: React.PointerEvent) => {
+    const sf = soft.current;
+    if (!sf || sf.id !== e.pointerId) return;
+    if (!sf.on) {
+      const dx = e.clientX - sf.x, dy = e.clientY - sf.y;
+      if (Math.abs(dy) < 6 || Math.abs(dy) < Math.abs(dx)) return;
+      sf.on = true;
+      footDown(e);
+      if (footG.current) { footG.current.y0 = sf.y; footG.current.moved = true; }
+    }
+    footMove(e);
+  };
+  const softUp = (e: React.PointerEvent, cancel = false) => {
+    const sf = soft.current;
+    soft.current = null;
+    if (sf?.on) footUp(e, cancel);
+  };
+  // a number or a formula is written with the keys: they come up for it
+  const edMode = hoja.ed?.mode;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the keys answer the cell being written
+    if (hojaBook && edMode && edMode !== "text" && folded) setFolded(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [edMode]);
+  // the books are saved when the hand is still
+  useEffect(() => {
+    if (!ready) return;
+    const t = window.setTimeout(() => { try { localStorage.setItem(`cal35.hoja.${lab}`, JSON.stringify(books)); } catch {} }, 600);
+    return () => clearTimeout(t);
+  }, [books, ready, lab]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the sheet's notes come out as the canvas's toasts
+    if (hoja.note) say(hoja.note.text);
+  }, [hoja.note]);
   const footDown = (e: React.PointerEvent) => {
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -1484,42 +1486,45 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
 
   return (
     <Vvt radius={28} gutter={6} className={`cal-frame${inverted ? " inv" : ""}`}>
-      <div className="cal">
+      <div className="cal" ref={calRef}>
         <motion.div className="cal-card" style={inverted ? { marginBottom: cardFoot } : undefined}>
         <header className="cal-top">
-          {open && snapOpen ? (
+          {hojaBook ? (
             <div className="cal-snaphead">
-              <button className="cal-back" onClick={() => { leave(); setOpen(null); setActive(null); setPicked(null); setSheet(null); }} aria-label="Volver al canvas">
+              <button className="cal-back" onClick={closeHoja} aria-label="Volver al canvas">
                 <IcBack />
               </button>
-              {snapOpen.ad ? (
-                <div className="cal-snapname two"><small>Presupuesto</small>{box.modelName(snapOpen.ad.model)}</div>
-              ) : (
-                <div className="cal-snapname">{snapOpen.name}</div>
-              )}
-              {snapOpen.ad && (
-                <button className="cal-bud-more" aria-label="Versiones" onClick={() => { leave(); setSheet(sheet?.kind === "versions" ? null : { kind: "versions", snap: snapOpen.id }); setFolded(false); haptic.select(); }}><IcDots /></button>
-              )}
+              <div className="cal-snapname two"><small>Presupuesto</small>{modelName(hojaBook.model)}</div>
+              <button className="cal-bud-more" aria-label="Versiones" onClick={() => { hoja.commit("stay"); hoja.leave(); setSheet(sheet?.kind === "hojav" ? null : { kind: "hojav" }); setFolded(false); haptic.select(); }}><IcDots /></button>
+            </div>
+          ) : open && snapOpen ? (
+            <div className="cal-snaphead">
+              <button className="cal-back" onClick={() => { setOpen(null); setActive(null); setPicked(null); setSheet(null); }} aria-label="Volver al canvas">
+                <IcBack />
+              </button>
+              <div className="cal-snapname">{snapOpen.name}</div>
             </div>
           ) : null}
-          {open && snapOpen && (
+          {hojaBook ? (
             // the tags run to the card's edges and slide off under them: the card's edge is the only cut (CLAUDE.md, Strips)
             <div className="cal-versions cal-strip" ref={tagStrip}>
-              {snapOpen.ad
-                ? [...snapOpen.versions].filter((v) => !v.archived || v.id === open.version).sort((a, b) => a.t - b.t).map((v) => (
-                    <button key={v.id} className={`cal-chip${v.id === open.version ? " on" : ""}${v.id === snapOpen.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== open.version && showVersion(v.id)}>
-                      {v.locked && <IcLockS />}
-                      {v.tag}
-                    </button>
-                  ))
-                : snapOpen.versions.map((v) => (
-                    <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
-                      {v.parent ? "fork" : "principal"} · {v.who}
-                    </button>
-                  ))}
+              {[...hojaBook.versions].filter((v) => !v.archived || v.id === hoja.vid).sort((a, b) => a.t - b.t).map((v) => (
+                <button key={v.id} className={`cal-chip${v.id === hoja.vid ? " on" : ""}${v.id === hojaBook.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== hoja.vid && hoja.showVersion(v.id)}>
+                  {v.locked && <IcLockS />}
+                  {v.tag}
+                </button>
+              ))}
             </div>
-          )}
-          {open && snapOpen ? null : (
+          ) : open && snapOpen ? (
+            <div className="cal-versions cal-strip" ref={tagStrip}>
+              {snapOpen.versions.map((v) => (
+                <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
+                  {v.parent ? "fork" : "principal"} · {v.who}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {(open && snapOpen) || hojaBook ? null : (
             <div className="cal-label">
               <Brick />
               <span>Cal35</span>
@@ -1535,6 +1540,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
               <button onClick={reset}>Reiniciar</button>
               {inverted && <button onClick={swapHandle}>Manija: {handle.toUpperCase()}</button>}
+              <button onClick={() => { const f = hojaForm === "full" ? "lite" : "full"; setHojaForm(f); try { localStorage.setItem("cal35.hojaform", f); } catch {} hoja.setSel(null); }}>Hoja: {hojaForm === "full" ? "completa" : "ligera"}</button>
               <button
                 onClick={() => {
                   const st = tm.stats;
@@ -1549,7 +1555,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
           )}
         </header>
 
-        <div ref={scroller} className="cal-scroll" onScroll={onScroll}>
+        {hojaBook && <HojaBody st={hoja} lite={hojaForm === "lite"} drift={drift} txt={txt} />}
+        <div ref={scroller} className={`cal-scroll${hojaBook ? " away" : ""}`} onScroll={onScroll} aria-hidden={hojaBook ? true : undefined}>
           <div
             ref={board}
             className={`cal-board ${snapping ? "snapping" : ""}`}
@@ -1620,7 +1627,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         {/* folded, a small key in the card's lower right corner brings the keys back (Marcos, 18 Dec: "a small
             stroked button with blocks as calculator symbol"); it springs in as the card covers them, and out */}
         <AnimatePresence>
-          {inverted && folded && !sheet && (
+          {inverted && folded && !sheet && !hojaBook && (
             <motion.button
               key="calc"
               className="cal-calc"
@@ -1637,9 +1644,33 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             </motion.button>
           )}
         </AnimatePresence>
-        {inverted && handle === "a" && (
+        {inverted && handle === "a" && !hojaBook && (
           <div className="cal-foot" onPointerDown={footDown} onPointerMove={footMove} onPointerUp={(e) => footUp(e)} onPointerCancel={(e) => footUp(e, true)} onClick={(e) => e.stopPropagation()} aria-label="Teclado: arrastrá o tocá">
             <i />
+          </div>
+        )}
+        {hojaBook && (
+          // the formula bar is the card's foot, right on the keys: it rides with them (a) and with the keyboard.
+          // Handle a: the foot is still the handle; a drag that turns up or down takes it, a tap is the bar's
+          <div
+            className={inverted && handle === "a" ? "cal-foot bar" : "cal-hojafoot"}
+            onPointerDown={inverted && handle === "a" ? softDown : undefined}
+            onPointerMove={inverted && handle === "a" ? softMove : undefined}
+            onPointerUp={inverted && handle === "a" ? softUp : undefined}
+            onPointerCancel={inverted && handle === "a" ? (e) => softUp(e, true) : undefined}
+          >
+            {inverted && handle === "a" && <i />}
+            <FormulaBar
+              st={hoja}
+              lite={hojaForm === "lite"}
+              txt={txt}
+              openFx={() => setSheet({ kind: "fx" })}
+              openTools={() => { setSheet(sheet?.kind === "tools" ? null : { kind: "tools" }); setFolded(false); }}
+              onTyping={setTyping}
+              keys={inverted && folded && !typing ? (
+                <button className="sh-keys" onClick={() => { haptic.select(); setFolded(false); }} aria-label="Mostrar el teclado"><IcCalc /></button>
+              ) : undefined}
+            />
           </div>
         )}
         </motion.div>
@@ -1666,13 +1697,19 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar recede={inverted && handle === "a" ? { scale: keysScale, opacity: keysFade } : undefined} drop={inverted && handle === "b" ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
+        <Bar kb={inverted ? kbm : undefined} recede={inverted && handle === "a" ? { scale: keysScale, opacity: keysFade } : undefined} drop={inverted && handle === "b" ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
             <LogView sheet={sheet} space={space} doc={doc} />
-          ) : sheet?.kind === "versions" && snapOpen?.ad ? (
-            <VersionsView snap={snapOpen} viewing={open!.version} archive={(id) => archiveVersion(snapOpen.id, id)} merge={(id) => mergeVersions(snapOpen.id, id)} lock={(id, on) => lockVersion(snapOpen.id, id, on)} show={(id) => { setSheet(null); showVersion(id); }} />
+          ) : sheet?.kind === "hojav" && hojaBook ? (
+            <Versions st={hoja} done={() => setSheet(null)} />
+          ) : sheet?.kind === "ad" && hojaBook ? (
+            <AdPicker model={hojaBook.model} pick={(k) => { putAd(hoja, k); setSheet(null); }} />
+          ) : sheet?.kind === "fx" && hojaBook ? (
+            <FnList pick={(n) => { putFn(hoja, n); setSheet(null); }} />
+          ) : sheet?.kind === "tools" && hojaBook ? (
+            <Tools st={hoja} compact />
           ) : sheet?.kind === "label" ? (
             <LabelEdit
               sheet={sheet}
@@ -1788,7 +1825,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, page, close, fold, onHeight, recede, drop }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; recede?: { scale: MotionValue<number>; opacity: MotionValue<number> }; drop?: MotionValue<number> }) {
+function Bar({ children, sheet, page, close, fold, onHeight, recede, drop, kb }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; recede?: { scale: MotionValue<number>; opacity: MotionValue<number> }; drop?: MotionValue<number>; kb?: MotionValue<number> }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1835,7 +1872,7 @@ function Bar({ children, sheet, page, close, fold, onHeight, recede, drop }: { c
     <motion.div
       ref={outer}
       className={`cal-bar ${sheet ? "sheet" : ""}`}
-      style={{ y: drop && !sheet ? drop : y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
+      style={{ y: drop && !sheet ? drop : y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner, ...(kb ? { ["--kbm" as string]: kb } : {}) }} /* the keyboard's spring as a variable, never an inline margin: one left behind would hold a sheet on the frame's floor */
       onPointerDown={(e) => {
         if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -2195,76 +2232,6 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
 /** A container's versions, from the three dots at the far right of its header: delete (which archives), merge (the
  *  one picked becomes the default, the rest archived), lock (its AD numbers held at today's value), its history, and
  *  the archived ones, still there to open. Nothing here deletes anything. */
-function VersionsView({ snap, viewing, archive, merge, lock, show }: { snap: Snap; viewing: string; archive: (id: string) => void; merge: (id: string) => void; lock: (id: string, on: boolean) => void; show: (id: string) => void }) {
-  const [mode, setMode] = useState<null | "merge" | "log">(null);
-  const [pick, setPick] = useState<string>(snap.current ?? viewing);
-  const v = snap.versions.find((x) => x.id === viewing) ?? snap.versions[0];
-  const live = snap.versions.filter((x) => !x.archived).sort((a, b) => a.t - b.t);
-  const arch = snap.versions.filter((x) => x.archived).sort((a, b) => a.t - b.t);
-  const made = snap.versions.map((x) => x.t);
-  const uses = (x: Version) => box.houses(snap.ad!.model, made, x.t);
-  const total = (x: Version) => { const l = x.lines.find((y) => y.label === "Total por casa"); return l ? results(x.lines, (c) => x.caps[c]?.v ?? NaN).get(l.id) ?? NaN : NaN; };
-  const adNums = Object.keys(v.caps).length;
-  return (
-    <div className="cal-bud">
-      <div className="cal-sheet-title">
-        <span className="cal-bud-name">{snap.name} · {v.tag}</span>
-        {mode && <button className="cal-bud-archt" onClick={() => setMode(null)}>Volver</button>}
-      </div>
-      {mode === "merge" ? (
-        <div className="cal-bud-menu">
-          {live.map((x) => (
-            <button key={x.id} className={`cal-bud-pick${pick === x.id ? " on" : ""}`} onClick={() => { setPick(x.id); haptic.select(); }}>
-              <b>{x.tag}{x.id === snap.current ? " · predeterminada" : ""}</b>
-              <small>{fmt(total(x), true)} · {uses(x)} casas</small>
-            </button>
-          ))}
-          <button className="cal-primary" onClick={() => merge(pick)}>Usar {snap.versions.find((x) => x.id === pick)?.tag}</button>
-        </div>
-      ) : mode === "log" ? (
-        <div className="cal-log-list">
-          {[...snap.chain].reverse().map((e) => (
-            <div key={e.seal} className="cal-entry">
-              <div className="cal-entry-top"><b>{WHY_ES[e.why]}</b><span>{new Date(e.t).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div>
-              {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, true)}</div>}
-              <div className="cal-entry-meta">{e.who} · {e.src}{e.ref ? ` · ${e.ref}` : ""}</div>
-              {e.note && <div className="cal-entry-q">{e.note}</div>}
-              <div className="cal-entry-seal">#{e.seal.slice(0, 8)} ← #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="cal-bud-menu">
-          <button onClick={() => archive(v.id)} disabled={live.length < 2 || !!v.archived}>
-            <b>Borrar {v.tag}</b>
-            <small>{v.archived ? "Ya está archivada: sigue aquí." : live.length < 2 ? "Es la única a la vista: queda." : `Se archiva, no se borra${uses(v) ? `: ${uses(v)} casas la siguen usando` : ""}.`}</small>
-          </button>
-          <button onClick={() => setMode("merge")} disabled={live.length < 2}>
-            <b>Unir versiones</b>
-            <small>Elegís una: queda como la predeterminada, las demás se archivan.</small>
-          </button>
-          <button onClick={() => lock(v.id, !v.locked)}>
-            <b>{v.locked ? `Desbloquear ${v.tag}` : `Bloquear ${v.tag}`}</b>
-            <small>{v.locked ? `Bloqueada el ${new Date(v.locked).toLocaleDateString("es-CR", { day: "numeric", month: "short" })}: sus números de AD vuelven a leer AD.` : adNums ? `Sus ${adNums} ${adNums === 1 ? "número" : "números"} de AD quedan con su valor de hoy. En AD siguen cambiando.` : "Los números de AD que le pongás quedan con su valor de hoy. En AD siguen cambiando."}</small>
-          </button>
-          <button onClick={() => setMode("log")}>
-            <b>Historial</b>
-            <small>{snap.chain.length} entradas en la cadena. Ninguna se borra.</small>
-          </button>
-          {arch.length > 0 && (
-            <div className="cal-bud-arch">
-              <span className="cal-bud-archt">Archivadas</span>
-              {arch.map((x) => (
-                <button key={x.id} className={`cal-chip arch${x.id === viewing ? " on" : ""}`} onClick={() => show(x.id)}>{x.tag} · {uses(x)} casas</button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 const IcDots = () => <svg width={20} height={20} viewBox="0 0 20 20" fill="currentColor" aria-hidden><rect x="3" y="9" width="2.4" height="2.4" /><rect x="8.8" y="9" width="2.4" height="2.4" /><rect x="14.6" y="9" width="2.4" height="2.4" /></svg>;
 
 function LabelEdit({ sheet, save }: { sheet: Extract<Sheet, { kind: "label" }>; save: (t: string) => void }) {
@@ -2307,27 +2274,6 @@ function MenuView({ m, items, close }: { m: Menu; items: Item[]; close: () => vo
 // ----- helpers -----
 
 /** What nothing points at any more goes: chains of removed numbers and lines, captures no line shows. */
-/** Seals the versions being made in containers: from here on, an edit to one of them is a new version. */
-function sealDrafts(d: Doc): Doc {
-  return {
-    ...d,
-    snaps: d.snaps.map((s) => {
-      if (!s.ad || s.versions.every((v) => v.sealed)) return s;
-      let chain = s.chain;
-      const versions = s.versions.map((v) => {
-        if (v.sealed) return v;
-        const total = v.lines.find((l) => l.label === "Total por casa");
-        const r = results(v.lines, (c) => v.caps[c]?.v ?? NaN);
-        const from = s.versions.find((x) => x.id === v.parent);
-        chain = append(chain, { t: Date.now(), who: v.who, v: total ? r.get(total.id) : undefined, why: "versioned", src: "Cal35", note: `${v.tag}, de ${from?.tag ?? "?"}` });
-        if (s.current === v.id) chain = append(chain, { t: Date.now(), who: v.who, why: "defaulted", src: "Cal35", note: v.tag });
-        return { ...v, sealed: true };
-      });
-      return { ...s, versions, chain };
-    }),
-  };
-}
-
 function pruneSpace<T extends Space>(sp: T): T {
   const live = new Set<string>();
   const capsUsed = new Set<string>();

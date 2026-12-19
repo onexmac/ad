@@ -1,7 +1,91 @@
 // Cal35's states for the harmonics audit (scripts/harmonics/audit.mjs): a line being written, a result picked,
 // the long-press menu, the link banner, Calcbot's pages (more keys, the tape), the search sheet with its hits, the history,
 // a snap folder, and an AD presupuesto with three versions (its tag strip).
+// The hoja labs (hoja-m, hoja-ml, hoja-d, hoja-dl) open on the presupuesto's spreadsheet: a cell picked, a number
+// typed over it, a formula being written by taps, a text cell with the keyboard's field, a range with its instant
+// figures, the functions, AD's figures, the tools and the versions menu (phone); a cell, a formula, each popover and
+// the inspector (desk).
+async function sheet(page, check) {
+  const wait = (ms) => page.waitForTimeout(ms);
+  const desk = (await page.locator(".sh-desk").count()) > 0;
+  const cell = async (r, c) => {
+    const at = await page.evaluate(({ r, c }) => {
+      const t = document.querySelector(".sh-table");
+      const rows = [...t.querySelectorAll(".sh-body > .sh-row")];
+      const el = rows[r]?.children[c];
+      if (!el) return null;
+      // scroll the table's own scroller, never with scrollIntoView (it would shift overflow: hidden boxes too)
+      let sc = el.parentElement;
+      while (sc && !/(auto|scroll)/.test(getComputedStyle(sc).overflowX + getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+      if (sc) {
+        const v = sc.getBoundingClientRect(), e = el.getBoundingClientRect();
+        sc.scrollLeft += e.left + e.width / 2 - (v.left + v.width / 2);
+        sc.scrollTop += e.top + e.height / 2 - (v.top + v.height / 2);
+      }
+      const b = el.getBoundingClientRect();
+      return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+    }, { r, c });
+    if (at) await (desk ? page.mouse.click(at.x, at.y) : page.touchscreen.tap(at.x, at.y));
+    await wait(250);
+  };
+  const tryClick = async (sel) => { const l = page.locator(sel).first(); if (await l.count()) { await l.click().catch(() => {}); await wait(450); return true; } return false; };
+  if (desk) {
+    await cell(2, 3);
+    await check("hoja (desk): a cell picked");
+    await page.keyboard.type("=");
+    await cell(2, 2);
+    await page.keyboard.type("/");
+    await cell(3, 2);
+    await check("hoja (desk): a formula being written");
+    await page.keyboard.press("Escape");
+    await wait(200);
+    for (const [sel, name] of [[".sh-dtools button:has-text('fx')", "functions"], [".sh-dtools button.ad", "AD's figures"], ["[aria-label='Versiones']", "versions"]]) {
+      if (await tryClick(sel)) { await check(`hoja (desk): ${name}`); await tryClick(".sh-pop .cal-close"); }
+    }
+    if (await tryClick(".sh-dtools button:has-text('Formato')")) { await cell(2, 3); await check("hoja (desk): the inspector"); }
+    return;
+  }
+  const key = (k) => page.locator(`.cal-keys button[aria-label="${k}"]`).first().click().then(() => wait(90));
+  await cell(1, 3);
+  await check("hoja: a cell picked");
+  await cell(1, 3);
+  await key("1");
+  await check("hoja: a number typed over a cell");
+  await key("=");
+  await key("=");
+  await cell(1, 2);
+  await key("÷");
+  await cell(2, 2);
+  await check("hoja: a formula being written");
+  if (await tryClick(".sh-fx")) { await check("hoja: functions"); await page.mouse.click(5, 5); await wait(400); }
+  await key("Buscar en AD").catch(() => {});
+  await wait(450);
+  await check("hoja: AD's figures");
+  await page.mouse.click(5, 5);
+  await wait(400);
+  await key("AC").catch(() => {});
+  await tryClick(".sh-ok");
+  await cell(3, 0);
+  await cell(3, 0);
+  await check("hoja: a text cell, its field");
+  await tryClick(".sh-ok");
+  if (await tryClick(".sh-tool")) { await check("hoja: tools"); await page.mouse.click(5, 5); await wait(400); }
+  if (await tryClick(".cal-bud-more")) { await check("hoja: versions menu"); await page.mouse.click(5, 5); await wait(400); }
+  const knob = page.locator(".sh-knob").first();
+  await cell(1, 4);
+  if (await knob.count()) {
+    const k = await knob.boundingBox();
+    await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) { await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2 + i * 14); await wait(16); }
+    await page.mouse.up();
+    await wait(300);
+    await check("hoja: a range, its instant figures");
+  }
+}
+
 export default async function states(page, check) {
+  if (await page.locator(".sh-scroll, .sh-desk").count()) return sheet(page, check);
   const board = page.locator(".cal-board");
   const b = await board.boundingBox();
   const at = (x, y) => page.mouse.click(b.x + x, b.y + y);

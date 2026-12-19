@@ -2,9 +2,10 @@
 // esbuild and its stylesheet (Tailwind for the vvv frame) compiled.
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/cal35/artifact/build.mjs <outDir> [eva01|eva04]
+//   node scripts/cal35/artifact/build.mjs <outDir> [eva01|eva04|hoja-m|hoja-ml|hoja-d|hoja-dl]
 //
-// eva04 is eva01 with the numpad card inverted: the canvas a card on black, the keys under it.
+// eva04 is eva01 with the numpad card inverted: the canvas a card on black, the keys under it. The hoja labs are the
+// presupuesto's sheet: on the phone (eva04 opened on it), full or streamlined; on a desktop, full or streamlined.
 // Then publish <outDir>/cal35.html.
 import fs from "node:fs";
 import path from "node:path";
