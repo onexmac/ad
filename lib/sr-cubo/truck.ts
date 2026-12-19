@@ -1,27 +1,112 @@
 // The truck, as the player sees it after Flip: its bed of places, empty sockets showing where a cubo can still go, the
 // cubos loaded in it and the crates it came with; on its right a gauge of how full it is, ten segments, lit from the
 // foot up, the empty ones dotted (Marcos, 18 Dec, showing a pixel bar: "the cargo should have on the right side a bar
-// like this. When it's at max it shines like a button"). The model is ./cargo.ts; this only draws.
-import { TRUCK, type Spot } from "./cargo";
+// like this. When it's at max it shines like a button"). The model is ./cargo.ts; this draws, and with the truck in
+// front it hands the cubos in it to the finger: dragged, one goes to the free places it lands on; tapped, it turns
+// where it lies (Marcos, 19 Dec: "Allow the user to move cubos on truck around"). Crates stay where they dropped.
+import { TRUCK, type Spot, type Stencil } from "./cargo";
 import { el } from "./pix";
-import { LOOK, type Square } from "./skins";
+import { LOOK, SHADES, type Square } from "./skins";
 
-type Piece = { el: HTMLElement; spot: Spot };
+type Kind = Square | "cubo" | "crate";
+type Piece = { el: HTMLElement; spot: Spot; kind: Kind };
+/** Can a cubo of kind go from one place to another (commit: and is it so now)? The game's say (./tower.ts). */
+export type Mover = (from: Spot, to: Spot, kind: Square | "cubo", commit: boolean) => boolean;
 
-export function mountTruck(panel: HTMLElement) {
-  const bed = el("div", "sc-bed"), gauge = el("div", "sc-gauge");
+export function mountTruck(panel: HTMLElement, orderBox: HTMLElement) {
+  const bed = el("div", "sc-bed"), gauge = el("div", "sc-gauge"), aim = el("i", "sc-aim");
   const segs = Array.from({ length: 10 }, () => el("i", "sc-seg"));
   gauge.append(...segs.slice().reverse());
   panel.append(bed, gauge);
+  // the order slip: the colours the truck wants, as little squares by the truck's number, lit as each comes in (the
+  // driver who held them up is gone: Marcos, 19 Dec, "remove the cubo next to the truck")
+  const order = orderBox;
+  let stens: { el: HTMLElement; spot: Spot }[] = [];
   const socks = Array.from({ length: TRUCK.rows * TRUCK.cols }, () => { const k = el("i", "sc-sock"); bed.append(k); return k; });
   let pieces: Piece[] = [];
   let size = 48, sizeY = 54, gap = 6, pad = 6;
-  const place = (p: Piece) => {
+  let mover: Mover = () => false;
+  const place = (p: { el: HTMLElement; spot: Spot }) => {
     const { r, c, w, h } = p.spot;
     p.el.style.left = `${pad + c * (size + gap)}px`; p.el.style.top = `${pad + r * (sizeY + gap)}px`;
     p.el.style.width = `${w * size + (w - 1) * gap}px`; p.el.style.height = `${h * sizeY + (h - 1) * gap}px`;
   };
+  // ---- the finger on a cubo in the bed: past a few pixels it's a drag, the cubo under the finger and a frame where it
+  // would land if it can; let go, it lands there or goes home; a tap turns it where it lies, if it can
+  const at = (s: Spot) => ({ x: pad + s.c * (size + gap), y: pad + s.r * (sizeY + gap), w: s.w * size + (s.w - 1) * gap, h: s.h * sizeY + (s.h - 1) * gap });
+  const same = (a: Spot, b: Spot) => a.r === b.r && a.c === b.c && a.w === b.w && a.h === b.h;
+  let hold: { p: Piece; id: number; x0: number; y0: number; k: number; drag: boolean; to: Spot | null } | null = null;
+  // (it lands from where it shows: its new place, then a step-by-step slide from the finger's spot to it)
+  function settle(p: Piece, from: { x: number; y: number }) {
+    place(p);
+    const now = at(p.spot);
+    p.el.classList.remove("sc-settle", "sc-lift");
+    p.el.style.transform = `translate(${from.x - now.x}px, ${from.y - now.y}px)`;
+    void p.el.offsetWidth;
+    p.el.classList.add("sc-settle"); p.el.style.transform = "";
+    window.setTimeout(() => p.el.classList.remove("sc-settle"), 220);
+  }
+  bed.addEventListener("pointerdown", (e) => {
+    if (hold) return;
+    const t = (e.target as HTMLElement).closest(".sc-load") as HTMLElement | null;
+    const p = t && pieces.find((q) => q.el === t);
+    if (!p || p.kind === "crate" || t!.classList.contains("sc-away")) return;
+    const k = bed.getBoundingClientRect().width / (bed.offsetWidth || 1);
+    hold = { p, id: e.pointerId, x0: e.clientX, y0: e.clientY, k, drag: false, to: null };
+    bed.setPointerCapture(e.pointerId);
+  });
+  bed.addEventListener("pointermove", (e) => {
+    if (!hold || e.pointerId !== hold.id) return;
+    const { p, k } = hold, dx = (e.clientX - hold.x0) / k, dy = (e.clientY - hold.y0) / k;
+    if (!hold.drag && Math.hypot(dx, dy) * k < 6) return;
+    hold.drag = true;
+    p.el.classList.add("sc-lift");
+    p.el.style.transform = `translate(${Math.round(dx)}px, ${Math.round(dy)}px)`;
+    const o = at(p.spot), s = p.spot;
+    const c = Math.max(0, Math.min(TRUCK.cols - s.w, Math.round((o.x + dx - pad) / (size + gap))));
+    const r = Math.max(0, Math.min(TRUCK.rows - s.h, Math.round((o.y + dy - pad) / (sizeY + gap))));
+    const to = { r, c, w: s.w, h: s.h };
+    hold.to = !same(to, s) && mover(s, to, p.kind as Square | "cubo", false) ? to : null;
+    if (hold.to) {
+      const a = at(hold.to);
+      Object.assign(aim.style, { left: `${a.x}px`, top: `${a.y}px`, width: `${a.w}px`, height: `${a.h}px` });
+      if (!aim.isConnected) bed.append(aim);
+    } else aim.remove();
+  });
+  const up = (e: PointerEvent, cancel = false) => {
+    if (!hold || e.pointerId !== hold.id) return;
+    const { p, drag, to } = hold;
+    hold = null; aim.remove();
+    const o = at(p.spot), from = p.spot;
+    if (drag) {
+      const m = new DOMMatrixReadOnly(getComputedStyle(p.el).transform), shown = { x: o.x + m.m41, y: o.y + m.m42 };
+      if (!cancel && to && mover(from, to, p.kind as Square | "cubo", true)) p.spot = to;
+      settle(p, shown);
+      return;
+    }
+    if (cancel || from.w === from.h) return;
+    // turned about its corner, or pushed back in from the bed's edge, or about its other corners
+    const w = from.h, h = from.w, tries = [[0, 0], [0, from.w - w], [from.h - h, 0], [from.h - h, from.w - w]];
+    for (const [dr, dc] of tries) {
+      const s = { r: Math.max(0, Math.min(TRUCK.rows - h, from.r + dr)), c: Math.max(0, Math.min(TRUCK.cols - w, from.c + dc)), w, h };
+      if (mover(from, s, p.kind as Square | "cubo", true)) {
+        p.spot = s;
+        p.el.innerHTML = LOOK.block(p.kind as Square, w, h, "happy");
+        settle(p, { x: o.x, y: o.y });
+        p.el.classList.remove("sc-pop-in"); void p.el.offsetWidth; p.el.classList.add("sc-pop-in");
+        window.setTimeout(() => p.el.classList.remove("sc-pop-in"), 520);
+        return;
+      }
+    }
+    p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope");
+    mover(from, from, p.kind as Square | "cubo", false);
+  };
+  bed.addEventListener("pointerup", (e) => up(e));
+  bed.addEventListener("pointercancel", (e) => up(e, true));
+
   return {
+    /** What the game says to a cubo moved in the bed. */
+    movable(f: Mover) { mover = f; },
     /** The truck's size on the tower's pixel. */
     layout(nsize: number, nsizeY: number, ngap: number, npad: number) {
       size = nsize; sizeY = nsizeY; gap = ngap; pad = npad;
@@ -37,18 +122,46 @@ export function mountTruck(panel: HTMLElement) {
         k.style.width = `${size}px`; k.style.height = `${sizeY}px`;
       });
       for (const p of pieces) place(p);
+      for (const p of stens) place(p);
     },
+    /** The order slip: these colours wanted, the ones in got already in. */
+    order(kinds: Square[], got: Set<string>) {
+      if (order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i])) {
+        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.style.setProperty("--chip", SHADES[k].M); return c; }));
+      }
+      [...order.children].forEach((c) => {
+        const on = got.has((c as HTMLElement).dataset.kind!), was = c.classList.contains("sc-got");
+        c.classList.toggle("sc-got", on);
+        if (on && !was) { c.classList.remove("sc-chip-pop"); void (c as HTMLElement).offsetWidth; c.classList.add("sc-chip-pop"); }
+      });
+    },
+    /** The stencils drawn in the bed (none to clear them); done ones filled by their cubo. */
+    stencils(list: Stencil[]) {
+      for (const s of stens) s.el.remove();
+      stens = list.map((s) => {
+        const e = el("div", "sc-sten");
+        e.style.setProperty("--sten", SHADES[s.kind as Square].M);
+        const p = { el: e, spot: s };
+        place(p); bed.insertBefore(e, bed.querySelector(".sc-load"));
+        return p;
+      });
+    },
+    /** A stencil filled: it goes under its cubo. */
+    stencilDone(i: number) { stens[i]?.el.classList.add("sc-done"); },
+    /** A stencil's cubo moved out of it: it shows again. */
+    stencilOpen(i: number) { stens[i]?.el.classList.remove("sc-done"); },
     /** A cubo loaded (or a crate dropped) at spot: it pops in where it lies. */
-    add(spot: Spot, kind: Square | "crate") {
+    add(spot: Spot, kind: Square | "cubo" | "crate") {
       const e = el("div", "sc-load");
       e.innerHTML = kind === "crate" ? LOOK.crate() : LOOK.block(kind, spot.w, spot.h, "happy");
-      const p = { el: e, spot };
+      const p = { el: e, spot, kind };
       pieces.push(p); place(p); bed.append(e);
       e.classList.add(kind === "crate" ? "sc-drop" : "sc-pop-in");
       window.setTimeout(() => e.classList.remove("sc-drop", "sc-pop-in"), 520);
     },
     /** The truck drives off to the right, and an empty one is there. */
     leave(done?: () => void) {
+      if (hold) { hold.p.el.classList.remove("sc-lift"); hold.p.el.style.transform = ""; hold = null; aim.remove(); }
       const going = pieces;
       pieces = [];
       for (const p of going) p.el.classList.add("sc-away");

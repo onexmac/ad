@@ -9,7 +9,8 @@ html, body { margin: 0; background: #000; }
 .sc-b { --ground: #000000; --well: #15161c; --rim: #3a3d4e; --white: #ffffff; --white-sh: #3a3d4e; --mute: #8a8ea0; --mute-sh: #22232b;
   --hp-paper: #fbf8f1; --hp-grey: #9a8f7c; --hp-hunny: #f4e8ca; --hp-line: #e0cfa4; --hp-rule: #e7e0d3; --hp-ink: #2a2015; --hp-accent: #b9621d; --hp-card: #ffffff;
   --belt: #22232b; --belt-hi: #3d3f4c; --belt-lo: #121318; --belt-rim: #34364a;
-  --honey: #f6c453; --honey-hi: #fde6a6; --honey-lo: #d08a1c; --honey-sh: #7a4b0c; --dim: rgba(0, 0, 0, 0.62); }
+  --honey: #f6c453; --honey-hi: #fde6a6; --honey-lo: #d08a1c; --honey-sh: #7a4b0c; --dim: rgba(0, 0, 0, 0.62);
+  --theirs: #47a6ff; --theirs-hi: #93caff; }
 
 .sc { background: var(--ground); color: var(--ink); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .sc-page { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
@@ -51,6 +52,7 @@ html, body { margin: 0; background: #000; }
 .sc-t-white { --tf: var(--white); --ts: var(--white-sh); }
 .sc-t-mute { --tf: var(--mute); --ts: var(--mute-sh); }
 .sc-t-honey { --tf: var(--honey); --ts: var(--honey-sh); }
+.sc-t-onred { --tf: var(--white); --ts: var(--red-lo); }
 .sc-t-key { --tf: var(--hp-ink); --ts: transparent; }
 .sc-t-head { --tf: var(--hp-ink); --ts: var(--hp-line); }
 .sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
@@ -60,30 +62,50 @@ html, body { margin: 0; background: #000; }
 /* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
    Ship below */
 .sc-b { --key-shadow: var(--honey-sh);
-  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
+  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-lo: #a3172b; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
 .sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
-.sc-time { display: flex; }
-.sc-time.sc-low { animation: sc-blink 0.5s steps(1, end) infinite; }
+/* the clock: in a box that shows only for the last ten seconds, red with the figures white (no blink: the box says it) */
+.sc-time { display: flex; padding: calc(var(--u) * 2) calc(var(--u) * 3); --box-line: transparent; --box-fill: transparent; }
+.sc-time.sc-low { --box-line: var(--red-lo); --box-fill: var(--red); }
+.sc-clockcol { display: flex; flex-direction: column; align-items: center; gap: var(--u); }
 .sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
-@keyframes sc-blink { 50% { opacity: 0.35; } }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
-/* the two panels: the warehouse in front, the truck behind it, smaller and dimmed, standing whole above it (Marcos, 18
-   Dec: "The whole cargo should be visible from above"); Flip swaps them. Their places are set by menu.ts (--fy in
-   front, --by and --bs behind); the one going back fades out on its way and comes back behind the other, which grows
-   forward over it */
+/* the two panels: the warehouse, and the truck over it, smaller, standing whole above it (Marcos, 18 Dec: "The whole
+   cargo should be visible from above"). Flip moves neither and sizes neither (Marcos, 19 Dec: "on flip the boards keep
+   their size"): the one in hand lit, the other dimmed, in steps. Their places are set by menu.ts (--fy, --by, --bs) */
 .sc-stage { position: relative; }
-.sc-stage > .sc-panel { position: absolute; left: 50%; top: 0; transform-origin: 50% 0;
-  transition: transform 0.32s steps(8, end), filter 0.32s steps(4, end); }
-.sc-wh, .sc-flipped .sc-truck { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
-.sc-truck, .sc-flipped .sc-wh { z-index: 1; transform: translate(-50%, var(--by, 0)) scale(var(--bs, 0.8)); filter: brightness(0.7); pointer-events: none; }
-.sc-recede { animation: sc-recede 0.32s steps(8, end); }
-@keyframes sc-recede { 0% { opacity: 1; } 40% { opacity: 0; } 60% { opacity: 0; } 100% { opacity: 1; } }
+.sc-stage > .sc-panel { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; transition: filter 0.24s steps(4, end); }
+.sc-wh { z-index: 2; transform: translate(-50%, var(--fy, 0)); filter: none; pointer-events: auto; }
+.sc-truck { z-index: 1; transform-origin: 0 0; transform: translate(var(--bl, -50%), var(--by, 0)) scale(var(--bs, 0.75)); filter: brightness(0.7); pointer-events: none; }
+.sc-flipped .sc-truck { z-index: 2; filter: none; pointer-events: auto; }
+.sc-flipped .sc-wh { z-index: 1; filter: brightness(0.7); pointer-events: none; }
 .sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
-.sc-load { position: absolute; transform-origin: 50% 100%; }
+.sc-load { position: absolute; z-index: 2; transform-origin: 50% 100%; }
+/* a cubo in the finger (./truck.ts): over the rest, a white frame where it would land; let go, it slides there in steps */
+.sc-flipped .sc-bed { touch-action: none; }
+.sc-load.sc-lift { z-index: 4; filter: brightness(1.15); }
+.sc-load.sc-settle { transition: transform 0.2s steps(5, end); }
+.sc-aim { position: absolute; z-index: 3; box-sizing: border-box; box-shadow: inset 0 0 0 var(--u) var(--white); pointer-events: none; }
+/* a stencil: a box of a colour drawn in the bed, a cubo of that colour and size to go in it; its edge in the colour,
+   its inside a wash of it; filled, it hides under its cubo */
+.sc-sten { position: absolute; z-index: 1; box-sizing: border-box; background: color-mix(in srgb, var(--sten) 28%, transparent);
+  box-shadow: inset 0 0 0 var(--u) var(--sten); animation: sc-sten 1.2s steps(1, end) infinite; }
+@keyframes sc-sten { 50% { background: color-mix(in srgb, var(--sten) 40%, transparent); } }
+.sc-sten.sc-done { visibility: hidden; animation: none; }
+/* the order slip: little squares by the truck's number, dim until a cubo of their colour is in */
+.sc-level { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.sc-order { display: flex; gap: var(--u); pointer-events: none; }
+.sc-order:empty, .sc-matching .sc-order, .sc-asyncing .sc-order { display: none; }
+/* a colour wanted: a plain square of it, nothing on it (Marcos, 19 Dec: "The color required for the cargo has to be a
+   square (no details)") */
+.sc-chip { display: block; width: calc(var(--u) * 4); height: calc(var(--u) * 4); background: var(--chip); opacity: 0.45; }
+.sc-chip.sc-got { opacity: 1; }
+.sc-chip-pop { animation: sc-chip-pop 0.3s steps(4, end); }
+@keyframes sc-chip-pop { 0% { scale: 0.6; } 50% { scale: 1.25; } 100% { scale: 1; } }
 .sc-load svg { display: block; width: 100%; height: 100%; }
 .sc-pop-in { animation: sc-pop-in 0.36s steps(6, end); }
 .sc-drop { animation: sc-drop 0.42s steps(7, end); }
@@ -114,11 +136,24 @@ html, body { margin: 0; background: #000; }
 /* Ship's slide: the key stretches left along a track laid over the other keys; ready from half way */
 .sc-slot { position: relative; display: block; height: 100%; }
 .sc-slot .sc-ship { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; }
+/* the slider's finger always lands on the key itself, never on its words: SKIP's words are swapped for the key's under
+   a finger, and iOS cancels a touch whose target leaves (Marcos, 19 Dec: "Skip is getting pressed … not allowing me to
+   slide"); and the key takes every touch, so no pan claims the slide */
+.sc-slot .sc-ship .sc-key { touch-action: none; }
+.sc-slot .sc-ship .sc-key * { pointer-events: none; }
 .sc-b .sc-slot .sc-ship .sc-key { width: 100%; box-sizing: border-box; justify-content: flex-end; }
-.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
+.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); /* menu.ts sets it at Flip */ right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
   height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
   opacity: 0; pointer-events: none; transition: opacity 0.12s steps(3, end); }
 .sc-armed .sc-track { opacity: 1; }
+/* Flip with the truck empty: its frame blinks honey and a note says why, over it, then goes */
+.sc-truck.sc-want { animation: sc-want 0.9s steps(1, end); }
+@keyframes sc-want { 0%, 34%, 68% { --box-line: var(--honey); } 17%, 51%, 85% { --box-line: var(--rim); } }
+.sc-say { position: absolute; z-index: 6; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 4) calc(var(--u) * 5); --box-line: var(--honey); --box-fill: var(--well); pointer-events: none;
+  animation: sc-say-in 0.2s steps(3, end); }
+.sc-say.sc-out { opacity: 0; transition: opacity 0.2s steps(3, end); }
+@keyframes sc-say-in { 0% { scale: 0.6; } 66% { scale: 1.08; } 100% { scale: 1; } }
 /* Cargo on: the cubos that fit glowing (./skins.ts draws the glow; it breathes here), the ones that don't flashing red; one tapped that won't go shakes */
 .sc-lit .sc-glow { animation: sc-glow 1.2s steps(1, end) infinite; }
 @keyframes sc-glow { 50% { opacity: 0.65; } }
@@ -172,7 +207,7 @@ html, body { margin: 0; background: #000; }
 .sc-pop-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 4);
   background: var(--hp-hunny); border-bottom: var(--u) solid var(--hp-line); }
 .sc-pop-head .sc-keyw .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
-.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+.sc-pop-body { display: flex; flex-direction: column; gap: calc(var(--u) * 4); padding: calc(var(--u) * 5); }
 /* a pop-up longer than the screen (the list of changes) scrolls inside its body */
 .sc-pop-body.sc-pop-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; box-sizing: border-box; }
 .sc-pop-scroll > * { flex: none; }
@@ -180,8 +215,107 @@ html, body { margin: 0; background: #000; }
 /* the version, quiet at the title's foot */
 .sc-ver { position: absolute; right: calc(var(--u) * 8); bottom: calc(var(--u) * 8 + env(safe-area-inset-bottom)); border: 0; padding: calc(var(--u) * 2);
   background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); }
+.sc-card { --box-line: var(--hp-ink); --box-fill: var(--hp-card); display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 5); }
 .sc-row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
+.sc-card > .sc-toggle { justify-content: flex-end; }
 .sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
 .sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
+/* the menus' keys blown up (Marcos, 18 Dec: "the height bigger buttons … same design but a bit more margin, and blown up
+   the buttons"): tall, their words in the big letters */
+.sc-b .sc-wide .sc-key { padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 9); justify-content: center; }
+
+/* ---- the tutorial (tower.ts, menu.ts): its words over the bar's middle, the bar's own pieces hidden under them; a key
+   that isn't the step's dimmed; the key that calls the finger glowing, coming and going */
+.sc-b .sc-hud { position: relative; }
+.sc-coach { position: absolute; z-index: 3; left: 0; right: 0; transform: translateY(-100%); display: none; justify-content: center; pointer-events: none; }
+.sc-touring .sc-coach { display: flex; }
+.sc-touring .sc-hud > :not(.sc-coach) { visibility: hidden; }
+.sc-touring .sc-truck, .sc-touring .sc-cubok, .sc-touring .sc-gone { visibility: hidden; }
+/* the tutorial's foot: SKIP in words, no key round them; a key arriving pops in */
+.sc-ship.sc-plain::before, .sc-ship.sc-plain::after, .sc-ship.sc-plain .sc-key::before { display: none; }
+.sc-b .sc-slot .sc-ship.sc-plain .sc-key { background: none; clip-path: none; justify-content: flex-end; }
+.sc-popin { animation: sc-popin 0.3s steps(5, end); }
+@keyframes sc-popin { 0% { scale: 0.4; } 60% { scale: 1.12; } 100% { scale: 1; } }
+.sc-touring .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
+.sc-coach-in { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); animation: sc-say-in 0.2s steps(3, end); }
+.sc-coach.sc-nudge { animation: sc-nope 0.12s steps(2, end) 3; }
+.sc-bar .sc-keyw.sc-off { opacity: 0.4; }
+.sc-lamp.sc-beckon .sc-key::after { content: ""; position: absolute; inset: var(--u); z-index: -1; clip-path: var(--in); pointer-events: none;
+  background: var(--glow-fill) 0 0 / 100% 100%; animation: sc-come 1.6s steps(8, end) infinite; }
+.sc-lamp.sc-beckon::after { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: calc(var(--u) * -3);
+  background: var(--glow-rings) 0 0 / 100% 100%; animation: sc-come 1.6s steps(8, end) infinite; }
+@keyframes sc-come { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* how it ends: the page folds down to a line about its middle, brightening; a white line runs in to nothing; on the
+   black, GOOD LUCK */
+.sc-luck { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; animation: sc-say-in 0.2s steps(3, end); }
+
+/* ---- Flip, a cubo (menu.ts, cuboKey): the game's 1 x 2 cubo at the game's pixel, no key round it; with the truck in
+   front it is upside down, turning there and back on the panels' own steps; pressed, it sinks a pixel as a key does */
+.sc-cubok::before { display: none; }
+.sc-b .sc-bar .sc-cubok .sc-key { padding: var(--u); background: none; }
+.sc-cubok-art { display: block; width: calc(var(--u) * 34); height: calc(var(--u) * 18); transition: transform 0.32s steps(8, end); }
+.sc-cubok-art svg { display: block; width: 100%; height: 100%; }
+.sc-cubok.sc-on .sc-cubok-art { transform: rotate(180deg); }
+/* the title coming on after GOOD LUCK: the tutorial's going off, backwards */
+/* a channel switch's snow and zigzags, in blocks of three game pixels, over everything (menu.ts channel()) */
+.sc-b { --snow-0: #000000; --snow-1: #3a3d4e; --snow-2: #8a8ea0; --snow-3: #ffffff; }
+.sc-static { position: absolute; left: 0; top: 0; z-index: 9; image-rendering: pixelated; pointer-events: auto; }
+.sc-tvline, .sc-tvedge { position: absolute; z-index: 8; height: var(--u); background: var(--white); pointer-events: none; }
+.sc-tvedge { left: 0; right: 0; opacity: 0.85; }
+
+/* ---- two players (menu.ts, tower.ts). A Match: no truck, no driver, no clock or score; the warehouse in the middle;
+   Merge and Ship at the foot; the bar of how full each side is under the warehouse. Async: no truck; the clock and the
+   score; Done at the foot. */
+.sc-mkey, .sc-akey { display: none !important; }
+.sc-matching .sc-truck, .sc-asyncing .sc-truck { visibility: hidden; }
+.sc-matching .sc-wh, .sc-asyncing .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
+.sc-matching .sc-bar > :not(.sc-mkey), .sc-asyncing .sc-bar > :not(.sc-akey) { display: none !important; }
+.sc-matching .sc-bar > .sc-mkey, .sc-asyncing .sc-bar > .sc-akey { display: inline-flex !important; }
+.sc-asyncing .sc-bar { justify-content: flex-end; }
+.sc-matching .sc-score { visibility: hidden; }
+.sc-tug { display: none; position: absolute; z-index: 3; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 3); height: calc(var(--u) * 7); --box-line: var(--rim); --box-fill: var(--well); }
+.sc-matching .sc-tug { display: block; }
+.sc-tug-mine, .sc-tug-theirs { position: absolute; top: var(--u); bottom: var(--u); width: 0; transition: width 0.3s steps(6, end); }
+.sc-tug-mine { left: var(--u); background: linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) var(--u)); }
+.sc-tug-theirs { right: var(--u); background: linear-gradient(var(--theirs-hi) 0 var(--u), var(--theirs) var(--u)); }
+.sc-tug-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+/* about to lose: my side blips lit, two beats on, two off, as a cubo glows */
+.sc-tug.sc-danger .sc-tug-mine { animation: sc-blip 0.8s steps(1, end) infinite; }
+@keyframes sc-blip { 0%, 49% { filter: brightness(1.45) saturate(1.2); box-shadow: 0 0 0 var(--u) rgba(253, 230, 166, 0.7); } 50%, 100% { filter: none; box-shadow: none; } }
+/* a merge: the cubo it crashes into braces; a white flash its size, a ring running out, pixels flying; the well jolts
+   as cubos land */
+.sc-brace { animation: sc-nope 0.3s steps(6, end); }
+.sc-flash, .sc-ring, .sc-shard { position: absolute; z-index: 6; pointer-events: none; }
+.sc-flash { background: #fff; animation: sc-flash 0.3s steps(4, end) forwards; }
+@keyframes sc-flash { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.35; } }
+.sc-ring { box-sizing: border-box; border: var(--u) solid #fff; animation: sc-ring 0.45s steps(6, end) forwards; }
+@keyframes sc-ring { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 2.2; } }
+.sc-shard { animation: sc-shard 0.58s steps(7, end) forwards; }
+@keyframes sc-shard { from { opacity: 1; } 70% { opacity: 1; } to { translate: var(--dx) var(--dy); scale: 0.3; opacity: 0; } }
+.sc-quake { animation: sc-quake 0.24s steps(4, end); }
+@keyframes sc-quake { 25% { translate: 0 calc(var(--u) * 2); } 50% { translate: 0 calc(var(--u) * -1); } 75% { translate: 0 var(--u); } }
+
+/* the pairing pop-up: the code (or the camera, the code turned over), a line of words, Flip's cubo and the photos cube */
+.sc-cubok .sc-key { background: none; padding: var(--u); }
+.sc-qrc { position: relative; margin: 0 auto; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.sc-qrc.sc-qturn { animation: sc-qturn 0.32s steps(8, end); }
+@keyframes sc-qturn { 50% { transform: scaleY(0); } }
+.sc-qart, .sc-qart svg { display: block; width: 100%; height: 100%; }
+.sc-qcam { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.sc-qcam[hidden], .sc-qart[hidden] { display: none; }
+.sc-qcam video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-qfinder { position: absolute; inset: 12%; border: var(--u) solid rgba(255, 255, 255, 0.85); pointer-events: none; }
+.sc-qsay { display: flex; justify-content: center; margin-top: calc(var(--u) * 3); }
+.sc-qfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; margin-top: calc(var(--u) * 3); }
+.sc-photo { visibility: hidden; width: calc(var(--u) * 16); height: calc(var(--u) * 18); padding: 0; background: none; border: 0; cursor: pointer; }
+.sc-photo.sc-shown, .sc-photo.sc-going { visibility: visible; animation: sc-spin-up 0.62s linear both; }
+.sc-photo.sc-going { animation-name: sc-spin-down; animation-duration: 0.42s; pointer-events: none; }
+/* a spring: up from nothing turning a half turn, past its size and a hair past square, settling back */
+@keyframes sc-spin-up {
+  0% { scale: 0; rotate: -180deg; } 35% { scale: 1.18; rotate: 14deg; } 55% { scale: 0.94; rotate: -6deg; }
+  75% { scale: 1.03; rotate: 2deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes sc-spin-down { 0% { scale: 1; rotate: 0deg; } 30% { scale: 1.12; rotate: -10deg; } 100% { scale: 0; rotate: 180deg; } }
+.sc-photo svg { display: block; width: 100%; height: 100%; }
+.sc-qlist { display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
+.sc-qstat, .sc-qkey { display: inline-flex; align-items: center; }

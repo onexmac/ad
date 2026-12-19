@@ -2,10 +2,13 @@
 
 Sr. Cubo lives at [/kit/sr-cubo](https://magi0s.vercel.app/kit/sr-cubo): a pixel puzzle on black. A warehouse of little
 cubes on conveyor belts turns like a flat Rubik's cube; hold Sr. Cubo, or a cube beside him, and he gathers the biggest
-box of one colour round him into a cubo; load the cubos into the truck, flip to see it, and slide Ship to send it off
-for points and time before the clock runs out. It grew in its eva01 lab as a Claude artifact; the first push carried
-eva01 to the portal. The game is plain DOM in `lib/sr-cubo`, mounted by `components/sr-cubo/SrCubo.tsx`; the lab's
-artifact is built by `scripts/sr-cubo/artifact/build.mjs` and the icon by `scripts/sr-cubo/icon.mjs`.
+box of one colour round him into a cubo, and a cubo made grows the same way; load the cubos into the truck, flip to see it, and slide Ship to send it off
+for points and time before the clock runs out; with the truck flipped to, the cubos in it can be moved about. Every
+truck is a level: from truck 6 the colours it wants show by its number, from 21 the bed comes with stencils, each its
+colour and size; every truck plays its own chiptune. It grew
+in its eva01 lab as a Claude artifact; the first push carried eva01 to the portal. The game is plain DOM in
+`lib/sr-cubo`, mounted by `components/sr-cubo/SrCubo.tsx`; the lab's artifact is built by
+`scripts/sr-cubo/artifact/build.mjs` and the icon by `scripts/sr-cubo/icon.mjs`.
 
 ## How versions are numbered
 
@@ -38,7 +41,281 @@ From the lab, before the first push:
   Cubos").
 - **0.1.0** This is our own game: never copy another one's look or rules ("I'm not replicating that other game").
 
-Open: none.
+- **0.4.1** A cubo takes in everything round it that squares up: the biggest box of its colour, never the one
+  nearest the finger, and a cubo already made is never closed ("Anything surrounding a cubo has to get cubed if it
+  forms a rectangle").
+- **0.5.1** A class name is never reused for an animation: the keys' pop-in was called `sc-pop`, the panels' own
+  class, which pinned the Ship key's left edge so its tap hint grew the wrong way ("Hint on tap for the ship button
+  is going to the other way"). And an animation class comes off once it has played.
+- **0.5.1** iOS lets sound out only on a touch's end, never on a press: wake the audio on every lift, and teach the
+  drag first ("where's the tutorial sound").
+- **0.6.1** Never swap out the element under a finger: iOS cancels a touch whose target leaves. A slider's key
+  keeps its words untouchable, so the finger's target is always the key ("Skip is getting pressed there's a bug, not
+  allowing me to slide").
+- **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
+  follows the curve ("The cube icon looks ragged").
+
+## 0.6.9 · 2026-12-19 11:18
+
+**Claude:** The driver has clocked out. He napped through most of his shifts anyway. The colours a truck wants now sit by its number under the clock.
+
+Asked by Marcos, 19 Dec: "Also remove the cubo next to the truck".
+
+- The honey cubo by the truck's left is gone, with his moods, his z's and his hops.
+- The order slip (trucks 6 to 20, and every eleventh stencil truck) moved to the top bar: little squares of colour right of "TRUCK n", dim until a cubo of that colour is in, then lit with a pop.
+- The truck sits with its bed straight over the warehouse, edge to edge; the gauge stands out to the right.
+
+## 0.6.8 · 2026-12-19 11:18
+
+**Claude:** Flip no longer plays musical chairs with the furniture. Both boards stay exactly where they are; the one you're working on lights up.
+
+Asked by Marcos, 19 Dec: "And on flip the boards keep their size".
+
+- Flip moves nothing and resizes nothing: the truck stays on top and the warehouse below, each at its size. The one in hand is lit, the other dimmed, in four steps.
+- With nothing to swap, the truck is drawn as big as the room over the warehouse holds, up to the warehouse's own size (on an iPhone 13, about seven tenths of it).
+
+## 0.6.7 · 2026-12-19 11:18
+
+**Claude:** The truck is now a sliding puzzle of its own. Pack it badly, then fix it. We won't tell.
+
+Asked by Marcos, 19 Dec: "Allow the user to move cubos on truck around".
+
+- With the truck flipped to, drag a cubo in it: it follows the finger, and a white frame shows where it would land. Let go and it slides there in steps; where it can't go, it slides back home.
+- Tap a cubo that isn't square and it turns where it lies, if there's room (about its corner, or pushed in from the edge).
+- Crates stay where they dropped. A cubo can't go over an open stencil, but it drops into one of its colour and its size; moved out of the stencil it filled, that stencil opens again and Ship waits for it.
+
+## 0.6.5 · 2026-12-19 11:18
+
+**Claude:** The channel switch stopped doing the rollercoaster. The static climbs up from the bottom, the channel flips, and it drains away the same way.
+
+Asked by Marcos, 19 Dec: "channel switch should happen from below, it just switches".
+
+- Nothing rolls in or out any more: both screens stay in place, wobbling a little side to side.
+- The snow climbs up from the bottom over the pieces of the screen that's leaving; at the top, the switch; then it clears from the bottom up off the new screen. Still only on the pieces, never on the black.
+
+## 0.6.4 · 2026-12-19 11:18
+
+**Claude:** Flip will now show you an empty truck. Sometimes you just want to look.
+
+Asked by Marcos, 19 Dec: "Flip ought to happen even if cargo is empty".
+
+- Flip works with nothing in the truck. Only Ship still says "load a cubo first".
+
+## 0.6.3 · 2026-12-19 11:01
+
+**Claude:** Changing channel the way cartoons do it: the old screen wobbles and rolls up out of the set, the new one rolls in, and in between the picture itself breaks up into snow and zigzags. The black stays black; only the picture crackles.
+
+Asked by Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when user press solo or when a mode starts", then "more cartoony … only distort the leaving elements into the upcoming ones", "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv", and "noise pixel breakup only between changing elements not in the black".
+
+- On SOLO, when a Match or an Async game starts, and on Async's Next round.
+- What leaves wobbles side to side and rolls up out of the frame; what comes rolls up in from below, wobbling the other way less and less till it settles. Every step in whole game pixels, about half a second in all.
+- The pieces on screen (the name, Sr. Cubo, the menu, then the board, the keys, the clock) break up in snow of three game pixels, black, two greys and white, with white zigzags rolling down it: thickening as the old screen goes, whole at the swap, thinning off the new one. Nothing falls on the black between them.
+- A chip "bwip", down and back up, over the snow's crackle.
+
+## 0.6.1 · 2026-12-19 11:01
+
+**Claude:** SKIP is a slider now, like Ship and like Red Queen's reset. Touch the word and it turns into the key, the track under it; slide it left to skip, or let go and it nudges and folds back into the word.
+
+Marcos, 19 Dec: "Skip on tap hints at a slide, skip has to slide left to skip", "we need to swap a button from it on tap like the tap to reset from red queen", and, trying it in the lab: "Skip is getting pressed there's a bug, not allowing me to slide".
+
+- Cause of the stuck press: the touch turned the word into the key by replacing the word's own element, the very one under the finger, and iOS cancels a touch whose target leaves. Don't swap out what's under a finger. Now the key's words can't be touched, so the finger always lands on the key, and the key takes every touch so no pan claims the slide.
+- A keyboard press still skips at once.
+
+## 0.6.0 · 2026-12-19 10:44
+
+**Claude:** Sr. Cubo has company. Match and Async put two warehouses against each other, and you find your rival the old-fashioned way: by pointing your phone at theirs. No links, no lobby, no friend codes to type with your thumbs.
+
+Asked by Marcos, 19 Dec: "Now match and async are going to be multiplayer modes … people don't share links to play, they have to either be on the same place or press and hold the qrc board trigger a save as an image that pops the share functionality of the phone." Then: "Async is a turn based approach … First to win three rounds wins. Boards have to be the same for both players." And: "Let's build all, server as well."
+
+- **Pairing.** MATCH and ASYNC open a pop-up with your QRC, a quick response cube: a 6 × 6 board of cubes in the game's six colours that carries your player number, four fixed corners to find its way up, and a check so a misread square is never taken. Tap the honey cubo at the pop-up's foot and it flips the board over into the camera, which looks for their code. Beside it a photos cube, blue as a package with a little sun and two hills, spins up on a spring and opens your photos, to read a code from a picture. Hold your code and it is saved as a picture and the phone's sharing opens with it.
+- **Match.** No truck. Two keys at the foot: SHIP sends every cubo of yours to your rival, and they land on their board in random spots, glowing blue-white and not theirs to use; MERGE crashes each cubo of yours into one of theirs of the same size (turned or not): yours flies over, they hit, a flash, a ring and the pixels fly apart, and both places refill. Your cubos glow; theirs don't. The bar at the foot fills from the left with how full of theirs your board is and from the right with theirs; when the two meet it shows the share, and it blips when you're about to lose. When you can no longer make a cubo, you lose; when they leave, you win.
+- **Async.** Turn by turn: each round both of you play the same board (a new one each round, the same for both), 90 seconds or DONE, to make the biggest cubos you can. Most points takes the round, first to three takes the game. The pop-up keeps your games going: the score, and whose turn it is.
+- **The server.** `/kit/sr-cubo/play` on the portal's Redis: pairing, invites read once, what each ships, how full each board is, and each round's points. A game lasts a day for Match, thirty days for Async.
+- Where the server can't be reached, the game plays a bot instead.
+
+## 0.5.3 · 2026-12-19 10:44
+
+**Claude:** Flip is a cubo now, a honey one, and when you tap it he turns upside down with the boards. When a game ends the set goes off with a GOOD LUCK, and the title comes back on the way it went off.
+
+Marcos, 19 Dec: "You didn't get me on the normal gameplay, instead of the flip button a cubo, on tap the boards flip and the cubo gets upside down. The same tv off interaction you did for the tutorial inverse it to bring up the title screen."
+
+- I had first read "the flip button 1x2" as the driver; the driver kept the 1 × 2 cubo, and Flip became one too.
+
+## 0.5.1 · 2026-12-19 10:44
+
+**Claude:** A tutorial. You drag, you tap, you hold Sr. Cubo, you pack, you ship. It starts with the set coming on, one pixel at a time, as old sets did when they warmed up.
+
+Marcos, 19 Dec: "Hint on tap for the ship button is going to the other way." Also: "where's the tutorial sound", and "Something is off with the tv intro, it has to grow the pixels of the screen as it grows … Pixel style".
+
+- Cause of the hint: the keys' pop-in animation was named `sc-pop`, the panels' class, which sets `left: 0`; with both edges pinned the Ship key kept its left edge and grew right. Don't reuse a class name for an animation, and take an animation's class off once it has played. Now `sc-popin`.
+- Cause of the silence: iOS starts sound only from a touch's end, and the tutorial's first steps were presses on the board. Don't wake audio only on a press. The audio now wakes on every lift, and the tutorial starts with the drag (Marcos: "let's start with the drag slide tutorial, then we tell you can also tap. That way we trigger audio").
+- First timers start with it; Options › How to play runs it again. Its words sit just over the board: drag a line, then a tap steps one, then hold Sr. Cubo to cube; Cargo pops in glowing, a tap on the lit cubo packs it (the truck unseen), then SKIP, in words at the foot, turns into the Ship key, glowing, to slide.
+- The set: coming on, a white line one pixel tall runs out from the middle a pixel at a time, and the screen opens from it in whole rows of pixels with a bright edge each side, settling from bright; going off before GOOD LUCK, the same steps backwards. Nothing is squashed.
+
+## 0.4.6 · 2026-12-19 10:44
+
+**Claude:** The icon is one whole cubo now, its corners in pixel stairs that follow iOS's own curve.
+
+Marcos, 19 Dec: "The cube icon looks ragged." Before it: "No iOS icon has to follow in pixel form the apple radius", and "Give a little more padding between cubo and the borders of the iOS icon, keep the curves tho".
+
+- Cause: the art was 64 pixels across scaled to 180, 2.8 phone pixels each, so the stairs came out uneven, and stray bevel pixels sat along the curve. Don't scale pixel art by a fraction. Now 60 pixels, three phone pixels each at 180, only the outline along the curve, the cubo 4 pixels in with its corner drawn in by the gap.
+
+## 0.4.5 · 2026-12-19 10:44
+
+**Claude:** The driver got a promotion: he's a proper cubo now, honey like the keys, and he goes orange when he's anxious and lit red when time is short. The title menu found its order.
+
+Marcos, 19 Dec: "Let's make one of the same color as the flip button and put it there (a classic in game cubo)", "Now is too reddish, dude like the cubos from game", and "The items in main screen will be: options, match, async, solo (in that order)."
+
+- The colours a truck wants are plain squares, no detail.
+- The title reads OPTIONS, MATCH, ASYNC, SOLO; How to play lives in Options.
+
+## 0.4.3 · 2026-12-19 08:38
+
+**Claude:** Two lines at once, borrowed from The Cubes. Double tap and two rows step together; tap and drag and two columns ride along. Single taps now wait a blink to be sure you meant one.
+
+Asked by Marcos, 19 Dec: "Can we add the double tap from the cubes to be able to move two rows or columns at the same time?"
+
+- As in The Cubes: a tap, then a second touch close by (within 44 points) and soon after (0.26 s). If the second is a tap, two lines step toward the nearest edge, as one tap steps one; if it slides, two lines are in the hand.
+- The two are the line under the finger and the next one on the finger's side of its place (above or below its middle for a row, left or right for a column); at the edge of the warehouse, the one on the other side. A Sr. Cubo or a cubo across lines still takes its lines along, so a double can be three.
+- A single tap now waits those 0.26 s before its line steps, so it can still become a double, and no longer (The Cubes' 2.6.7 lesson). A drag, a hold and Cargo's tap to load don't wait.
+- How to Play says it: Double tap, or tap and drag, for two lines.
+- ([#560](https://github.com/onexmac/nerv/pull/560))
+
+## 0.4.1 · 2026-12-19 08:36
+
+**Claude:** Sr. Cubo stopped being shy. Hold him and he takes the whole box of a colour, not just the corner nearest your thumb; and a cubo you already made isn't done eating.
+
+Marcos, 19 Dec: "When I merged it didn't grabbed the blocks above. Anything surrounding a cubo has to get cubed if it forms a rectangle." Earlier the same day: "Why it didn't merge the two cubes withy he rest of the yellow block?"
+
+- Cause: the hold picked the box whose middle was nearest the finger, and took a bigger one only when its middle was nearly as near; a 2 × 4 reaching two places up lost to the 2 × 2 under the finger. And a cubo once made was closed: squares of its colour beside it could never join it.
+- Don't: choose a cubo's size by the finger. The finger only picks the colour, when Sr. Cubo has more than one round him; of that colour the biggest box wins, the same size, the nearest.
+- Now a hold makes the biggest box of one colour round Sr. Cubo that holds what the finger is on (no bigger than the truck, turned or not).
+- A cubo already made grows: hold it, or a square of its colour beside it, and the squares, and the cubos of its colour lying wholly inside the box, fly into it as it grows. Points come only for the places newly squared.
+- ([#559](https://github.com/onexmac/nerv/pull/559))
+
+## 0.4.0 · 2026-12-19 08:12
+
+**Claude:** The trucks have opinions now. From truck 6 the driver holds up the colours he wants; from 21 the bed comes with shapes drawn in it, and only the right cubo fits. Bring the right box or don't bother honking.
+
+Asked by Marcos, 19 Dec: "Later levels could require certain colors to be fulfilled in the cargo (first by color squares above sr. Cubo) ; later by hue overlays in the cargo itself (there it actually has to match in size)."
+
+- Then: "Anything goes 1-5 ; order slips 6-20 ; stencils 20+"; "On stencils every 10 levels it does one order slip and then 10 again"; "No order slip just count colors. 2. Yes" (a cubo may turn to fit a stencil).
+- Every truck is a level, its number under the clock (TRUCK 7).
+- Trucks 1 to 5 take anything, as before.
+- Trucks 6 to 20 come with an order slip: little squares of colour over the driver's head, dim until a cubo of that colour is in, then lit with a pop. Any size, any number of it: the colour is what counts. One colour on trucks 6 to 10, two on 11 to 15, three on 16 to 20.
+- From truck 21 the bed has stencils: boxes drawn in a colour, its edge solid and its inside a gentle pulsing wash, two to three places a side (now and then three by three), one to three of them. A cubo of that colour and that size goes into one, as it is or turned; any other cubo goes anywhere else in the bed, never over an open stencil. The rest of the bed always stays fillable round them, and crates never drop into one. Ten stencil trucks, then one slip truck (three colours), then ten more, and so on.
+- Ship holds the truck back until it's met, and says why over the truck, as Flip does when the truck is empty: THE ORDER ISN'T IN (a cubo of each colour up there) or THE SHAPES AREN'T FILLED (each its colour, each its size). A stencil truck ships once its stencils are filled, full or not.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.3.0 · 2026-12-19 08:12
+
+**Claude:** Sr. Cubo got a sound card. Every truck has its own chiptune, it gets nervous when he does, and in the last ten seconds it panics properly. Ship a truck and the jingle plays you out.
+
+Asked by Marcos, 19 Dec: "Let's build a calm chiptune , it changes when he starts to get anxious, and then it goes frenzy (clock goes into a red box with white text) when is 10 seconds away. Chiptune changes for each cargo that gets shipped. Use the engine if it works from red queen, adapt it for sr. Cubo and let's make at least 100 songs with its three variants. Jingle for cargo sent too :)"
+
+- Music made on the spot, nothing recorded, the way an old console did it: two pulse waves (the tune, and an arpeggio or an answer), a triangle for the bass, noise for the drums. From Red Queen's engine it keeps the bones: one clock read a little ahead in sixteenths, songs made from a seed, every note drawn from the chord of its bar.
+- A song for every truck: truck 1 plays song 1, truck 2 song 2, and on; the title has its own. Each is 16 bars (A A' B A'), its own key, scale (mostly major, some mixolydian, dorian or minor), tempo (92 to 115 a minute), chords, tune, swing and colours. The first 120 checked: all different.
+- Three moods of the same song, so it turns rather than changes:
+  - calm: its own scale, the tune soft with an echo, the bass in long notes, a light hat;
+  - anxious, from 25 seconds left (with the driver): the same tune in a darker scale (major goes minor), 12% faster, a ticking arpeggio, the bass in eighths, a snare on two and four;
+  - frenzy, from 10 seconds left: 40% faster, everything in sixteenths, the kick on every beat, a fill every fourth bar.
+  A mood comes in on the next beat; Ship's extra seconds can calm it again.
+- The cargo-sent jingle on Ship: a coin's ching, up the major chord, a turn and a held top note over a crash; then the next truck's song from its first bar. It plays with the music off too, while the clacks are on.
+- The clock's last ten seconds: in a red box, its figures white (no more blinking honey).
+- Softer under a pop-up; off when time's up; the title's song from the first touch.
+- Options: a Music switch beside Clacks.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.2.8 · 2026-12-19 08:12
+
+**Claude:** The truck got a better parking spot. Behind the warehouse it's now three quarters size, and the warehouse scoots down to make room.
+
+Asked by Marcos, 19 Dec: "Can we lower the warehouse a little bit that way the cargo (not sr. Cubo) be a bit bigger visually?"
+
+- The truck behind the warehouse is drawn at 0.75 of its size (0.6 before), when the stage has the room, never smaller than before; the warehouse goes lower to make room.
+- The driver keeps his size, standing at the truck's left foot.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.2.7 · 2026-12-19 08:12
+
+**Claude:** The driver learned body language. He looks around with his whole face, squishes when he feels things, and hops when a cubo comes in. Method acting, in 34 pixels.
+
+Asked by Marcos, 19 Dec: "The looking around, it has to be just the standard square eyes but face moving to the sides as implying to look around, make the sr. Cubo outside the cargo (not the face) squish a little when it makes sense to convey emotion, and the whole sr. Cubo can also jump or sway a little when it makes sense too"
+
+- Anxious, his eyes stay the plain squares and his whole face slides about his front where he looks (left, up, right), his body leaning a pixel after it, a small squish each time it moves on.
+- His cube squishes, never his face: a gulp going anxious, a flinch going tense, a clench every second while tense.
+- All of him hops and sways: a crouch, a hop and a smaller one when a cubo comes in; a jump when Cargo wakes him; his body sways with the head shake on an empty Ship; a shiver when tense.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.2.5 · 2026-12-19 08:12
+
+**Claude:** Bigger boards. The warehouse alone now decides how big a pixel is, so on most phones everything grew about a quarter.
+
+Asked by Marcos, 18 Dec: "Remove abc. Make boards bigger, unnecessarily small."
+
+- The pixel is set by the warehouse alone; the truck, with the driver beside it, shrinks to the stage when Flip brings it forward. Margins round the stage trimmed.
+- On an iPhone 13 the warehouse went from 224 to 280 points wide.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.2.3 · 2026-12-19 08:12
+
+**Claude:** Fat-finger friendly. The menus kept their looks but their keys got tall, with big letters, and a touch more room round everything.
+
+Asked by Marcos, 18 Dec: "Nooo the menu more importen is the height bigger buttons. It's basically same design but a bit more margin, and blown up the buttons"
+
+- The pop-ups' wide keys (Restart, Play again, Title screen and the rest) are tall, their labels in the big letters, centred.
+- A little more room inside the cards and between them; otherwise the menus as they were.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.2.1 · 2026-12-19 08:12
+
+**Claude:** Meet the driver. A square white cubo who naps by the truck until you need him, then wakes, cheers, frowns and sweats right along with you.
+
+Asked by Marcos, 18 Dec: "Let's have a square cubo with a trucker hat (red with front white not the visor that one red), he is asleep with everything is going normal, when cargo is on he wakes up, gets happy when cubos get in, goes confused and shakes as in negative when user tries to ship empty, gets 😬 tense when time is running short, but before that it starts to look a bit anxious looking left up and right."
+
+- Then: "Trucker cubo outside the cargo"; and, after the cap had been tried several ways, "Mmm let's remove the cap".
+- A cubo two places by two in Sr. Cubo's white, standing outside the truck by its left, on its floor, front or back.
+- Asleep (z's rising) while all goes well; awake with Cargo on, blinking now and then; happy when a cubo comes in; confused, shaking his head, when Ship or Flip finds the truck empty; anxious from 25 seconds left; tense, clenched teeth and a sweat drop, from 10.
+- He moves on springs in whole pixels: his cube redrawn wider and shorter, never scaled.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.1.6 · 2026-12-19 08:12
+
+**Claude:** New rule at the loading dock: nothing smaller than two by two. Crates now arrive in pairs, so the truck never gets a hole no cubo could fill.
+
+Asked by Marcos, 18 Dec: "Player cannot cargo single cubos. 2x2 is the smaller possible match. Packages should drop minimum in two into the cargo or the odd whole likely it won't be matched."
+
+- A cubo is two places by two at the least; Sr. Cubo alone no longer loads.
+- Crates drop two at a time, side by side, only where the rest of the truck can still be filled with boxes two by two or bigger.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.1.4 · 2026-12-19 08:12
+
+**Claude:** Fewer surprise guests. A fresh Sr. Cubo now shows up about a third of the time a load leaves room, and always when none are left.
+
+Asked by Marcos, 18 Dec: "Oh nice you are making 1x2 cubos. The idea is to mostly be 2x1 . Let's call it a happy accident and have them pop not as often."
+
+- A new Sr. Cubo comes in with a 30% chance when a load refills the warehouse (fewer than three on the floor), and always when none is left.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.1.3 · 2026-12-19 08:12
+
+**Claude:** Ship's slider learned where to stop, and an empty truck finally says so instead of just sitting there looking empty.
+
+Asked by Marcos, 18 Dec: "Ship slider only goes as far as the flip button. Also when cargo is empty and user tries to flip it should indicate on the cargo frame and espy message"
+
+- Ship slides only as far as the Flip key.
+- Flip with nothing in the truck: the truck stays put, its frame blinks honey and NOTHING TO SEE YET, LOAD A CUBO FIRST shows just above it.
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
+
+## 0.1.1 · 2026-12-19 08:12
+
+**Claude:** The truck got wider: six places across, always. Four deep, as before.
+
+Asked by Marcos, 18 Dec: "Cargo has to be six slots wide. Always. You can mess with blocks remember with the 1x2 cubos by default you cannot make a unsolvable cubo solution"
+
+- The truck is 6 × 4 places (5 × 4 before).
+- Shipped in the same push as 0.1.1 to 0.4.0. ([#558](https://github.com/onexmac/nerv/pull/558))
 
 ## 0.1.0 · 2026-12-18 09:58
 
