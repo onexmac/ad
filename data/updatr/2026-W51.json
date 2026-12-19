@@ -3,9 +3,33 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T18:01:54.924Z",
+  "updatedAt": "2026-12-19T00:02:29.499Z",
   "isSample": false,
   "items": [
+    {
+      "id": "cod-call-of-duty-modern-warfare-4-free-trial",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "CALL OF DUTY®: MODERN WARFARE® 4 - Free Trial",
+      "dek": "For a limited time from December 18th to December 21st, play the first two Campaign missions, a select Multiplayer playlist in the…",
+      "body": [
+        "For a limited time from December 18th to December 21st, play the first two Campaign missions, a select Multiplayer playlist in the iconic Call of Duty® first-person shooter experience and the full DMZ extraction experience in Call of Duty®: Modern Warfare® 4 for FREE."
+      ],
+      "date": "2026-12-18",
+      "genre": "FPS",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/1938090/view/1852363463738098",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/c0f63147cc86c26d9da496933fc64fe90e4bcd81/capsule_616x353_alt_assets_44.jpg?t=1797617946",
+      "added": "2026-12-18",
+      "nodes": [
+        "call-of-duty",
+        "fps",
+        "games",
+        "multiplayer"
+      ]
+    },
     {
       "id": "tfd-colosseum-a-out-now-become-the-colossus",
       "franchise": "descendant",
@@ -144,6 +168,13 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2073850/view/1852363463728594",
       "image": "https://clan.akamai.steamstatic.com/images/42849803/b54694ed5a2b9063d56f1a2c0d2ce4ac588a1eb0.png",
+      "video": {
+        "id": "EAhgEXSDBnI",
+        "kind": "video",
+        "title": "SNOW MUCH FUN | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/EAhgEXSDBnI/maxresdefault.jpg"
+      },
       "added": "2026-12-17",
       "photos": [
         "https://clan.akamai.steamstatic.com/images/42849803/b54694ed5a2b9063d56f1a2c0d2ce4ac588a1eb0.png",
@@ -338,6 +369,294 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-take-on-the-horde-in-arcade-slay-em-up-o",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Take on the Horde in Arcade Slay-Em-Up Outbreak Vengeance, Available Now",
+      "dek": "Available on XBOX Series X|S and XPA today .",
+      "body": [
+        "Two-game pack includes third-person gunplay and top-down shooting gameplay.",
+        "Tips for surviving and unlocking secret game modifiers and stat boosts.",
+        "Welcome to your new favorite arcade extravaganza! I’m Julia Wolbach, and today I’m going to share covert intelligence about Outbreak Vengeance launching on XBOX Series X|S and XBOX Play Anywhere today. If you read on, you may even learn some gameplay tips and secrets to start your adventure off with a bang. Old meets new in this exhilarating two-game pack that’s sure to…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot1-491b49d8e2d21cb82765-1024x576.jpg",
+      "video": {
+        "id": "95-WqNTHRS8",
+        "kind": "video",
+        "title": "Outbreak Vengeance XBOX Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/95-WqNTHRS8/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot1-491b49d8e2d21cb82765-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/heroimage-1cda4597ee4b5e8cf32b.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot2-455373fee93e780ad692.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot4-da92316bf8035ec8ba6c.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot5-b9fe5212886fdbafb5e4.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot3-58247b95f7ab10ad1035.jpg"
+      ],
+      "nodes": [
+        "games",
+        "xbox-series",
+        "adventure"
+      ]
+    },
+    {
+      "id": "rdr-carx-street-beyond-the-limits-arrives-wi",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "CarX Street Beyond the Limits Arrives with Elite Tournaments",
+      "dek": "New Elite Tournaments, featuring multiple races, a new progression system and more.",
+      "body": [
+        "New open-world activities, tuning system and improved AI opponents.",
+        "Today, CarX Street is getting a major update, Beyond the Limits , brings new ways to compete, explore, and customize your cars in Sunset City.",
+        "Let’s take a closer look at one of the biggest changes in Beyond the Limits : Elite Tournaments, along with some other exciting features coming to CarX Street .",
+        "In the previous Elite Races system, competition and progression were closely tied to individual clubs. Beyond the Limits changes that structure. Once…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Street_PC_1_17_0_1920x1080_screen_01-50587a6d1c5cc02206b2-1024x576.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Street_PC_1_17_0_1920x1080_screen_01-50587a6d1c5cc02206b2-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/YouTube_Cover-ae84aeb2123e6f5cb01c.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Street_PC_1_17_0_1920x1080_screen_06-4f13bfa1ac8b1d36e3a8.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Street_PC_1_17_0_1920x1080_screen_07-805fd807f5dcfc9e9bde.jpg"
+      ],
+      "nodes": [
+        "games"
+      ]
+    },
+    {
+      "id": "rdr-jumanji-open-world-officially-drops-fina",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Jumanji: Open World Officially Drops Final Trailer Before Its Big Cinema Debut",
+      "dek": "After a seven-year wait, Jumanji: Open World is finally coming to theaters",
+      "body": [
+        "The Jumanji franchise is drawing to a close — at least for now — with Jumanji: Open World , the third installment in the modern trilogy. The sequel throws Jumanji's video game into everyday reality, and the final trailer below hints at the chaos that ensues.",
+        "As escaped animals wreak havoc in the real world, Dr. Bravestone (Dwayne Johnson), Professor Oberon (Jack Black) \"Mouse\" Finbar (Kevin Hart) and Ruby Roundhouse (Karen Gillan) again have to journey inside the Jumanji game and complete its challenges."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/jumanji-open-world-final-trailer-release-cinema",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/jumanji-open-world.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/jumanji-open-world.jpg",
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/07/jumanji-open-world-christmas-scene.jpg"
+      ],
+      "focus": {
+        "x": 0.43,
+        "y": 0.188
+      },
+      "nodes": [
+        "games",
+        "open-world",
+        "trailer",
+        "jack-black",
+        "animals"
+      ]
+    },
+    {
+      "id": "rdr-dumpster-gang-on-pc-trash-talking-with-c",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dumpster Gang on PC: “Trash Talking” With Creators of the Viral Raccoon Game",
+      "dek": "Available now for XBOX PC and with PC Game Pass.",
+      "body": [
+        "Chaotic co-op sandbox game for one to four players.",
+        "The developers chat exclusively to XBOX Wire about the creation of this viral game.",
+        "Video games have allowed us to fulfil all kinds of exciting fantasies over the years. To explore strange new worlds. To venture deep into outer space. To foster a loving relationship with our bank robber girlfriend while fixing the roof of a leaky shack in the Florida Keys. (Truly, the greatest medium.)",
+        "But how many games let you break into someone’s home as a raccoon, rummage…"
+      ],
+      "date": "2026-12-18",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Screenshot-1-Dumpster-Gang-19ce3e14adc3133eef8f-1024x576.jpg",
+      "video": {
+        "id": "oHYTtr8UVOU",
+        "kind": "video",
+        "title": "Dumpster Gang - PC Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/oHYTtr8UVOU/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Screenshot-1-Dumpster-Gang-19ce3e14adc3133eef8f-1024x576.jpg",
+        "https://news.xbox.com/en-us/wp-content/uploads/sites/2/2026/12/Hero-Image-Dumpster-Gang-4555d48aa3dfaa0ff1db.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Screenshot-2-Dumpster-Gang-f6ef66d20c2006f88684.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Screenshot-3-Dumpster-Gang-143c91a340a32a8946bf.jpg"
+      ],
+      "nodes": [
+        "games",
+        "co-op",
+        "space"
+      ]
+    },
+    {
+      "id": "rdr-next-week-on-xbox-new-games-for-december",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Next Week on XBOX: New Games for December 21 to 25",
+      "dek": "Welcome to Next Week on XBOX!",
+      "body": [
+        "Welcome to Next Week on XBOX! In this weekly feature we cover all the games coming soon to XBOX Series X|S, XBOX One, XBOX on PC, and Game Pass! Get more details on these upcoming games below and click their profiles for further info (release dates subject to change). Let’s jump in!",
+        "Cast n Chill ‘s a laid-back fishin’ game for folks who’d rather wet a line than break a sweat. Whether yer driftin’ on a lazy lake, pokin’ ’round a winding river, or droppin’ lines in salty blue water, this here’s a game where you set…"
+      ],
+      "date": "2026-12-18",
+      "when": "2026-12-21",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25",
+      "image": "https://store-images.s-microsoft.com/image/apps.27984.14099750867669652.829cb2e2-3fbb-4ecf-a530-e795712939c5.49c06d10-0361-4088-ba71-a476a8071c6a?w=400&h=600",
+      "added": "2026-12-18",
+      "photos": [
+        "https://store-images.s-microsoft.com/image/apps.27984.14099750867669652.829cb2e2-3fbb-4ecf-a530-e795712939c5.49c06d10-0361-4088-ba71-a476a8071c6a?w=400&h=600",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/nwox-hero-5064344ecc5c31f99441.jpg"
+      ],
+      "focus": {
+        "x": 0.68,
+        "y": 0.651
+      },
+      "nodes": [
+        "games",
+        "release-date",
+        "xbox-series",
+        "xbox-one",
+        "profile"
+      ]
+    },
+    {
+      "id": "rdr-final-fantasy-x-25th-anniversary-intervi",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Final Fantasy X: 25th Anniversary Interview",
+      "dek": "Twenty-five years after its release on the PlayStation 2, Final Fantasy X remains a standout entry in the storied RPG series.",
+      "body": [
+        "Twenty-five years after its release on the PlayStation 2, Final Fantasy X remains a standout entry in the storied RPG series. After three titles on the PlayStation that had helped redefine storytelling and visuals in games across the industry, FFX was another major generational shift. It was the first entry in the series to be fully voiced, and that, together with the enhanced graphics and capabilities of the PS2, allowed developer Square Enix to tell a powerful story about love, loss, trauma, and grief."
+      ],
+      "date": "2026-12-18",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/18/final-fantasy-x-25th-anniversary-interview",
+      "image": "https://blog.playstation.com/tachyon/2086/12/eeb5692eb0e1260fa1f83ba0fb727b6bc14b4678.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://blog.playstation.com/tachyon/2086/12/eeb5692eb0e1260fa1f83ba0fb727b6bc14b4678.jpg",
+        "https://blog.playstation.com/tachyon/2026/12/127d59167de0c84e9a50093fb64a0099ca113d4a.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/afd0893ca45c50c83477ff339b9bae7e7ee4b476.jpg?resize=852%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/67ed0ab49322fd1be445a7ea104e11ae408da21b.jpg?resize=2100%2C2663&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/abc58245cf217d8a847c7b25173210b95817e00f.jpg?resize=851%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/236caada31234511adf9f55c41fdf3fe029cf38c.jpg?resize=2100%2C2663&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/86e0d6c3cfcf0929f412b5b6903e9d0dba14d3fb.jpg?resize=852%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/b6e1337a64a59407dbe4fc6efd04082346cf8481.jpg?resize=852%2C1080&zoom=1",
+        "https://live.staticflickr.com/65535/55710128874_d3ac1fe5b3_h.jpg"
+      ],
+      "focus": {
+        "x": 0.499,
+        "y": 0.32
+      },
+      "nodes": [
+        "games",
+        "interview",
+        "fantasy"
+      ]
+    },
+    {
+      "id": "rdr-ps-blog-game-of-the-year-2026-the-winner",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "PS Blog Game of the Year 2026: The Winners",
+      "dek": "The PlayStation Blog Game of the Year awards celebrate the PlayStation titles and creatives that helped define our collective gaming year.",
+      "body": [
+        "The PlayStation Blog Game of the Year awards celebrate the PlayStation titles and creatives that helped define our collective gaming year. When polls opened December 1 and the nominees across the awards’ 19 categories were revealed, it was up to you, the player, to cast your vote and shape who would be earning the top nods in 2026’s shortlisted selection.",
+        "And what a 12 months it has been: the return of big names, all-new takes on beloved genres, unique indies and more. Given how votes were cast across the entire…"
+      ],
+      "date": "2026-12-18",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/18/ps-blog-game-of-the-year-2026-the-winners",
+      "image": "https://blog.playstation.com/tachyon/2026/12/f6ff0d87efac0c1b9fc54b684f0fe915525a00e7.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://blog.playstation.com/tachyon/2026/12/f6ff0d87efac0c1b9fc54b684f0fe915525a00e7.jpg",
+        "https://blog.playstation.com/tachyon/2026/12/217962b1b559142a0ba172a76a43309cc1688558.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/95854956659e96e3fb0649cfc414a512b29bc9e3.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/015b0226e5f79d9dce87c95f26e12a61d6e839be.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/01d8ea82cc0571d10d793d9883a7d063ad37b1ce.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/9f9bde68db0c7b57c324662f82e42cf046ee410c.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/58ad258a4998595f124beb46f34b8c7bb7196e49.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/a1f54c80cbecb78ecc46391a6be4df2891fcdf90.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/a21e19c215fda2a6d5eec4b67e539f041acc113e.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/9d652176adb0d3d932eeed435a2bbbf228dc30b1.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/dc267f6362671752eb79a134e011bfae2234656c.jpg?resize=1920%2C1080&zoom=1",
+        "https://blog.playstation.com/tachyon/2086/12/c3e46a947fecc513a6a670121a7e46efbcab0fa4.jpg?resize=1920%2C1080&zoom=1"
+      ],
+      "focus": {
+        "x": 0.603,
+        "y": 0.228
+      },
+      "nodes": [
+        "games",
+        "indie"
+      ]
+    },
+    {
+      "id": "rdr-letitia-wright-reveals-hella-fight-scene",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Letitia Wright Reveals 'Hella Fight Scenes' Were Cut From Avengers: Doomsday",
+      "dek": "Letitia Wright revealed that multiple action scenes were cut from Avengers: Doomsday as the film continues to come under fire from poor…",
+      "body": [
+        "The latest Marvel movie has gotten off to a rough start; opening in theaters tomorrow, it’s already the lowest-rated Avengers flick of all time, and has earned no small amount of backlash from fans for limiting its post-credits scene to Infinity Vision screenings only.",
+        "Now, it’s facing further scrutiny after actress Letitia Wright left an eye-opening comment on Instagram revealing the extent of content that was removed from the film’s final cut."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "reveal"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/letitia-wright-reveals-hella-fight-scenes-were-cut-from-avengers-doomsday",
+      "image": "https://assets-prd.ignimgs.com/2026/12/17/letitia-wright-says-fight-scenes-cut-from-doomsday-1797551339131.jpg",
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.521,
+        "y": 0.1
+      },
+      "nodes": [
+        "games",
+        "avengers-doomsday"
+      ]
+    },
     {
       "id": "rdr-james-bond-will-officially-return-in-007",
       "franchise": "radar",
@@ -795,7 +1114,8 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/17/stranger-than-heaven-special-show-recap",
       "also": [
-        "https://www.youtube.com/watch?v=Yx2D2nubGrE"
+        "https://www.youtube.com/watch?v=Yx2D2nubGrE",
+        "https://www.youtube.com/watch?v=V6o8fgXTbOo"
       ],
       "image": "https://store-images.s-microsoft.com/image/apps.35833.14507423712206357.cc6f1987-8b37-4465-b5c2-3ffec8a9bee8.52393652-6e84-4b8c-933f-1f9a117778e4?w=400&h=600",
       "video": {
@@ -1973,7 +2293,6 @@
         "x": 0.508,
         "y": 0.246
       },
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -1982,6 +2301,278 @@
         "family-friendly",
         "wholesome",
         "dlc"
+      ]
+    },
+    {
+      "id": "rdr-shuri-star-reveals-lots-of-fight-scenes",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Shuri star reveals lots of fight scenes were cut from Avengers: Doomsday: \"Talk to the studio\"",
+      "dek": "Avengers: Doomsday star Letitia Wright has confirmed that a lot of her fight scenes were cut from the final movie.",
+      "body": [
+        "Avengers: Doomsday star Letitia Wright has confirmed that a lot of her fight scenes were cut from the final movie. In a new post on Instagram , she shared the insight after a fan questioned her comments in an interview.",
+        "Speaking to Women's Health, the actor opened up about her training for the Marvel movie. The Shuri actor said she worked out every day while shooting the film and wanted to get really strong. Under the video, one fan wrote: \"Not a single fight scene btw.\" Wright replied to them personally, writing:…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/marvel-movies/shuri-star-reveals-lots-of-fight-scenes-were-cut-from-avengers-doomsday-talk-to-the-studio",
+      "image": "https://cdn.mos.cms.futurecdn.net/N4jZeTkmELVcEwvXrNANTQ-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.486,
+        "y": 0.171
+      },
+      "nodes": [
+        "games",
+        "avengers-doomsday",
+        "interview"
+      ]
+    },
+    {
+      "id": "rdr-silksong-s-first-expansion-feels-like-a",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Silksong’s first expansion feels like a grand pirate adventure",
+      "dek": "Hollow Knight: Silksong was already a vast game before its new, free Sea of Sorrow expansion was released last week.",
+      "body": [
+        "Hollow Knight: Silksong was already a vast game before its new, free Sea of Sorrow expansion was released last week. With Silksong , developer Team Cherry constructed an intricately crafted world using color, sound, platforming, and combat. Each area felt distinct from the rest, whether it was a town covered in bells or a gross green swamp. Team Cherry had its work cut out for it in adding a new area that stood up to everything in the rest of the game. But Sea of Sorrow adds a new nautical-themed zone and sends…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "update"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/games/1058487/hollow-knight-silksong-sea-of-sorrow-review",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_505522.png?quality=90&strip=all&crop=0,0,100,100",
+      "random": true,
+      "added": "2026-12-18",
+      "nodes": [
+        "games",
+        "adventure",
+        "hollow-knight-silksong",
+        "team-cherry"
+      ]
+    },
+    {
+      "id": "rdr-ace-combat-8-wings-of-theve-launches-a-f",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Ace Combat 8: Wings of Theve launches a free demo on Steam",
+      "dek": "Ace Combat 8: Wings of Theve is great: We gave it a towering 92% score in our September review , calling it \"a masterpiece of arcade…",
+      "body": [
+        "The Ace Combat 8 demo contains the first four missions of the full game, which sees players become the legendary pilot known as the Wings of Theve, leading the legendary Joker Flight squadron into battle against the Federation of Central Usea.",
+        "If you try the demo and dig it enough to jump into the whole thing—and that 92% review score suggests you might—your progress will carry over, although if you're digging it that much you might want to start afresh anyway."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "release",
+        "demo"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/sim/ace-combat-8-wings-of-theve-launches-a-free-demo-on-steam",
+      "also": [
+        "https://gematsu.com/2026/12/ace-combat-8-wings-of-theve-demo-now-available"
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/WHdkAPeoAzjZ8eHf9DwXG4-1920-80.png",
+      "random": true,
+      "added": "2026-12-18",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/WHdkAPeoAzjZ8eHf9DwXG4-1920-80.png",
+        "https://img.youtube.com/vi/SrARb2IG7r8/maxresdefault.jpg",
+        "https://cdn.mos.cms.futurecdn.net/N4RPKr65rsM6JWb6J692Ed-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/zPTxR65FCCd65GPFTJieJd-1600-80.png"
+      ],
+      "nodes": [
+        "games",
+        "demo",
+        "review"
+      ]
+    },
+    {
+      "id": "rdr-007-first-light-sequel-officially-announ",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "007 First Light Sequel Officially Announced — “The Best Is Yet To Come,” Amazon Says",
+      "dek": "IO Interactive has officially announced that a sequel to 007 First Light is on the way.",
+      "body": [
+        "IO Interactive has officially announced that a sequel to 007 First Light is on the way. However, it doesn’t have a title yet, and we don’t know what updates and improvements to expect.",
+        "\"Building on the foundations of 007 First Light, the sequel will expand on everything players loved about Bond’s first adventure: a globe-trotting cinematic story, memorable characters, action set-pieces, gadgets, and creative approach at the heart of the gameplay,\" IO said."
+      ],
+      "date": "2026-12-18",
+      "when": "2027-03-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/007-first-light-sequel-officially-confirmed",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/firstlight-1.png?w=1280",
+      "random": true,
+      "added": "2026-12-18",
+      "nodes": [
+        "games",
+        "adventure"
+      ]
+    },
+    {
+      "id": "rdr-poncle-announces-four-player-party-game",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "poncle announces four-player party game Vampire Party for PC, now available",
+      "dek": "poncle [26 articles]\" href=\"https://www.gematsu.com/companies/poncle\">poncle has announced Vampire Party\"…",
+      "body": [
+        "poncle [26 articles]\" href=\"https://www.gematsu.com/companies/poncle\">poncle has announced Vampire Party\" href=\"https://www.gematsu.com/games/vampire-party\">Vampire Party , a four-player couch party game about throwing rocks at each other. It is available now for PC [28,351 articles]\" href=\"https://www.gematsu.com/platforms/pc\">PC via Steam , where it is free until December 20. After that, it will cost $1.99.",
+        "Earlier this year, poncle revealed it is currently working on more than 15 projects, including new games,…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/poncle-announces-four-player-party-game-vampire-party-for-pc-now-available",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_012.jpg",
+      "random": true,
+      "added": "2026-12-18",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_012.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Vampire-Party_2026_12-18-26_011.jpg"
+      ],
+      "focus": {
+        "x": 0.368,
+        "y": 0.591
+      },
+      "nodes": [
+        "games"
+      ]
+    },
+    {
+      "id": "rdr-3d-metroidvania-moonblade-the-goddess-of",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "3D Metroidvania Moonblade: The Goddess of the Abyss announced for PC",
+      "dek": "alchymic\" href=\"https://www.gematsu.com/companies/alchymic\">alchymic , a team of four developers based in Mexico City, the United…",
+      "body": [
+        "A 3D Metroidvania adventure deep in the hollow Earth. As the Girl with No Name, you dash, bounce, and duel with halberd and pistol through jungles and machine temples full of strange life, hunting the Spirit Eaters to free the spirits they’ve devoured. Down here, every new power opens a new path.",
+        "Beyond it lies the hollow Earth: lush wilds built by strange technology, immense machine temples, and colossal beasts still wandering the dark.",
+        "Awaken as the Girl with No Name in a 3D Metroidvania with the heart of a…"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "reveal"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/3d-metroidvania-moonblade-the-goddess-of-the-abyss-announced-for-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-Ann_12-18-26.jpg",
+      "random": true,
+      "added": "2026-12-18",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-Ann_12-18-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Moonblade-The-Goddess-of-the-Abyss_2026_12-18-26_011.jpg"
+      ],
+      "nodes": [
+        "games",
+        "metroidvania",
+        "adventure",
+        "mexico",
+        "dark"
+      ]
+    },
+    {
+      "id": "rdr-ever-after-again-a-stories-adventure-add",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ever After Again: A Stories Adventure adds Switch 2 version, launches January 28, 2027",
+      "dek": "Ever After Again: A Stories Adventure [2 articles]\" href=\"https://www.gematsu.com/games/ever-after-again-a-stories-adventure\">Ever After…",
+      "body": [
+        "Ever After Again: A Stories Adventure [2 articles]\" href=\"https://www.gematsu.com/games/ever-after-again-a-stories-adventure\">Ever After Again: A Stories Adventure , an action RPG sequel to Stories: The Path of Destinies , will launch for PS5 [13,749 articles]\" href=\"https://www.gematsu.com/platforms/playstation/ps5\">PlayStation 5 , Xbox Series [10,473 articles]\" href=\"https://www.gematsu.com/platforms/xbox/xbox-series\">Xbox Series , Switch 2 [2,349 articles]\"…"
+      ],
+      "date": "2026-12-17",
+      "when": "2027-01-28",
+      "tags": [
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/ever-after-again-a-stories-adventure-adds-switch-2-version-launches-january-28-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Ever-After-Again-Date_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-18",
+      "nodes": [
+        "games",
+        "adventure",
+        "switch-2",
+        "switch",
+        "xbox-series",
+        "action-rpg"
+      ]
+    },
+    {
+      "id": "rdr-gungrave-g-o-r-e-blood-heat-launches-mar",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Gungrave G.O.R.E: Blood Heat launches March 25, 2027",
+      "dek": "Gungrave G.O.R.E: Blood Heat [3 articles]\" href=\"https://www.gematsu.com/games/gungrave-gore-blood-heat\">Gungrave G.O.R.E: Blood Heat ,…",
+      "body": [
+        "Gungrave G.O.R.E: Blood Heat [3 articles]\" href=\"https://www.gematsu.com/games/gungrave-gore-blood-heat\">Gungrave G.O.R.E: Blood Heat , the fully rebuilt version of Gungrave G.O.R.E [31 articles]\" href=\"https://www.gematsu.com/games/gungrave-gore\">Gungrave G.O.R.E , will launch for PS5 [13,752 articles]\" href=\"https://www.gematsu.com/platforms/playstation/ps5\">PlayStation 5 , Xbox Series [10,475 articles]\" href=\"https://www.gematsu.com/platforms/xbox/xbox-series\">Xbox Series , and PC [28,352 articles]\"…"
+      ],
+      "date": "2026-12-17",
+      "when": "2027-03-25",
+      "tags": [
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/gungrave-gore-blood-heat-launches-march-25-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Gungrave-GORE-Date_12-17-26.jpg",
+      "video": {
+        "id": "6eWMEP2zr9k",
+        "kind": "video",
+        "title": "Gungrave G.O.R.E: Blood Heat - Release Date Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/6eWMEP2zr9k/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-18",
+      "nodes": [
+        "games",
+        "xbox-series"
       ]
     },
     {
@@ -2053,7 +2644,6 @@
       "image": "https://www.gamespot.com/wp-content/uploads/2026/12/KOTOR-Remake.jpg?w=1280",
       "random": true,
       "added": "2026-12-18",
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "game-awards",
@@ -2121,7 +2711,6 @@
         "x": 0.811,
         "y": 0.685
       },
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "marathon",
@@ -2167,7 +2756,6 @@
         "x": 0.407,
         "y": 0.311
       },
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "new-character",
@@ -2201,7 +2789,6 @@
         "https://cdn.mos.cms.futurecdn.net/FpdsiZFKa68DPy3FzxwQK3-1600-80.png",
         "https://cdn.mos.cms.futurecdn.net/XcYnhhBXJZ6q3GQEZ5QNK3-1600-80.png"
       ],
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "season"
@@ -2336,7 +2923,6 @@
         "x": 0.5,
         "y": 0.197
       },
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "avengers-doomsday",
@@ -2415,7 +3001,6 @@
       "image": "https://cdn.mos.cms.futurecdn.net/MA3HyzzD8TVT3XPT9qkJ3J-1920-80.jpg",
       "random": true,
       "added": "2026-12-18",
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games",
         "robert-downey-jr",
@@ -2504,7 +3089,6 @@
       "image": "https://cdn.mos.cms.futurecdn.net/BApKnvyqfnEfXKfpd6nWnA-1920-80.jpg",
       "random": true,
       "added": "2026-12-18",
-      "away": "2026-12-18T18:01:45.523Z",
       "nodes": [
         "games"
       ]
@@ -3229,6 +3813,126 @@
       ]
     },
     {
+      "id": "trl-control-resonant-photo-mode-showcase",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Control: Resonant – Photo Mode Showcase Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Get a closer look at the features of the Photo Mode in Control: Resonant in this latest trailer for the action-adventure game. Control: Resonant is available now on PlayStation 5 (PS5), Xbox Series X/S, and PC.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=TBrAxmX8Z1E",
+      "image": "https://i.ytimg.com/vi/TBrAxmX8Z1E/maxresdefault.jpg",
+      "video": {
+        "id": "TBrAxmX8Z1E",
+        "kind": "video",
+        "title": "Control: Resonant - Official Photo Mode Showcase Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/TBrAxmX8Z1E/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-heroes-of-might-magic-3-remake-tower-faction",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Heroes of Might and Magic 3 Remake – Tower Faction Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Meet the Tower Faction in this latest trailer for Heroes of Might and Magic 3 Remake, an upcoming remake of the strategy RPG and its two expansions. Heroes of Might and Magic 3 Remake will be available on PC, PlayStation 5 (PS5), and Xbox Series X/S.",
+        "Knowledge is their weapon, the skies their ambition. In the cloud-piercing cities of Bracada, wizards forge golems, summon genies and call upon titans to elevate the minds of Antagarich.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=TjC7lKsrzKM",
+      "image": "https://i.ytimg.com/vi/TjC7lKsrzKM/maxresdefault.jpg",
+      "video": {
+        "id": "TjC7lKsrzKM",
+        "kind": "video",
+        "title": "Heroes of Might and Magic 3 Remake - Official Tower Faction Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/TjC7lKsrzKM/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.772,
+        "y": 0.318
+      }
+    },
+    {
+      "id": "trl-raft-deep-expansion-reveal",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Raft: The Deep – Expansion Reveal Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Get ready to dive into the depths of the upcoming Raft expansion ‘The Deep’. Let the diving bell submerse you and take you to waters filled with untold tales, perilous puzzles and the sunken ruins of a hopeful past. Coming early 2027",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "trailer",
+        "reveal"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=CiGCAaAxip8",
+      "image": "https://i.ytimg.com/vi/CiGCAaAxip8/maxresdefault.jpg",
+      "video": {
+        "id": "CiGCAaAxip8",
+        "kind": "video",
+        "title": "Raft: The Deep - Official Expansion Reveal Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/CiGCAaAxip8/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-coinflict-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Coinflict – Announcement Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Here's your look at the announcement trailer for Coinflict, an upcoming turn-based roguelite inspired by classic JRPG combat. Coinflict will be available on PC in winter 2027.",
+        "In Coinflict, you descend into a dungeon where a curse makes your COINS your LIFE. Many before you descended in an attempt to get rich, but greed took over and cost them everything. Put your life on the line. Bet coins to control the odds of your attacks landing and dealing extra damage. Steal coins from enemies to grow richer. Spend them wisely to build synergies across your party of cards.",
+        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=ocS7UCrSt-c",
+      "image": "https://i.ytimg.com/vi/ocS7UCrSt-c/maxresdefault.jpg",
+      "video": {
+        "id": "ocS7UCrSt-c",
+        "kind": "video",
+        "title": "Coinflict - Official Announcement Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/ocS7UCrSt-c/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-december-event-skin-briefing-first-descendan",
       "franchise": "descendant",
       "kind": "game",
@@ -3263,39 +3967,96 @@
       }
     },
     {
-      "id": "trl-gungrave-g-o-r-e-blood-heat-release-date",
+      "id": "trl-denshattack-rhythm-showdown-mode",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
-      "title": "Gungrave G.O.R.E: Blood Heat – Release Date Trailer",
-      "dek": "Trailer from PlayStation's channel; the same one is on Xbox and GameTrailers.",
+      "title": "Denshattack! – Rhythm Showdown Mode Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
       "body": [
-        "The art of destruction has evolved. GUNGRAVE G.O.R.E: BLOOD HEAT brings you a completely rebuilt experience featuring evolved combat, devastating gunplay, powerful melee attacks, explosive counterattacks, and redesigned enemies and bosses created in collaboration with legendary artist Yasuhiro Nightow.",
-        "Watch the trailer to discover the official release date.",
-        "That is PlayStation's own description of the video. The same trailer is on Xbox and GameTrailers too; one upload is shown, and the channels take turns."
+        "Check out this trailer for the all-new Rhythm Showdown Mode for Denshattack! Trick your way through the Denshattack's award-nominated official soundtrack in this new mode that blends the fast-paced trick-centric gameplay of Denshattack, with the addictive rush of arcade rhythm games. Move between tracks to to stay in the beat of the song to score points and earn medals!",
+        "Denshattack! Rhythm Showdown is out now for PC (Steam), PlayStation 5 (PS5), Nintendo Switch 2, and Xbox Series X|S.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-17",
       "tags": [
-        "trailer",
-        "release date"
+        "trailer"
       ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=6eWMEP2zr9k",
-      "image": "https://i.ytimg.com/vi/6eWMEP2zr9k/maxresdefault.jpg",
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=ZutnDb0Bqog",
+      "image": "https://i.ytimg.com/vi/ZutnDb0Bqog/maxresdefault.jpg",
       "video": {
-        "id": "6eWMEP2zr9k",
+        "id": "ZutnDb0Bqog",
         "kind": "video",
-        "title": "Gungrave G.O.R.E: Blood Heat - Release Date Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/6eWMEP2zr9k/maxresdefault.jpg"
+        "title": "Denshattack! - Official Rhythm Showdown Mode Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/ZutnDb0Bqog/maxresdefault.jpg"
       },
       "reel": true,
-      "about": "A game about gunslinging destruction, Gungrave G.O.R.E: Blood Heat is a rebuilt version of the original. It has reworked combat, with gunplay, melee attacks and counters, plus redesigned enemies and bosses made with artist Yasuhiro Nightow. This trailer gives the release date.",
       "focus": {
-        "x": 0.261,
-        "y": 0.188
+        "x": 0.611,
+        "y": 0.124
       }
+    },
+    {
+      "id": "trl-dig-in-playtest",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dig in – Public Playtest Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Dig In is a WW1 trench warfare colony sim where you build an evolving trench network with layered defenses, manage soldiers under pressure while holding a fragile sector of the front in real-time tactical battles. Watch the latest trailer for Dig In ahead of the game's launch in Early Access on PC. An open playtest is out on Steam today (December 17) until December 27, 2026.",
+        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=TjKMzXmAxdA",
+      "image": "https://i.ytimg.com/vi/TjKMzXmAxdA/maxresdefault.jpg",
+      "video": {
+        "id": "TjKMzXmAxdA",
+        "kind": "video",
+        "title": "Dig in - Official Public Playtest Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/TjKMzXmAxdA/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.764,
+        "y": 0.377
+      }
+    },
+    {
+      "id": "trl-find-needle-early-access",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Find The Needle – Early Access Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "From IGN's channel. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=6dO-o_jPlM0",
+      "image": "https://i.ytimg.com/vi/6dO-o_jPlM0/maxresdefault.jpg",
+      "video": {
+        "id": "6dO-o_jPlM0",
+        "kind": "video",
+        "title": "Find The Needle - Official Early Access Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/6dO-o_jPlM0/maxresdefault.jpg"
+      },
+      "reel": true
     },
     {
       "id": "trl-jumanji-open-world-4k",
@@ -3338,11 +4099,11 @@
       "status": "out",
       "importance": 2,
       "title": "Queen's Domain – Accolades Trailer",
-      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers and Indie Games Hub.",
       "body": [
         "Get another look at Queen's Domain in this latest trailer for the retro-fantasy action RPG, and see what some critics are saying about the game.",
         "In Queen's Domain, embark on a quest to find your father who disappeared on the mysterious Isle of Neasied, where sinister forces gather, secrets hide everywhere, and the sleeping Queen has begun to stir…",
-        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+        "That is IGN's own description of the video. The same trailer is on GameTrailers and Indie Games Hub too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-17",
       "tags": [
@@ -3420,6 +4181,39 @@
       },
       "reel": true,
       "about": "A game about the last supernatural warrior of an ancient order, who hunts through the demon-infested ruins of Paris for the Sunless Gate, a lost gateway to heaven. It is a third-person roguelite shooter, and this launch trailer marks its release."
+    },
+    {
+      "id": "trl-cordura-real-playtest-reactions",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Cordura – Real Playtest Reactions Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
+      "body": [
+        "'Don't trust what you hear.' Check out some playtest reactions to Cordura in this latest trailer for the upcoming co-op survival horror game where your friends could be your worst enemies. Cordura will be available on PC and PlayStation 5 (PS5).",
+        "Cordura is a 4 player online co-op psychological horror where sanity is your most scarce resource. While one player guides the team, the others explore shifting procedural Victorian labyrinths. Lose your sanity and the night will mimic your team to feed your paranoia. Escape and survive.",
+        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=r82OPLOE9LE",
+      "image": "https://i.ytimg.com/vi/r82OPLOE9LE/maxresdefault.jpg",
+      "video": {
+        "id": "r82OPLOE9LE",
+        "kind": "video",
+        "title": "Cordura - Official Real Playtest Reactions Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/r82OPLOE9LE/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.493,
+        "y": 0.181
+      }
     },
     {
       "id": "trl-history-of-mega-man-celebrating-39-years",
@@ -3550,6 +4344,35 @@
         "x": 0.166,
         "y": 0.208
       }
+    },
+    {
+      "id": "trl-tainted-grail-king-foretold-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tainted Grail A King Foretold Announcement Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Tainted Grail: A King Foretold is the final Tainted Grail adventure, a standalone dark fantasy open-world RPG coming in Q2 2027 to XBOX Series X|S and PC. Explore Tuathan, the homeland of the immortal Foredwellers, at your own pace, shape your character with almost limitless freedom and uncover a brand-new story with no one holding your hand. Wishlist now on XBOX!",
+        "That is Xbox's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=gvpnmX__jEQ",
+      "image": "https://i.ytimg.com/vi/gvpnmX__jEQ/maxresdefault.jpg",
+      "video": {
+        "id": "gvpnmX__jEQ",
+        "kind": "video",
+        "title": "Tainted Grail A King Foretold Announcement Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/gvpnmX__jEQ/maxresdefault.jpg"
+      },
+      "reel": true
     },
     {
       "id": "trl-warhammer-40-000-dark-heresy-touma-ortos",
@@ -3838,6 +4661,468 @@
         "x": 0.5,
         "y": 0
       }
+    },
+    {
+      "id": "mag-wired-oxchd2e4dmo",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Mathematician Fact Checks Math Slop",
+      "dek": "From WIRED's channel.",
+      "body": [
+        "AI slop is littering your feed and spreading misinformation, so WIRED’s here to set the record straight. Join Mathematician and Professor of Mathematics Po-Shen Loh as we fact check the internet, Math edition.",
+        "That is WIRED's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "video",
+        "explainer"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/watch?v=oXChD2e4Dmo",
+      "image": "https://i.ytimg.com/vi/oXChD2e4Dmo/maxresdefault.jpg",
+      "video": {
+        "id": "oXChD2e4Dmo",
+        "kind": "video",
+        "title": "Mathematician Fact Checks Math Slop",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/oXChD2e4Dmo/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.758,
+        "y": 0.247
+      },
+      "nodes": [
+        "tech",
+        "misinformation",
+        "po-shen-loh",
+        "wired"
+      ]
+    },
+    {
+      "id": "mag-bigthink-4vunqoeovos",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The most important question in physics – Sean Carroll, Jim Al-Khalili, Sara Walker, & more",
+      "dek": "From Big Think's channel.",
+      "body": [
+        "From Big Think's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "ideas",
+        "video",
+        "explainer"
+      ],
+      "source": "Big Think",
+      "url": "https://www.youtube.com/watch?v=4vUNqOeOVos",
+      "image": "https://i.ytimg.com/vi/4vUNqOeOVos/maxresdefault.jpg",
+      "video": {
+        "id": "4vUNqOeOVos",
+        "kind": "video",
+        "title": "The most important question in physics | Sean Carroll, Jim Al-Khalili, Sara Walker, & more",
+        "by": "Big Think",
+        "thumb": "https://i.ytimg.com/vi/4vUNqOeOVos/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "nodes": [
+        "ideas",
+        "physics"
+      ]
+    },
+    {
+      "id": "mag-verge-q3hozcmv73s",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Nvidia’s China problem keeps getting worse – The Vergecast",
+      "dek": "From The Verge's channel.",
+      "body": [
+        "It’s the last Friday episode of 2026! David and Nilay celebrate by watching and discussing a Senate hearing featuring Commerce Secretary Howard Lutnick trying to explain what's going on with Nvidia and China. Then the hosts dig into ChatGPT Skydive, and whether an elaborate hack can ever be the future of AI. Finally, it's time for Brendan Carr is a Dummy, and a moment to revisit our 2026 predictions. We did… medium.",
+        "00:33 Vergecast Intro and Agenda: 01:26 Lutnick Hearing Fallout 03:10 John Kennedy Clip Breakdown 05:49 Blame Game and Infighting 09:41 Nvidia Leadership Crisis 10:58 Alice Wong Indictment Bombshell 13:40 What Comes Next for Hearings 15:16 OpenAI Skydive Launch 16:19 Permissions and Privacy Concerns 18:22 Is Computer Use a Hack 22:15 Real World Skydive Demo 24:59 UI Design Skepticism 26:59 Will OpenAI Commit 28:45…",
+        "That is The Verge's own description of the video."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "video",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/watch?v=q3hoZCmV73s",
+      "image": "https://i.ytimg.com/vi/q3hoZCmV73s/maxresdefault.jpg",
+      "video": {
+        "id": "q3hoZCmV73s",
+        "kind": "video",
+        "title": "Nvidia’s China problem keeps getting worse | The Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/q3hoZCmV73s/maxresdefault.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.485,
+        "y": 0.539
+      },
+      "nodes": [
+        "tech",
+        "nvidia",
+        "china",
+        "fallout"
+      ]
+    },
+    {
+      "id": "mag-pagesix-scvvetxyo4a",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Seth Meyers brought out his daughter Addie to sing \"I Want a Hippopotamus for Christmas\"",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Seth Meyers brought out his daughter Addie to sing \"I Want a Hippopotamus for Christmas\" 🥹🎄 🎥: \"Late Night with Seth Meyers\"",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/SCVvetxyo4A",
+      "image": "https://i.ytimg.com/vi/SCVvetxyo4A/oar2.jpg",
+      "video": {
+        "id": "SCVvetxyo4A",
+        "kind": "short",
+        "title": "Seth Meyers brought out his daughter Addie to sing \"I Want a Hippopotamus for Christmas\" #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/SCVvetxyo4A/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.361,
+        "y": 0.348
+      },
+      "nodes": [
+        "culture",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-verge-yjwva0inj0i",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "OpenAI's upgrade to Skydive",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "OpenAI claims ChatGPT can use your computer faster than you can with Skydive. But is this something anyone actually wants?",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/yjWvA0INj0I",
+      "image": "https://i.ytimg.com/vi/yjWvA0INj0I/oar2.jpg",
+      "video": {
+        "id": "yjWvA0INj0I",
+        "kind": "short",
+        "title": "OpenAI's upgrade to Skydive #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/yjWvA0INj0I/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.561,
+        "y": 0.317
+      },
+      "nodes": [
+        "tech",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-ft-rcckolti-ce",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Andy Burnham announces his 10-year plan – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "Andy Burnham's overall plan for the UK represents a return to a much more traditional type of Labour government.",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/RcCkolTi-cE",
+      "image": "https://i.ytimg.com/vi/RcCkolTi-cE/oar2.jpg",
+      "video": {
+        "id": "RcCkolTi-cE",
+        "kind": "short",
+        "title": "Andy Burnham announces his 10-year plan | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/RcCkolTi-cE/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.491,
+        "y": 0.233
+      },
+      "nodes": [
+        "business",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-insideedition-5nggkf6x9ee",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Why Did Alison Hall Tear Up During Christmas Interview?",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "Inside Edition's Alison Hall spoke to one of the last surviving members of the cast of \"It's a Wonderful Life.\"",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/5nGgkF6x9EE",
+      "image": "https://i.ytimg.com/vi/5nGgkF6x9EE/oar2.jpg",
+      "video": {
+        "id": "5nGgkF6x9EE",
+        "kind": "short",
+        "title": "Why Did Alison Hall Tear Up During Christmas Interview? #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/5nGgkF6x9EE/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.498,
+        "y": 0.402
+      },
+      "nodes": [
+        "culture",
+        "interview",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-hbr-3o-fg0hbayu",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Build a Business That Can Keep Reinventing Itself",
+      "dek": "Short from Harvard Business Review's channel.",
+      "body": [
+        "AI transformation isn’t a one-time initiative. As the technology’s capabilities advance, so too must the way companies think about creating value and competing.",
+        "Business leaders will need to continually reassess what differentiates their companies from competitors, which capabilities to develop internally, and which new problems they can solve.",
+        "From Harvard Business Review's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Harvard Business Review",
+      "url": "https://www.youtube.com/shorts/3o-FG0hBaYU",
+      "image": "https://i.ytimg.com/vi/3o-FG0hBaYU/oar2.jpg",
+      "video": {
+        "id": "3o-FG0hBaYU",
+        "kind": "short",
+        "title": "Build a Business That Can Keep Reinventing Itself",
+        "by": "Harvard Business Review",
+        "thumb": "https://i.ytimg.com/vi/3o-FG0hBaYU/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.501,
+        "y": 0.328
+      },
+      "nodes": [
+        "business",
+        "review",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-mkesufgbpfk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Jesse Eisenberg takes us on location to Brook Arts Center to discuss directing The Debut.",
+      "dek": "Short from Vanity Fair's channel.",
+      "body": [
+        "Step inside the Brook Arts Center with Jesse Eisenberg on the latest episode of Directors on Location as he gives an inside look into making The Debut.1",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "From Vanity Fair's channel."
+      ],
+      "date": "2026-12-17",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/shorts/MkEsUfGBpfk",
+      "image": "https://i.ytimg.com/vi/MkEsUfGBpfk/oar2.jpg",
+      "video": {
+        "id": "MkEsUfGBpfk",
+        "kind": "short",
+        "title": "Jesse Eisenberg takes us on location to Brook Arts Center to discuss directing The Debut.",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/MkEsUfGBpfk/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.505,
+        "y": 0.324
+      },
+      "nodes": [
+        "culture",
+        "jesse-eisenberg",
+        "the-debut",
+        "politics",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-a16z-qxgbh4tw0-q",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Bridgit Mendler’s advice for young founders",
+      "dek": "Short from a16z's channel.",
+      "body": [
+        "Bridgit Mendler’s advice for young founders on the gap between wanting to do something and doing it well.",
+        "Treat the work as a craft, and give it the time it takes.",
+        "From a16z's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "a16z",
+      "url": "https://www.youtube.com/shorts/QxgbH4tW0-Q",
+      "image": "https://i.ytimg.com/vi/QxgbH4tW0-Q/oar2.jpg",
+      "video": {
+        "id": "QxgbH4tW0-Q",
+        "kind": "short",
+        "title": "Bridgit Mendler’s advice for young founders",
+        "by": "a16z",
+        "thumb": "https://i.ytimg.com/vi/QxgbH4tW0-Q/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.696,
+        "y": 0.224
+      },
+      "nodes": [
+        "tech",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-wired-rbky8bpjkpy",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Math To Impress Your Crush",
+      "dek": "Short from WIRED's channel.",
+      "body": [
+        "AI slop is littering your feed and spreading misinformation, so WIRED’s here to set the record straight. Join Mathematician and Professor of Mathematics Po-Shen Loh as we fact check the internet, Math edition.",
+        "From WIRED's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/shorts/rbKy8bPJkPY",
+      "image": "https://i.ytimg.com/vi/rbKy8bPJkPY/oar2.jpg",
+      "video": {
+        "id": "rbKy8bPJkPY",
+        "kind": "short",
+        "title": "Math To Impress Your Crush",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/rbKy8bPJkPY/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.639,
+        "y": 0.176
+      },
+      "nodes": [
+        "tech",
+        "misinformation",
+        "po-shen-loh",
+        "short",
+        "wired"
+      ]
+    },
+    {
+      "id": "mag-cosmo-udyg2kitwjg",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Can Canadians Actually Tell Cheap From Expensive Maple Syrup?",
+      "dek": "Short from Cosmopolitan's channel.",
+      "body": [
+        "As Canadians, Hamzah and Martin of Slushy Noobz say maple syrup is their area of expertise. 🍁 With the packaging gone, they taste-test two syrups and judge them on thickness, sweetness, and how \"mature\" the flavor is to figure out which one is more expensive. By the second taste, they're 100% sure. Are they right?",
+        "Watch the full Expensive Taste Test with Slushy Noobz on our channel! 💸",
+        "From Cosmopolitan's channel."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "style",
+        "short"
+      ],
+      "source": "Cosmopolitan",
+      "url": "https://www.youtube.com/shorts/udYG2KitWjg",
+      "image": "https://i.ytimg.com/vi/udYG2KitWjg/oar2.jpg",
+      "video": {
+        "id": "udYG2KitWjg",
+        "kind": "short",
+        "title": "Can Canadians Actually Tell Cheap From Expensive Maple Syrup? 🍁",
+        "by": "Cosmopolitan",
+        "thumb": "https://i.ytimg.com/vi/udYG2KitWjg/oar2.jpg"
+      },
+      "added": "2026-12-18",
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "style",
+        "slushy-noobz",
+        "short"
+      ]
     },
     {
       "id": "mag-ft-5smlfqkjlsa",
@@ -4220,7 +5505,7 @@
       },
       "focus": {
         "x": 0.454,
-        "y": 0.271
+        "y": 0.269
       },
       "nodes": [
         "culture",
@@ -10349,6 +11634,204 @@
       ]
     },
     {
+      "id": "ps-marieclaire-queen-camilla-s-21-000-sapphire-earrings-were-a",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Queen Camilla's $21,000 Sapphire Earrings Were a Romantic Surprise From The King",
+      "dek": "Members of the Royal Family gathered at Buckingham Palace for a tradition that was beloved by Queen Elizabeth, joining King Charles and…",
+      "body": [
+        "Members of the Royal Family gathered at Buckingham Palace for a tradition that was beloved by Queen Elizabeth, joining King Charles and Queen Camilla for the monarch’s annual Christmas lunch . Princess Kate was decked out in a blue velvet blazer and pearls for the festivities, and Queen Camilla also leaned into the blue Christmas theme with a navy velvet jacket and a special piece of jewelry.",
+        "The Queen wore a pair of beaded sapphire tassel earrings for the occasion, and despite their $21,000 price tag, antique jewelry expert Justin Daughters of Berganza tells Marie Claire that Camilla’s Fabergé jewels remain an “understated” piece for a family event.",
+        "“The Queen is very good at keeping things understated and then letting one piece do the talking, and at the Christmas lunch it was these,” he says of the earrings, which feature sapphires framed by an almost-crown-like heart of diamonds with “sapphire beads underneath that sways as she moves.”"
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/queen-camilla-sapphire-tassel-earrings-king-charles-present",
+      "image": "https://cdn.mos.cms.futurecdn.net/2czoPaXvtrQmBKYJhcStjA-1600-80.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/2czoPaXvtrQmBKYJhcStjA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Bnb9GVV2Z7a8PgVja6Ak5Y-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/78To2z6zzKWfXbtPzWJWxD-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/3YnbEvFfYGzAWc7hzSFssR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/SUgv5QxQu2RhUMwpMhiCHb-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/s3wUPdm6egGAM9N2p67SGS-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/eKqJ2ZDSgEAM3F4azG8QhU-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/zRm5u87ziBe5wq2DXVv4Sm-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/D2MHT3s9ZbiMyPVvNbga6E-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fPdpuxXZuQSh4HfWwryM4K-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/PnvresLQo8jmQAGcqq7ijc-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.462,
+        "y": 0.364
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "queen-camilla",
+        "princess-kate",
+        "royal-family"
+      ]
+    },
+    {
+      "id": "ps-elle-selena-gomez-continues-her-iconic-coat-streak-in",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Selena Gomez Continues Her Iconic Coat Streak in Only Murders in the Building Season 6",
+      "dek": "Statement coats and real-world style with an English twist define the new season.",
+      "body": [
+        "Statement coats and real-world style with an English twist define the new season.",
+        "Every item on this page was chosen by an ELLE editor. We may earn commission on some of the items you choose to buy.",
+        "Few modern-day television detectives manage to live up to the personal style of Mabel Mora in Disney Plus’s Only Murders in the Building. Played by Selena Gomez, the character has a knack for colorful sweaters, wearable statement coats, and classic accessories like gold hoops, knitted beanies, and chunky leather boots. Now in season 6, Mora is still wholly devoted to wearing a good coat, with a pop of color here and there when needed for the plot, which unfolds in London for the first time. Alongside her co-stars Steve Martin (playing veteran actor Charles Haden-Savage) and Martin Short (as theater director Oliver Putman), the trio of true-crime-solving podcasters continues to navigate the world of campy murder mysteries steeped in English eccentrics featuring guest stars including Olivia Colman, Meryl Streep, and Nicola Coughlan as they unravel the murder of true-crime podcast star Cinda Canning (played by Tina Fey)."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/fashion/celebrity-style/a74720578/only-murders-in-the-building-season-6-selena-gomez-best-outfits",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/b1229a37-6105-4e02-922b-e7df484f5fdd.jpg?resize=1600:*",
+      "added": "2026-12-18",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/b1229a37-6105-4e02-922b-e7df484f5fdd.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a4ecf712-67c5-4bb8-b50b-fea8095db133.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/686a506e-f5ef-45e4-99f9-27e4d787b87c.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/b372d291-d669-42a0-a0ad-a8dcac693020.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/3c09325f-55f2-4d30-ab42-87d79a6697ba.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/1212085f-47c8-411d-b1e5-a69bd39f2527/76ba47a4-0150-4f40-856a-92f5426c388a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/dd4ad2fc-3632-46bc-aa6f-7da9109b6c66/aff2ee72-7cde-4162-8d98-aefbef3feb12.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/03714ccb-6c6a-41cd-8f75-1e12ebb170e5.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/vidthumb/images/elle-whereisthelie-whitelotus-ak-v1-5-67cef7e2ce6b9.png?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/12a2c3cd-f3ef-4692-ad7b-1283326ff1d8.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/24489704-056a-4799-bc70-bd6f4a3c26fe.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/99520f1e-a411-4803-a3cb-820eb18fdc59.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/89ff370e-7475-4947-bf76-3b52b5aa50b4.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/ff330df3-e8c3-476f-aeb8-a89851c74b4a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0f585a08-b0e4-4845-9b1e-cfebfbc6f4a1.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/82a7f4fb-a17c-47e6-89e2-82224652cbb5.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/83becee2-d4c9-4430-a350-83ad0cc0a192.jpg?resize=1600:*",
+        "https://vader-prod.s3.amazonaws.com/product-images/1212085f-47c8-411d-b1e5-a69bd39f2527/76ba47a4-0150-4f40-856a-92f5426c388a.jpeg",
+        "https://media.meandem.com/client/dynamic/images/27438_bacfc4d1a9-01rs05_20_m034_ss26ja758001895_ss26jt810001895_ss26wd901000007_ss26dj733002105_ss26acc103002579_ss26sh068002194_047-original.jpg?imwidth=828",
+        "https://media.meandem.com/client/dynamic/images/27438_df493ee020-02rs05_20_m034_ss26ja758001895_ss26jt810001895_ss26wd901000007_ss26dj733002105_ss26acc103002579_ss26sh068002194_058-original.jpg?imwidth=828",
+        "https://media.meandem.com/client/dynamic/images/27438_d141031ebb-03feb_8_m028_ss26dj716001412_ss26sun001001942_ss26acc020000322_ss26acc101002524_ss26sh006000049_ss24acc483000539_ss26ja758001895_ss26kn760002153_034-original.jpg?imwidth=828",
+        "https://media.meandem.com/client/dynamic/images/27438_27444ca1e9-04rs05_20_m034_ss26ja758001895_ss26jt810001895_ss26wd901000007_ss26dj733002105_ss26acc103002579_ss26sh068002194_107-original.jpg?imwidth=828"
+      ],
+      "focus": {
+        "x": 0.469,
+        "y": 0.3
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "season"
+      ]
+    },
+    {
+      "id": "ps-elle-off-campus-season-2-what-we-know",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Off Campus Season 2: What We Know",
+      "dek": "Every item on this page was chosen by an ELLE editor.",
+      "body": [
+        "Every item on this page was chosen by an ELLE editor. We may earn commission on some of the items you choose to buy.",
+        "After the smash success of Heated Rivalry , production studios clamored to find the next big drama to keep both hockey and romance fans glued to the TV—and got their wish with the arrival of Elle Kennedy’s Off-Campus . The book series, which follows elite hockey players and their love interests as they navigate the ups and downs of life at Briar University, is now a Prime Video series with the same name.",
+        "Much like Bridgerton , the books feature a different pair of leads with each installment, which has led to fans of the books wondering what’s in store for the show’s second season. Here’s everything we know about Off Campus season 2 so far."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/movies-tv/a71283454/off-campus-season-2-news-cast-date",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/78d0a9f7-c5c9-459d-aa12-3b9972c7f82a.jpg?resize=1600:*",
+      "added": "2026-12-18",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/78d0a9f7-c5c9-459d-aa12-3b9972c7f82a.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e6e4db8d-5aa8-44c7-bf25-ab1d40b7dea5.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/connor-storrie-hudson-williams-693c4e85caff2.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/episodic-sabrina-lantos-69321a8a0e0a3.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/691d6b43-2675-4ef9-ae38-ccc3556404c4.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/92bf6fb3-81b9-4504-aae3-34a5bf15358c.png?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/6e90e259-3226-47aa-8ff2-86032dcd611e.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/8b0416e7-d50e-47d9-bfc5-0f0117159823.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/d6a118f8-8705-4735-a770-35866de93c46.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/8e365baf-177d-42ff-ade5-90c9890cf4c5.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/karlie-kloss-and-taylor-swift-attend-the-2014-american-news-photo-1569006186.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/libra-final-65c53f91cdeb0.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/084b7ae0-55eb-484c-aa98-dedf56480951.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/b1128526-89ed-466b-962f-beb672908438.jpeg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.499,
+        "y": 0.246
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "season",
+        "heated-rivalry",
+        "prime-video",
+        "romance",
+        "studios"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-duchess-sophie-opens-up-about-her-near-death-bir",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Duchess Sophie Opens Up About Her Near-Death Birth Experience",
+      "dek": "Duchess Sophie doesn’t often do interviews, but on Friday, December 18, she told the Times that she wouldn’t be alive today without the…",
+      "body": [
+        "Duchess Sophie doesn’t often do interviews, but on Friday, December 18, she told the Times that she wouldn’t be alive today without the groundbreaking research being done into women’s health . Speaking on behalf of one of her patronages, Wellbeing of Women , the Duchess of Edinburgh, 61, shared why she feels so strongly about women’s issues and what others can do to support better outcomes.",
+        "Sophie has been married to Prince Edward since 1999 and has since become one of the hardest-working members of the Royal Family, sharing a particular closeness with her late mother-in-law, Queen Elizabeth . Two years before her eldest child, Lady Louise , was born in 2003, Sophie experienced a ruptured ectopic pregnancy that nearly cost the royal her life.",
+        "“I absolutely have a vested interest because of everything that happened to me,” she said of her passion for women’s health."
+      ],
+      "date": "2026-12-18",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/duchess-sophie-womens-health-interview-ectopic-pregnancy",
+      "image": "https://cdn.mos.cms.futurecdn.net/x4ko9SR5BuziKyK8bYpRsc-1600-80.jpg",
+      "added": "2026-12-18",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/x4ko9SR5BuziKyK8bYpRsc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/gRGq4xh5WBNDmD9PHiwa2C-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/2LSuPEApQhJbtokPh3mHd7-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/UDPJzeM8EzaSbrNLwWARgF-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fdnnDbBpnkcmFwS876YUgL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/rAkFpW8FtkZMfeURnFHo7-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/QbATyVvHMz8uxcVMeByHBJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/zT3sM4kCPaeub7SWhX2Ek3-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.468,
+        "y": 0.23
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "royal-family",
+        "interview"
+      ]
+    },
+    {
       "id": "ps-gqmx-outfits-para-navidad-looks-elegantes-para-hombre",
       "franchise": "shoots",
       "kind": "shoot",
@@ -12330,7 +13813,7 @@
     "url": "https://store.steampowered.com/app/2715540/",
     "trailer": 257547161
   },
-  "run": "refresh",
+  "run": "full",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
