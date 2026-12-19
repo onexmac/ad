@@ -271,7 +271,10 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
-export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
+/** The app's icon as it ships (0.9.9): his own white, flat, his border round him, a deeper top, the light at his top
+ * corners; scripts/sr-cubo/icon.mjs draws it with these. */
+export const ICON = { drop: 3.5, look: { k: SHADES.cubo, border: 2, shine: true, top: 7 } };
+export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean; border?: number; shine?: boolean; top?: number } = {}) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
@@ -279,22 +282,67 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0) {
   // top meets the front is vector too, edge to edge, flat across and bending down a little into each corner, the top in
   // light above it ("curve a little bit the highlight line of the face border so it feels right"; "In vector and all
   // the way"). Only his face is pixels. round: the icon's curve drawn here, for the icons no one masks (icon.png).
-  const N = 60, P = 4, k = SHADES.gold, Y = 4.5, C = +(N * 0.2237).toFixed(3);
+  // look: k his colour (the keys' honey by default); lit: his front lit from inside, as a cubo glows
+  // with Cargo on, the top flat and lit (Marcos, 19 Dec: "For the icon can we use sr. Cubo standard color?", "Let's try
+  // him lighted")
+  // border first, then him: his outline is laid down and he is drawn inside it, his box the icon's drawn in by the
+  // border's width and his corners its curve less that width (harmonics), so his top, its line and its light are his
+  // own shapes and none of them runs under the outline (Marcos, 19 Dec: "take into account the stroke, don't draw the
+  // cubo and then stroke it, stroke goes before and then draw")
+  const N = 60, P = 4, k = look.k ?? SHADES.gold, C = +(N * 0.2237).toFixed(3);
+  const o = look.border ?? 0, M = N - 2 * o, R = +(C - o).toFixed(3), Y = o + (look.top ?? 4.5);
+  const glow = look.lit ? lightOf(k) : null, at = glow ? lightAt(glow.LV, [o, o + 6, N - 1 - o, N - 1 - o], 16, 8) : null;
   // (the line's middle on the old pixel row; each end a quarter of an ellipse, the corner's width across, drop down)
-  const line = `M0 ${Y + drop}A${C} ${drop} 0 0 1 ${C} ${Y}H${N - C}A${C} ${drop} 0 0 1 ${N} ${Y + drop}`;
-  let pix = `<rect width="${N}" height="${N}" fill="${k.M}"/>`
-    + `<path d="${line}V0H0Z" fill="${k.L}"/>`
-    + `<path d="${line}" fill="none" stroke="${k.H}" stroke-width="1"/>`
-    + '<g shape-rendering="crispEdges">';
+  const line = `M${o} ${Y + drop}A${R} ${drop} 0 0 1 ${o + R} ${Y}H${N - o - R}A${R} ${drop} 0 0 1 ${N - o} ${Y + drop}`;
+  let front = `<rect width="${N}" height="${N}" fill="${k.M}"/>`;
+  if (at) { front = '<g shape-rendering="crispEdges">'; for (let y = 0; y < N; y++) front += runs(N, y, (x) => at(x, y)); front += "</g>"; }
+  let pix = front
+    + `<path d="${line}V0H${o}Z" fill="${glow ? glow.top : k.L}"/>`
+    + `<path d="${line}" fill="none" stroke="${glow ? "#ffffff" : k.H}" stroke-width="1"/>`;
+  // shine: the light on his edges, as his pixel cube catches it. In its rows 1 to 6 the pixel just
+  // inside his outline is white at each top corner, stays white down the side through the line where top meets front,
+  // then goes to light and back into the front, while the top's own edge stays light: the corners are where the slab's
+  // rounded edge turns toward the light. Drawn here as one white line hugging the inside of his curve, from where the
+  // curve starts on top, round it and down each side, fading out below the line, so he reads as a tablet, a slab with
+  // rounded edges (Marcos, 19 Dec: "it has to look like a tablet, also the pixel version has like some growing white
+  // highlight at the corners")
+  if (look.shine) {
+    // (one white shape at each top corner, as Marcos drew it, 19 Dec: "All within my sketch, white", "Smooth radius",
+    // "Not exactly try to infer what I'm trying to draw". Above the line the corner of the top is white inside a
+    // smaller rounded corner of its own, from where his curve starts on top round and straight down to the line; below
+    // it the white runs from the line down the side in one smooth fillet to a point, the line joining the two)
+    // (Marcos, 19 Dec: "Does these two radiuses match?": they didn't, the fillet was a stretched curve; now it is
+    // his own corner again, the same radius, sitting on the line: a true arc from the side up to where it lies flat
+    // under the line)
+    const sh = glow ? "#ffffff" : k.H, f = (n: number) => +n.toFixed(2), lb = Y + 0.5, cy = lb + R;
+    const lineY = (x: number) => Y + drop - drop * Math.sqrt(Math.max(0, 1 - ((x - o - R) / R) ** 2));
+    const jx = o + 5.7, mx = (jx + o + R) / 2;
+    const corner = (m: number) => {
+      const X = (x: number) => f(m < 0 ? N - x : x), sw = m < 0 ? 1 : 0;
+      return `M${X(o + R)} ${o}A${R} ${R} 0 0 ${sw} ${X(o)} ${f(o + R)}V${f(cy)}`
+        + `A${R} ${R} 0 0 ${1 - sw} ${X(o + R)} ${f(lb)}`
+        + `L${X(o + R)} ${f(Y - 0.5)}L${X(mx)} ${f(lineY(mx) - 0.5)}L${X(jx)} ${f(lineY(jx) - 0.5)}V${f(o + 6)}`
+        + `C${X(jx)} ${f(o + 2.5)} ${X(jx + 3)} ${f(o + 0.2)} ${X(o + R)} ${o}Z`;
+    };
+    pix += `<path d="${corner(1)}${corner(-1)}" fill="${sh}"/>`;
+  }
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
+  pix += '<g shape-rendering="crispEdges">'
+    + rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
   // rim: a hairline of his honey at the very edge, all round, for the icon iOS puts on a home screen. iOS 26 takes the
   // colour at a web icon's edge for its background and lifts every other shape off it as glass, with a bevel and a
   // shadow; with one colour all round the edge it finds nothing to lift and draws the icon as it is. Its own mask hides
   // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
   // the shadow to be gone")
-  if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${k.M}" stroke-width="${rim}"/>`;
+  if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${glow ? glow.top : k.M}" stroke-width="${rim}"/>`;
+  // border: his outline round him, as the title screen draws him, in his dark: the whole icon his dark,
+  // then him on it in his own box (above). One colour all round the edge, as iOS 26 needs (rim, above). (Marcos, 19
+  // Dec: "Also can we have the border?", "Vector border")
+  if (o) {
+    pix = `<rect width="${N}" height="${N}" fill="${k.D}"/><clipPath id="sc-icon-b"><rect x="${o}" y="${o}" width="${M}" height="${M}" rx="${R}"/></clipPath>`
+      + `<g clip-path="url(#sc-icon-b)">${pix}</g>`;
+  }
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }

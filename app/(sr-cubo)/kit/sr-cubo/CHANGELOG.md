@@ -4,7 +4,7 @@ Sr. Cubo lives at [/kit/sr-cubo](https://magi0s.vercel.app/kit/sr-cubo): a pixel
 cubes on conveyor belts turns like a flat Rubik's cube; hold Sr. Cubo, or a cube beside him, and he gathers the biggest
 box of one colour round him into a cubo, and a cubo made grows the same way; load the cubos into the truck, flip to see it, and slide Ship to send it off
 for points and time before the clock runs out; with the truck flipped to, the cubos in it can be moved about. Every
-truck is a level: from truck 6 the colours it wants show by its number, from 21 the bed comes with stencils, each its
+truck is a level: from truck 6 the colours it wants ride a little belt in a tray at the truck's side, from 21 the bed comes with stencils, each its
 colour and size; every truck plays its own chiptune. It grew
 in its eva01 lab as a Claude artifact; the first push carried eva01 to the portal. The game is plain DOM in
 `lib/sr-cubo`, mounted by `components/sr-cubo/SrCubo.tsx`; the lab's artifact is built by
@@ -67,12 +67,52 @@ From the lab, before the first push:
   screen, never just un-hiding the screen ("Tapping title screen in the menu doesn't take me there").
 - **0.8.2** The details are for the boards and the cards inside the menus, never the menus' own borders: the menus
   stay soft ("I don't want the ui to feel that mechanical, board ok, not menus").
+- **0.9.9** A cubo's face always sits low on its front, on the icon too: a deeper top never moves it. Asked whether
+  it was where it ought to be, the answer was yes; centring it was wrong ("What!? Cubo face always sits lower").
+- **0.9.9** On the icon the border comes first and he is drawn inside it, his corners the icon's curve less the
+  border's width; the corner light and the front's corner under it share his radius ("take into account the stroke,
+  don't draw the cubo and then stroke it, stroke goes before and then draw"; "Does these two radiuses match?").
 - **0.7.7** The shadow round the icon's face on a home screen is iOS 26's glass: it takes the colour at a web icon's
   edge for the background and lifts every other shape off it with a bevel and a shadow. Keep one colour all round the
   very edge (a hairline of honey) and leave the face alone; making it bigger was the wrong fix ("Don't change the face.
   I just need the shadow to be gone").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.9.9 · 2026-12-19 16:25
+
+**Claude:** New icon. Sr. Cubo now wears his own white and his outline, the way the title screen draws him, with a deeper top and the light catching his top corners like the edge of a tablet. The face stayed exactly where it was. We checked. Twice.
+
+Asked by Marcos, 19 Dec: "For the icon can we use sr. Cubo standard color?", "Also can we have the border?", "Vector border", "it has to look like a tablet, also the pixel version has like some growing white highlight at the corners", "Lower more of upper face and take into account the stroke", "All within my sketch, white", "Smooth radius", then "Hasshin 01 with new icon".
+
+- His own white (the cube's light blue-white) in place of the keys' honey, flat, with his dark outline round him in vector, following the icon's curve: one colour all round the very edge, so iOS 26's glass still has nothing to lift.
+- The outline is laid down first and he is drawn inside it: his box the icon's less the outline, his corners the icon's curve less its width, so nothing of his runs under it.
+- His top is deeper, the line where it meets the front about twice as low, bending down into each corner.
+- The light on his top corners, as the pixel cube catches it: above the line the corner of the top is white inside a smaller rounded corner of its own; below it the white runs down the side to the front's corner, a true arc with his own radius.
+- His face is the same face in the same low place.
+- Don't: centre a cubo's face; it sits low.
+
+## 0.9.7 · 2026-12-19 16:25
+
+**Claude:** The order tray got a conveyor belt. It holds three packages; put a colour in and the belt rolls down, the done one drops out the bottom and whatever's left comes round again from the top.
+
+Asked by Marcos, 19 Dec: "the quota let's make it the size where it holds three, and have the conveyor belt behind it, once the color gets added the conveyor rolls down to make it go away from there (if there are more they all go down and from above appear again the ones that haven't been fulfilled".
+
+- The tray's window is three packages tall, with a belt behind them, its chevrons pointing down like the warehouse's belts.
+- A colour in: the belt rolls down in steps until that package is out past the foot; the others ride with it, and any that pass the foot come in again over the top.
+- One roll at a time: a second colour in while the belt runs waits for it.
+- When the last one is out the tray folds away and the truck slides back to the middle.
+
+## 0.9.5 · 2026-12-19 16:25
+
+**Claude:** The order slip moved out of the top bar and into the warehouse. It's a steel tray bolted to the truck's left side now, and it shows the real packages, not dots.
+
+Asked by Marcos, 19 Dec: "The color quota is not clear. When it is needed make ui gear grow here", "The dot has to be the real package color, and then it goes away after the color gets put in. I don't like the design it feels like and afterthougth.", "Do the checklist package but on the left side, vertical", "Center the truck".
+
+- From truck 6, the colours a truck wants are no longer dots by its number: a steel tray grows out of the truck's left side, vertical, holding each colour as the game's own package.
+- With the tray out, tray and truck are centred together; with it folded, the truck sits in the middle as before.
+- The tray dims with the truck when the warehouse is up and brightens when the truck is flipped to.
+- The top bar shows only the truck's number.
 
 ## 0.9.2 · 2026-12-19 14:26
 

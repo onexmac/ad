@@ -18,9 +18,46 @@ export function mountTruck(panel: HTMLElement, orderBox: HTMLElement) {
   const segs = Array.from({ length: 10 }, () => el("i", "sc-seg"));
   gauge.append(...segs.slice().reverse());
   panel.append(bed, gauge);
-  // the order slip: the colours the truck wants, as little squares by the truck's number, lit as each comes in (the
-  // driver who held them up is gone: Marcos, 19 Dec, "remove the cubo next to the truck")
+  // the order slip: the packages the truck wants, one of each colour, in their tray under the truck (menu.ts), each
+  // gone as its colour comes in
   const order = orderBox;
+  // the slip's belt: each package on a place, 0 to 2 down the belt, a fourth (3) out of sight between the foot and the
+  // top; a colour in, the belt rolls that package down to the fourth place, every other package as far, round the loop
+  const slots = new Map<HTMLElement, number>();
+  let slipQ: number[] = [], slipBusy = 0, belt = 0;
+  const STEP_MS = 220;
+  function rollAway(gone: HTMLElement) {
+    // (one roll at a time: a second colour in while the belt runs waits for it)
+    const wait = Math.max(0, slipBusy - performance.now());
+    slipBusy = performance.now() + wait + 4 * STEP_MS;
+    slipQ.push(window.setTimeout(() => {
+      const k = 3 - (slots.get(gone) ?? 3);
+      if (k <= 0) return;
+      const U = (size / 16) * 20, ms = k * STEP_MS;
+      for (const [c, p] of slots) {
+        const frames: Keyframe[] = [];
+        for (let i = 0; i <= k; i++) {
+          const q = (p + i) % 4, offset = i / k;
+          // (the fourth place is both just past the foot and just over the top: out at one, in at the other)
+          if (q === 3) {
+            frames.push({ transform: `translateY(${3 * U}px)`, offset });
+            if (i < k) frames.push({ transform: `translateY(${-U}px)`, offset });
+          } else frames.push({ transform: `translateY(${q * U}px)`, offset });
+        }
+        const to = (p + k) % 4;
+        slots.set(c, to);
+        c.animate(frames, { duration: ms, easing: `steps(${k * 6}, end)` });
+        c.style.setProperty("--slot", String(to));
+      }
+      // (the gone one stays out of sight in the fourth place, and leaves the loop)
+      gone.animate([{ visibility: "visible" }, { visibility: "visible" }], { duration: ms });
+      slots.delete(gone);
+      gone.style.visibility = "hidden";
+      belt += k * U;
+      order.animate([{ backgroundPositionY: `${belt - k * U}px` }, { backgroundPositionY: `${belt}px` }], { duration: ms, easing: `steps(${k * 6}, end)` });
+      order.style.setProperty("--roll", `${belt}px`);
+    }, wait));
+  }
   let stens: { el: HTMLElement; spot: Spot }[] = [];
   const socks = Array.from({ length: TRUCK.rows * TRUCK.cols }, () => { const k = el("i", "sc-sock"); bed.append(k); return k; });
   let pieces: Piece[] = [];
@@ -124,15 +161,22 @@ export function mountTruck(panel: HTMLElement, orderBox: HTMLElement) {
       for (const p of pieces) place(p);
       for (const p of stens) place(p);
     },
-    /** The order slip: these colours wanted, the ones in got already in. */
+    /** The order slip: these colours wanted, each shown as its package on the slip's belt; one whose colour is in (got)
+     * rolls away down the belt, the others riding along and coming round from the top. */
     order(kinds: Square[], got: Set<string>) {
-      if (order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i])) {
-        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.style.setProperty("--chip", SHADES[k].M); return c; }));
+      const fresh = order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i]);
+      if (fresh) {
+        slipQ.forEach(clearTimeout); slipQ = []; slipBusy = 0;
+        order.replaceChildren(...kinds.map((k, i) => {
+          const c = el("i", "sc-chip"); c.dataset.kind = k; c.innerHTML = LOOK.square(k);
+          slots.set(c, i); c.style.setProperty("--slot", String(i));
+          return c;
+        }));
       }
       [...order.children].forEach((c) => {
         const on = got.has((c as HTMLElement).dataset.kind!), was = c.classList.contains("sc-got");
         c.classList.toggle("sc-got", on);
-        if (on && !was) { c.classList.remove("sc-chip-pop"); void (c as HTMLElement).offsetWidth; c.classList.add("sc-chip-pop"); }
+        if (on && !was) { if (fresh) (c as HTMLElement).hidden = true; else rollAway(c as HTMLElement); }
       });
     },
     /** The stencils drawn in the bed (none to clear them); done ones filled by their cubo. */

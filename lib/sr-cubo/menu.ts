@@ -47,6 +47,7 @@ export type Chrome = {
   stop(): void;
   score(n: number): void; time(s: number): void;
   level(n: number, kind: "free" | "slip" | "stencil"): void;   // the truck's number under the clock
+  wants(n: number): void;                                 // how many colours the truck still wants (the order slip's tray)
   lamp(which: "cargo" | "flip", on: boolean): void;       // (the game turning one off: Cargo, when the truck flips)
   full(on: boolean): void;                                // the truck full: Ship shines
   float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
@@ -76,6 +77,9 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
+/** The order slip's room on the truck's left, in the look's pixels (tower.css: its tray 28 and the 3 of its posts that
+ * show, and 1 to spare). */
+export const SIDE = 32;
 // the boards' frame, rim to well: the rim, the steel band (2), the double line (2) (tower.css)
 const EDGE = 5;
 /** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
@@ -143,9 +147,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
   const timeBox = el("div", "sc-time sc-box"), scoreBox = el("div", "sc-score");
-  // the truck's number under the clock: the level, and by it the order slip's colours (./truck.ts)
+  // the truck's number under the clock; the order slip's colours (./truck.ts) in their own gear, below
   const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level"), levelText = el("span", "sc-level-t"), orderBox = el("span", "sc-order");
-  levelBox.append(levelText, orderBox);
+  levelBox.append(levelText);
   clockCol.append(timeBox, levelBox);
   // the tutorial's words, over the bar's middle while it runs (the bar's own pieces hidden under it)
   const coachBox = el("div", "sc-coach");
@@ -156,7 +160,16 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const truck = el("div", "sc-panel sc-truck sc-box");
   // (each in a steel frame: its well, and a clamp on either side; tower.css)
   const framed = (p: HTMLElement) => p.append(el("i", "sc-well"), el("i", "sc-clamp sc-clamp-l"), el("i", "sc-clamp sc-clamp-r"));
-  panel.append(tower); framed(panel); framed(truck); stage.append(panel, truck, coachBox);
+  // the order slip, a tray of the truck's steel that grows out of its left side when the truck wants colours, the
+  // packages it wants stacked in it, each gone as its colour comes in; the gauge on the right, the slip on the left
+  // (Marcos, 19 Dec: "The color quota is not clear. When it is needed make ui gear grow here", then "Do the checklist
+  // package but on the left side, vertical"). Not the truck's child: the truck clips to its own outline.
+  const slip = el("div", "sc-slip"), gear = el("div", "sc-gear");
+  const tray = el("div", "sc-tray");
+  tray.append(orderBox);
+  gear.append(el("i", "sc-post sc-post-t"), el("i", "sc-post sc-post-b"), tray, el("i", "sc-gclamp sc-gclamp-t"), el("i", "sc-gclamp sc-gclamp-b"));
+  slip.append(gear);
+  panel.append(tower); framed(panel); framed(truck); stage.append(panel, slip, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
@@ -201,11 +214,53 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // and fades toward the warehouse, behind it; the warehouse slides to its new place; the truck grows in on its other
   // side, out of it. Back the same way round (both ways)
   let swapT: number[] = [], swapA: Animation[] = [];
+  // the two panels' places: the truck over the warehouse, smaller, on a whole pixel, the pair in the middle of the
+  // stage; Flip swaps their places, sizes kept (as big as TRUCK_BACK if the stage holds it, never smaller than BACK).
+  // The slip's room on the truck's left is kept whether it's out or not, so the truck never changes size for it.
+  function boards() {
+    const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
+    const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
+    const TH = truck.offsetHeight, PH = panel.offsetHeight, TW = truck.offsetWidth, L = stage.clientWidth / 2;
+    const roomT = Math.min((S - PH - G) / TH, (L - 2) / (TW / 2 + SIDE * u));
+    const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
+    const top = snap(Math.max(0, (S - PH - G - TH * bt) / 2));
+    truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
+    // (in the middle, over the warehouse's middle, gauge and all, its edge on a whole pixel: Marcos, 19 Dec, "And
+    // center the truck with the warehouse"; it scales about its top middle)
+    // (with the order slip out on its left, the two together in the middle: the truck steps right by half the slip;
+    // Marcos, 19 Dec, "Center the truck")
+    const half = asking ? ((SIDE - 1) * u * bt) / 2 : 0;
+    const bl = Math.round((L + half - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2;
+    truck.style.setProperty("--bl", `${bl}px`);
+    panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
+    // (flipped: the warehouse up top, the truck below it)
+    panel.style.setProperty("--fy2", `${top}px`); truck.style.setProperty("--by2", `${snap(top + PH + G)}px`);
+    // the slip off the truck's left side at its middle, scaled as the truck is, its posts tucked behind the truck's side
+    const left = L + bl + (TW / 2) * (1 - bt);
+    slip.style.setProperty("--ss", String(bt));
+    slip.style.setProperty("--sx", `${Math.round((left + 2 * u * bt) * dpr) / dpr}px`);
+    slip.style.setProperty("--sy", `${snap(top + (TH * bt) / 2)}px`);
+    slip.style.setProperty("--sy2", `${snap(top + PH + G + (TH * bt) / 2)}px`);
+  }
+  let asking = false, folding = 0;
+  // how many colours the truck still wants: the tray out while any, folded once none (after the last one's hop; now:
+  // at once, a new truck)
+  function wants(n: number, now = false) {
+    clearTimeout(folding);
+    if (n > 0 || now) asks(n > 0);
+    else if (asking) folding = window.setTimeout(() => asks(false), 900);   // (after the belt's last roll)
+  }
+  function asks(v: boolean) {
+    v = v && !versus;
+    if (v === asking) { if (v) boards(); return; }
+    asking = v; stage.classList.toggle("sc-asks", v); boards();
+  }
   function swapBoards(v: boolean) {
     if (stage.classList.contains("sc-flipped") === v) return;
     swapT.forEach(clearTimeout); swapA.forEach((a) => a.cancel()); swapT = []; swapA = [];
     const toward = (v ? 1 : -1) * Math.round(truck.offsetHeight * 0.3);   // from where the truck is, to the warehouse
     truck.style.zIndex = "0";
+    stage.classList.add("sc-swapping");
     swapA.push(truck.animate([{ opacity: 1, scale: "1", translate: "0 0" }, { opacity: 0, scale: "0.6", translate: `0 ${toward}px` }],
       { duration: 200, easing: "steps(5, end)", fill: "forwards" }));
     swapT.push(window.setTimeout(() => {
@@ -221,7 +276,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
         { opacity: 1, scale: "1.03", translate: "0 0", offset: 0.75 },
         { opacity: 1, scale: "1", translate: "0 0" },
       ], { duration: 300, easing: "steps(8, end)" })];
-      swapT.push(window.setTimeout(() => { truck.style.zIndex = ""; }, 300));
+      swapT.push(window.setTimeout(() => { truck.style.zIndex = ""; stage.classList.remove("sc-swapping"); }, 300));
     }, 200 + 300));
   }
   const refuse = () => { buzz.error(); clack(0.6, true); coachBox.classList.remove("sc-nudge"); void coachBox.offsetWidth; coachBox.classList.add("sc-nudge"); };
@@ -811,23 +866,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
       track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
-      // the two panels' places: the truck over the warehouse, smaller, on a whole pixel, the pair in the middle of the
-      // stage; Flip swaps their places, sizes kept (as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
-      const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
-      const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
-      const TH = truck.offsetHeight, PH = panel.offsetHeight, roomT = (S - PH - G) / TH;
-      const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
-      const top = snap(Math.max(0, (S - PH - G - TH * bt) / 2));
-      truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
-      // (in the middle, over the warehouse's middle, gauge and all, its edge on a whole pixel: Marcos, 19 Dec, "And
-      // center the truck with the warehouse"; it scales about its top middle)
-      const L = stage.clientWidth / 2, TW = truck.offsetWidth;
-      truck.style.setProperty("--bl", `${Math.round((L - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2}px`);
-      panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
-      // (flipped: the warehouse up top, the truck below it)
-      panel.style.setProperty("--fy2", `${top}px`); truck.style.setProperty("--by2", `${snap(top + PH + G)}px`);
+      boards();
       // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
-      const ty = snap(Math.max(0, (S - panel.offsetHeight) / 2));
+      const ty = snap(Math.max(0, (stage.clientHeight - panel.offsetHeight) / 2));
       panel.style.setProperty("--ty", `${ty}px`);
       // (and its words just over it: Marcos, 19 Dec, "On the tutorial, lower the text")
       coachBox.style.top = `${Math.max(0, ty - 8 * u)}px`;
@@ -837,6 +878,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     score, time, lamp,
     mode(m, top, sub) {
       versus = m;
+      if (m) asks(false);
       page.classList.toggle("sc-matching", m === "match");
       page.classList.toggle("sc-asyncing", m === "async");
       if (m === "match" && top) timeBox.replaceChildren(pixText(top, { cls: "sc-t-white", bold: true }));
@@ -875,7 +917,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
           wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
       }, null, () => { if (!chose) later(200, toTitle); });
     },
-    level(n) { levelText.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
+    level(n, kind) {
+      levelText.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" }));
+      if (kind !== "slip") wants(0, true);
+    },
+    wants,
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
     // rise, and fade as they go (Marcos, 18 Dec: "Points should be flashier and above the touchpoint going up fading
