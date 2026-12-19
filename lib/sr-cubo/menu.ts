@@ -243,7 +243,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const face = (m: Mood) => { hero.innerHTML = LOOK.cubo(m); };
   face("smile");
   const list = el("nav", "sc-list");
-  const items: [string, (from: HTMLElement) => void][] = [["PLAY", () => play()], ["HOW TO PLAY", (f) => how(f)], ["OPTIONS", (f) => options(f)]];
+  // (Marcos, 19 Dec: "The items in main screen will be: options, match, async, solo (in that order)"; Match and Async
+  // are keys only, for now; Solo is the game)
+  const items: [string, (from: HTMLElement) => void][] = [["OPTIONS", (f) => options(f)], ["MATCH", () => {}], ["ASYNC", () => {}], ["SOLO", () => play()]];
   const rows = items.map(([label, act], i) => {
     const b = el("button", "sc-item"), ptr = pixText("▶", { cls: "sc-t-white", face: "big" });
     ptr.classList.add("sc-ptr");
@@ -254,7 +256,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     return b;
   });
   const choose = (i: number) => rows.forEach((b, k) => b.classList.toggle("sc-on", k === i));
-  choose(0);
+  choose(3);
   title.append(name, hero, list);
   // the version, quiet at the foot of the title; a tap opens the list of changes
   if (release) {
@@ -271,7 +273,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   later(1800, blinkHero);
 
   function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
-  function toTitle() { game.quit(); title.hidden = false; title.style.opacity = "0"; choose(0); fade(title, 0, 1); }
+  function toTitle() { game.quit(); title.hidden = false; title.style.opacity = "0"; choose(3); fade(title, 0, 1); }
 
   // ---- pop-ups
   const layer = el("div", "sc-layer");
@@ -392,20 +394,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       body.append(card(
         wide("Resume", () => shut?.()),
         wide("Restart", () => { shut?.(); later(200, () => game.restart()); }),
-        wide("How to play", () => how(menuKey.key)),
         wide("Options", () => options(menuKey.key)),
         wide("Title screen", () => { shut?.(); later(200, toTitle); }),
       ));
-    }, from);
-  }
-  function how(from: HTMLElement) {
-    openPanel("How to play", (body, w) => {
-      body.append(label("Turning"));
-      body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it. Double tap, or tap and drag, for two lines.", w)));
-      body.append(label("Cubos"));
-      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour, two by two or bigger. Bigger, more points.", w)));
-      body.append(label("Cargo"));
-      body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
   }
   // the list of changes, newest first: each version, and Claude's line on it; a tap on the line unfolds what Marcos
@@ -465,6 +456,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
+      // how to play lives here (Marcos, 19 Dec: "Just make the button but don't add anything yet")
+      body.append(card(wide("How to play", () => {})));
       body.append(label("Sound"));
       body.append(card(
         row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
