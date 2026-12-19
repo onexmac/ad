@@ -23,7 +23,7 @@
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
 import { best as bestSpot, copy, crates, emptyOcc, fill, free, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
-import { BACK, cubeDesk, GAP, type Release } from "./menu";
+import { BACK, cubeDesk, GAP, TV_MS, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
@@ -70,14 +70,14 @@ const shipPts = (placed: number, f: number) => 15 * placed + Math.round(400 * f 
 const shipTime = (f: number) => Math.round(6 + 24 * f);
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
-const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], FLY = [300, 23];
+const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], FLY = [300, 23], FALL = [520, 38];
 
 type Spring = { v: number; x: number };
 type Cell = {
   kind: Kind; built: boolean; el: HTMLElement;
   w: number; h: number; r: number; c: number;           // (how many places across and down it covers; its top left)
   x: Spring; y: Spring; s: Spring;
-  pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
+  pop: null | { phase: "out" | "in" | "drop"; t0: number; dx: number; dy: number; ox: number; oy: number };
   gone?: { x: number; y: number };                       // leaving: shrinking into this point, then taken out
   mood?: Mood; moodUntil?: number;
   glow?: boolean;                                        // lit: Cargo on, and it fits; in a Match, a cubo of mine
@@ -94,13 +94,13 @@ function mulberry(seed: number) {
   };
 }
 
-/** lab: what only a lab (eva01) carries, its bench tools (the jukebox in Options). */
+/** lab: what only a lab (eva01) carries, its bench tools (none in Options now: no jukebox, no trucks, no bot; Marcos, 19 Dec). */
 export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: boolean } = {}): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
   const ui = cubeDesk(frame, {
-    start: () => begin(false), restart: () => begin(true), quit: () => { leaveVersus(); state = "title"; mind(); music.start(0); },
+    start: () => begin(TV_MS), restart: () => begin(0), quit: () => { leaveVersus(); state = "title"; mind(); music.start(0); },
     match: (g) => startMatch(g), asyncRound: (g, r) => startRound(g, r),
     merge: () => mergeAll(), send: () => sendAll(), done: () => { if (state === "async") void endRound(); },
     tour: () => startTour(),
@@ -113,7 +113,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     // (eva01's bench: straight to a truck, empty, with its song)
     jump: (n) => { if (state !== "play") return; view.leave(); occ = emptyOcc(); placed = 0; shipped = n - 1; setLevel(n); truckChanged(); music.start(n); },
     level: () => lvl,
-  }, release, lab);
+  }, release);
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);
@@ -215,7 +215,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     // (the full warehouse's, whatever the one on now: the tutorial's smaller one keeps the game's pixel)
     const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
-    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
+    const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
@@ -360,6 +360,16 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
         } else if (q && q.phase === "in") {
           if (now < q.t0) { ts = 0; p.s.x = 0; p.s.v = 0; p.x.x = tx; p.y.x = ty; }   // (not here yet)
           else { sS = POP; sP = POP; if (now - q.t0 > 700) p.pop = null; }
+        } else if (q && q.phase === "drop") {
+          // dropping in from over the warehouse: hidden till its turn, then whole, falling onto its place with a
+          // little bounce and a clack as it lands (q.dx: landed)
+          if (now < q.t0) { ts = 0; p.s.x = 0; p.s.v = 0; p.x.x = tx; p.y.x = ty - q.oy; p.y.v = 0; }
+          else {
+            if (p.s.x < 1) { p.s.x = 1; p.s.v = 0; }
+            sP = FALL;
+            if (!q.dx && p.y.x >= ty - 1) { q.dx = 1; clack(1.1 + 0.08 * (ROWS - p.r), steps); }
+            if (now - q.t0 > 650) p.pop = null;
+          }
         }
         sp(p.x, tx, sP, h); sp(p.y, ty, sP, h); sp(p.s, ts, sS, h);
         if (face(p) && p.moodUntil && now > p.moodUntil) { p.moodUntil = 0; paint(p, "smile"); }
@@ -586,7 +596,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const now = performance.now(), dt = (now - tickAt) / 1000;
     tickAt = now;
     music.hold((state === "play" || state === "async") && ui.busy());
-    if ((state === "play" || state === "async") && !ui.busy()) {
+    if ((state === "play" || state === "async") && !ui.busy() && now >= holdUntil) {
       left -= dt; crateIn -= dt;
       if (state === "play" && crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
       ui.time(left);
@@ -608,8 +618,11 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function mind() {
     if (state === "play" || state === "async") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
   }
-  function begin(fresh: boolean) {
-    if (fresh) build(Math.floor(Math.random() * 1e9));
+  // (a new warehouse every round, mixed from a seed of its own: Marcos, 19 Dec, "I feel like solo starts with the
+  // same board"; it did, the one made at load, on a fixed seed). after: how long till it shows (the set coming on)
+  function begin(after: number) {
+    build(Math.floor(Math.random() * 1e9));
+    dropIn(after);
     points = 0; left = TIME; occ = emptyOcc(); placed = 0; shipped = 0; crateIn = 20 + rnd() * 12;
     view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
@@ -618,6 +631,20 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     state = "play";
     music.start(1);
     mind();
+  }
+  // the warehouse empty at first, then its cubes and cubos dropping in, the bottom row first and up a row at a time,
+  // each a touch apart (Marcos, 19 Dec: "empty board appears first then cubes and cubos drop in"); the clock and the
+  // finger wait for them
+  let holdUntil = 0;
+  function dropIn(after: number) {
+    const now = performance.now() + after, ROW = 70;
+    for (const p of live()) {
+      const t0 = now + (ROWS - 1 - p.r) * ROW + Math.random() * 45;
+      p.pop = { phase: "drop", t0, dx: 0, dy: 0, ox: 0, oy: (p.r + 2) * stepY() };
+      p.s.x = 0; p.s.v = 0;
+    }
+    holdUntil = now + ROWS * ROW + 500;
+    kick();
   }
   // the warehouse made and mixed: sixty moves from the bands, the same mix for the same seed
   function build(seed: number) {
@@ -695,7 +722,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // on the board, so the audio wakes on every lift too (Marcos, 19 Dec: "where's the tutorial sound")
   for (const ev of ["pointerup", "touchend", "click"]) frame.addEventListener(ev, wake, { capture: true, passive: true });
   tower.addEventListener("pointerdown", (e) => {
-    if (down || !playing() || flipped || merging) return;
+    if (down || !playing() || flipped || merging || performance.now() < holdUntil) return;
     wake();
     const p = at(e);
     // (a tap waiting for its second: this is it if it's soon and close; if not, the first goes now)
@@ -962,13 +989,13 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function startMatch(g: NetGame) {
     clearTimeout(vsT);
     net = g; state = "match";
-    fresh(g.seed);
+    fresh(g.seed); dropIn(TV_MS);
     mineFill = theirFill = 0; from = 0; merging = false;
-    botNext = 8; botMerge = 7; vsAt = performance.now(); seen = 0;
+    botNext = 8; botMerge = 7; vsAt = holdUntil; seen = 0;
     ui.mode("match", `VS ${rival(g)}`, g.bot ? "THE BOT" : "MATCH");
     ui.tug(0, 0); keys(); lit();
     music.start(1 + (g.seed % 90)); music.mood("calm");
-    vsT = window.setTimeout(vsTick, 1000);
+    vsT = window.setTimeout(vsTick, 1000 + Math.max(0, holdUntil - performance.now()));
   }
   // every second: what came in, how full the other side is, how full I am; the bot plays its turn
   async function vsTick() {
@@ -1099,7 +1126,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function startRound(g: NetGame, r: number) {
     clearTimeout(vsT);
     net = g; round = r; state = "async";
-    fresh(g.seed + r * 7919);
+    fresh(g.seed + r * 7919); dropIn(TV_MS);
     points = 0; left = TIME; ui.score(0); ui.time(left); tickAt = performance.now();
     ui.mode("async", `VS ${rival(g)}`, `ROUND ${r + 1}`);
     music.start(1 + ((g.seed + r) % 90));

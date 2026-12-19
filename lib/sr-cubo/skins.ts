@@ -303,6 +303,14 @@ export function flipCuboSvg(m: Mood = "smile") {
   return svg(W, 18, cube(W, k) + rects(lowFace(m, W), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }), true);
 }
 
+/** A key drawn as one of the game's blocks (Marcos, 19 Dec: "On/off is a single button in the ui, use our block visual
+ * approach but for the buttons, on lighter, off dark"): the cube w pixels wide, in honey when on, in the wells' dark
+ * when off; menu.ts writes the word on its front. */
+export const KEY_OFF: Shades = { D: "#0e0d12", M: "#2c2a33", L: "#3d3a46", H: "#57535f" };
+export function blockKeySvg(w: number, on: boolean) {
+  return svg(w, 18, cube(w, on ? SHADES.gold : KEY_OFF), true);
+}
+
 /** The photos cube (Marcos, 19 Dec: "a single cube (like the ones that are packages, but with a mountain and a sun
  * small as icon so it looks like the photo gallery icon"): a package cube in blue, sky, its front a little picture:
  * the sun up right in honey, a white-capped mountain in green rising from the foot. */
