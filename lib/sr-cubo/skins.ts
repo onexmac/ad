@@ -304,13 +304,21 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   // rounded edges (Marcos, 19 Dec: "it has to look like a tablet, also the pixel version has like some growing white
   // highlight at the corners")
   if (look.shine) {
-    const w = 1.8, d = o + w / 2, r = R - w / 2, c = o + R, end = Y + drop + 10;
-    const sh = glow ? "#ffffff" : k.H;
-    pix += `<linearGradient id="sc-icon-s" gradientUnits="userSpaceOnUse" x1="0" y1="${d}" x2="0" y2="${end}">`
-      + `<stop offset="0" stop-color="${sh}"/><stop offset="${((Y + drop - d) / (end - d)).toFixed(3)}" stop-color="${sh}"/>`
-      + `<stop offset="1" stop-color="${sh}" stop-opacity="0"/></linearGradient>`
-      + `<path d="M${c + 1} ${d}H${c}A${r} ${r} 0 0 0 ${d} ${c}V${end}M${N - c - 1} ${d}H${N - c}A${r} ${r} 0 0 1 ${N - d} ${c}V${end}"`
-      + ` fill="none" stroke="url(#sc-icon-s)" stroke-width="${w}" stroke-linecap="round"/>`;
+    // (one white shape at each top corner, as Marcos drew it, 19 Dec: "All within my sketch, white", "Smooth radius",
+    // "Not exactly try to infer what I'm trying to draw". Above the line the corner of the top is white inside a
+    // smaller rounded corner of its own, from where his curve starts on top round and straight down to the line; below
+    // it the white runs from the line down the side in one smooth fillet to a point, the line joining the two)
+    const sh = glow ? "#ffffff" : k.H, f = (n: number) => +n.toFixed(2), tip = Y + drop + 10.6;
+    const lineY = (x: number) => Y + drop - drop * Math.sqrt(Math.max(0, 1 - ((x - o - R) / R) ** 2));
+    const jx = o + 5.7, fx = o + 9.4;
+    const corner = (m: number) => {
+      const X = (x: number) => f(m < 0 ? N - x : x), sw = m < 0 ? 1 : 0;
+      return `M${X(o + R)} ${o}A${R} ${R} 0 0 ${sw} ${X(o)} ${f(o + R)}V${f(tip)}`
+        + `C${X(o + 1.2)} ${f(tip - 6.5)} ${X(o + 3.5)} ${f(lineY(fx) + 0.6)} ${X(fx)} ${f(lineY(fx) + 0.5)}`
+        + `L${X(fx)} ${f(lineY(fx) - 0.5)}L${X(jx)} ${f(lineY(jx) - 0.5)}V${f(o + 6)}`
+        + `C${X(jx)} ${f(o + 2.5)} ${X(jx + 3)} ${f(o + 0.2)} ${X(o + R)} ${o}Z`;
+    };
+    pix += `<path d="${corner(1)}${corner(-1)}" fill="${sh}"/>`;
   }
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
