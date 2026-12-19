@@ -689,9 +689,7 @@ if 'pieces' in WHAT:
     FRAMES = [('front', 0), ('left', -29), ('right', 31)]
     jobs = [('p', BOX, BOX, 'p'), ('r', BOX, BOX, 'r'), ('b', BOX, BOX, 'b'), ('n', BOX, BOX, 'n'),
             ('q', CRIMSON, BOX, 'red-q'),
-            # white's own queen: boxwood with a crimson bead, the red queen turned inside out (Marcos, 19 Dec: "If white has
-            # a red queen, how can we differentiate the queen from black, so it's also a bit special?")
-            ('q', BOX, CRIMSON, 'q'),
+            ('q', BOX, BOX, 'q'),   # white's own queen, which the puzzles have had in 3D only; eva02's picker needs her sprite
             ('r', EBONY, EBONY, 'black-r'), ('b', EBONY, EBONY, 'black-b'), ('n', EBONY, EBONY, 'black-n'),
             ('q', EBONY, BOX, 'black-q')]
     if os.environ.get('RS_PIECES'): jobs = [j for j in jobs if j[3] in os.environ['RS_PIECES'].split()]

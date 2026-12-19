@@ -1,0 +1,64 @@
+/* eva02, the puzzle maker: the tall tray (8×4 and its ledge) over the game's own felt, the picker in the game's bar.
+   Everything not here is the game's (style.css): tokens, the tray, the sprites and how they hang from their foot. */
+.mk .stage{padding:10px 0 var(--pad-b,150px);place-items:start center}
+.mk .board-shell{width:var(--s,300px)}
+.mk-board{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr))}
+.mk .cell{cursor:pointer;background:none;border:0}
+.mk .cell .coord{opacity:.85}
+.mk .ledge .coord{bottom:5cqh}
+/* the red square: its face cut from the render of a tray that has one (tall2), laid on any square */
+.mk .cell.goal::before{content:"";position:absolute;inset:0;z-index:0;background:var(--goal) 0 0/100% 100% no-repeat;pointer-events:none}
+.mk .cell.goal .coord{color:var(--coord-goal)}
+:root{--goal:url(tall/goal-light.webp)}
+@media(prefers-color-scheme:dark){:root{--goal:url(tall/goal-dark.webp)}}
+/* a square the finger is over while carrying a piece */
+.mk .cell.over{box-shadow:inset 0 0 0 2px #fff2b1,inset 0 0 19px 3px #ffd67b88}
+.mk .cell.over.off{box-shadow:inset 0 0 0 2px #922c22c0,inset 0 0 18px #a928263c}
+/* a piece set down: it drops on a spring, a touch past and back */
+.mk .cell.land .figure{animation:mk-land .34s cubic-bezier(.3,1.5,.5,1)}
+.mk .cell.land .shade{animation:mk-shade .34s ease-out}
+@keyframes mk-land{0%{translate:0 -14%;opacity:.4}100%{translate:0 0;opacity:1}}
+@keyframes mk-shade{0%{opacity:0;scale:.7}100%{opacity:1;scale:1}}
+.mk .cell.gone .figure,.mk .cell.gone .shade{opacity:0;scale:.6;transition:opacity .14s,scale .2s cubic-bezier(.5,0,.8,.4)}
+.mk .cell.carried .figure,.mk .cell.carried .shade{opacity:.25}
+
+/* the header: which sketch, and whether it is saved */
+.sk{display:flex;align-items:baseline;gap:8px;padding:6px 4px}
+.sk b{font:600 12px/1 var(--ui);letter-spacing:.16em;color:var(--ink)}
+.sk small{font:600 10px/1 var(--ui);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.sk small.warn{color:var(--crimson)}
+.mk .eva svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* the picker: two rows of seven in the game's bar, white above black. harmonics: the bar's 20 less its 1 border and 8
+   padding asks 11 of a key */
+.mk-bar{padding:8px}
+.picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pick{position:relative;height:56px;border-radius:11px;display:block;transition:background .2s,box-shadow .2s;touch-action:none}
+.pick:active{background:var(--key)}
+.pick[aria-pressed="true"]{background:var(--key);box-shadow:inset 0 0 0 1.5px var(--crimson)}
+/* a piece in its key stands on a small square of its own, the board's sprite rules at a smaller size */
+.pick .pc{position:absolute;left:50%;bottom:7px;width:30px;height:calc(30px * var(--k));translate:-50% 0;container-type:size;pointer-events:none}
+.pick .pc .figure,.pick .pc .shade{transition:none}
+.pick .pc .shade{opacity:.7}
+.pick .pc.tile{border-radius:3px;background:var(--goal) 0 0/100% 100% no-repeat;bottom:14px}
+.pick svg.ic{position:absolute;left:50%;top:50%;width:24px;height:24px;translate:-50% -50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pick:disabled{opacity:.3}
+.pick .nm{position:absolute;left:0;right:0;top:5px;text-align:center;font:600 8px/1 var(--ui);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;pointer-events:none}
+
+/* a piece in the hand: the same sprite, a square's size, its foot a little above the finger */
+.held{position:fixed;z-index:50;pointer-events:none;container-type:size;translate:-50% -100%;filter:drop-shadow(0 10px 8px color-mix(in srgb,var(--drop) 40%,transparent))}
+.held.block .figure{background:var(--block) 0 0/100% 100% no-repeat}
+.held.tile{border-radius:4px;background:var(--goal) 0 0/100% 100% no-repeat;translate:-50% -120%}
+
+/* the sketches: a sheet from the bottom, closed by pulling it down, swiping right, or the key */
+.list{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--drop) 35%,transparent);transition:opacity .25s}
+.list.out{opacity:0}
+.list-in{width:100%;margin:var(--gap);max-height:70%;display:flex;flex-direction:column;border-radius:calc(var(--frame-r) - var(--gap));background:var(--panel);border:1px solid var(--line);
+ box-shadow:0 10px 30px color-mix(in srgb,var(--drop) 45%,transparent);transition:transform .45s cubic-bezier(.3,1.25,.5,1);overflow:hidden}
+.list.out .list-in{transform:translateY(105%)}
+.list-h{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px 20px;font:600 11px/1 var(--ui);letter-spacing:.2em;color:var(--mute)}
+.list-rows{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px;border-top:1px solid var(--line)}
+.list-rows button{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 12px;border-radius:11px;text-align:left}
+.list-rows button:active,.list-rows button.on{background:var(--key)}
+.list-rows b{font:400 20px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.list-rows small{font:600 10px/1.3 var(--ui);letter-spacing:.12em;color:var(--mute);text-transform:uppercase;text-align:right}
