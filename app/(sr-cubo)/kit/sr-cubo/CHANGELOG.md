@@ -54,7 +54,7 @@ Marcos, 19 Dec: "When I merged it didn't grabbed the blocks above. Anything surr
 - Don't: choose a cubo's size by the finger. The finger only picks the colour, when Sr. Cubo has more than one round him; of that colour the biggest box wins, the same size, the nearest.
 - Now a hold makes the biggest box of one colour round Sr. Cubo that holds what the finger is on (no bigger than the truck, turned or not).
 - A cubo already made grows: hold it, or a square of its colour beside it, and the squares, and the cubos of its colour lying wholly inside the box, fly into it as it grows. Points come only for the places newly squared.
-- [#PR]
+- ([#559](https://github.com/onexmac/nerv/pull/559))
 
 ## 0.4.0 · 2026-12-19 08:12
 
