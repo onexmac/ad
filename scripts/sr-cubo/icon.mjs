@@ -2,7 +2,7 @@
 /**
  * Sr. Cubo's app icon (lib/sr-cubo/skins.ts, iconSvg): writes icon.svg and, rendered by Playwright's Chromium,
  * icon-1020.png and apple-icon.png (180; whole multiples of the icon's 60 pixels, so every pixel is the same size), plus a preview page, preview.html, showing it as the home screen would; and
- * the route's own icon.png (480) and apple-icon.png (180), which Next.js serves as the app's icons.
+ * the route's own icon.png (480) and apple-icon.png (1020, with the hairline iOS 26 needs), which Next.js serves as the app's icons.
  *
  *   npm i --no-save esbuild@0.24.2 && node scripts/sr-cubo/icon.mjs <outDir>
  */
@@ -19,6 +19,9 @@ const bundled = await build({ entryPoints: [path.join(ROOT, "lib/sr-cubo/skins.t
 const { iconSvg } = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
 // (apple-icon goes to iOS square, to its own mask; icon.png, which no one masks, has the curve drawn in, in vector)
 const svg = iconSvg(), round = iconSvg(true);
+// (the one iOS puts on a home screen: 1020, seventeen to each of the icon's pixels, with the honey hairline at its edge,
+// 6 of 1020, so iOS 26's glass finds nothing to lift off it; see iconSvg's rim)
+const home = iconSvg(false, undefined, 6 / 17);
 await fs.mkdir(OUT, { recursive: true });
 await fs.writeFile(path.join(OUT, "icon.svg"), svg);
 await fs.writeFile(path.join(OUT, "icon-round.svg"), round);
@@ -28,7 +31,7 @@ const b = await chromium.launch();
 const p = await b.newPage();
 const ROUTE = path.join(ROOT, "app/(sr-cubo)/kit/sr-cubo");
 for (const [file, size, art] of [[path.join(OUT, "icon-1020.png"), 1020, svg], [path.join(OUT, "apple-icon.png"), 180, svg],
-  [path.join(ROUTE, "icon.png"), 480, round], [path.join(ROUTE, "apple-icon.png"), 180, svg]]) {
+  [path.join(ROUTE, "icon.png"), 480, round], [path.join(ROUTE, "apple-icon.png"), 1020, home]]) {
   await p.setViewportSize({ width: size, height: size });
   await p.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${art}`);
   await p.screenshot({ path: file, omitBackground: true });
