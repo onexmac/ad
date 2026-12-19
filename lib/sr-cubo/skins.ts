@@ -279,6 +279,14 @@ export function iconSvg() {
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
+/** Flip, as a cubo (Marcos, 19 Dec: "instead of the flip button a cubo, on tap the boards flip and the cubo gets upside
+ * down"): a standard cubo, one place tall and two across, in the keys' honey, drawn as the game draws one, its face in
+ * its dark. Turned upside down by the page, not redrawn. */
+export function flipCuboSvg(m: Mood = "smile") {
+  const W = span(2, 16), k = SHADES.gold;
+  return svg(W, 18, cube(W, k) + rects(lowFace(m, W), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }), true);
+}
+
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
 // cap"; then he went honey: "Let's make one of the same color as the flip button and put it there (a classic in game
 // cubo)"): a cubo two places by two, as the cubos Sr. Cubo makes are, in the keys' honey, his face in its dark; orange

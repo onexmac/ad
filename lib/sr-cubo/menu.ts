@@ -17,7 +17,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { DRIVER, glowKey, LOOK, SHADES, type Mood } from "./skins";
+import { DRIVER, flipCuboSvg, glowKey, LOOK, SHADES, type Mood } from "./skins";
 import * as music from "./music";
 import { clack, wake } from "./sound";
 
@@ -74,6 +74,18 @@ function honeyKey(label: string | HTMLElement, aria: string, cls = "") {
   return { wrap, key };
 }
 
+/** A cubo for a key: Flip (Marcos, 19 Dec: "instead of the flip button a cubo"), the game's own cubo at the game's
+ * pixel, no key round it; it turns upside down while the truck is in front (tower.css, .sc-cubok). */
+function cuboKey(aria: string) {
+  const wrap = el("span", "sc-keyw sc-cubok"), key = el("button", "sc-key"), art = el("span", "sc-cubok-art");
+  art.innerHTML = flipCuboSvg();
+  key.append(art);
+  key.setAttribute("aria-label", aria);
+  wrap.append(key);
+  return { wrap, key };
+}
+const nope = (e: HTMLElement) => { e.classList.remove("sc-nope"); void e.offsetWidth; e.classList.add("sc-nope"); };
+
 /** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
 export type Release = { version: string; log: () => Promise<string> };
 type Entry = { version: string; date: string; line: string; said: string };
@@ -122,7 +134,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   panel.append(tower); stage.append(panel, truck, stand);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
-  const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
+  const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
   const ship = honeyKey("SHIP", "Ship (slide left)", "sc-lamp sc-ship sc-key-r");
   const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
   track.append(pixText("◀ SLIDE", { cls: "sc-t-mute", bold: true }));
@@ -156,7 +168,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   flip.key.addEventListener("click", () => {
     wake();
     if (!game.allows("flip")) { refuse(); return; }
-    if (!on.flip && game.why() === "empty") { empty(); return; }
+    if (!on.flip && game.why() === "empty") { nope(flip.wrap); empty(); return; }
     buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
   });
   // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
@@ -286,7 +298,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   later(1800, blinkHero);
 
   function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
-  function toTitle() { game.quit(); title.hidden = false; title.style.opacity = "0"; choose(3); fade(title, 0, 1); }
+  // (at once, when the set coming on is what brings it)
+  function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
   const layer = el("div", "sc-layer");
@@ -517,8 +530,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       // the keys at the foot's ends sit in the frame's bottom corners: that corner's curve drawn in by their distance,
       // in stairs; the others keep their own; the wells hold the cubes' step and a rim
       const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
-      box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
-      cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(flip.wrap, all(1)); cuts.set(ship.wrap, [1, 1, kb, 1]);
+      box(cargo.wrap, [1, 1, 1, kb], u); box(ship.wrap, [1, 1, kb, 1], u);
+      cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
@@ -557,7 +570,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
       panel.style.setProperty("--ty", `${snap(Math.max(0, (S - panel.offsetHeight) / 2))}px`);
       // the lamps' light, drawn for their size
-      light(cargo); light(flip); light(ship);
+      light(cargo); light(ship);
     },
     score, time, lamp,
     level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
@@ -614,11 +627,21 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         big.style.setProperty("--u", `${u * 2}px`);
         big.append(pixText("GOOD LUCK", { cls: "sc-t-white", face: "big", bold: true }));
         luck.append(big); frame.append(luck);
+        // then the set comes on, the way it went off backwards: a white line runs out from nothing, and the page
+        // unfolds from it onto the title (Marcos, 19 Dec: "The same tv off interaction you did for the tutorial inverse
+        // it to bring up the title screen")
         later(1700, () => fade(luck, 1, 0, () => {
           luck.remove();
           reset();
-          page.classList.remove("sc-crunch"); page.style.visibility = "";
-          toTitle();
+          page.classList.remove("sc-crunch");
+          toTitle(true); title.style.visibility = "hidden";
+          const on = el("div", "sc-crt sc-crt-on");
+          frame.append(on); clack(0.5, true);
+          later(380, () => {
+            on.remove();
+            for (const e of [page, title]) { e.style.visibility = ""; e.classList.add("sc-unfold"); }
+            later(360, () => { for (const e of [page, title]) e.classList.remove("sc-unfold"); });
+          });
         }));
       });
     },
