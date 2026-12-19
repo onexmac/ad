@@ -308,14 +308,17 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
     // "Not exactly try to infer what I'm trying to draw". Above the line the corner of the top is white inside a
     // smaller rounded corner of its own, from where his curve starts on top round and straight down to the line; below
     // it the white runs from the line down the side in one smooth fillet to a point, the line joining the two)
-    const sh = glow ? "#ffffff" : k.H, f = (n: number) => +n.toFixed(2), tip = Y + drop + 10.6;
+    // (Marcos, 19 Dec: "Does these two radiuses match?": they didn't, the fillet was a stretched curve; now it is
+    // his own corner again, the same radius, sitting on the line: a true arc from the side up to where it lies flat
+    // under the line)
+    const sh = glow ? "#ffffff" : k.H, f = (n: number) => +n.toFixed(2), lb = Y + 0.5, cy = lb + R;
     const lineY = (x: number) => Y + drop - drop * Math.sqrt(Math.max(0, 1 - ((x - o - R) / R) ** 2));
-    const jx = o + 5.7, fx = o + 9.4;
+    const jx = o + 5.7, mx = (jx + o + R) / 2;
     const corner = (m: number) => {
       const X = (x: number) => f(m < 0 ? N - x : x), sw = m < 0 ? 1 : 0;
-      return `M${X(o + R)} ${o}A${R} ${R} 0 0 ${sw} ${X(o)} ${f(o + R)}V${f(tip)}`
-        + `C${X(o + 1.2)} ${f(tip - 6.5)} ${X(o + 3.5)} ${f(lineY(fx) + 0.6)} ${X(fx)} ${f(lineY(fx) + 0.5)}`
-        + `L${X(fx)} ${f(lineY(fx) - 0.5)}L${X(jx)} ${f(lineY(jx) - 0.5)}V${f(o + 6)}`
+      return `M${X(o + R)} ${o}A${R} ${R} 0 0 ${sw} ${X(o)} ${f(o + R)}V${f(cy)}`
+        + `A${R} ${R} 0 0 ${1 - sw} ${X(o + R)} ${f(lb)}`
+        + `L${X(o + R)} ${f(Y - 0.5)}L${X(mx)} ${f(lineY(mx) - 0.5)}L${X(jx)} ${f(lineY(jx) - 0.5)}V${f(o + 6)}`
         + `C${X(jx)} ${f(o + 2.5)} ${X(jx + 3)} ${f(o + 0.2)} ${X(o + R)} ${o}Z`;
     };
     pix += `<path d="${corner(1)}${corner(-1)}" fill="${sh}"/>`;
