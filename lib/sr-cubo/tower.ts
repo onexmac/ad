@@ -28,7 +28,7 @@ import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
 import * as music from "./music";
-import { audio, clack, wake } from "./sound";
+import { clack, wake } from "./sound";
 import { mountTruck } from "./truck";
 import { api, keep, kept as games, rival, tally, type Game as NetGame } from "./net";
 
@@ -849,7 +849,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // hidden all through, Flip too; the foot has only SKIP, in words, a tap away; once cubed, Cargo pops in
   // and glows, coming and going; on, the cubo glows and a tap packs it; then Cargo goes dim and SKIP turns into the
   // Ship key, glowing. The rest waits its turn: what isn't the step's does nothing, and the words give a shake.
-  let tour = 0, tourT = 0;                                // the step (1 clack, 2 drag, 3 cube, 4 cargo, 5 ship; 0 between)
+  let tour = 0, tourT = 0;                                // the step (1 tap, 2 drag, 3 cube, 4 cargo, 5 ship; 0 between)
   const TOURED = "sr-cubo-toured";
   function allow(what: "move" | "cube" | "load") {
     if (state === "play" || state === "match" || state === "async") return true;
@@ -878,31 +878,18 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
     ui.tour(true); ui.tvOn();
-    // with the sound still shut (the first visit), a tap first: iOS opens the sound on a tap, never on a drag, and the
-    // tutorial opens with drags (Marcos, 19 Dec: "There's no sound in the tutorial, everywhere else yes")
-    const a = audio();
-    if (a && a.state !== "running") {
-      tour = 0;
-      ui.coach("TAP TO START", "AND THE SOUND COMES ON");
-      let x = 0, y = 0;
-      const down = (e: PointerEvent) => { x = e.clientX; y = e.clientY; };
-      const up = (e: PointerEvent) => {
-        if (Math.hypot(e.clientX - x, e.clientY - y) > 12) return;
-        wake();
-        frame.removeEventListener("pointerdown", down, true); frame.removeEventListener("pointerup", up, true);
-        if (state === "tour" && tour === 0) { tour = 1; clack(1.3, steps); ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER"); }
-      };
-      frame.addEventListener("pointerdown", down, true); frame.addEventListener("pointerup", up, true);
-    } else ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER");
+    // a tap first: it moves a line, and it is also what opens the sound, since iOS opens it on a tap, never on a drag
+    // (Marcos, 19 Dec: "No tap to start music. Tap to move the cubes and by doing so we start the music without telling
+    // the user he is helping us there"; after "There's no sound in the tutorial, everywhere else yes")
+    ui.coach("TAP NEAR AN EDGE", "THE LINE TAKES A STEP THAT WAY");
     mind();
   }
   // what the player just did: praised, and on to the next step once the praise has been read
   function tourDid(what: "tap" | "drag" | "cube" | "cargo-on" | "cargo-off" | "load") {
     if (state !== "tour") return;
-    // the drag first, then the tap (Marcos, 19 Dec: "let's start with the drag slide tutorial, then we tell you can also
-    // tap. That way we trigger audio")
-    if (tour === 1 && what === "drag") praise(2, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
-    else if (tour === 2 && what === "tap") praise(3, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
+    // the tap first, then the drag (the tap opens the sound; above)
+    if (tour === 1 && what === "tap") praise(2, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
+    else if (tour === 2 && what === "drag") praise(3, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
     else if (tour === 3 && what === "cube") praise(4, "YOU CUBED IT!", "BIGGER CUBOS, MORE POINTS");
     else if (tour === 4 && what === "cargo-on") { ui.beckon(null); ui.coach("TAP THE LIT CUBO", "PACK IT IN THE TRUCK"); }
     else if (tour === 4 && what === "cargo-off") { ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
@@ -916,7 +903,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     ui.coach(big, small, "ok");
     tourT = window.setTimeout(() => {
       tour = next;
-      if (next === 2) ui.coach("YOU CAN ALSO TAP", "NEAR AN EDGE: A STEP THAT WAY");
+      if (next === 2) ui.coach("NOW DRAG A LINE", "IT FOLLOWS YOUR FINGER");
       if (next === 3) { setBoard(TOUR_B, true); ui.coach("HOLD SR. CUBO", "HE CUBES THE COLOUR ROUND HIM"); }
       if (next === 4) { ui.cargoKey("in"); ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
       if (next === 5) { ui.shipKey("SHIP"); ui.beckon("ship"); ui.coach("SLIDE SHIP", "SEND THE TRUCK OFF"); }
