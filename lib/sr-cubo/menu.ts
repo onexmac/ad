@@ -105,7 +105,6 @@ const pop = (e: HTMLElement) => {
   e.classList.remove("sc-popin"); void e.offsetWidth; e.classList.add("sc-popin");
   e.addEventListener("animationend", () => e.classList.remove("sc-popin"), { once: true });
 };
-const nope = (e: HTMLElement) => { e.classList.remove("sc-nope"); void e.offsetWidth; e.classList.add("sc-nope"); };
 
 /** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
 export type Release = { version: string; log: () => Promise<string> };
@@ -201,12 +200,12 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   flip.key.addEventListener("click", () => {
     wake();
     if (!game.allows("flip")) { refuse(); return; }
-    if (!on.flip && game.why() === "empty") { nope(flip.wrap); empty(); return; }
+    // (it flips with the truck empty too: Marcos, 19 Dec: "Flip ought to happen even if cargo is empty")
     buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
   });
-  // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
-  // is empty and user tries to flip it should indicate on the cargo frame and [say a] message"); Ship held back by an
-  // order slip or a stencil says that instead
+  // Ship with nothing in the truck: the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo is empty and
+  // user tries to flip it should indicate on the cargo frame and [say a] message"; Flip itself goes on regardless since
+  // 19 Dec); Ship held back by an order slip or a stencil says that instead
   let sayT = 0;
   const SAY = {
     empty: ["NOTHING TO SEE YET", "LOAD A CUBO FIRST"],
@@ -395,21 +394,16 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
   // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
-  // ones"; then "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"): what's leaving wobbles
-  // sideways and rolls up out of the frame, what's coming rolls up in from below wobbling the other way and settles;
-  // the pieces themselves break up in heavy snow, blocks of three game pixels with white zigzags rolling down it,
-  // thickening as the old screen goes, whole at the swap, breaking up off the new one, and only on the pieces: the
-  // black between them stays black ("noise pixel breakup only between changing elements not in the black"); a chip
-  // "bwip" over its crackle. What leaves and what comes can be the same element (a new round's board)
+  // ones"; "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"; "noise pixel breakup only
+  // between changing elements not in the black"; then "it should happen from below, it just switches"): nothing rolls.
+  // The pieces on screen (pictures, words, keys) break up in heavy snow from the bottom up, blocks of three game pixels
+  // with white zigzags rising through it, what's leaving wobbling sideways as it goes; covered, the screen switches;
+  // then the snow clears off the new pieces from the bottom up, their wobble dying away. The black between pieces stays
+  // black. A chip "bwip" over the snow's crackle. What leaves and what comes can be the same element (a new round's board)
   function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
     const W = frame.clientWidth, H = frame.clientHeight, T = 45;
-    const OUT: [number, number][] = [[0, 6], [0.06, -8], [0.16, 11], [0.32, -13], [0.55, 9]];      // (rise, skew)
-    const IN: [number, number][] = [[-0.5, -12], [-0.28, 10], [-0.12, -6], [-0.04, 3], [0, -1], [0, 0]];
-    const SNOW = [0.35, 0.6, 0.85, 1, 1, 1, 0.85, 0.6, 0.35, 0.12, 0];                               // per step, out then in
-    const put = (els: HTMLElement[], [rise, skew]: [number, number]) => {
-      for (const e of els) e.style.transform = rise || skew ? `translateY(${snap(-rise * H)}px) skewX(${skew}deg)` : "";
-    };
-    // the snow
+    const SKEW_OUT = [4, -6, 8, -9, 7], SKEW_IN = [-7, 5, -3, 2, -1, 0];
+    const skew = (els: HTMLElement[], d: number) => { for (const e of els) e.style.transform = d ? `skewX(${d}deg)` : ""; };
     const px = 3 * u, cw = Math.ceil(W / px), ch = Math.ceil(H / px);
     const cv = el("canvas", "sc-static") as HTMLCanvasElement;
     cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
@@ -418,8 +412,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
     const img = cx?.createImageData(cw, ch);
     const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
-    // where the snow may fall: the boxes of the drawn pieces (pictures, words, keys) of what's on screen now, measured
-    // each step so they follow the wobble; anything as big as the screen is a backdrop, left out
+    // where the snow may fall: the boxes of the drawn pieces of what's on screen now, measured each step so they follow
+    // the wobble; anything as big as the screen is a backdrop, left out
     const fr = frame.getBoundingClientRect(), mask = new Uint8Array(cw * ch);
     const measure = (els: HTMLElement[]) => {
       mask.fill(0);
@@ -432,25 +426,26 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         for (let y = y0; y < y1; y++) mask.fill(1, y * cw + x0, y * cw + x1);
       }
     };
-    let showing = leaving;
-    const snow = (keep: number, step: number) => {
+    // a step: the snow on the pieces of what's showing, from row `from` down to `to` (the rest of the picture left clear)
+    const snow = (els: HTMLElement[], from: number, to: number, step: number) => {
       if (!cx || !img) return;
-      measure(showing);
+      measure(els);
       const d = img.data;
+      const on = (x: number, y: number) => x >= 0 && y >= from && x < cw && y < to && y < ch && mask[y * cw + x];
       const set = (x: number, y: number, k: number) => {
-        if (x < 0 || y < 0 || x >= cw || y >= ch || !mask[y * cw + x]) return;
+        if (!on(x, y)) return;
         const i = (y * cw + x) * 4, c = rgb[k];
         d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
       };
-      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-        d[(y * cw + x) * 4 + 3] = 0;
-        if (Math.random() > keep) continue;
+      for (let i = 3; i < d.length; i += 4) d[i] = 0;
+      for (let y = Math.max(0, from); y < Math.min(ch, to); y++) for (let x = 0; x < cw; x++) {
+        if (Math.random() < 0.08) continue;
         const r = Math.random();
         set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
       }
-      // the zigzags: white, two blocks thick, a grey edge under them, rolling down a step at a time
-      if (keep > 0.2) for (const l of lines) {
-        const y0 = Math.floor((l.y + step * ch * 0.09) % ch);
+      // the zigzags: white, two blocks thick, a grey edge under them, rising a step at a time
+      for (const l of lines) {
+        const y0 = Math.floor((((l.y - step * ch * 0.09) % ch) + ch) % ch);
         for (let x = 0; x < cw; x++) {
           const ph = (x + step) % (2 * l.per), tri = ph < l.per ? ph : 2 * l.per - ph;
           const y = y0 + Math.round((tri / l.per) * 2 * l.amp) - l.amp;
@@ -462,15 +457,17 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const coming0 = coming.filter((e) => !leaving.includes(e));
     for (const e of coming0) e.style.visibility = "hidden";
     frame.append(cv); bwip();
-    SNOW.forEach((k, i) => later(i * T + 5, () => snow(k, i)));   // (just after that step's move, to measure it)
-    later(SNOW.length * T, () => cv.remove());
-    OUT.forEach((f, i) => later(i * T, () => put(leaving, f)));
-    later(OUT.length * T, () => {
-      put(leaving, [0, 0]);
+    // going: the snow climbs from the foot to the top over what's leaving, which wobbles
+    const N = SKEW_OUT.length;
+    SKEW_OUT.forEach((k, i) => later(i * T, () => { skew(leaving, k); snow(leaving, Math.round(ch * (1 - (i + 1) / N)), ch, i); }));
+    later(N * T, () => {
+      skew(leaving, 0);
       swap();
-      showing = coming;
       for (const e of coming0) e.style.visibility = "";
-      IN.forEach((f, i) => later(i * T, () => put(coming, f)));
+      // coming: the snow clears from the foot up off the new pieces, their wobble dying away
+      const M = SKEW_IN.length;
+      SKEW_IN.forEach((k, i) => later(i * T, () => { skew(coming, k); snow(coming, 0, Math.round(ch * (1 - (i + 1) / M)), N + i); }));
+      later(M * T, () => { skew(coming, 0); cv.remove(); });
     });
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
