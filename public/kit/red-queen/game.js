@@ -1,9 +1,11 @@
 import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,turn,rise,useTable} from './engine.js';
 import * as log from './log.js';
-import {puzzles} from './levels.js';
+import {puzzles,chapters,themes} from './levels.js';
 import {landing,liftFor,squareAt,setTouch} from './drop.js';
 import sprite from './sprites.js';
-import {t,tt,paint as paintWords} from './lang.js';
+import {t,tt,paint as paintWords,words} from './lang.js';
+// the chapters' and themes' names in Spanish, from the puzzles' own list
+words(Object.fromEntries([...(chapters||[]),...Object.values(themes||{})].map(x=>[x.name,x.es])));
 import * as snd from './sound.js';
 import {haptic} from './haptic.js';
 
@@ -17,7 +19,7 @@ for(const k of ['p','r','n','b','red-q'])for(const f of ['front','left','right']
 for(const k of ['black-r','black-n','black-b','black-q'])new Image().src=art(k);
 
 // what a player keeps: the best score per puzzle and where they were
-const KEY='red-queen-v4';
+const KEY='red-queen-v5';   // v5: the 200 puzzles (18 Dec); the old nine's scores sat at other numbers
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
 saved.best??={};saved.stars3??={};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
@@ -34,7 +36,7 @@ const VAL={P:1,N:3,B:3,R:5,Q:9};
 const haul=b=>{let v=0;for(const t of b)if(VAL[t])v+=VAL[t];for(const t of p.start)if(isBlack(t))v+=VAL[t.toUpperCase()];for(const t of b)if(isBlack(t))v-=VAL[t.toUpperCase()];return v};
 const could=()=>{if(p.worth!=null)return Math.max(p.worth,haul(state));let b=p.start;(p.line||[]).forEach(([f,t],k)=>{b=turn(b,f,t,p,k+1)});return Math.max(haul(b),haul(state))};
 const score=m=>{const mat=haul(state)/Math.max(1,could()),quick=p.par/Math.max(m,p.par);return Math.max(1,Math.round(100*(.7*Math.min(1,mat)+.3*quick)))};
-const pad=i=>String(i+1).padStart(2,'0');
+const pad=i=>String(i+1).padStart(puzzles.length>99?3:2,'0');
 
 // Stars (Marcos, 17 Dec: "if I can eat all the blacks and don't suffer any losses the better for me"): one for the red
 // square; the second for material as good as the best win's, in points; the third for that within
@@ -63,7 +65,7 @@ const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
 function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
  if(gest)cancelDrag(false);waiting=null;unflood();
- clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
+ clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];lastAct=null;index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
  const key=`${state.indexOf('*')%p.n}${p.goal%p.n}`;$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
@@ -98,7 +100,23 @@ function tally(){
  $('next').classList.toggle('go',done);
  
 }
+// the music's mood (sound.js mood): the tune lives on the pawn's way, wanders when the play is elsewhere, and darkens a
+// little while a black piece eyes a square of that way or a block is cracking to burst (Marcos, 18 Dec)
+let lastAct=null;
+function way(b){
+ const h=Math.max(b.indexOf('*'),b.indexOf('@'));if(h<0)return [];
+ if(b[h]==='@')return [h,p.goal];
+ const out=[h];for(let q=h-p.n;q>=0;q-=p.n)out.push(q);return out;
+}
+function feel(){
+ if(view!=='play'||!p||solved(state,p)||lost(state)){snd.mood();return}
+ if(state.includes('@')){snd.mood({queen:true});return}
+ const path=way(state),seen=new Set();for(const l of attackLines(state,p))for(const q of l.squares)seen.add(q);
+ const tense=path.some(q=>seen.has(q))||(p.rise||[]).some(([sq,at])=>at===count+1&&state[sq]!=='#');
+ snd.mood({tense,away:!!lastAct&&!lastAct.some(q=>path.includes(q))});
+}
 function render(){
+ feel();
  const done=solved(state,p), options=selected<0||done?[]:moves(state,p,selected);
  board.innerHTML=[...state].map((t,i)=>{
   if(t==='_')return '<span class="cell off" aria-hidden="true"></span>';
@@ -183,7 +201,7 @@ function attempt(from,to){
  const dx=v.offsetLeft-a.offsetLeft,dy=v.offsetTop-a.offsetTop;
  if(isBlack(victim))took++;
  let yours=`${before==='*'?'P':before==='@'?'Q':before}${square(from,p)}-${square(to,p)}${isBlack(victim)?' takes '+victim:''}`;
- state=apply(state,from,to,p);count++;selected=-1;
+ lastAct=[from,to];state=apply(state,from,to,p);count++;selected=-1;
  crowned=before==='*'&&state[to]==='@';if(crowned)yours+=', promotes';
  if(solved(state,p)){
   const s=score(count),st=starsFor(count);
@@ -215,7 +233,7 @@ function eat(r,then){
  if(!r.quiet){if(r.hero)taken=state[r.to];else gave++;kick(lift(r.to),dx,dy,.2);if(r.hero)haptic(25)}
  snd.brush(ms/1000);snd.down(true,ms/1000);if(!r.quiet)snd.kick(ms/1000+.1);
  // a quiet move is a threat: once it lands, its line to your piece lights up
- eatTimer=setTimeout(()=>{state=r.b;if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
+ eatTimer=setTimeout(()=>{state=r.b;lastAct=[r.from,r.to];if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
 }
 // the taken piece leaves its square as a copy in a layer of its own over the board, so the board can redraw under it
 function lift(i){
@@ -551,13 +569,19 @@ board.addEventListener('contextmenu',e=>e.preventDefault());
 board.addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.cell');if(c)tap(+c.dataset.i)}});
 
 // home: the puzzle box
+// 200 puzzles in ten chapters (Marcos, 18 Dec): each chapter opens with its number and name, and each theme is a row of
+// four under its own name, the mix last
 function shelf(){
  $('box').innerHTML=puzzles.map((q,i)=>{
+  const was=puzzles[i-1],ch=q.chapter!=null&&(!was||was.chapter!==q.chapter)?`<div class="chap"><span class="cn">${String(q.chapter+1).padStart(2,'0')}</span><b data-t="${chapters[q.chapter].name}">${t(chapters[q.chapter].name)}</b><i></i></div>`:'';
+  const th=q.chapter!=null&&(!was||ch||(q.mix?!was.mix:was.theme!==q.theme||was.mix))?`<div class="th" data-t="${q.mix?'Mix':q.name}">${q.mix?t('Mix'):t(q.name)}</div>`:'';
+  return ch+th+tileFor(q,i)}).join('');
+}
+function tileFor(q,i){{
   const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':(q.rise||[]).some(r=>r[0]===j)?'r'+(t==='*'?' h':isBlack(t)?' s':t!=='.'?' p':''):t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
   const b=saved.best[i],st=saved.stars3[i]||0;
   return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT&&crownCol(q)>=0?' crown':''}" style="--cc:${Math.max(0,crownCol(q))}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
- }).join('');
-}
+}}
 function show(v){
  const from=$(view),to=$(v);if(v===view)return;
  from.classList.add('out');
@@ -738,20 +762,33 @@ $('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.con
 let evaWorker=null,evaText='',evaTimer;
 // black's best defence: each puzzle's whole game, solved once off the page's thread as it opens (table-worker.js); until
 // it arrives (a second or two on a phone) black plays on its own reading
-const tables=[],asked=new Set();let tableWorker=null;
-function tookTable(i,t){tables[i]=t||false;if(index!==i)return;if(t)useTable(puzzles[i].goal,t);const go=waiting;waiting=null;go?.()}
-// black answers only once it knows its best defence (the table, worked out as the puzzle opens, about a second): a move
+// two builders (18 Dec, with the 200: the biggest take seconds on a phone): one for the puzzle on the board, and one that
+// builds the next puzzle's while this one is played, so opening it rarely waits. A builder still on a puzzle you left is
+// stopped, and only the tables of this puzzle and the next are kept
+const tables=[],asked=new Set(),builders=[];
+const black=i=>!!puzzles[i]&&/[nbrq]/.test(puzzles[i].start);
+function build(i,slot){
+ const w=builders[slot];if(w?.i===i)return;
+ if(w?.i!=null){w.worker.terminate();asked.delete(w.i);builders[slot]=null}
+ asked.add(i);
+ try{const worker=builders[slot]?.worker||new Worker(new URL('./table-worker.js',import.meta.url),{type:'module'});
+  const me=builders[slot]={worker,i};worker.onmessage=m=>{me.i=null;tookTable(m.data.i,m.data.t)};worker.postMessage({i,start:puzzles[i].start,p:puzzles[i]})}
+ catch{import('./forced.js').then(({table})=>setTimeout(()=>tookTable(i,table(puzzles[i].start,puzzles[i],600000)),0))}
+}
+function ahead(i){const j=i+1;if(black(j)&&tables[j]===undefined&&!asked.has(j))build(j,1)}
+function tookTable(i,t){asked.delete(i);if(i!==index&&i!==index+1)return;tables[i]=t||false;if(index!==i)return;ahead(i);if(t)useTable(puzzles[i].goal,t);const go=waiting;waiting=null;go?.()}
+// black answers only once it knows its best defence (the table, built while the puzzle before was played, or as it opens): a move
 // made before then waits for it, so a quick first move never meets a weaker black
 let waiting=null;
 const ready=()=>!/[nbrq]/.test(p.start)||tables[index]!==undefined;
 function whenReady(fn){if(ready())fn();else waiting=fn}
 function defend(i){
- const q=puzzles[i];useTable(-1,null);if(!/[nbrq]/.test(q.start))return;
- if(tables[i]!==undefined){if(tables[i])useTable(q.goal,tables[i]);return}
- if(asked.has(i))return;asked.add(i);
- try{if(!tableWorker){tableWorker=new Worker(new URL('./table-worker.js',import.meta.url),{type:'module'});tableWorker.onmessage=m=>tookTable(m.data.i,m.data.t)}
-  tableWorker.postMessage({i,start:q.start,p:q})}
- catch{import('./forced.js').then(({table})=>setTimeout(()=>tookTable(i,table(q.start,q,600000)),0))}
+ const q=puzzles[i];useTable(-1,null);
+ tables.forEach((_,k)=>{if(k!==i&&k!==i+1)delete tables[k]});
+ builders.forEach((w,slot)=>{if(w?.i!=null&&w.i!==i&&w.i!==i+1){w.worker.terminate();asked.delete(w.i);builders[slot]=null}});
+ if(!black(i)){ahead(i);return}
+ if(tables[i]!==undefined){if(tables[i])useTable(q.goal,tables[i]);ahead(i);return}
+ if(!asked.has(i))build(i,0);
 }
 function onLine(at){
  if(!p.line)return null;let b=p.start;
