@@ -15,13 +15,13 @@
 // Colours are tokens in tower.css (.sc-b); text takes a colour class.
 import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
-import { box, el, RADIUS } from "./pix";
+import { box, el, RADIUS, ring, stairs } from "./pix";
 import { buzz, feel } from "./prefs";
-import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
+import { blockKeySvg, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
-import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
+import { api, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
-import { bwip, clack, wake } from "./sound";
+import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
@@ -76,6 +76,10 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
+// the boards' frame, rim to well: the rim, the steel band (2), the double line (2) (tower.css)
+const EDGE = 5;
+/** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
+export const TV_MS = 48 * (8 + 1 + 6 + 1);
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -124,7 +128,7 @@ export function parseLog(text: string): Entry[] {
   return out;
 }
 
-export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab: { bench?: boolean } = {}): Chrome {
+export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chrome {
   let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
@@ -150,7 +154,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // truck is gone (Marcos, 19 Dec: "remove the cubo next to the truck")
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
-  panel.append(tower); stage.append(panel, truck, coachBox);
+  // (each in a steel frame: its well, and a clamp on either side; tower.css)
+  const framed = (p: HTMLElement) => p.append(el("i", "sc-well"), el("i", "sc-clamp sc-clamp-l"), el("i", "sc-clamp sc-clamp-r"));
+  panel.append(tower); framed(panel); framed(truck); stage.append(panel, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
@@ -415,86 +421,19 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       });
     }
   }
-  // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
-  // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
-  // ones"; "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"; "noise pixel breakup only
-  // between changing elements not in the black"; then "it should happen from below, it just switches"): nothing rolls.
-  // The pieces on screen (pictures, words, keys) break up in heavy snow from the bottom up, blocks of three game pixels
-  // with white zigzags rising through it, what's leaving wobbling sideways as it goes; covered, the screen switches;
-  // then the snow clears off the new pieces from the bottom up, their wobble dying away. The black between pieces stays
-  // black. A chip "bwip" over the snow's crackle. What leaves and what comes can be the same element (a new round's board)
+  // a change of screen: the set goes off on what's showing and comes back on with the new one (Marcos, 19 Dec:
+  // "Channel swap didn't work. Let's do tv on and off"; the channel switch, snow and zigzags, is gone). What leaves
+  // and what comes can be the same element (a new round's board)
   function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
-    const W = frame.clientWidth, H = frame.clientHeight, T = 45;
-    const SKEW_OUT = [4, -6, 8, -9, 7], SKEW_IN = [-7, 5, -3, 2, -1, 0];
-    const skew = (els: HTMLElement[], d: number) => { for (const e of els) e.style.transform = d ? `skewX(${d}deg)` : ""; };
-    const px = 3 * u, cw = Math.ceil(W / px), ch = Math.ceil(H / px);
-    const cv = el("canvas", "sc-static") as HTMLCanvasElement;
-    cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
-    const cx = cv.getContext("2d");
-    const css = getComputedStyle(frame);
-    const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
-    const img = cx?.createImageData(cw, ch);
-    const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
-    // where the snow may fall: the boxes of the drawn pieces of what's on screen now, measured each step so they follow
-    // the wobble; anything as big as the screen is a backdrop, left out
-    const fr = frame.getBoundingClientRect(), mask = new Uint8Array(cw * ch);
-    const measure = (els: HTMLElement[]) => {
-      mask.fill(0);
-      for (const root of els) for (const e of root.querySelectorAll<Element>("svg, canvas, img, .sc-tx, .sc-key")) {
-        if (e.parentElement?.closest("svg, .sc-tx")) continue;
-        const r = e.getBoundingClientRect();
-        if (!r.width || !r.height || r.width * r.height > W * H * 0.5) continue;
-        const x0 = Math.max(0, Math.floor((r.left - fr.left) / px)), x1 = Math.min(cw, Math.ceil((r.right - fr.left) / px));
-        const y0 = Math.max(0, Math.floor((r.top - fr.top) / px)), y1 = Math.min(ch, Math.ceil((r.bottom - fr.top) / px));
-        for (let y = y0; y < y1; y++) mask.fill(1, y * cw + x0, y * cw + x1);
-      }
-    };
-    // a step: the snow on the pieces of what's showing, from row `from` down to `to` (the rest of the picture left clear)
-    const snow = (els: HTMLElement[], from: number, to: number, step: number) => {
-      if (!cx || !img) return;
-      measure(els);
-      const d = img.data;
-      const on = (x: number, y: number) => x >= 0 && y >= from && x < cw && y < to && y < ch && mask[y * cw + x];
-      const set = (x: number, y: number, k: number) => {
-        if (!on(x, y)) return;
-        const i = (y * cw + x) * 4, c = rgb[k];
-        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
-      };
-      for (let i = 3; i < d.length; i += 4) d[i] = 0;
-      for (let y = Math.max(0, from); y < Math.min(ch, to); y++) for (let x = 0; x < cw; x++) {
-        if (Math.random() < 0.08) continue;
-        const r = Math.random();
-        set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
-      }
-      // the zigzags: white, two blocks thick, a grey edge under them, rising a step at a time
-      for (const l of lines) {
-        const y0 = Math.floor((((l.y - step * ch * 0.09) % ch) + ch) % ch);
-        for (let x = 0; x < cw; x++) {
-          const ph = (x + step) % (2 * l.per), tri = ph < l.per ? ph : 2 * l.per - ph;
-          const y = y0 + Math.round((tri / l.per) * 2 * l.amp) - l.amp;
-          set(x, y, 3); set(x, y + 1, 3); set(x, y + 2, 2);
-        }
-      }
-      cx.putImageData(img, 0, 0);
-    };
     const coming0 = coming.filter((e) => !leaving.includes(e));
     for (const e of coming0) e.style.visibility = "hidden";
-    frame.append(cv); bwip();
-    // going: the snow climbs from the foot to the top over what's leaving, which wobbles
-    const N = SKEW_OUT.length;
-    SKEW_OUT.forEach((k, i) => later(i * T, () => { skew(leaving, k); snow(leaving, Math.round(ch * (1 - (i + 1) / N)), ch, i); }));
-    later(N * T, () => {
-      skew(leaving, 0);
+    tv(leaving, false, () => {
       swap();
-      for (const e of coming0) e.style.visibility = "";
-      // coming: the snow clears from the foot up off the new pieces, their wobble dying away
-      const M = SKEW_IN.length;
-      SKEW_IN.forEach((k, i) => later(i * T, () => { skew(coming, k); snow(coming, 0, Math.round(ch * (1 - (i + 1) / M)), N + i); }));
-      later(M * T, () => { skew(coming, 0); cv.remove(); });
+      tv(coming, true);
     });
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
-  const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
+  const TV_OFF = TV_MS;
   function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
@@ -553,10 +492,12 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
-    box(pop, all(2), u); box(x.wrap, all(1), u);
-    // the cards inside: a corner of their own, as harmonics has it for one 6 pixels in from a corner of 2
-    const ck = Math.max(1, Math.round(harmonics(2 * u, 6 * u, u) / u));
-    for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
+    // (rounder now, the plate's corner 4 pixels and its wells' about 3: Marcos, 19 Dec, "radius on the black frames")
+    box(pop, all(4), u); box(x.wrap, all(1), u);
+    // the cards inside: a corner of their own, as harmonics has it for one 7 pixels in (the plate's outline, its rim,
+    // the body's padding) from a corner of 4
+    const ck = Math.max(1, Math.round(harmonics(4 * u, 7 * u, 3 * u) / u));
+    for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) { box(c, all(ck), u); c.style.setProperty("--ring", ring(Math.max(1, ck - 2), 2, u)); }
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
     const to: Rect = { x: snap((fw - W) / 2), y: snap((fh - H) / 2), w: W, h: H };
@@ -593,21 +534,28 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
 
   // the pieces a pop-up is made of
-  const label = (t: string) => pixText(t, { cls: "sc-t-accent", bold: true });
+  // (a label leads on in dots, to what it names in a row or to the edge: tower.css, .sc-sec)
+  const label = (t: string) => { const s = el("span", "sc-sec"); s.append(pixText(t, { cls: "sc-t-accent", bold: true }), el("i")); return s; };
   const card = (...kids: HTMLElement[]) => { const c = el("div", "sc-card sc-box"); c.append(...kids); return c; };
   const text = (t: string, maxW: number) => pixText(t, { cls: "sc-t-ink", maxW });
   const row = (...kids: HTMLElement[]) => { const r = el("div", "sc-row"); r.append(...kids); return r; };
   const wide = (t: string, act: () => void) => { const k = honeyKey(pixText(t, { cls: "sc-t-key", face: "big", bold: true, shadow: false }), t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
-  // two keys, one lit: On and Off
-  function toggle(get: () => boolean, set: (on: boolean) => void) {
-    const keys = el("div", "sc-toggle");
-    const on = honeyKey("On", "On", "sc-tog"), off = honeyKey("Off", "Off", "sc-tog");
-    const show = () => { on.wrap.classList.toggle("sc-dim", !get()); off.wrap.classList.toggle("sc-dim", get()); };
-    on.key.addEventListener("click", () => { set(true); show(); buzz.select(); clack(1.2, true); });
-    off.key.addEventListener("click", () => { set(false); show(); buzz.select(); });
+  // one key, a block: honey and ON when on, dark and OFF when off; a tap turns it (Marcos, 19 Dec: "On/off is a single
+  // button in the ui, use our block visual approach but for the buttons, on lighter, off dark")
+  function toggle(get: () => boolean, set: (on: boolean) => void, aria: string) {
+    const wrap = el("span", "sc-keyw sc-blk"), key = el("button", "sc-key"), art = el("span", "sc-blk-art"), word = el("span", "sc-blk-word");
+    key.append(art, word); wrap.append(key);
+    const show = () => {
+      const v = get();
+      wrap.classList.toggle("sc-on", v);
+      art.innerHTML = blockKeySvg(28, v);
+      word.replaceChildren(pixText(v ? "ON" : "OFF", { cls: "sc-t-key", bold: true, shadow: false }));
+      key.setAttribute("aria-pressed", String(v));
+    };
+    key.setAttribute("aria-label", aria);
+    key.addEventListener("click", () => { const v = !get(); set(v); show(); buzz.select(); if (v) clack(1.2, true); });
     show();
-    keys.append(on.wrap, off.wrap);
-    return keys;
+    return wrap;
   }
 
   function pause(from: HTMLElement) {
@@ -648,46 +596,17 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       for (const x of saids) x.style.display = "none";
     }).catch(() => {});
   }
-  // eva01's bench: any song, in any of its three moods, to hear them all (never in the app)
-  function jukebox(body: HTMLElement, w: number) {
-    let n = Math.max(1, music.playingNow().n), m: music.Tension = music.playingNow().mood;
-    const name = el("span", "sc-jb-name");
-    const show = () => name.replaceChildren(text(`Song ${String(n).padStart(3, "0")}`, w - 60));
-    const go = () => { show(); music.start(n, m); };
-    const step = (d: number) => { const k = honeyKey(d < 0 ? "◀" : "▶", d < 0 ? "Song before" : "Next song", "sc-tog"); k.key.addEventListener("click", () => { n = Math.max(0, n + d); buzz.select(); go(); }); return k.wrap; };
-    const keys = el("div", "sc-toggle");
-    keys.append(step(-1), step(1));
-    const moods = (["calm", "anxious", "frenzy"] as const).map((x) => {
-      const k = honeyKey(x[0].toUpperCase() + x.slice(1), x, "sc-tog");
-      k.key.addEventListener("click", () => { m = x; buzz.select(); lit(); go(); });
-      return k;
-    });
-    const lit = () => moods.forEach((k, i) => k.wrap.classList.toggle("sc-dim", ["calm", "anxious", "frenzy"][i] !== m));
-    const row3 = el("div", "sc-toggle"); row3.append(...moods.map((k) => k.wrap)); lit();
-    // and straight to a truck, to try the order slips (6 on) and the stencils (21 on)
-    let tn = game.level();
-    const tname = el("span", "sc-jb-name");
-    const tshow = () => tname.replaceChildren(text(`Truck ${tn}`, w - 60));
-    const tstep = (d: number) => { const k = honeyKey(d < 0 ? (d < -1 ? "◀◀" : "◀") : d > 1 ? "▶▶" : "▶", `${d > 0 ? "+" : ""}${d} trucks`, "sc-tog"); k.key.addEventListener("click", () => { tn = Math.max(1, tn + d); buzz.select(); tshow(); }); return k.wrap; };
-    const tkeys = el("div", "sc-toggle"); tkeys.append(tstep(-5), tstep(-1), tstep(1), tstep(5));
-    const goT = honeyKey("Go", "Go to this truck", "sc-tog");
-    goT.key.addEventListener("click", () => { buzz.select(); game.jump(tn); });
-    const trow = el("div", "sc-toggle"); trow.append(goT.wrap);
-    body.append(label("Jukebox"), card(row(name, keys), row3), label("Trucks"), card(row(tname, tkeys), trow));
-    show(); tshow();
-  }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
       // how to play lives here (Marcos, 19 Dec): the tutorial, from the top
       body.append(card(wide("How to play", () => { shut?.(); later(220, () => game.tour()); })));
       body.append(label("Sound"));
       body.append(card(
-        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
-        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); })),
+        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }, "Clacks")),
+        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); }, "Music")),
       ));
-      if (lab.bench) jukebox(body, w);
       body.append(label("Haptics"));
-      body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }))));
+      body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }, "Taps"))));
     }, from);
   }
   // time's up: the score and the best, again or back to the title (closing it is the title too)
@@ -793,7 +712,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) qbox.addEventListener(ev, unhold);
     qbox.addEventListener("contextmenu", (e) => e.preventDefault());
-    // their code read: a game with them (or, with no server to ask, with the bot)
+    // their code read: a game with them; no bots, ever (Marcos, 19 Dec: "No bots"): with no server to ask, it says so
     const go = (g: NetGame) => {
       if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
       shut?.();
@@ -804,7 +723,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       if (player === me()) { tell("THAT'S YOUR OWN CODE"); return; }
       found = true; stopCam();
       buzz.select(); clack(1.8, true); tell(`FOUND ${tag(player)}!`);
-      void api.pair(player, mode).then((g) => go(g ?? botGame(mode, player)));
+      void api.pair(player, mode).then((g) => { if (g) go(g); else { found = false; tell("CAN'T REACH THEM. TRY AGAIN"); } });
     }
     // and while my code is up, someone reading it asks me in
     const poll = () => { void api.invite().then((g) => { if (g && !found && g.mode === mode) { found = true; tell(`${tag(themOf(g))} READ YOUR CODE!`); later(700, () => go(g)); } }); };
@@ -833,13 +752,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     openPanel(mode === "match" ? "Match" : "Async", (body, w) => {
       if (games.length) body.append(label("Your games"), card(list));
       // the code as big as the card holds, on whole pixels of the display, and kept to the screen's height
-      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u - (lab.bench ? 26 * u : 0)) * dpr;
+      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u) * dpr;
       const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
       qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
+      // (its black frame round in stairs, a rim of black round the code so no corner of the code is cut)
+      box(qbox, all(3), u);
       body.append(label(games.length ? "A new game" : mode === "match" ? "Play someone here" : "Play someone"), card(qbox, say, qfoot));
       tell("HOLD YOUR CODE TO SHARE IT");
-      // (eva01's bench: no one to read here, so the bot)
-      if (lab.bench) body.append(card(wide("Play the bot", () => { if (!found) { found = true; go(botGame(mode)); } })));
     }, from, () => { stopCam(); clearInterval(pollT); unhold(); });
     pollT = window.setInterval(poll, 2500);
     poll();
@@ -864,13 +783,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
 
   return {
     stage, panel, tower, truck, orderBox,
-    edge: { u: 1, px: 0 },
+    edge: { u: EDGE, px: 0 },
     uiW: 70,
     fit(nu, pad) {
       u = nu;
       // the keys at the foot's ends sit in the frame's bottom corners: that corner's curve drawn in by their distance,
       // in stairs; the others keep their own; the wells hold the cubes' step and a rim
-      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
+      const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(EDGE + pad / u + 1);
       box(cargo.wrap, [1, 1, 1, kb], u); box(ship.wrap, [1, 1, kb, 1], u);
       cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(mergeKey.wrap, [1, 1, 1, kb], u); box(sendKey.wrap, [1, 1, kb, 1], u); box(doneKey.wrap, [1, 1, kb, 1], u);
@@ -878,7 +797,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       box(tugBar, all(1), u);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
-      box(panel, all(w), u); box(truck, all(w), u);
+      for (const p of [panel, truck]) {
+        box(p, all(w), u);
+        p.style.setProperty("--l1", stairs(all(w - 3), u)); p.style.setProperty("--l2", stairs(all(w - 4), u)); p.style.setProperty("--l3", stairs(all(w - 5), u));
+      }
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
       track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
