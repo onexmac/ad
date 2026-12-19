@@ -112,6 +112,18 @@ def wood(name, base, dark, rough=.52, grain=.5, sheen=.18):
 BOX = wood('Boxwood', (.78, .55, .26), (.66, .43, .18), grain=.25)
 CRIMSON = wood('Crimson stain', (.74, .07, .02), (.56, .045, .014), rough=.55, grain=.2)
 EBONY = wood('Ebonised boxwood', (.016, .012, .010), (.008, .006, .005), rough=.48, grain=.2, sheen=.2)
+# two players, a crowned queen each, on par (Marcos, 19 Dec: "one have white red queen be a bit lighter and blacks be
+# darker crimson", and again, after trying the game's crimson for both: "let's do the darker red queen and lighter red
+# queen approach"): the same crimson stain, over boxwood it comes out scarlet, over ebonised wood garnet. The bead says
+# whose she is: boxwood for white, ebony for black.
+SCARLET = wood('Scarlet stain', (.88, .15, .05), (.70, .09, .03), rough=.4, grain=.2)
+# lacquered, a touch glossier than every other piece (Marcos, 19 Dec: "May be the scarlet queen can be a bit glossier
+# than the rest of the pieces"): a clear coat over the stain, the wood under it a little smoother
+GARNET = wood('Garnet stain', (.30, .022, .026), (.19, .012, .016), rough=.36, grain=.2, sheen=.24)
+# and garnet too, the two crowned queens alike (Marcos: "Oh I thought the darker one was the scarlet. The other red queen
+# too then")
+for _m in (SCARLET, GARNET):
+    _bs = _m.node_tree.nodes.get('Principled BSDF'); _bs.inputs['Coat Weight'].default_value = .75; _bs.inputs['Coat Roughness'].default_value = .09
 
 # ---------- geometry ----------
 root = None; mat = None
@@ -343,7 +355,9 @@ THEMES = {
   'dark':  dict(frame=((.028, .05, .105), (.016, .03, .068)), a=((.12, .18, .29), (.085, .135, .225)), b=((.07, .105, .175), (.05, .08, .135)),
                 red=((.40, .04, .03), (.27, .025, .02))),
 }
-N = 4; ROWS = 5; FIELD = N * S; DEPTH = ROWS * S                      # 4×4 squares, and a ledge one square deep beneath them
+N = 4; FR = int(os.environ.get('RS_ROWS', 4)); ROWS = FR + 1; FIELD = N * S; FH = FR * S; DEPTH = ROWS * S
+# 4×4 squares, and a ledge one square deep beneath them; RS_ROWS=8 the tall tray, 8×4 (Marcos, 19 Dec: "Give me an eva02 with
+# a 8x4 (tall) board")
 RAIL = .34; RIM = .13; T = .36; CR = .22       # rail width and height above the squares, board thickness, corner radius
 
 def rounded(w, d, r, z0, z1, name, seg=10, cx0=0, cy0=0):
@@ -473,16 +487,19 @@ def lamp(m, th, x, y):
     o.location = (x, y, .012); o.rotation_euler = (math.pi, 0, 0)   # an area light shines down its -Z: turned over, up
     WIN_GLOW.append((o, em, k)); return o
 
-def build_board(th, pawn_col, goal_col):
+def build_board(th, pawn_cols, goal_col):
     """the tray in one piece: a thick board, its rim standing proud of a well of sixteen squares, and below them a
-    ledge of the rim's own wood with two pockets cut down to the squares: the pawn's and the red square"""
+    ledge of the rim's own wood with pockets cut down to the squares: the pawns' (one to three; Marcos, 19 Dec: "we
+    could have more than one starting pawn ... never more than three so the red square is always free") and the red
+    square's. A tray's key is its pawns' columns then the red square's: 01, 021, 0231"""
+    if isinstance(pawn_cols, int): pawn_cols = [pawn_cols]
     t = THEMES[th]; objs = []
     fw = scanwood(f'Frame {th}', *(WIN_SCAN if WIN else SCAN)[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
     W = FIELD + 2 * RAIL; D = DEPTH + 2 * RAIL
     tray = rounded(W, D, CR, -T, RIM, 'Tray'); objs.append(tray)
-    cutters = [rounded(FIELD + .01, FIELD + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FIELD/2)]
-    for c in (pawn_col, goal_col):
-        x, y = sq_center(4, c)
+    cutters = [rounded(FIELD + .01, FH + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FH/2)]
+    for c in (*pawn_cols, *([] if goal_col is None else [goal_col])):
+        x, y = sq_center(FR, c)
         # each pocket opens into the well above it
         cutters.append(rounded(S + .01, S + .3, .03, -.02, RIM + 1, f'Pocket {c}', cx0=x, cy0=y + .145))
     for k, cu in enumerate(cutters):
@@ -494,19 +511,19 @@ def build_board(th, pawn_col, goal_col):
     tray.modifiers.new('Normals', 'WEIGHTED_NORMAL')
     if SCANS and WIN:
         ma = scanwood(f'Light squares {th}', *WIN_SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *WIN_SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
-        x, y = sq_center(4, goal_col); objs.append(lamp(mr, th, x, y))
+        x, y = sq_center(FR, goal_col); objs.append(lamp(mr, th, x, y))
     elif SCANS:
         ma = scanwood(f'Light squares {th}', *SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
     else:
         ma = boardwood(f'Light squares {th}', *t['a']); mb = boardwood(f'Dark squares {th}', *t['b'])
         mr = boardwood(f'Red square {th}', *t['red'], grain=.3)
-    cells = [(r, c) for r in range(N) for c in range(N)] + [(4, pawn_col), (4, goal_col)]
+    cells = [(r, c) for r in range(FR) for c in range(N)] + [(FR, c) for c in pawn_cols] + ([] if goal_col is None else [(FR, goal_col)])
     for r, c in cells:
         x, y = sq_center(r, c)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, -.0125))
         o = bpy.context.object; o.scale = (S - .008, S - .008, .025)
         b = o.modifiers.new('Edge', 'BEVEL'); b.width = .004; b.segments = 2
-        red = r == 4 and c == goal_col
+        red = r == FR and c == goal_col
         o.data.materials.append(mr if red else (ma if (r + c) % 2 == 0 else mb))
         # each square's grain runs its own way, as in a parquet
         if (r + c) % 2: o.rotation_euler.z = math.radians(90)
@@ -524,11 +541,14 @@ if 'board' in WHAT:
     keys = os.environ.get('RS_KEYS', '30').split()        # pawn column then red column, one tray per pair the puzzles use
     for th in [t for t in THEMES if t in os.environ.get('RS_THEMES', 'light dark').split()]:
         for key in keys:
-            objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th) if SCANS else None
-            frame((0, -.25, -.1), 1120, 1290)
+            # a key ending in x opens every pocket it names and lays no red square: the editor's tray (eva02), where the red
+            # square is a piece to place
+            goal = None if key[-1] == 'x' else int(key[-1])
+            objs, cutters = build_board(th, [int(c) for c in key[:-1]], goal); card = glow_card(th) if SCANS else None
+            H = 1290 + round((FR - 4) * S * sin(E) * PX); frame((0, -.25, -.1), 1120, H)
             scene.render.filepath = os.path.join(OUT, f'board-{th}-{key}.png')
             bpy.ops.render.render(write_still=True)
-            meta['board'] = {'w': 1120, 'h': 1290, 'cols': N, 'rows': ROWS,
+            meta['board'] = {'w': 1120, 'h': H, 'cols': N, 'rows': ROWS,
                              'corners': [px((-FIELD/2, DEPTH/2, 0)), px((FIELD/2, DEPTH/2, 0)), px((-FIELD/2, -DEPTH/2, 0)), px((FIELD/2, -DEPTH/2, 0))]}
             for o in objs + cutters + ([card] if card else []): bpy.data.objects.remove(o, do_unlink=True)
 
@@ -544,7 +564,7 @@ if 'layers' in WHAT:
     os.makedirs(os.path.join(OUT, 'layers'), exist_ok=True)
     for th in [t for t in THEMES if t in os.environ.get('RS_THEMES', 'light dark').split()]:
         for key in os.environ.get('RS_KEYS', '30').split():
-            objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th); chome = card.location.copy()
+            objs, cutters = build_board(th, [int(c) for c in key[:-1]], int(key[-1])); card = glow_card(th); chome = card.location.copy()
             frame((0, -.25, -.1), 1120, 1290)
             def shot(name):
                 if os.environ.get('RS_SHOTS') and name not in os.environ['RS_SHOTS'].split(): return
@@ -601,7 +621,7 @@ if 'export' in WHAT:
     named = {n: bpy.data.materials.new(n) for n in ('Frame', 'Light', 'Dark', 'Red', 'Body', 'Accent')}
     for k, m in enumerate(named.values()): m.diffuse_color = ((k + 1) / 7, .5, .5, 1)   # distinct, so no tool merges them
     for key in os.environ.get('RS_KEYS', '30').split():
-        objs, cutters = build_board('light', int(key[0]), int(key[1]))
+        objs, cutters = build_board('light', [int(c) for c in key[:-1]], int(key[-1]))
         for o in objs:
             m = o.data.materials[0].name; o.data.materials.clear()
             o.data.materials.append(named['Frame' if m.startswith('Frame') else 'Red' if m.startswith('Red') else 'Light' if m.startswith('Light') else 'Dark'])
@@ -639,7 +659,7 @@ if 'front' in WHAT:
     near, far = mask('Near rim', True), mask('Behind', False)
     bg.inputs[1].default_value = 0
     for key in os.environ.get('RS_KEYS', '30').split():
-        objs, cutters = build_board('light', int(key[0]), int(key[1]))
+        objs, cutters = build_board('light', [int(c) for c in key[:-1]], int(key[-1]))
         for o in objs:
             o.data.materials.clear(); o.data.materials.append(near if o.name.startswith('Tray') else far)
         frame((0, -.25, -.1), 1120, 1290)
@@ -681,6 +701,9 @@ if 'pieces' in WHAT:
     FRAMES = [('front', 0), ('left', -29), ('right', 31)]
     jobs = [('p', BOX, BOX, 'p'), ('r', BOX, BOX, 'r'), ('b', BOX, BOX, 'b'), ('n', BOX, BOX, 'n'),
             ('q', CRIMSON, BOX, 'red-q'),
+            # two players, a crowned queen each: scarlet for white, garnet for black; and black has pawns of its own
+            ('q', SCARLET, BOX, 'red-q-light'), ('q', GARNET, EBONY, 'black-red-q'), ('p', EBONY, EBONY, 'black-p'),
+            ('q', BOX, BOX, 'q'),   # white's own queen, which the puzzles have had in 3D only; eva02's picker needs her sprite
             ('r', EBONY, EBONY, 'black-r'), ('b', EBONY, EBONY, 'black-b'), ('n', EBONY, EBONY, 'black-n'),
             ('q', EBONY, BOX, 'black-q')]
     if os.environ.get('RS_PIECES'): jobs = [j for j in jobs if j[3] in os.environ['RS_PIECES'].split()]
@@ -688,7 +711,7 @@ if 'pieces' in WHAT:
     for kind, m, accent, name in jobs:
         r = make(kind, m, accent); kids = list(r.children)
         for fr, angle in FRAMES:
-            if name.startswith('black-') and fr != 'front': continue
+            if (name.startswith('black-') or os.environ.get('RS_FRONT')) and fr != 'front': continue
             r.rotation_euler.z = math.radians(angle)
             shoot(kids, f'{name}-{fr}', shadow=fr == 'front')
         for c in kids: bpy.data.objects.remove(c, do_unlink=True)

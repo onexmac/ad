@@ -191,7 +191,7 @@ const drag = {on: false, v: 0, dir: 0, m: 83};
 // ---- the room -----------------------------------------------------------------------------------------------------
 let ctx = null, out = null, musBus = null, fxBus = null, verb = null, nbuf = null, timer = 0;
 let stepT = 0, step = 0, bar = 0, prev = 0, barT = 0, jump = -1, scene = 'home', gk = 0;
-function wake() {
+function wake(gesture) {
   if (!sfxOn && !musOn) return null;
   try {
     if (!ctx) {
@@ -210,11 +210,20 @@ function wake() {
       stepT = last = ctx.currentTime + .08; step = 0; barT = stepT; bpm = song.bpm0; S16 = 60 / bpm / 4;
       timer = setInterval(pump, 25);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    // iOS keeps a context 'suspended' until a gesture, and 'interrupted' after a call or another app's sound: either way
+    // it is asked to run again on every touch until it does
+    if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume()?.catch?.(() => {});
+    // and some iOS versions open the speaker only once a sound starts inside the gesture itself: a silent sample, until
+    // the room is running
+    if (gesture && ctx.state !== 'running') {const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); s.connect(ctx.destination); s.start(0)}
   } catch {return null}
   return ctx;
 }
-for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, () => wake(), {capture: true, passive: true});
+// the first touch anywhere starts the sound, a puzzle's included (Marcos, 19 Dec: "First touch or press and hold from a
+// puzzle should start the audio on iOS"). iOS lets audio start only from certain events: a finger lifted, a tap's
+// click, a key. A finger set down is not one of them, so a touch that becomes a hold or a drag starts it as it ends. Every
+// one of those events is listened for, before the page's own handlers can stop it, so whichever comes first starts it.
+for (const ev of ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'keydown']) addEventListener(ev, () => wake(true), {capture: true, passive: true});
 document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
   if (document.hidden) ctx.suspend(); else {ctx.resume(); if (stepT < ctx.currentTime) {const k = Math.ceil((ctx.currentTime + .05 - stepT) / S16); step += k; stepT += k * S16; last = ctx.currentTime}}
@@ -613,7 +622,7 @@ export function fly() {if (!go()) return; const t = now(), k = song.key; shushRu
 // the keys: a note or two of the chord on the next sixteenth, up to open or turn on, down to close or turn off
 export function key(kind = 'tap') {
   if (!go()) return; const t = grid(), ts = tones(chordAt(t), 72, 88);
-  const seq = {open: [0, 1, 2], close: [2, 1, 0], on: [1, 3], off: [3, 1], tap: [1], lang: [0, 2, 4, 3]}[kind] || [1];
+  const seq = {open: [0, 1, 2], close: [2, 1, 0], on: [1, 3], off: [3, 1], tap: [1], lang: [0, 2, 4, 3], nope: [1, 0]}[kind] || [1];
   seq.forEach((i, k) => celesta(t + k * S16 / 2, ts[i] ?? ts[0], .13, .7)); bump(.02);
 }
 // the reset slider's notches, a step up the chord each, and its slam

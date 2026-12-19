@@ -319,11 +319,13 @@ function projTray(key, g) {
 }
 let relitKey = '', relit = false;
 // each tray's renders, fetched once and kept: the trays the puzzles use (a pawn's pocket and the red square's)
-const TRAYS = ['01', '02', '10'], relits = {};
-const relitOf = key => relits[key] ??= track(`relit/${key}`, Promise.all(LAYERS.map(n => new Promise((ok, no) =>
+// Two and three pawns (Grandmaster, Bobby Fischer: Marcos, 19 Dec) have trays of their own: their models come with the
+// rest, their renders once the board stands, as they are needed only far into the box
+const TRAYS = ['01', '02', '10', '021', '0231'], FIRST = 3, relits = {};
+const relitOf = (key, tracked = true) => relits[key] ??= (tracked ? track : (n, p) => p)(`relit/${key}`, Promise.all(LAYERS.map(n => new Promise((ok, no) =>
   tl.load(`relit/${key}-${n}.webp`, t => {t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; rUnder.initTexture(t); ok([n, t])}, undefined, no)))), 5);
 const theme = () => dark.matches ? 'dark' : 'light';
-for (const k of TRAYS) relitOf(`${theme()}-${k}`);
+for (const k of TRAYS.slice(0, FIRST)) relitOf(`${theme()}-${k}`);
 function relight() {
   const key = `${theme()}-${trayKey}`;
   if (!trayKey || key === relitKey) return relits[key]; relitKey = key;
@@ -705,6 +707,7 @@ const settled = async () => {let n; do {n = pending.length; await Promise.allSet
 track('pieces', ready).then(async () => {
   await settled(); await setTray(document.documentElement.dataset.tray);
   warm(); booted = true; dirty = 8;
+  setTimeout(() => {for (const k of TRAYS.slice(FIRST)) relitOf(`${theme()}-${k}`, false)}, 4000);
   // the page's own pictures step aside once the board stands in 3D, drawn once already
   await frame(); await frame(); document.documentElement.classList.add('three'); await frame();
 }).catch(e => console.error('3D board did not load', e))

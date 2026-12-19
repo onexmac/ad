@@ -7,7 +7,7 @@
 :root{
  --felt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%2351657b' stroke-width='1.4'/%3E%3C/svg%3E");
- --bg:#1d2731;--panel:#27333f;--ink:#e4e9ee;--mute:#8794a2;--line:#364452;--key:#33414f;--gold:#e2b04a;--on-gold:#1d2731;--crimson:#d9482b;--drop:#0a0f14;--well:#0c1116;--on-well:#9aa7b4;
+ --bg:#1d2731;--panel:#27333f;--ink:#e4e9ee;--mute:#8794a2;--line:#364452;--key:#33414f;--gold:#e2b04a;--on-gold:#1d2731;--crimson:#d9482b;--on-crimson:#fff4ee;--drop:#0a0f14;--well:#0c1116;--on-well:#9aa7b4;
  /* the tray in wood stained blue-black (Marcos, 16 Dec: "dark should have darker blueish wood") */
 --block:url(blocks/dark.webp);--block-shade:url(shadows/block-dark.webp);
  --crown-stain:#a4493d;--crown-blend:color;   /* the red square's own red, read off the render, over the rail's light and dark */
@@ -19,7 +19,7 @@
 /* light: the felt and the bar in creams and beiges, the tray in maple and walnut (Marcos, 16 Dec) */
 @media(prefers-color-scheme:light){:root{
  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%23b9a17f' stroke-width='1.4'/%3E%3C/svg%3E");
- --bg:#dfd0b4;--panel:#f6eee0;--ink:#3b2a1d;--mute:#8d7760;--line:#d9c8aa;--key:#eadcc3;--gold:#c08a24;--on-gold:#fff8ea;--crimson:#c23d22;--drop:#5a3d20;--well:#d2bf9c;--on-well:#7d6650;
+ --bg:#dfd0b4;--panel:#f6eee0;--ink:#3b2a1d;--mute:#8d7760;--line:#d9c8aa;--key:#eadcc3;--gold:#c08a24;--on-gold:#fff8ea;--crimson:#c23d22;--on-crimson:#fff8ea;--drop:#5a3d20;--well:#d2bf9c;--on-well:#7d6650;
 --block:url(blocks/light.webp);--block-shade:url(shadows/block-light.webp);
  --crown-stain:#f392b0;--crown-blend:multiply;   /* the rail × this is the red square's red */
  --rail-hi:#e0b47e;--rail:#b98450;--rail-lo:#7c4f2c;--edge-b:#5c341b;--sq-a1:#e4c08f;--sq-b2:#6e4426;--coord:#cfa576;--coord-dark:#8b6444;--coord-goal:#93301b;--coord-won:#8a2a1c;--coord-lip:#fff3dc66;--coord-wall:#4a2a1229;
@@ -284,7 +284,28 @@ html:not([data-lab]) #eva{display:none}
 .tile b{transition:opacity .25s}
 .tile b{font:500 17px/1 var(--serif);display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .tile b small{font:600 10px/1 var(--ui);letter-spacing:.14em;color:var(--mute)}
-.tile b small.done{color:var(--gold)}
+.tile b small.done{color:var(--crimson)}
+/* locked until the one before is solved, shown only by the fade, no padlock (Marcos, 19 Dec: "Remove the lock icon") */
+.tile.locked .mini{opacity:.42;filter:saturate(.4)}
+.tile.locked b{opacity:.55}
+.mini{position:relative}
+/* a bookmarked puzzle wears a ribbon down its top edge, as a book's (Marcos, 19 Dec: "a bookmark crest thing like a book") */
+/* centred on the line between the third and fourth columns (padding 7.94% + 3 × 21.03%), so it drops between two
+   squares (Marcos, 19 Dec) */
+.mini::before{content:"";position:absolute;z-index:1;top:-2px;left:calc(71.03% - 6.5%);width:13%;height:0;background:var(--crimson);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);box-shadow:0 1px 2px var(--drop);transition:height .13s cubic-bezier(.6,0,.9,.4)}
+/* the long press (Marcos, 19 Dec): on, it drops from the top to its length with momentum, a fall that stops dead, no
+   overshoot; off, it is slowly tucked in from behind for as long as the press lasts, and snaps out of view at the end */
+.tile.marked .mini::before{height:34%;transition:height .26s cubic-bezier(.55,0,.8,.35)}
+/* (Marcos, 19 Dec: "starts slower like it doesn't want to go up, then threshold time passed and swoosh"): the tuck creeps
+   from a dead start and gives only a little, gathering speed into the threshold, and the swoosh leaves at that speed */
+.tile.marked.tuck .mini::before{height:22%;transition:height .48s cubic-bezier(.8,0,.95,.6)}
+.tile.swoosh .mini::before{transition:height .15s cubic-bezier(.3,.7,.6,1)}
+.tile.mark-tick .mini{animation:mark-tick .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mark-tick{0%{scale:.92}100%{scale:1}}
+.chap.bm b{color:var(--crimson)}
+.tile.nope .mini{animation:nope .42s cubic-bezier(.3,0,.3,1)}
+@keyframes nope{0%,100%{translate:0}20%{translate:-5px}40%{translate:4px}60%{translate:-2.5px}80%{translate:1px}}
 
 /* the bar: Hunny's, floating at the frame's foot. harmonics: the frame's 28 drawn in by the 8 gap is 20 */
 .bar{color:var(--ink);position:absolute;left:var(--gap);right:var(--gap);bottom:var(--gap);display:flex;flex-direction:column;padding:8px;
@@ -302,7 +323,7 @@ html:not([data-lab]) #eva{display:none}
 .stars{display:flex;justify-content:center;gap:12px}
 .stars svg{width:42px;height:42px;scale:.2;opacity:0;rotate:-25deg;transition:scale .5s cubic-bezier(.3,1.8,.5,1),opacity .15s,rotate .5s cubic-bezier(.3,1.6,.5,1)}
 .stars path{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round}
-.stars svg.on path{fill:var(--gold);stroke:var(--gold)}
+.stars svg.on path{fill:var(--crimson);stroke:var(--crimson)}
 .bar.open .stars svg{scale:1;opacity:1;rotate:0deg}
 .bar.open .stars svg:nth-child(1){transition-delay:.3s}.bar.open .stars svg:nth-child(2){transition-delay:.45s}.bar.open .stars svg:nth-child(3){transition-delay:.6s}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;text-align:center}
@@ -340,7 +361,7 @@ html:not([data-lab]) #eva{display:none}
 .k:active{background:var(--key)}
 .k svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .k:disabled{opacity:.3;cursor:default}
-.k.go{background:var(--gold);color:var(--on-gold)}
+.k.go{background:var(--crimson);color:var(--on-crimson)}
 
 @media(prefers-reduced-motion:reduce){.figure,.lifted,.lifted .model,.view,.result,.stars svg{transition:none}.cell.promoting .figure,.cell.promoting .shade,.cell.celebrate .figure,.flood.on,.flood i,.flood i.g,.flood i.g::after,.figure.flash img,.cell.kicked .figure,.cell.resign .figure,.cell.arrive .figure,.cell.arrive .shade{animation:none}.flood i{opacity:1;transform:none}.flood.on{--glow:1}}
 
@@ -488,12 +509,27 @@ html:not([data-lab]) #eva{display:none}
 .row>.tally{flex:1 1 0;overflow:hidden}
 .row>#undo{flex:0 0 48px;overflow:hidden}
 .row>.slide{flex:0 0 54px;width:auto}
-.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--gold);color:var(--on-gold);overflow:hidden;opacity:0;scale:.6;
+.row>#next{display:grid;flex:0 0 0;width:auto;height:54px;border-radius:27px;background:var(--crimson);color:var(--on-crimson);overflow:hidden;opacity:0;scale:.6;
  transform-origin:100% 50%;margin-left:-6px;visibility:hidden;grid-auto-flow:column;place-content:center;
  transition-duration:.32s,.18s,.3s,.32s,.32s,.16s,0s;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-delay:0s,0s,0s,0s,0s,0s,.32s}
 .bar.open .row>.tally{flex:0 0 0;opacity:0;scale:.8;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
 .bar.open .row>#undo{flex:0 0 0;opacity:0;scale:.5;margin-right:-6px;transition-duration:.32s,.15s,.3s,.32s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
-.bar.open .row>.slide{flex:1 1 0}
+.bar.open .row>.slide{flex:0 0 54px}
+/* the win card (Marcos, 19 Dec: "Next button should have the arrow right to the next text. Remove the text from the
+   reset, just the icon, on the left of it add a button with a bookmark"): the bookmark grows in where the back key
+   folds away, reset stays a square key, and Next takes the rest of the row, its word first and the arrow after it */
+.row>#mark{flex:0 0 0;width:auto;height:54px;border-radius:11px;background:var(--key);overflow:hidden;opacity:0;scale:.5;margin-left:-6px;visibility:hidden;
+ transition:flex .32s cubic-bezier(.4,0,.2,1),opacity .15s,scale .3s cubic-bezier(.4,0,.2,1),margin .32s cubic-bezier(.4,0,.2,1),filter .16s ease,visibility 0s .32s}
+.bar.open .row>#mark{flex:0 0 54px;opacity:1;scale:1;margin-left:0;visibility:visible;
+ transition:flex .6s cubic-bezier(.3,1.25,.5,1) .06s,opacity .25s .06s,scale .55s cubic-bezier(.3,1.4,.5,1) .06s,margin .6s cubic-bezier(.3,1.25,.5,1) .06s,filter .16s ease,visibility 0s}
+#mark svg{width:22px;height:22px}
+/* hollow until pressed, filled once the puzzle is kept (Marcos, 19 Dec) */
+#mark path{fill:transparent;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .2s}
+#mark[aria-pressed=true]{color:var(--crimson)}
+#mark[aria-pressed=true] path{fill:var(--crimson)}
+#mark.pop svg{animation:mark-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mark-pop{0%{scale:.6}60%{scale:1.15}100%{scale:1}}
+#next .kl{order:-1}
 .bar.open .row>#next{flex:1 1 0;opacity:1;scale:1;margin-left:0;border-radius:11px;visibility:visible;
  transition-duration:.6s,.25s,.55s,.6s,.7s,.16s,0s;transition-timing-function:cubic-bezier(.3,1.25,.5,1);transition-delay:.12s,.12s,.12s,.12s,.12s,0s,0s}
 .bar.open .slide .track{opacity:0}
@@ -501,9 +537,9 @@ html:not([data-lab]) #eva{display:none}
  right .5s cubic-bezier(.3,1.25,.5,1),border-radius .5s,background .2s,color .2s,box-shadow .2s}
 .bar.open .slide #reset{right:0;top:0;width:100%;height:54px;border-radius:11px;box-shadow:none;background:var(--key);color:var(--ink)}
 #reset,#next{grid-auto-flow:column;place-content:center}
-#reset .kl,#next .kl{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;margin-left:0;
+#reset .kl,#next .kl{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;margin-right:0;
  font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;transition:max-width .4s cubic-bezier(.4,0,.2,1),margin .4s cubic-bezier(.4,0,.2,1),opacity .15s}
-.bar.open #reset .kl,.bar.open #next .kl{max-width:7em;opacity:1;margin-left:8px;transition:max-width .55s cubic-bezier(.3,1.2,.5,1) .15s,margin .55s cubic-bezier(.3,1.2,.5,1) .15s,opacity .3s .25s}
+.bar.open #reset .kl,.bar.open #next .kl{max-width:7em;opacity:1;margin-right:8px;transition:max-width .55s cubic-bezier(.3,1.2,.5,1) .15s,margin .55s cubic-bezier(.3,1.2,.5,1) .15s,opacity .3s .25s}
 #reset .g-rs{rotate:0deg;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .5s cubic-bezier(.4,0,.2,1)}
 .bar.open #reset .g-rs{rotate:-360deg;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1),rotate .8s cubic-bezier(.3,1.35,.5,1) .2s}
 #next svg{rotate:-180deg;scale:.4;transition:rotate .3s cubic-bezier(.4,0,.2,1),scale .3s cubic-bezier(.4,0,.2,1)}
@@ -511,7 +547,7 @@ html:not([data-lab]) #eva{display:none}
 @media(prefers-reduced-motion:reduce){.row>*,.row>#next,.bar.open .row>#next,.slide #reset,#reset .kl,#next .kl,#reset .g-rs,#next svg{transition:none!important}}
 .slide #reset{overflow:hidden}
 .tally b,.tally small{white-space:nowrap}
-#reset .kl,#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity .08s}
+#next .kl{transition:max-width .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1),opacity .08s}
 /* Closing: the labels go at once, Next fades before it shrinks, and the tally and back key come back only once the keys have made room. */
 .row>.tally,.row>#undo{transition-delay:.1s,.3s,.22s,.1s,0s,0s,0s}
 .row>#next{transition-duration:.32s,.1s,.3s,.32s,.32s,.16s,0s}

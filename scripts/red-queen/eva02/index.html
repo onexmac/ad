@@ -1,0 +1,27 @@
+<!doctype html><html lang="en" data-lab><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Red Queen · eva02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="make.css">
+</head>
+<body>
+<!-- eva02 (Marcos, 19 Dec: "Give me an eva02 with a 8x4 (tall) board and put a piece picker on the bottom of the ui. Make
+it so you can read where I place the pieces"): a puzzle maker on the tall tray. What is placed is saved as it changes, to
+the artifact's db (collection sketches, one document a sketch) where Claude reads it, and to the device. -->
+<div class="rs mk" id="rs">
+ <header class="top"><span class="brand">RED QUEEN</span><span class="perch"><button class="sk" id="sk" type="button" aria-label="Sketches"><b id="skName"></b><small id="skState"></small></button><button class="eva" id="new" type="button" aria-label="New sketch"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>NEW</button></span></header>
+ <section class="view" id="play">
+  <div class="stage" id="stage"><div class="board-shell" id="shell"><picture><source id="trayDark" media="(prefers-color-scheme: dark)"><img id="trayLight" class="tray" alt="" draggable="false"></picture><div class="board mk-board" id="board" role="grid" aria-label="Tall board, 8 by 4, with the ledge below"></div></div></div>
+ </section>
+ <!-- the picker, a floating key that opens into it (Marcos, 19 Dec: "Give me the picker again but as a floating button that
+ expands on tap and minizes as well"): the same element, 2xpop, slid out to its width, then popped up to its height -->
+ <nav class="fab" id="bar" aria-label="Pieces"><div class="picks" id="picks"></div><button class="fab-k" id="fabK" type="button" aria-label="Pieces" aria-expanded="false"><span class="pc" id="fabPc"></span></button></nav>
+ <div class="list" id="list" hidden><div class="list-in"><div class="list-h"><span>SKETCHES</span><button class="k" id="listX" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="list-rows" id="rows"></div></div></div>
+</div>
+<script src="vvv.js"></script>
+<script>{const v=VVV.mountVvv(document.body,{fit:"tall"});v.frame.append(document.getElementById("rs"));v.frame.style.overflow="hidden";}</script>
+<script src="make.js" type="module"></script>
+</body></html>

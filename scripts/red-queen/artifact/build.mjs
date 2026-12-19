@@ -1,4 +1,4 @@
-// Red Queen as a Claude artifact, from this repo's own files: node scripts/red-queen/artifact/build.mjs <out> [app|eva01]
+// Red Queen as a Claude artifact, from this repo's own files: node scripts/red-queen/artifact/build.mjs <out> [app|eva01|eva02]
 // Copies public/kit/red-queen into <out>. The app build carries its version on <html data-version> and the changelog
 // in the page (window.RQ_CHANGELOG, escaped to plain ASCII), as /kit/red-queen does through route.ts and its
 // changelog page. A lab has no version of its own (docs/changelog.md), but the settings card in the menu is a piece of
@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const [out, kind = "app", start] = process.argv.slice(2);
-if (!out) throw new Error("usage: build.mjs <out> [app|eva01]");
+if (!out) throw new Error("usage: build.mjs <out> [app|eva01|eva02]");
 const src = "public/kit/red-queen", dir = "app/(red-queen)/kit/red-queen";
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
@@ -28,4 +28,10 @@ if (kind !== "app") {
   if (start) html = html.replace("<head>", `<head><script>window.RQ_START=${(+start - 1) | 0}</script>`);
 }
 fs.writeFileSync(path.join(out, "index.html"), html);
+// eva02 (19 Dec) is not the game but its puzzle maker on the tall tray: the game's files under it, its own page, script,
+// tray and the sprites the game does not have yet over them (scripts/red-queen/eva02; prep.py cuts the renders)
+if (kind === "eva02") {
+  const lab = "scripts/red-queen/eva02";
+  for (const f of fs.readdirSync(lab)) if (!/\.(py|md)$/.test(f)) fs.cpSync(path.join(lab, f), path.join(out, f), { recursive: true });
+}
 console.log(`${kind} → ${out}`);
