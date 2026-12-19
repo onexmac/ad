@@ -30,10 +30,10 @@
 .sk small.warn{color:var(--crimson)}
 .mk .eva svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
-/* the picker: two rows of seven in the game's bar, white above black. harmonics: the bar's 20 less its 1 border and 8
+/* the picker: two rows in the game's bar, white above black, the square and the eraser at the end. harmonics: the bar's 20 less its 1 border and 8
    padding asks 11 of a key */
 .mk-bar{padding:8px}
-.picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
 .pick{position:relative;height:66px;border-radius:11px;display:block;transition:background .2s,box-shadow .2s;touch-action:none}
 .pick:active{background:var(--key)}
 .pick[aria-pressed="true"]{background:var(--key);box-shadow:inset 0 0 0 1.5px var(--crimson)}
@@ -44,7 +44,7 @@
 .pick .pc.tile{border-radius:3px;background:var(--goal) 0 0/100% 100% no-repeat;bottom:24px}
 .pick svg.ic{position:absolute;left:50%;top:calc(50% - 7px);width:24px;height:24px;translate:-50% -50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .pick:disabled{opacity:.3}
-.pick .nm{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 8px/1 var(--ui);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;pointer-events:none}
+.pick .nm{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 7.5px/1 var(--ui);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;pointer-events:none;white-space:nowrap}
 
 /* a piece in the hand: the same sprite, a square's size, its foot a little above the finger */
 .held{position:fixed;z-index:50;pointer-events:none;container-type:size;translate:-50% -100%;filter:drop-shadow(0 10px 8px color-mix(in srgb,var(--drop) 40%,transparent))}

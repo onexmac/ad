@@ -17,25 +17,26 @@ $('trayLight').src = 'tall/light.webp'; $('trayDark').srcset = 'tall/dark.webp';
 const W = 4, H = 9, N = W * H, LEDGE = W * (H - 1);   // eight rows of the field, then the ledge (rank 1)
 const sq = (i) => 'abcd'[i % W] + (H - Math.floor(i / W));
 // a piece's letter, as the game writes its boards, and its picture. Two players, a crowned queen each, on par (Marcos,
-// 19 Dec: "one have white red queen be a bit lighter and blacks be darker crimson"): scarlet for white (@), garnet for
-// black (&)
+// 19 Dec: "Let's try our og red queen and just swap the crown from white to black on each"): the game's red queen for
+// white (@), the same with an ebony bead for black (&); and black has pawns (p)
 const P = {
-  '*': ['p', 'pawn', 'white'], '@': ['red-q-light', 'red queen', 'white'], R: ['r', 'rook', 'white'], B: ['b', 'bishop', 'white'],
+  '*': ['p', 'pawn', 'white'], '@': ['red-q', 'red queen', 'white'], R: ['r', 'rook', 'white'], B: ['b', 'bishop', 'white'],
   N: ['n', 'knight', 'white'], Q: ['q', 'queen', 'white'],
-  '&': ['black-red-q', 'red queen', 'black'], r: ['black-r', 'rook', 'black'], b: ['black-b', 'bishop', 'black'],
+  p: ['black-p', 'pawn', 'black'], '&': ['black-red-q', 'red queen', 'black'], r: ['black-r', 'rook', 'black'], b: ['black-b', 'bishop', 'black'],
   n: ['black-n', 'knight', 'black'], q: ['black-q', 'queen', 'black'], '#': ['block', 'stone', 'stone'],
 };
-const ROW1 = ['*', '@', 'R', 'B', 'N', 'Q', 'goal'], ROW2 = ['&', 'r', 'b', 'n', 'q', '#', 'erase'];
-const NAMES = {'*': 'Pawn', '@': 'Red Q', R: 'Rook', B: 'Bishop', N: 'Knight', Q: 'Queen', goal: 'Square', '&': 'Red Q', r: 'Rook', b: 'Bishop', n: 'Knight', q: 'Queen', '#': 'Stone', erase: 'Erase'};
+const ROW1 = ['*', '@', 'R', 'B', 'N', 'Q', 'goal', 'erase'], ROW2 = ['p', '&', 'r', 'b', 'n', 'q', '#'];
+const NAMES = {'*': 'Pawn', '@': 'Red Q', R: 'Rook', B: 'Bishop', N: 'Knight', Q: 'Queen', goal: 'Square', p: 'Pawn', '&': 'Red Q', r: 'Rook', b: 'Bishop', n: 'Knight', q: 'Queen', '#': 'Stone', erase: 'Erase'};
 const fig = (t) => t === '#' ? '<span class="shade block"></span><span class="figure block"></span>'
   : `<span class="shade"><img src="shadows/${P[t][0]}.webp" alt="" draggable="false"></span><span class="figure"><img src="pieces/${P[t][0]}-front.webp" alt="" draggable="false"></span>`;
 
 // ---------- the sketch ----------
 const KEY = 'rq-eva02';
 const blank = () => ({id: 's' + Date.now().toString(36), n: 1, cells: Array(N).fill('.'), goal: -1, updatedAt: 0});
-// the first look (Marcos, 19 Dec: "can I see the two queens on the 4x8 board"): the two crowned queens, each beside her
-// side's plain one, and the red square on the ledge. Only shown; nothing is saved until something is placed.
-const first = () => {const s = blank(); s.cells[sq2i('a4')] = 'Q'; s.cells[sq2i('c4')] = '@'; s.cells[sq2i('b6')] = 'q'; s.cells[sq2i('d6')] = '&'; s.goal = sq2i('b1'); return s};
+// the first look: Marcos's own first sketch (19 Dec), a short game's opening, his stand-in pawns on b8–d8 made black's
+// ("I didn't have options for a black pawn, so the ones above are the black pawns"). Only shown; nothing is saved until
+// something is placed.
+const first = () => {const s = blank(); ['rn&b', 'bppp', '....', '....', '....', '....', '....', 'B***', 'RN@B'].forEach((row, r) => [...row].forEach((t, c) => {s.cells[r * W + c] = t})); s.goal = sq2i('b1'); return s};
 function sq2i(s) {return (H - +s.slice(1)) * W + 'abcd'.indexOf(s[0])}
 let cur = load() || first(), dirty = false, list = [];
 function load() {try {const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s?.cells?.length === N ? s : null} catch {return null}}
@@ -49,7 +50,7 @@ function doc(s) {
   return {n: s.n, title: 'Sketch ' + s.n, cols: W, rows: H, ranks: 'a9..d2 the field (8 rows), a1..d1 the ledge',
     board: rows, goal: s.goal >= 0 ? sq(s.goal) : null, pieces,
     text: `White: ${by('white')}. Black: ${by('black')}. Stones: ${by('stone')}. Red square: ${s.goal >= 0 ? sq(s.goal) : 'none'}.`,
-    legend: '* pawn, @ white red queen (scarlet), & black red queen (garnet), RBNQ white, rbnq black, # stone, _ red square, . empty',
+    legend: '* white pawn, p black pawn, @ white red queen, & black red queen (ebony bead), RBNQ white, rbnq black, # stone, _ red square, . empty',
     updatedAt: s.updatedAt};
 }
 
