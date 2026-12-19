@@ -60,8 +60,23 @@ From the lab, before the first push:
 - **0.7.5** A drag is never a tap to iOS: sound opens only on a tap, so a screen that starts with a drag (the
   tutorial, its Skip slider) must ask for a tap first, and play something silent inside it ("There's no sound in the
   tutorial, everywhere else yes").
+- **0.7.6** The soft shadow round the icon's face on a home screen is iOS's own glass, not ours: the file is three flat
+  colours. Check the served file before blaming it; what we can do is draw the face bold enough to carry it ("Why did you
+  put a shadow on the icon face?").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.7.6 · 2026-12-19 13:34
+
+**Claude:** Sr. Cubo's icon smile got bigger. iOS insists on lighting his face like a museum piece, so now there's more face to light: eyes and grin half again as large, every stroke half again as thick.
+
+Bug reported by Marcos, 19 Dec: "I thought I was going crazy. But no. Why did you put a shadow on the icon face?"
+
+- Cause: not in the icon. The file magi0s serves is three flat colours (honey, its light top, dark ink) and the white line; the soft shadow, the bright rim and the dimmer honey on the home screen are iOS's glass treatment of icons, and a home screen shortcut can't opt out of it. With thin strokes it read as a smudge.
+- His face is drawn bigger: each of his pixels is three of the icon's, not two, so the eyes and grin are bolder and the depth iOS adds reads as part of him. Still flat ink, still pixels, same grin.
+- Growing every stroke by a pixel all round was tried and dropped: the eyes ran into the grin.
+- Don't: look for the shadow in the file before checking what is served; it isn't there.
+- The icon on a home screen is the one iOS took when he was added: take Sr. Cubo off and add him again to see it.
 
 ## 0.7.5 · 2026-12-19 13:16
 

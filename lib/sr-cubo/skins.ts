@@ -288,7 +288,9 @@ export function iconSvg(round = false, drop = ICON_DROP) {
     + '<g shape-rendering="crispEdges">';
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
+  // (and bigger, each of his pixels three of the icon's, not two: bolder strokes, so the depth iOS gives a home screen
+  // icon reads as part of him and not a smudge: Marcos, 19 Dec, "Why did you put a shadow on the icon face?")
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 3).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
