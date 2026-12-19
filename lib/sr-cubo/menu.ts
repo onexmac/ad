@@ -60,6 +60,7 @@ export type Chrome = {
   beckon(which: "cargo" | "ship" | null): void;
   shipKey(label: "SKIP" | "SHIP"): void;
   outro(reset: () => void, word?: string): void;
+  tvOn(): void;
   // two players: the screen for a Match or an Async round (null: back to the round's), the bar of how full each side
   // is, Merge and Ship lit when they'd do something, a merge's burst, a jolt when cubos land, an Async round's end
   mode(m: Mode | null, top?: string, sub?: string): void;
@@ -331,6 +332,19 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
 
   function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
   // (at once, when the set coming on is what brings it)
+  // the set comes on: on the black, a white line runs out from nothing and what's shown unfolds from it
+  function tvOn(els: HTMLElement[], wait = 0) {
+    for (const e of els) e.style.visibility = "hidden";
+    later(wait, () => {
+      const on = el("div", "sc-crt sc-crt-on");
+      frame.append(on); clack(0.5, true);
+      later(380, () => {
+        on.remove();
+        for (const e of els) { e.style.visibility = ""; e.classList.add("sc-unfold"); }
+        later(360, () => { for (const e of els) e.classList.remove("sc-unfold"); });
+      });
+    });
+  }
   function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
@@ -861,17 +875,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
           luck.remove();
           reset();
           page.classList.remove("sc-crunch");
-          toTitle(true); title.style.visibility = "hidden";
-          const on = el("div", "sc-crt sc-crt-on");
-          frame.append(on); clack(0.5, true);
-          later(380, () => {
-            on.remove();
-            for (const e of [page, title]) { e.style.visibility = ""; e.classList.add("sc-unfold"); }
-            later(360, () => { for (const e of [page, title]) e.classList.remove("sc-unfold"); });
-          });
+          toTitle(true);
+          tvOn([page, title]);
         }));
       });
     },
+    // the tutorial starts the same way: the set comes on (Marcos, 19 Dec: "Tutorial starts with tv on intro")
+    tvOn() { shut?.(true); tvOn([page], 320); },
     over,
     stop() { for (const t of timers) clearTimeout(t); timers.clear(); shut?.(true); },
   };

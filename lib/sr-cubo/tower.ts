@@ -832,7 +832,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     points = 0; occ = emptyOcc(); placed = 0; shipped = 0;
     view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
-    ui.tour(true);
+    ui.tour(true); ui.tvOn();
     ui.coach("TAP NEAR AN EDGE", "ITS LINE STEPS THAT WAY");
     mind();
   }
