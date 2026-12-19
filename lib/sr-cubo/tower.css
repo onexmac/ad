@@ -100,14 +100,8 @@ html, body { margin: 0; background: #000; }
     linear-gradient(var(--honey-hi) 0 var(--u), var(--honey) 0 calc(100% - var(--u)), var(--honey-lo) 0) var(--u) var(--u) / calc(100% - var(--u) * 2) calc(100% - var(--u) * 2) no-repeat,
     var(--honey-sh); }
 .sc-clamp-l { left: 0; }
-/* on a pop-up's honey plate the clamps are steel, a honey bolt in each */
-.sc-pclamp { width: calc(var(--u) * 4); z-index: 1;
-  background:
-    linear-gradient(var(--honey), var(--honey)) calc(var(--u) * 2) calc(var(--u) * 5) / var(--u) calc(var(--u) * 2) no-repeat,
-    linear-gradient(var(--fr-hi) 0 var(--u), var(--fr) 0 calc(100% - var(--u)), var(--fr-lo) 0) var(--u) var(--u) / calc(100% - var(--u) * 2) calc(100% - var(--u) * 2) no-repeat,
-    var(--pp-ink); }
 .sc-clamp-r { right: 0; transform: scaleX(-1); }
-.sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
+.sc-b .sc-bar { position: relative; height: calc(var(--u) * 22); padding: 0 calc(var(--u) * 4); }
 /* the two panels: the warehouse, and the truck over it, smaller, standing whole above it (Marcos, 18 Dec: "The whole
    cargo should be visible from above"). Flip moves neither and sizes neither (Marcos, 19 Dec: "on flip the boards keep
    their size"): the one in hand lit, the other dimmed, in steps. Their places are set by menu.ts (--fy, --by, --bs) */
@@ -117,7 +111,8 @@ html, body { margin: 0; background: #000; }
 .sc-truck { z-index: 1; transform-origin: 0 0; transform: translate(var(--bl, -50%), var(--by, 0)) scale(var(--bs, 0.75)); filter: brightness(0.7); pointer-events: none; }
 .sc-flipped .sc-truck { z-index: 2; filter: none; pointer-events: auto; }
 .sc-flipped .sc-wh { z-index: 1; filter: brightness(0.7); pointer-events: none; }
-.sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); }
+.sc-b .sc-truck { display: flex; gap: calc(var(--u) * 3); padding-right: calc(var(--u) * 7); }
+/* (the gauge as far in from the frame as the bed's sockets, so the two clamps sit alike: Marcos, 19 Dec, circling them) */
 /* the truck's bed: an empty socket at every free place, its loads over them */
 .sc-bed { position: relative; }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
@@ -159,7 +154,11 @@ html, body { margin: 0; background: #000; }
 .sc-gauge.sc-full .sc-seg.sc-on { background: var(--honey); }
 @keyframes sc-shine { 50% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); } }
 /* the foot's keys: lamps, dark when off and lit, glowing, when on; Ship shines when the truck is full */
-.sc-b .sc-bar .sc-keyw .sc-key { padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 5); }
+.sc-b .sc-bar .sc-keyw .sc-key { padding: calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * 6); }
+/* (a tad bigger, the word clear of the corner the frame rounds: Marcos, 19 Dec, "cargo and ship buttons a tad bigger so
+   the words can breath") */
+.sc-b .sc-bar .sc-key-l .sc-key { padding-left: calc(var(--u) * 9); }
+.sc-b .sc-bar .sc-key-r .sc-key { padding-right: calc(var(--u) * 9); }
 /* off, a lamp is a plain honey key; on, and Ship ready, it glows as a lit cubo does (Marcos, 18 Dec: "the current
    highlight style it the standard style (minus the glow), and the pressed state should copy what we develop for the
    cubos"): its outline honey, its fill a rounded block of light dithered out to a honey tint at the rim, three rings
@@ -270,6 +269,9 @@ html, body { margin: 0; background: #000; }
    left inside, a glint along its foot; what's written in it is light */
 .sc-card { --box-line: var(--pp-ink); --box-fill: var(--pp-well); display: flex; flex-direction: column; gap: calc(var(--u) * 5); padding: calc(var(--u) * 5); }
 .sc-card::before { box-shadow: inset var(--u) var(--u) 0 var(--pp-well-sh), inset 0 calc(var(--u) * -1) 0 var(--pp-well-hi); }
+/* and a fine line drawn round inside it, two pixels in, its corners from the card's (Marcos, 19 Dec: "the details for
+   the frames on the ui are for inner frames not for the borders … I don't want the ui to feel that mechanical") */
+.sc-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pp-well-hi); clip-path: var(--ring); pointer-events: none; }
 .sc-pop .sc-card .sc-t-ink, .sc-pop .sc-card .sc-t-head { --tf: var(--pp-text); --ts: var(--pp-text-sh); }
 .sc-pop .sc-card .sc-t-grey { --tf: var(--pp-grey); --ts: transparent; }
 .sc-pop .sc-card .sc-t-accent { --tf: var(--honey); --ts: var(--pp-text-sh); }

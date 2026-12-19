@@ -15,7 +15,7 @@
 // Colours are tokens in tower.css (.sc-b); text takes a colour class.
 import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
-import { box, el, RADIUS, stairs } from "./pix";
+import { box, el, RADIUS, ring, stairs } from "./pix";
 import { buzz, feel } from "./prefs";
 import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
@@ -463,17 +463,14 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const W = Math.floor((fw - 10 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
     fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
-    // (a steel clamp over either side at mid-height, as the boards have honey ones; tower.css)
-    const clamps = [el("i", "sc-clamp sc-pclamp sc-clamp-l"), el("i", "sc-clamp sc-pclamp sc-clamp-r")];
-    inner.append(head, body); pop.append(inner, ...clamps); layer.append(back, pop);
+    inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
     // (rounder now, the plate's corner 4 pixels and its wells' about 3: Marcos, 19 Dec, "radius on the black frames")
     box(pop, all(4), u); box(x.wrap, all(1), u);
     // the cards inside: a corner of their own, as harmonics has it for one 7 pixels in (the plate's outline, its rim,
     // the body's padding) from a corner of 4
     const ck = Math.max(1, Math.round(harmonics(4 * u, 7 * u, 3 * u) / u));
-    for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
-    for (const c of clamps) c.style.top = `${Math.round(inner.offsetHeight / u / 2 - 6) * u}px`;
+    for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) { box(c, all(ck), u); c.style.setProperty("--ring", ring(Math.max(1, ck - 2), 2, u)); }
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
     const to: Rect = { x: snap((fw - W) / 2), y: snap((fh - H) / 2), w: W, h: H };
