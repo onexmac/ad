@@ -27,6 +27,7 @@
 // flaps in down the links. Edits by someone other than a version's author fork it inside the folder.
 import { memo, Profiler, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Vvt, useVvvCorner } from "@/components/vvv/Vvv";
+import { watchVvvCut } from "@/components/vvv/measure";
 import { Flap, setQuiet } from "./Flap";
 import { currencies, depths, draftValue, fmt, fmtCur, inputsOf, results, TC, uid, wantsValue, type Cur, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
@@ -1086,6 +1087,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
   const kbm = useMotionValue(0);
   const calRef = useRef<HTMLDivElement>(null);
   const [kbOn, setKbOn] = useState(false);
+  const kbTo = useRef<(k: number) => void>(() => {});
   useEffect(() => {
     let target = 0, run: { stop: () => void } | null = null;
     const to = (k: number) => {
@@ -1095,17 +1097,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
       run = animate(kbm, k, springs.snappy);
       setKbOn(k > 40);
     };
-    // In a frame (the Claude app's artifact) the page is never told the keyboard's height, and holdVvv stays out. On a
-    // touch screen, words being written mean it is up: about two fifths of the screen (an iPhone's: 336 of 852)
-    if (window.top !== window) {
-      if (!matchMedia("(pointer: coarse)").matches) return;
-      const words = () => { const a = document.activeElement; return a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement; };
-      let t = 0;
-      const read = () => { clearTimeout(t); t = window.setTimeout(() => to(words() ? Math.round(Math.min(360, Math.max(260, screen.height * 0.4))) : 0), 20); };
-      document.addEventListener("focusin", read);
-      document.addEventListener("focusout", read);
-      return () => { clearTimeout(t); document.removeEventListener("focusin", read); document.removeEventListener("focusout", read); run?.stop(); };
-    }
+    kbTo.current = to;
+    if (window.top !== window) return () => run?.stop(); // framed: the keyboard follows the words being written (below)
     const ground = calRef.current?.closest("[data-vvv]")?.parentElement;
     if (!ground) return;
     const read = () => to(parseFloat(ground.style.getPropertyValue("--vvv-kb")) || 0);
@@ -1124,6 +1117,48 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
     el.addEventListener("focusin", on);
     el.addEventListener("focusout", off);
     return () => { el.removeEventListener("focusin", on); el.removeEventListener("focusout", off); };
+  }, []);
+  // ...and they end whenever the field lets go, even when iOS takes the focus away without a word (a field hidden, a
+  // page gone inert): the swipr and the keys never stay up for a keyboard that has gone
+  useEffect(() => {
+    if (!typing) return;
+    const id = window.setInterval(() => {
+      const a = document.activeElement;
+      if (!(a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement) || !calRef.current?.contains(a)) setTyping(false);
+    }, 400);
+    return () => clearInterval(id);
+  }, [typing]);
+  // Framed (the Claude app's artifact) the page is never told the keyboard's height, and holdVvv stays out. The lift
+  // follows the words being written and nothing else, so it can never outlive them: about two fifths of the screen (an
+  // iPhone's keyboard: 336 of 852), less whatever the app has already slid the page up for it (the frame's top out of
+  // sight), never the two at once (Marcos, 19 Dec: the keys lifted over black, the sheet gone: "What is this!?").
+  useEffect(() => {
+    if (window.top === window || !matchMedia("(pointer: coarse)").matches) return;
+    if (!typing) { kbTo.current(0); return; }
+    const est = Math.round(Math.min(360, Math.max(260, screen.height * 0.4)));
+    const frame = calRef.current?.closest<HTMLElement>("[data-vvv]");
+    let cut = 0;
+    const put = () => kbTo.current(Math.max(0, est - cut));
+    put();
+    const stop = frame ? watchVvvCut(frame, (c) => { cut = c; put(); }) : undefined;
+    return () => stop?.();
+  }, [typing]);
+  // A keyboard never moves the frame (vvv): iOS scrolls whatever box holds a focused field to bring it over the
+  // keyboard, an overflow: hidden one too, and never scrolls it back. Only the scrollers that are ours (auto, scroll:
+  // the canvas, the sheet, a strip, a list) keep a scroll; every other box, the document too, stays at 0.
+  useEffect(() => {
+    const pin = (e: Event) => {
+      const el = e.target === document ? document.scrollingElement : e.target instanceof HTMLElement ? e.target : null;
+      if (!el || !(el.scrollTop || el.scrollLeft)) return;
+      if (el !== document.scrollingElement) {
+        const cs = getComputedStyle(el);
+        if (/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) return;
+      }
+      el.scrollTop = 0;
+      el.scrollLeft = 0;
+    };
+    document.addEventListener("scroll", pin, true);
+    return () => document.removeEventListener("scroll", pin, true);
   }, []);
   // folded or not (a tap on the canvas opens the keys; a sheet needs them open) moves the foot on a spring; a
   // release of the foot has already set its own spring going, carrying the finger's speed
