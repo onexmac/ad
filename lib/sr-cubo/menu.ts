@@ -394,20 +394,58 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     }
   }
   // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
-  // user press solo or when a mode starts", then "No, more cartoony channel switch, less noisy, and only distort the
-  // leaving elements into the upcoming ones"): no snow. What's leaving wobbles sideways and rolls up out of the frame,
-  // what's coming rolls up in from below wobbling the other way and settles; every step in whole game pixels, a
-  // chip "bwip" with it. What leaves and what comes can be the same element (a new round's board)
+  // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
+  // ones"; then "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"): what's leaving wobbles
+  // sideways and rolls up out of the frame, what's coming rolls up in from below wobbling the other way and settles;
+  // over them, heavy snow in blocks of three game pixels with white zigzags rolling down it, thickening as the old
+  // screen goes, whole at the swap, breaking up off the new one; a chip "bwip" over its crackle. What leaves and what
+  // comes can be the same element (a new round's board)
   function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
-    const H = frame.clientHeight, T = 45;
+    const W = frame.clientWidth, H = frame.clientHeight, T = 45;
     const OUT: [number, number][] = [[0, 6], [0.06, -8], [0.16, 11], [0.32, -13], [0.55, 9]];      // (rise, skew)
     const IN: [number, number][] = [[-0.5, -12], [-0.28, 10], [-0.12, -6], [-0.04, 3], [0, -1], [0, 0]];
+    const SNOW = [0.35, 0.6, 0.85, 1, 1, 1, 0.85, 0.6, 0.35, 0.12, 0];                               // per step, out then in
     const put = (els: HTMLElement[], [rise, skew]: [number, number]) => {
       for (const e of els) e.style.transform = rise || skew ? `translateY(${snap(-rise * H)}px) skewX(${skew}deg)` : "";
     };
+    // the snow
+    const px = 3 * u, cw = Math.ceil(W / px), ch = Math.ceil(H / px);
+    const cv = el("canvas", "sc-static") as HTMLCanvasElement;
+    cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
+    const cx = cv.getContext("2d");
+    const css = getComputedStyle(frame);
+    const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
+    const img = cx?.createImageData(cw, ch);
+    const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
+    const snow = (keep: number, step: number) => {
+      if (!cx || !img) return;
+      const d = img.data;
+      const set = (x: number, y: number, k: number) => {
+        if (x < 0 || y < 0 || x >= cw || y >= ch) return;
+        const i = (y * cw + x) * 4, c = rgb[k];
+        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+      };
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        if (Math.random() > keep) { d[(y * cw + x) * 4 + 3] = 0; continue; }
+        const r = Math.random();
+        set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
+      }
+      // the zigzags: white, two blocks thick, a grey edge under them, rolling down a step at a time
+      if (keep > 0.2) for (const l of lines) {
+        const y0 = Math.floor((l.y + step * ch * 0.09) % ch);
+        for (let x = 0; x < cw; x++) {
+          const ph = (x + step) % (2 * l.per), tri = ph < l.per ? ph : 2 * l.per - ph;
+          const y = y0 + Math.round((tri / l.per) * 2 * l.amp) - l.amp;
+          set(x, y, 3); set(x, y + 1, 3); set(x, y + 2, 2);
+        }
+      }
+      cx.putImageData(img, 0, 0);
+    };
     const coming0 = coming.filter((e) => !leaving.includes(e));
     for (const e of coming0) e.style.visibility = "hidden";
-    bwip();
+    frame.append(cv); bwip();
+    SNOW.forEach((k, i) => later(i * T, () => snow(k, i)));
+    later(SNOW.length * T, () => cv.remove());
     OUT.forEach((f, i) => later(i * T, () => put(leaving, f)));
     later(OUT.length * T, () => {
       put(leaving, [0, 0]);

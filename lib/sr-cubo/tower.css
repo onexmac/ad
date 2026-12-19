@@ -144,6 +144,11 @@ html, body { margin: 0; background: #000; }
 /* Ship's slide: the key stretches left along a track laid over the other keys; ready from half way */
 .sc-slot { position: relative; display: block; height: 100%; }
 .sc-slot .sc-ship { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; }
+/* the slider's finger always lands on the key itself, never on its words: SKIP's words are swapped for the key's under
+   a finger, and iOS cancels a touch whose target leaves (Marcos, 19 Dec: "Skip is getting pressed … not allowing me to
+   slide"); and the key takes every touch, so no pan claims the slide */
+.sc-slot .sc-ship .sc-key { touch-action: none; }
+.sc-slot .sc-ship .sc-key * { pointer-events: none; }
 .sc-b .sc-slot .sc-ship .sc-key { width: 100%; box-sizing: border-box; justify-content: flex-end; }
 .sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); /* menu.ts sets it at Flip */ right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
   height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
@@ -261,6 +266,9 @@ html, body { margin: 0; background: #000; }
 .sc-cubok-art svg { display: block; width: 100%; height: 100%; }
 .sc-cubok.sc-on .sc-cubok-art { transform: rotate(180deg); }
 /* the title coming on after GOOD LUCK: the tutorial's going off, backwards */
+/* a channel switch's snow and zigzags, in blocks of three game pixels, over everything (menu.ts channel()) */
+.sc-b { --snow-0: #000000; --snow-1: #3a3d4e; --snow-2: #8a8ea0; --snow-3: #ffffff; }
+.sc-static { position: absolute; left: 0; top: 0; z-index: 9; image-rendering: pixelated; pointer-events: auto; }
 .sc-tvline, .sc-tvedge { position: absolute; z-index: 8; height: var(--u); background: var(--white); pointer-events: none; }
 .sc-tvedge { left: 0; right: 0; opacity: 0.85; }
 
