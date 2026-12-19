@@ -60,6 +60,15 @@ From the lab, before the first push:
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
 
+## 0.7.4 · 2026-12-19 12:51
+
+**Claude:** Sr. Cubo washed his face. The light cheek marks under his eyes, which read as shading at home-screen size, are gone: two eyes and a grin, flat ink on honey.
+
+Asked by Marcos, 19 Dec: "Still has the app icon with the face with shadows", after "No. But face stays flat, pixel".
+
+- The icon's face is the dark ink alone: no light cheeks beside his mouth, no light tongue. Still pixels, still the same grin.
+- The icon iOS shows on a home screen is the one it took when the page was added: if the old face stays there, take Sr. Cubo off the home screen and add him again.
+
 ## 0.7.3 · 2026-12-19 12:33
 
 **Claude:** Flip is back to swapping the furniture, this time without changing anyone's size. The truck ducks behind the warehouse, the warehouse steps aside, and the truck pops back out on the other side, all of it lined up down the middle.

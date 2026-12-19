@@ -286,7 +286,9 @@ export function iconSvg(round = false, drop = ICON_DROP) {
     + `<path d="${line}V0H0Z" fill="${k.L}"/>`
     + `<path d="${line}" fill="none" stroke="${k.H}" stroke-width="1"/>`
     + '<g shape-rendering="crispEdges">';
-  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P) + "</g>";
+  // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
+  // app icon with the face with shadows")
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
