@@ -36,10 +36,10 @@ import { springs } from "@/lib/histok/springs";
 import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import * as tm from "@/lib/cal35/telemetry";
 import { track, type Track } from "@/lib/cal35/track";
-import { modelName, presupuesto, seal as sealBook, type Book } from "@/lib/cal35/sheet/book";
+import { presupuesto, seal as sealBook, type Book } from "@/lib/cal35/sheet/book";
 import { driftOf, useBook } from "./sheet/state";
-import { FormulaBar, HojaBody, putAd, putFn, sheetKey } from "./sheet/Phone";
-import { AdPicker, FnList, Tools, Versions } from "./sheet/Panels";
+import { FormulaBar, HojaBody, sheetKey } from "./sheet/Phone";
+import { Dots, MoreMenu, PAGE_NAMES, SwEdit, SwPage, useSwipr, type PageId } from "./sheet/Swipr";
 
 type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
@@ -65,10 +65,6 @@ type Sheet =
   | { kind: "search"; cx?: number; cy?: number; text: string }
   | { kind: "log"; node: string; title: string; snap?: string }
   | { kind: "label"; line: string; text: string }
-  | { kind: "hojav" } // the sheet's versions
-  | { kind: "ad" } // AD's figures, into a formula
-  | { kind: "fx" } // the functions
-  | { kind: "tools" } // the table's tools
   | null;
 
 const STORE = "cal35.doc";
@@ -96,8 +92,13 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
     try { return typeof window !== "undefined" && localStorage.getItem("cal35.hojaform") === "lite" ? "lite" : "full"; } catch { return "full"; }
   });
   const [epoch, setEpoch] = useState(0);
-  const [typing, setTyping] = useState(false); // a text cell being written with the phone's own keyboard
+  const [typing, setTyping] = useState(false); // words being written with the phone's own keyboard (a cell, a name)
   const txt = useRef<HTMLInputElement>(null);
+  // the swipr: the keyboards and menus under the hoja, their order and which show (./sheet/Swipr.tsx)
+  const sw = useSwipr(hojaForm);
+  const [swAt, setSwAt] = useState(0);
+  const [swEdit, setSwEdit] = useState(false);
+  const [more, setMore] = useState<{ bottom: number; max: number } | null>(null);
   const [spare] = useState(() => presupuesto("burgos")); // the hook needs a book while none is open
   const hojaBook = hojaM ? books[hojaM] : undefined;
   const hoja = useBook(hojaBook ?? spare, (b) => setBooks((x) => ({ ...x, [b.model]: b })), who, { onlyMain: hojaForm === "lite", epoch });
@@ -420,7 +421,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
 
   const press = (k: string) => {
     setMenu(null);
-    if (hojaBook) { sheetKey(hoja, k, () => setSheet({ kind: "ad" })); return; }
+    if (hojaBook) { sheetKey(hoja, k, () => goPage("ad")); return; }
     const cur = active ? lineOf(active.line) : undefined;
     const last = cur?.toks[cur.toks.length - 1];
     const ended = !!cur && !wantsValue(last); // the line being written ends in a value
@@ -927,6 +928,37 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
     txt.current?.blur();
     setHojaM(null);
     setSheet(null);
+    setMore(null);
+    setSwEdit(false);
+  };
+  // a page of the swipr by its name; a hidden one asked for shows again
+  const swId: PageId = sw.visible[Math.min(swAt, sw.visible.length - 1)] ?? "num";
+  const goPage = (id: PageId) => {
+    let vis = sw.visible;
+    if (sw.layout.hidden.includes(id)) {
+      const l = { ...sw.layout, hidden: sw.layout.hidden.filter((x) => x !== id) };
+      sw.set(l);
+      vis = l.order.filter((x) => !l.hidden.includes(x));
+    }
+    const i = vis.indexOf(id);
+    if (i >= 0) setSwAt(i);
+    setSwEdit(false);
+    setFolded(false);
+  };
+  // Texto's key: the cell picked, written with the phone's keyboard (inside the tap, so iOS raises it)
+  const writeText = () => {
+    if (!hoja.sel) return;
+    hoja.begin(undefined, "text", hoja.sel);
+    txt.current?.focus({ preventScroll: true });
+  };
+  // ⋮: Apple's menu, growing from the key, over the card; it reaches no higher than the card's top
+  const footRef = useRef<HTMLDivElement>(null);
+  const openMore = () => {
+    const f = footRef.current?.getBoundingClientRect(), c = calRef.current?.getBoundingClientRect();
+    if (!f || !c) return;
+    hoja.commit("stay");
+    txt.current?.blur();
+    setMore({ bottom: c.bottom - f.top + 6, max: f.top - c.top - 12 });
   };
   // the version on screen is always in sight in the tag strip: the newest sits at its far end
   const tagStrip = useRef<HTMLDivElement>(null);
@@ -1055,22 +1087,44 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
   const calRef = useRef<HTMLDivElement>(null);
   const [kbOn, setKbOn] = useState(false);
   useEffect(() => {
-    const ground = calRef.current?.closest("[data-vvv]")?.parentElement;
-    if (!ground) return;
     let target = 0, run: { stop: () => void } | null = null;
-    const read = () => {
-      const k = parseFloat(ground.style.getPropertyValue("--vvv-kb")) || 0;
+    const to = (k: number) => {
       if (k === target) return;
       target = k;
       run?.stop();
       run = animate(kbm, k, springs.snappy);
       setKbOn(k > 40);
     };
+    // In a frame (the Claude app's artifact) the page is never told the keyboard's height, and holdVvv stays out. On a
+    // touch screen, words being written mean it is up: about two fifths of the screen (an iPhone's: 336 of 852)
+    if (window.top !== window) {
+      if (!matchMedia("(pointer: coarse)").matches) return;
+      const words = () => { const a = document.activeElement; return a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement; };
+      let t = 0;
+      const read = () => { clearTimeout(t); t = window.setTimeout(() => to(words() ? Math.round(Math.min(360, Math.max(260, screen.height * 0.4))) : 0), 20); };
+      document.addEventListener("focusin", read);
+      document.addEventListener("focusout", read);
+      return () => { clearTimeout(t); document.removeEventListener("focusin", read); document.removeEventListener("focusout", read); run?.stop(); };
+    }
+    const ground = calRef.current?.closest("[data-vvv]")?.parentElement;
+    if (!ground) return;
+    const read = () => to(parseFloat(ground.style.getPropertyValue("--vvv-kb")) || 0);
     const mo = new MutationObserver(read);
     mo.observe(ground, { attributes: true, attributeFilter: ["style"] });
     read();
     return () => { mo.disconnect(); run?.stop(); };
   }, [kbm]);
+  // words being written (a cell's text, a table's name): the phone's keyboard is theirs
+  useEffect(() => {
+    const el = calRef.current;
+    if (!el) return;
+    const words = (n: unknown) => n instanceof HTMLInputElement || n instanceof HTMLTextAreaElement;
+    const on = (e: FocusEvent) => { if (words(e.target)) setTyping(true); };
+    const off = () => window.setTimeout(() => setTyping(words(document.activeElement)), 0);
+    el.addEventListener("focusin", on);
+    el.addEventListener("focusout", off);
+    return () => { el.removeEventListener("focusin", on); el.removeEventListener("focusout", off); };
+  }, []);
   // folded or not (a tap on the canvas opens the keys; a sheet needs them open) moves the foot on a spring; a
   // release of the foot has already set its own spring going, carrying the finger's speed
   useEffect(() => {
@@ -1078,12 +1132,13 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
     if (footSkip.current) { footSkip.current = false; return; }
     tm.busy("card-foot");
     const max = handle === "b" ? barH.current + 2 - BAND : barH.current + 2; // footMax(), for this handle
-    // The phone's keyboard up: the keys fold under the card as it rises, on its spring, so the card's foot (and the
-    // formula bar on it) goes from the keys to the keyboard in one move, and back the same way as it goes down
-    const c = animate(lift, (folded || kbOn) && !sheet ? max : 0, kbOn !== kbWas.current ? springs.snappy : springs.expanding);
+    // The phone's keyboard up: on the canvas the keys fold under the card as it rises, on its spring, so the card's
+    // foot goes from the keys to the keyboard in one move. In the hoja the swipr stays, folded to the row being
+    // written, and rides up on the keyboard (the double stack): the card's foot sits on it
+    const c = animate(lift, (folded || (kbOn && !hojaBook)) && !sheet ? max : 0, kbOn !== kbWas.current ? springs.snappy : springs.expanding);
     kbWas.current = kbOn;
     return () => c.stop();
-  }, [folded, sheet, inverted, lift, handle, kbOn]);
+  }, [folded, sheet, inverted, lift, handle, kbOn, hojaBook]);
   // The formula bar is handle a's foot: a press that turns up or down (more than sideways) takes the foot along, a tap
   // stays the bar's (its keys, its text). The pill, on its top edge, is the handle as before.
   const soft = useRef<{ id: number; x: number; y: number; on: boolean } | null>(null);
@@ -1112,11 +1167,24 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
   };
   // a number or a formula is written with the keys: they come up for it
   const edMode = hoja.ed?.mode;
+  // and each kind of cell its keyboard (Marcos, 19 Dec: the keyboard behaved "like numpad not like separate
+  // entities"): a number or a formula the keypads (a page of them stays put), words Texto, over the phone's keyboard
   useEffect(() => {
+    if (!hojaBook || !edMode) return;
+    if (edMode === "text") { if (swId !== "txt") goPage("txt"); return; }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the keys answer the cell being written
-    if (hojaBook && edMode && edMode !== "text" && folded) setFolded(false);
+    if (folded) setFolded(false);
+    if (!["num", "fx", "ad"].includes(swId)) goPage("num");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [edMode]);
+  // the phone's keyboard comes in under the swipr: open it, and a cell's text goes with Texto
+  useEffect(() => {
+    if (!hojaBook || !typing) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the swipr answers the keyboard
+    if (folded) setFolded(false);
+    if (document.activeElement === txt.current && swId !== "txt") goPage("txt");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typing]);
   // the books are saved when the hand is still
   useEffect(() => {
     if (!ready) return;
@@ -1488,16 +1556,10 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
     <Vvt radius={28} gutter={6} className={`cal-frame${inverted ? " inv" : ""}`}>
       <div className="cal" ref={calRef}>
         <motion.div className="cal-card" style={inverted ? { marginBottom: cardFoot } : undefined}>
+        {/* the hoja has no header: it is all spreadsheet, its chrome behind ⋮ at the card's foot */}
+        {!hojaBook && (
         <header className="cal-top">
-          {hojaBook ? (
-            <div className="cal-snaphead">
-              <button className="cal-back" onClick={closeHoja} aria-label="Volver al canvas">
-                <IcBack />
-              </button>
-              <div className="cal-snapname two"><small>Presupuesto</small>{modelName(hojaBook.model)}</div>
-              <button className="cal-bud-more" aria-label="Versiones" onClick={() => { hoja.commit("stay"); hoja.leave(); setSheet(sheet?.kind === "hojav" ? null : { kind: "hojav" }); setFolded(false); haptic.select(); }}><IcDots /></button>
-            </div>
-          ) : open && snapOpen ? (
+          {open && snapOpen ? (
             <div className="cal-snaphead">
               <button className="cal-back" onClick={() => { setOpen(null); setActive(null); setPicked(null); setSheet(null); }} aria-label="Volver al canvas">
                 <IcBack />
@@ -1505,17 +1567,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
               <div className="cal-snapname">{snapOpen.name}</div>
             </div>
           ) : null}
-          {hojaBook ? (
-            // the tags run to the card's edges and slide off under them: the card's edge is the only cut (CLAUDE.md, Strips)
-            <div className="cal-versions cal-strip" ref={tagStrip}>
-              {[...hojaBook.versions].filter((v) => !v.archived || v.id === hoja.vid).sort((a, b) => a.t - b.t).map((v) => (
-                <button key={v.id} className={`cal-chip${v.id === hoja.vid ? " on" : ""}${v.id === hojaBook.current ? " def" : ""}${v.sealed ? "" : " draft"}${v.archived ? " arch" : ""}`} onClick={() => v.id !== hoja.vid && hoja.showVersion(v.id)}>
-                  {v.locked && <IcLockS />}
-                  {v.tag}
-                </button>
-              ))}
-            </div>
-          ) : open && snapOpen ? (
+          {open && snapOpen ? (
             <div className="cal-versions cal-strip" ref={tagStrip}>
               {snapOpen.versions.map((v) => (
                 <button key={v.id} className={`cal-chip ${v.id === open.version ? "on" : ""}`} onClick={() => { setOpen({ snap: snapOpen.id, version: v.id }); window.setTimeout(() => refresh({ snap: snapOpen.id, version: v.id }), 300); }}>
@@ -1524,7 +1576,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
               ))}
             </div>
           ) : null}
-          {(open && snapOpen) || hojaBook ? null : (
+          {open && snapOpen ? null : (
             <div className="cal-label">
               <Brick />
               <span>Cal35</span>
@@ -1540,7 +1592,6 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
               <button onClick={reset}>Reiniciar</button>
               {inverted && <button onClick={swapHandle}>Manija: {handle.toUpperCase()}</button>}
-              <button onClick={() => { const f = hojaForm === "full" ? "lite" : "full"; setHojaForm(f); try { localStorage.setItem("cal35.hojaform", f); } catch {} hoja.setSel(null); }}>Hoja: {hojaForm === "full" ? "completa" : "ligera"}</button>
               <button
                 onClick={() => {
                   const st = tm.stats;
@@ -1554,6 +1605,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
             </div>
           )}
         </header>
+        )}
 
         {hojaBook && <HojaBody st={hoja} lite={hojaForm === "lite"} drift={drift} txt={txt} />}
         <div ref={scroller} className={`cal-scroll${hojaBook ? " away" : ""}`} onScroll={onScroll} aria-hidden={hojaBook ? true : undefined}>
@@ -1653,6 +1705,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
           // the formula bar is the card's foot, right on the keys: it rides with them (a) and with the keyboard.
           // Handle a: the foot is still the handle; a drag that turns up or down takes it, a tap is the bar's
           <div
+            ref={footRef}
             className={inverted && handle === "a" ? "cal-foot bar" : "cal-hojafoot"}
             onPointerDown={inverted && handle === "a" ? softDown : undefined}
             onPointerMove={inverted && handle === "a" ? softMove : undefined}
@@ -1660,17 +1713,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
             onPointerCancel={inverted && handle === "a" ? (e) => softUp(e, true) : undefined}
           >
             {inverted && handle === "a" && <i />}
-            <FormulaBar
-              st={hoja}
-              lite={hojaForm === "lite"}
-              txt={txt}
-              openFx={() => setSheet({ kind: "fx" })}
-              openTools={() => { setSheet(sheet?.kind === "tools" ? null : { kind: "tools" }); setFolded(false); }}
-              onTyping={setTyping}
-              keys={inverted && folded && !typing ? (
-                <button className="sh-keys" onClick={() => { haptic.select(); setFolded(false); }} aria-label="Mostrar el teclado"><IcCalc /></button>
-              ) : undefined}
-            />
+            <FormulaBar st={hoja} txt={txt} more={openMore} keys={() => { setSwEdit(false); setFolded((f) => !f); }} keysIcon={<IcCalc />} />
           </div>
         )}
         </motion.div>
@@ -1689,6 +1732,33 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
         )}
         {toast && <div className="cal-toast">{toast}</div>}
 
+        <AnimatePresence>
+          {more && hojaBook && (
+            <MoreMenu
+              key="more"
+              bottom={more.bottom}
+              max={more.max}
+              close={() => setMore(null)}
+              sections={[
+                hojaForm === "full" && hoja.ver.pages.length > 1 ? hoja.ver.pages.map((p, i) => ({ label: p.name, check: i === hoja.pg, act: () => { hoja.setPg(i); hoja.setSel(null); } })) : [],
+                [
+                  { label: PAGE_NAMES.ver, value: hoja.ver.tag, act: () => goPage("ver") },
+                  { label: "Editar teclados", act: () => { setFolded(false); setSwEdit(true); } },
+                ],
+                [{ label: "Volver al canvas", act: closeHoja }],
+              ]}
+              bench={bench ? (
+                <>
+                  <button onClick={postLate}>+ movimiento AD{late ? ` · ${late}` : ""}</button>
+                  <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
+                  <button onClick={() => { const f = hojaForm === "full" ? "lite" : "full"; setHojaForm(f); try { localStorage.setItem("cal35.hojaform", f); } catch {} hoja.setSel(null); setSwAt(0); }}>Hoja: {hojaForm === "full" ? "completa" : "ligera"}</button>
+                  {inverted && <button onClick={swapHandle}>Manija: {handle.toUpperCase()}</button>}
+                  <button onClick={reset}>Reiniciar</button>
+                </>
+              ) : undefined}
+            />
+          )}
+        </AnimatePresence>
         {menu && (
           <>
             <div className="cal-scrim" onPointerDown={() => setMenu(null)} />
@@ -1697,19 +1767,11 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar kb={inverted ? kbm : undefined} recede={inverted && handle === "a" ? { scale: keysScale, opacity: keysFade } : undefined} drop={inverted && handle === "b" ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
+        <Bar kb={inverted ? kbm : undefined} recede={inverted && handle === "a" ? { scale: keysScale, opacity: keysFade } : undefined} drop={inverted && handle === "b" ? lift : undefined} sheet={sheet} page={!sheet && !folded && !hojaBook ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
             <LogView sheet={sheet} space={space} doc={doc} />
-          ) : sheet?.kind === "hojav" && hojaBook ? (
-            <Versions st={hoja} done={() => setSheet(null)} />
-          ) : sheet?.kind === "ad" && hojaBook ? (
-            <AdPicker model={hojaBook.model} pick={(k) => { putAd(hoja, k); setSheet(null); }} />
-          ) : sheet?.kind === "fx" && hojaBook ? (
-            <FnList pick={(n) => { putFn(hoja, n); setSheet(null); }} />
-          ) : sheet?.kind === "tools" && hojaBook ? (
-            <Tools st={hoja} compact />
           ) : sheet?.kind === "label" ? (
             <LabelEdit
               sheet={sheet}
@@ -1731,11 +1793,28 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false, hoja: hoj
                 <i />
               </div>
             )}
+            {hojaBook ? (
+              swEdit ? (
+                <SwEdit layout={sw.layout} set={sw.set} done={() => setSwEdit(false)} />
+              ) : (
+                <>
+                  {!typing && <Dots ids={sw.visible} at={Math.min(swAt, sw.visible.length - 1)} go={setSwAt} edit={() => { hoja.commit("stay"); setSwEdit(true); }} />}
+                  <Pad page={Math.min(swAt, sw.visible.length - 1)} setPage={setSwAt} lock={typing} className={`sw${typing ? " typing" : ""}`}>
+                    {sw.visible.map((id) =>
+                      id === "num" ? <Keys key="num" rows={MAIN} press={press} />
+                      : id === "fx" ? <Keys key="fx" rows={FX} press={press} />
+                      : <SwPage key={id} id={id} st={hoja} model={hojaBook.model} edit={() => { hoja.commit("stay"); setSwEdit(true); }} write={writeText} />,
+                    )}
+                  </Pad>
+                </>
+              )
+            ) : (
             <Pad page={page} setPage={setPage}>
               <TapeView tape={doc.tape ?? []} lives={(id) => space.lines.some((l) => l.id === id)} pick={fromTape} findBC={(q) => openSearch(undefined, undefined, q)} />
               <Keys rows={MAIN} press={press} />
               <Keys rows={MORE} press={press} />
             </Pad>
+            )}
             </>
           )}
         </Bar>
@@ -1982,10 +2061,12 @@ const HEAD = [["(", ")"], "search", "⌫", "÷"];
 const OPS = ["×", "−", "+", "="];
 const MAIN: Layout = { head: HEAD, body: [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["0", ".", "±"]], ops: OPS };
 const MORE: Layout = { head: HEAD, body: [["₡", "$", "⇄"], ["√", "x²", "^"], ["1/x", "%", "±"], ["π", "000", "AC"]], ops: OPS };
+/** The hoja's formula keyboard (Numbers' own has one): functions, separators, comparisons. */
+const FX: Layout = { head: [[";", ":"], "&", '"', "⌫"], body: [["SUMA", "PROMEDIO", "SI"], ["MIN", "MAX", "CONTAR"], ["REDONDEAR", "SUMAR.SI", "SI.ERROR"], ["ABS", "RAIZ", "AD"]], ops: ["<", ">", "≠", "="] };
 
 /** The strip under the finger: it follows a sideways drag (rubber-banding past either end) and lands on a page on a
  *  spring, carrying the release velocity. A drag that turned sideways is not a tap: its click is swallowed. */
-function Pad({ page, setPage, children }: { page: number; setPage: (p: number) => void; children: ReactNode[] }) {
+function Pad({ page, setPage, children, lock, className }: { page: number; setPage: (p: number) => void; children: ReactNode[]; lock?: boolean; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const w = useRef(0);
   const x = useMotionValue(0);
@@ -2020,8 +2101,11 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
   return (
     <div
       ref={wrap}
-      className="cal-pad"
+      className={`cal-pad${className ? ` ${className}` : ""}`}
       onPointerDown={(e) => {
+        if (lock) return; // the double stack: the page being written stays
+        const on = e.target as HTMLElement;
+        if (on.closest(".sw-chips") || (on.matches("input") && on === document.activeElement)) return; // a strip of its own, a field being written: theirs, not a page turn
         if (g.current) { land(); g.current = null; return; } // a second finger: settle
         g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: x.get(), tr: track() };
         g.current.tr.add(e);
@@ -2058,7 +2142,7 @@ function Pad({ page, setPage, children }: { page: number; setPage: (p: number) =
     >
       <motion.div className="cal-pages" style={{ x }}>
         {children.map((c, i) => (
-          <div key={i} className="cal-page" inert={i !== page}>
+          <div key={i} className={`cal-page${i === page ? " on" : ""}`} inert={i !== page}>
             {c}
           </div>
         ))}
@@ -2071,7 +2155,7 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
   const key = (k: string, i: number, where: string) => (
         <button
           key={i}
-          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9.]$|^000$/.test(k) ? "" : "fn"}${where}`}
+          className={`cal-key ${/^[÷×−+]$/.test(k) ? "op" : k === "=" ? "eq" : k === "search" ? "find" : /^[0-9.]$|^000$/.test(k) ? "" : /^[A-Z][A-Z.]+$/.test(k) ? "fn word" : "fn"}${where}`}
           onPointerDown={(e) => { e.preventDefault(); e.currentTarget.classList.add("down"); haptic.select(); }}
           onPointerUp={(e) => e.currentTarget.classList.remove("down")}
           onPointerLeave={(e) => e.currentTarget.classList.remove("down")}
@@ -2232,7 +2316,6 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
 /** A container's versions, from the three dots at the far right of its header: delete (which archives), merge (the
  *  one picked becomes the default, the rest archived), lock (its AD numbers held at today's value), its history, and
  *  the archived ones, still there to open. Nothing here deletes anything. */
-const IcDots = () => <svg width={20} height={20} viewBox="0 0 20 20" fill="currentColor" aria-hidden><rect x="3" y="9" width="2.4" height="2.4" /><rect x="8.8" y="9" width="2.4" height="2.4" /><rect x="14.6" y="9" width="2.4" height="2.4" /></svg>;
 
 function LabelEdit({ sheet, save }: { sheet: Extract<Sheet, { kind: "label" }>; save: (t: string) => void }) {
   const [t, setT] = useState(sheet.text);

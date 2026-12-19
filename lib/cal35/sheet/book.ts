@@ -13,7 +13,21 @@ import { tagFor, houses } from "../containers";
 import { compiled, err, evaluate, isErr, mapRefs, refText, type Reader, type Ref, type Val } from "./formula";
 
 export type Fmt = "auto" | "num" | "crc" | "usd" | "pct" | "text";
-export type Cell = { v: string; f?: Fmt; dp?: number; b?: boolean; al?: "l" | "c" | "r" };
+/** A cell's colour, as a token of the app's palette (never a raw colour): its fill, or its text. */
+export type Tone = "green" | "amber" | "blue" | "red" | "slate";
+export type Cell = {
+  v: string;
+  f?: Fmt;
+  dp?: number;
+  b?: boolean; // bold
+  i?: boolean; // italic
+  u?: boolean; // underline
+  s?: boolean; // struck through
+  al?: "l" | "c" | "r";
+  wrap?: boolean;
+  fill?: Tone;
+  ink?: Tone;
+};
 export type Col = { w: number; f?: Fmt; dp?: number };
 export type Table = {
   id: string;
@@ -29,6 +43,7 @@ export type Table = {
   stripes?: boolean;
   cat?: number; // the column its body rows are grouped by (categories)
   main?: boolean; // what the streamlined views show
+  named?: boolean; // its name over it (false hides it; Numbers' "Table Name")
 };
 export type Page = { id: string; name: string; tables: Table[] };
 export type Version = {

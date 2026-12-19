@@ -2,9 +2,9 @@
 // the long-press menu, the link banner, Calcbot's pages (more keys, the tape), the search sheet with its hits, the history,
 // a snap folder, and an AD presupuesto with three versions (its tag strip).
 // The hoja labs (hoja-m, hoja-ml, hoja-d, hoja-dl) open on the presupuesto's spreadsheet: a cell picked, a number
-// typed over it, a formula being written by taps, a text cell with the keyboard's field, a range with its instant
-// figures, the functions, AD's figures, the tools and the versions menu (phone); a cell, a formula, each popover and
-// the inspector (desk).
+// typed over it, a formula being written by taps, every page of the swipr, ⋮ and its menu, the pages being edited,
+// a text cell with the keyboard's field, a range with its instant figures (phone); a cell, a formula, each popover
+// and the inspector (desk).
 async function sheet(page, check) {
   const wait = (ms) => page.waitForTimeout(ms);
   const desk = (await page.locator(".sh-desk").count()) > 0;
@@ -57,20 +57,29 @@ async function sheet(page, check) {
   await key("÷");
   await cell(2, 2);
   await check("hoja: a formula being written");
-  if (await tryClick(".sh-fx")) { await check("hoja: functions"); await page.mouse.click(5, 5); await wait(400); }
-  await key("Buscar en AD").catch(() => {});
-  await wait(450);
-  await check("hoja: AD's figures");
-  await page.mouse.click(5, 5);
+  await tryClick(".sh-key.ok");
+  // the swipr: every page in sight, by its dot (the dots' order is the page's: a lab's own edit may have moved them)
+  const names = await page.locator(".sw-dots button").evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label")));
+  for (let i = 0; i < names.length; i++) {
+    await page.locator(".sw-dots button").nth(i).click().catch(() => {});
+    await wait(500);
+    await check(`hoja: the swipr, ${names[i]}`);
+  }
+  await page.locator(".sw-dots button").first().click().catch(() => {});
   await wait(400);
-  await key("AC").catch(() => {});
-  await tryClick(".sh-ok");
+  // ⋮, then the pages as tiles
+  if (await tryClick(".sh-more")) {
+    await check("hoja: ⋮, its menu");
+    if (await tryClick(".sw-mi:has-text('Editar teclados')")) {
+      await check("hoja: editing the swipr's pages");
+      await page.locator(".sw-done").click({ force: true }).catch(() => {});
+      await wait(400);
+    }
+  }
   await cell(3, 0);
   await cell(3, 0);
   await check("hoja: a text cell, its field");
-  await tryClick(".sh-ok");
-  if (await tryClick(".sh-tool")) { await check("hoja: tools"); await page.mouse.click(5, 5); await wait(400); }
-  if (await tryClick(".cal-bud-more")) { await check("hoja: versions menu"); await page.mouse.click(5, 5); await wait(400); }
+  await tryClick(".sh-key.ok");
   const knob = page.locator(".sh-knob").first();
   await cell(1, 4);
   if (await knob.count()) {

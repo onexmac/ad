@@ -1,11 +1,12 @@
 "use client";
 /* eslint-disable react-hooks/refs -- the latest book, selection and edit are kept in refs for the handlers: keys come
    faster than renders, and each must read what the one before it wrote. */
-// The sheet on the phone, inside Cal35's card: the tables, and at the card's foot, right on the keypad, the formula
-// bar (Marcos, 19 Dec: "Fórmula bar lives above the numpad … formula or toolbars need to go with it. Clean. Be
-// snappy."). It is part of the card, so it rides with the card's foot: down when the keys fold, up when they come
-// back, and above the phone's own keyboard when a text cell is written (Cal35 folds the keys and lifts the card's
-// foot by the keyboard's height on a spring, never a jump). Numbers and formulas come from the keypad: no keyboard.
+// The sheet on the phone, inside Cal35's card: the tables, nothing else (Marcos, 19 Dec: "remove all the chrome it
+// should all be a spreadsheet"), and at the card's foot, right on the swipr, the formula bar (Marcos, 19 Dec:
+// "Fórmula bar lives above the numpad … formula or toolbars need to go with it. Clean. Be snappy."). It is part of
+// the card, so it rides with the card's foot: down when the keys fold, up when they come back, and up with the swipr
+// when the phone's keyboard comes in under it (the double stack, ./Swipr.tsx). Each kind of cell has its keyboard:
+// numbers and formulas the keypads, text the phone's own.
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { haptic } from "@/lib/histok/haptic";
 import { input as parseInput, key, type Table } from "@/lib/cal35/sheet/book";
@@ -74,10 +75,12 @@ export function HojaBody({ st, lite, drift, txt }: { st: BookState; lite: boolea
   );
 }
 
-/** The formula bar, at the card's foot. Writing: the cell's name, what is written (its references in their colours,
- *  a caret at the end), the functions and ✓. A range picked: what it adds up to. One cell: its name and what it
- *  holds. Nothing: the pages and the tools (the full sheet), or a hint (the streamlined one). */
-export function FormulaBar({ st, lite, txt, openFx, openTools, onTyping, keys }: { st: BookState; lite: boolean; txt: RefObject<HTMLInputElement | null>; openFx: () => void; openTools: () => void; onTyping: (on: boolean) => void; keys?: ReactNode }) {
+/** The card's foot, the hoja's only chrome (Marcos, 19 Dec: "remove all the chrome it should all be a spreadsheet, add
+ *  a button with a vertical ••• as a more options, opposite to the cal icon"): ⋮ in its lower left corner, the keys'
+ *  key in its lower right, and between them the formula bar. Writing: the cell's name and what is written (its
+ *  references in their colours, a caret at the end), and the keys' key turns into ✓. A range: what it adds up to. One
+ *  cell: its name and what it holds (a tap writes it). Nothing: a hint. */
+export function FormulaBar({ st, txt, more, keys, keysIcon }: { st: BookState; txt: RefObject<HTMLInputElement | null>; more: () => void; keys: () => void; keysIcon: ReactNode }) {
   const ed = st.ed, s = st.sel;
   const t = ed ? st.table(ed.t) : s ? st.table(s.t) : null;
   const name = ed ? `${colName(ed.c)}${ed.r + 1}` : s ? (() => { const b = box(s); return `${colName(b.c1)}${b.r1 + 1}${b.r2 !== b.r1 || b.c2 !== b.c1 ? `:${colName(b.c2)}${b.r2 + 1}` : ""}`; })() : "";
@@ -95,8 +98,7 @@ export function FormulaBar({ st, lite, txt, openFx, openTools, onTyping, keys }:
         className={`sh-ftext${text ? " on" : ""}`}
         value={text ? ed!.text : ""}
         onChange={(e) => st.type(e.target.value)}
-        onFocus={() => onTyping(true)}
-        onBlur={() => { onTyping(false); if (st.edRef.current?.mode === "text") st.commit("stay"); }}
+        onBlur={() => { if (st.edRef.current?.mode === "text") st.commit("stay"); }}
         onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); st.commit("down"); txt.current?.blur(); } }}
         enterKeyHint="done"
         autoComplete="off"
@@ -105,55 +107,38 @@ export function FormulaBar({ st, lite, txt, openFx, openTools, onTyping, keys }:
         aria-label={`Texto de ${name}`}
         tabIndex={text ? 0 : -1}
       />
+      <button className="sh-more" onPointerDown={(e) => e.preventDefault()} onClick={() => { haptic.select(); more(); }} aria-label="Más opciones"><IcMore /></button>
+      {name && <span className="sh-fname">{name}</span>}
       {ed ? (
-        <>
-          <span className="sh-fname">{name}</span>
-          {!text && (
-            <div ref={stripRef} className="sh-fline" onClick={() => haptic.select()}>
-              {ed.fresh ? <><mark className="sh-fresh">{ed.text}</mark><i className="sh-caret" /></> : <FormulaText text={ed.text} caret />}
-            </div>
-          )}
-          {text && <span className="sh-fspace" />}
-          {ed.mode === "formula" && <button className="sh-fx" onClick={openFx} aria-label="Funciones">fx</button>}
-          <button className="sh-ok" aria-label="Listo" onPointerDown={(e) => e.preventDefault()} onClick={() => { st.commit("stay"); txt.current?.blur(); haptic.complete(); }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden><path d="M5 12.5 10 17.5 19 7" /></svg>
-          </button>
-        </>
-      ) : multi ? (
-        <>
-          <span className="sh-fname">{name}</span>
-          <div className="sh-fline instant"><Instant st={st} /></div>
-        </>
-      ) : s && t ? (
-        <>
-          <span className="sh-fname">{name}</span>
-          <button className="sh-fline peek" onClick={() => beginOnPhone(st, txt)}>
-            {raw ? <FormulaText text={raw} /> : <i>{modeFor(t, s.r, s.c) === "text" ? "Tocá para escribir" : "Escribí con el teclado"}</i>}
-          </button>
-          {!lite && <button className="sh-tool" onClick={openTools} aria-label="Herramientas"><Sliders /></button>}
-        </>
-      ) : lite ? (
-        <span className="sh-fhint">Tocá una celda. Las fórmulas, con el teclado.</span>
-      ) : (
-        <>
-          <div className="sh-pages">
-            {st.ver.pages.map((p, i) => (
-              <button key={p.id} className={`cal-chip${i === st.pg ? " on" : ""}`} onClick={() => { st.setPg(i); haptic.select(); }}>{p.name}</button>
-            ))}
+        text ? <span className="sh-fspace" /> : (
+          <div ref={stripRef} className="sh-fline" onClick={() => haptic.select()}>
+            {ed.fresh ? <><mark className="sh-fresh">{ed.text}</mark><i className="sh-caret" /></> : <FormulaText text={ed.text} caret />}
           </div>
-          <button className="sh-tool" onClick={openTools} aria-label="Herramientas"><Sliders /></button>
-        </>
+        )
+      ) : multi ? (
+        <div className="sh-fline instant"><Instant st={st} /></div>
+      ) : s && t ? (
+        <button className="sh-fline peek" onClick={() => beginOnPhone(st, txt)}>
+          {raw ? <FormulaText text={raw} /> : <i>{modeFor(t, s.r, s.c) === "text" ? "Tocá para escribir" : "Escribí con el teclado"}</i>}
+        </button>
+      ) : (
+        <span className="sh-fhint">Tocá una celda</span>
       )}
-      {/* the keys folded away: the key that brings them back, at the bar's end */}
-      {!ed && keys}
+      {/* one key, two jobs: the keys' key, and ✓ while a cell is written */}
+      <button
+        className={`sh-key${ed ? " ok" : ""}`}
+        aria-label={ed ? "Listo" : "Teclado"}
+        onPointerDown={(e) => e.preventDefault()}
+        onClick={() => { if (ed) { st.commit("stay"); txt.current?.blur(); haptic.complete(); } else { haptic.select(); keys(); } }}
+      >
+        {ed ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" aria-hidden><path d="M5 12.5 10 17.5 19 7" /></svg> : keysIcon}
+      </button>
     </div>
   );
 }
 
-const Sliders = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
-    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><rect x="13" y="4.5" width="4" height="5" /><rect x="7" y="14.5" width="4" height="5" />
-  </svg>
+const IcMore = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden><rect x="8.8" y="3" width="2.4" height="2.4" /><rect x="8.8" y="8.8" width="2.4" height="2.4" /><rect x="8.8" y="14.6" width="2.4" height="2.4" /></svg>
 );
 
 const OPS: Record<string, string> = { "÷": "/", "×": "*", "−": "-", "+": "+", "^": "^" };
@@ -185,6 +170,7 @@ export function sheetKey(st: BookState, k: string, openAd: () => void): void {
   }
   if (k === "(" || k === ")") { if (s || ed) write(asFormula() + k); return; }
   if (k === "=") {
+    if (formula && /[<>]$/.test(text)) { write(text + "="); return; } // < then = is ≤, > then = is ≥
     if (ed) { st.commit("down"); haptic.complete(); return; }
     if (s) st.begin("=");
     return;
@@ -220,7 +206,11 @@ export function sheetKey(st: BookState, k: string, openAd: () => void): void {
     write(base + (wantsRef(base) === "swap" ? "*" : "") + fn[k]);
     return;
   }
-  if (k === "search") { openAd(); return; }
+  if (k === "search" || k === "AD") { openAd(); return; }
+  // the formula keyboard: a function writes its name and bracket; the separators and comparisons go in as they are
+  if (/^[A-Z][A-Z.]+$/.test(k)) { if (s || ed) putFn(st, k); return; }
+  const sym: Record<string, string> = { ";": ";", ":": ":", "&": "&", '"': '"', "<": "<", ">": ">", "≠": "<>" };
+  if (k in sym) { if (s || ed) write(asFormula() + sym[k]); return; }
 }
 
 /** AD's figure into the cell: in a formula where a value can go (taking a reference's place right after one), or as

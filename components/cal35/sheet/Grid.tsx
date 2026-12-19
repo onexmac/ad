@@ -43,7 +43,9 @@ function cellFace(t: Table, calc: Calc, r: number, c: number) {
   const text = show(v, f, cell?.dp);
   const num = typeof v === "number";
   const ad = !!cell?.v && adKeysIn(cell.v).length > 0;
-  return { text, num, err: isErr(v), ad, bold: !!cell?.b, al: cell?.al };
+  // bold, italic, underline, struck, wrapped, and the fill and text tones: classes, the colours are the sheet's tokens
+  const look = `${cell?.b ? " b" : ""}${cell?.i ? " i" : ""}${cell?.u ? " u" : ""}${cell?.s ? " s" : ""}${cell?.wrap ? " wrap" : ""}${cell?.fill ? ` fill-${cell.fill}` : ""}${cell?.ink ? ` ink-${cell.ink}` : ""}`;
+  return { text, num, err: isErr(v), ad, look, al: cell?.al };
 }
 
 type RowProps = { t: Table; calc: Calc; r: number; rh: number; kind: "head" | "body" | "foot"; stripe: boolean; held: boolean; drift: Set<string> };
@@ -57,7 +59,7 @@ const Row = memo(function Row({ t, calc, r, rh, kind, stripe, held, drift }: Row
         return (
           <div
             key={c}
-            className={`sh-cell${hc ? " hc" : ""}${face.num ? " num" : ""}${face.err ? " err" : ""}${face.bold ? " b" : ""}${face.al ? ` al-${face.al}` : ""}${c === t.hc - 1 ? " hc-end" : ""}`}
+            className={`sh-cell${hc ? " hc" : ""}${face.num ? " num" : ""}${face.err ? " err" : ""}${face.look}${face.al ? ` al-${face.al}` : ""}${c === t.hc - 1 ? " hc-end" : ""}`}
             style={{ width: col.w }}
           >
             <span>{face.text}</span>
@@ -274,7 +276,7 @@ export function Grid({ st, t, form, scroller, tabs, name, fillKnob, onEditorKeys
 
   return (
     <div className={`sh-table ${form}${active ? " on" : ""}${stickFoot ? " stick" : ""}${tabs ? " tabs" : ""}`} style={style} data-table={t.id}>
-      {name && (
+      {name && t.named !== false && (
         <div className="sh-tname" onPointerDown={onNameDown}>
           <span>{t.name}</span>
           {head}

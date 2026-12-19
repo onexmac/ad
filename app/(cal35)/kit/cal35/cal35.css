@@ -179,9 +179,9 @@ html, body { background: #000; }
 /* Tydlig's keypad in Cal35's dress: a header row of quieter keys (brackets, search, delete) with ÷ at its end, heading
    the operations; under it the digits in three columns, and × − + = in the fourth, as tall as the digits' rows and
    = a tad taller (1.15), so the column and the digits end together */
-.cal-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cal-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } /* minmax(0): a long key (a function's name) never widens its column into the next */
 .cal-keys-head { display: contents; }
-.cal-keys-body { grid-column: 1 / 4; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cal-keys-body { grid-column: 1 / 4; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .cal-keys-ops { grid-column: 4; grid-row: 2; display: flex; flex-direction: column; gap: 6px; }
 .cal-keys-ops .cal-key { height: auto; flex: 1 1 0; min-height: 0; }
 .cal-keys-ops .cal-key.eq { flex-grow: 1.15; }
@@ -291,7 +291,7 @@ html, body { background: #000; }
    the frame's foot, where iOS's own swipe up from the bottom edge can take a touch that starts too low */
 .inv .cal-foot { display: grid; place-items: center; box-sizing: border-box; position: relative; flex: none; height: 44px; z-index: 3; touch-action: none; cursor: grab; } /* its own strip under the canvas, never over it: a number at the canvas's foot is a number, not the handle; 44, a finger's height, the pill on its middle (Marcos, 18 Dec: "a tad smaller and center the handle on it") */
 .inv .cal-foot::before { content: ""; position: absolute; top: 0; left: 64px; right: 64px; height: 1px; background: var(--line); } /* the canvas is cut here: a line marks it, short of the edges */
-.inv .cal-foot i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
+.inv .cal-foot > i { width: 40px; height: 5px; border-radius: 3px; background: var(--key-edge); }
 .inv .cal-bar:not(.sheet) .cal-grip { display: none; }
 /* b: the keypad's band, its top 28 px (BAND in Cal35.tsx) over the bar's own padding: the keys slide down out of the
    frame, all but this, and it stays to be grabbed back */
