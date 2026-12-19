@@ -54,8 +54,22 @@ From the lab, before the first push:
   allowing me to slide").
 - **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
   follows the curve ("The cube icon looks ragged").
+- **0.7.3** Flip swaps the boards; "keep their size" never meant keep their places. And whatever scales a panel
+  scales it about its own middle, with its place set apart from the scale, or a shrink drifts to one side ("flip flips
+  the truck with the warehouse, what happened here?", "Why the trucks shrinks into one side? Center dude").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.7.3 · 2026-12-19 12:33
+
+**Claude:** Flip is back to swapping the furniture, this time without changing anyone's size. The truck ducks behind the warehouse, the warehouse steps aside, and the truck pops back out on the other side, all of it lined up down the middle.
+
+Asked by Marcos, 19 Dec: "flip flips the truck with the warehouse, what happened here? And center it", "Dude truck from behind like before! Shrink fade out into the back of the warehouse and the warehouse up and fade in grow from below the warehouse", "And center the truck with the warehouse", then "Why the trucks shrinks into one side? Center dude".
+
+- The cause: in 0.6.9 "on flip the boards keep their size" was read as "Flip moves nothing", and the swap was taken out. Don't: Flip swaps places; only the sizes stay.
+- Flip on: the truck shrinks and fades toward the warehouse, behind it; the warehouse slides up to the top; the truck grows in below it, out of it. Flip off: the same the other way round. In steps, each board at its own size, the one in hand lit, the other dimmed.
+- The truck sits over the warehouse's middle, gauge and all, its edge on a whole pixel. It used to line its bed up with the warehouse's edge and hang its gauge out to the right, off centre; and the panel was narrower than what it held, so its frame stopped short of the gauge.
+- The truck is placed by left and top and scaled about its top middle, so its shrink in Flip draws in on its middle instead of sliding off to one side.
 
 ## 0.7.1 · 2026-12-19 11:36
 
