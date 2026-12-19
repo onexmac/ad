@@ -225,7 +225,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
     // (in the middle, over the warehouse's middle, gauge and all, its edge on a whole pixel: Marcos, 19 Dec, "And
     // center the truck with the warehouse"; it scales about its top middle)
-    const bl = Math.round((L - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2;
+    // (with the order slip out on its left, the two together in the middle: the truck steps right by half the slip;
+    // Marcos, 19 Dec, "Center the truck")
+    const half = asking ? ((SIDE - 1) * u * bt) / 2 : 0;
+    const bl = Math.round((L + half - (TW * bt) / 2) * dpr) / dpr - L - TW / 2 + (TW * bt) / 2;
     truck.style.setProperty("--bl", `${bl}px`);
     panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
     // (flipped: the warehouse up top, the truck below it)
