@@ -43,7 +43,7 @@ export function mountTruck(panel: HTMLElement, stand: HTMLElement) {
       const k = (size + gap) / 18;
       cab.style.width = `${DRIVER.w * k}px`; cab.style.height = `${DRIVER.h * k}px`;
       cab.style.setProperty("--k", `${k}px`);
-      order.style.bottom = `${(DRIVER.cubeH + 4) * k}px`;
+      order.style.bottom = `${(DRIVER.foot + DRIVER.cubeH + 4) * k}px`;
       socks.forEach((k, i) => {
         const r = Math.floor(i / TRUCK.cols), c = i % TRUCK.cols;
         k.style.left = `${pad + c * (size + gap)}px`; k.style.top = `${pad + r * (sizeY + gap)}px`;
@@ -55,7 +55,7 @@ export function mountTruck(panel: HTMLElement, stand: HTMLElement) {
     /** The order slip: these colours wanted, the ones in got already in. */
     order(kinds: Square[], got: Set<string>) {
       if (order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i])) {
-        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.innerHTML = LOOK.square(k); return c; }));
+        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.style.setProperty("--chip", SHADES[k].M); return c; }));
       }
       [...order.children].forEach((c) => {
         const on = got.has((c as HTMLElement).dataset.kind!), was = c.classList.contains("sc-got");

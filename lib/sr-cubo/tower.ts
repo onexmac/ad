@@ -30,8 +30,11 @@ import { LOOK, type Kind, type Mood, type Square } from "./skins";
 import * as music from "./music";
 import { clack, wake } from "./sound";
 import { mountTruck } from "./truck";
+import { api, keep, kept as games, rival, tally, type Game as NetGame } from "./net";
 
-const COLS = 6, ROWS = 8;
+// the warehouse's size: six by eight; the tutorial's is smaller (TOUR), the pixel kept as the full one's
+const FULL_COLS = 6, FULL_ROWS = 8;
+let COLS = FULL_COLS, ROWS = FULL_ROWS;
 // the warehouse as it's made, top to bottom (seven of each colour), before it's mixed: the cubes' five colours and pink
 // (no white: that's Sr. Cubo's), and the three Sr. Cubos (two places each)
 const MADE: Kind[][] = [
@@ -45,6 +48,20 @@ const MADE: Kind[][] = [
   ["pink", "pink", "pink", "pink", "pink", "pink"],
 ];
 const SQUARES: Square[] = ["red", "orange", "yellow", "green", "blue", "pink"];
+// the tutorial's warehouse, four by four (Marcos, 19 Dec: "Smaller board"): one to clack about on, Sr. Cubo in the
+// middle; then one where he has a box to cube, two blue squares over him and nothing else of a colour beside them
+const TOUR_A: Kind[][] = [
+  ["pink", "yellow", "blue", "green"],
+  ["orange", "cubo", "cubo", "red"],
+  ["blue", "green", "pink", "yellow"],
+  ["red", "orange", "green", "blue"],
+];
+const TOUR_B: Kind[][] = [
+  ["green", "pink", "orange", "yellow"],
+  ["red", "blue", "blue", "green"],
+  ["orange", "cubo", "cubo", "pink"],
+  ["yellow", "green", "red", "orange"],
+];
 const LONG = 380;                                        // a quick long press, ms
 const TIME = 90;                                         // a round's clock, s
 // points: a cubo made, 5 a place squared; loaded, 10 a place; shipped, 15 a place loaded and a bonus for how full
@@ -53,7 +70,7 @@ const shipPts = (placed: number, f: number) => 15 * placed + Math.round(400 * f 
 const shipTime = (f: number) => Math.round(6 + 24 * f);
 
 // springs (stiffness, damping, mass 1): a slide, a shrink out, the pop back in with a touch of overshoot
-const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19];
+const SLIDE = [620, 38], OUT = [900, 58], POP = [430, 19], FLY = [300, 23];
 
 type Spring = { v: number; x: number };
 type Cell = {
@@ -63,7 +80,9 @@ type Cell = {
   pop: null | { phase: "out" | "in"; t0: number; dx: number; dy: number; ox: number; oy: number };
   gone?: { x: number; y: number };                       // leaving: shrinking into this point, then taken out
   mood?: Mood; moodUntil?: number;
-  glow?: boolean;                                        // lit: Cargo on, and it fits
+  glow?: boolean;                                        // lit: Cargo on, and it fits; in a Match, a cubo of mine
+  foreign?: boolean;                                     // (a Match) a cubo the other side shipped me
+  fly?: { x: number; y: number };                        // (a Match's merge) carried whole to here, over the rest
 };
 
 function mulberry(seed: number) {
@@ -81,10 +100,15 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
   const ui = cubeDesk(frame, {
-    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; mind(); music.start(0); },
-    cargo: (v) => { cargoOn = v; lit(); mind(); },
+    start: () => begin(false), restart: () => begin(true), quit: () => { leaveVersus(); state = "title"; mind(); music.start(0); },
+    match: (g) => startMatch(g), asyncRound: (g, r) => startRound(g, r),
+    merge: () => mergeAll(), send: () => sendAll(), done: () => { if (state === "async") void endRound(); },
+    tour: () => startTour(),
+    allows: (k) => state !== "tour" || (k === "cargo" && tour === 4),
+    cargo: (v) => { cargoOn = v; lit(); mind(); tourDid(v ? "cargo-on" : "cargo-off"); },
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
-    ship, canShip: () => state === "play" && why() === "", why: () => (state === "play" ? why() : "empty"),
+    ship, canShip: () => state === "tour" || (state === "play" && why() === ""),
+    why: () => (state === "tour" ? "" : state === "play" ? why() : "empty"),
     refused: () => view.driver.nope(),
     // (eva01's bench: straight to a truck, empty, with its song)
     jump: (n) => { if (state !== "play") return; view.leave(); occ = emptyOcc(); placed = 0; shipped = n - 1; setLevel(n); truckChanged(); music.start(n); },
@@ -141,13 +165,13 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // rugged kinda conveyor belt"), its arrows pointing the way it last went ("Conveyor should have like arrows where it
   // is going"; then "big in single line of them"): one big chevron a place, in the middle of the place, seen where a
   // place stands empty and between the squares
-  const belts = Array.from({ length: ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; });
-  const rolled = Array<number>(ROWS).fill(0);           // how many steps each belt has rolled
+  const belts = Array.from({ length: FULL_ROWS }, () => { const b = el("div", "sc-belt"); ground.append(b); return b; });
+  const rolled = Array<number>(FULL_ROWS).fill(0);           // how many steps each belt has rolled
   // which way its arrows point: the way the last slide went, as it set off; a slide that turns back on itself, or a
   // belt settling after it, doesn't turn them (Marcos, 18 Dec: "They don't change direction from initial slide unless
   // a new slide happens (mid slide don't count)")
-  const beltAt = Array<number>(ROWS).fill(0), heading = Array<number>(ROWS).fill(1);
-  const setOff = Array<number | null>(ROWS).fill(null);   // where the belt stood as the finger took it, till it's set
+  const beltAt = Array<number>(FULL_ROWS).fill(0), heading = Array<number>(FULL_ROWS).fill(1);
+  const setOff = Array<number | null>(FULL_ROWS).fill(null);   // where the belt stood as the finger took it, till it's set
   const roll = (r: number, extra = 0, held = false) => {
     const b = belts[r];
     b.classList.toggle("sc-belt-held", held);
@@ -169,10 +193,11 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const w = Math.min(stage.clientWidth, 460) - 16, h = stage.clientHeight - 12;
     if (w <= 0 || h <= 0) return 0;
     // (as wide as the warehouse: the truck, with its driver, shrinks to the stage when it comes forward, menu.ts)
-    const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
+    // (the full warehouse's, whatever the one on now: the tutorial's smaller one keeps the game's pixel)
+    const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
-    const H = ROWS * py + (ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
+    const H = FULL_ROWS * py + (FULL_ROWS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u + BACK * truckH + GAP;
     const fit = Math.min(84 / look.px, (w - 2 * ui.edge.px) / W, (h - 2 * ui.edge.px) / H, frame.clientWidth / ui.uiW);
     // a pixel is a whole number of the display's pixels, so every one of them is the same size
     return Math.max(2, Math.floor(fit * dpr) / dpr);
@@ -198,6 +223,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       b.style.left = `${pad - u}px`; b.style.top = `${slotY(r) - gap / 2}px`;
       b.style.width = `${COLS * size + (COLS - 1) * gap + 2 * u}px`; b.style.height = `${sizeY + gap}px`;
       box(b, [2, 2, 2, 2], u); roll(r);
+      b.hidden = r >= ROWS;
     });
     view.layout(size, sizeY, gap, pad);
     ui.fit(u, pad);
@@ -261,7 +287,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   /** One move, as a tap or the mix makes it: the fewest steps that keep every piece whole. */
   function move(axis: Axis, i: number, d: 1 | -1, quiet = false, side: 0 | 1 | -1 = 0) {
     const l = lineOf(axis, i, side), k = stepFor(l, d);
-    if (!k) { if (!quiet) { haptic.error(); clack(0.6, steps); } return; }
+    if (!k) { if (!quiet) { haptic.error(); clack(0.6, steps); } return 0; }
     const { to, wraps } = shift(l, k), t = performance.now(), dx = axis === "row" ? d : 0, dy = axis === "col" ? d : 0;
     for (const p of l.cells) {
       if (wraps.includes(p)) p.pop = { phase: "out", t0: t, dx, dy, ox: slotX(p.c), oy: slotY(p.r) };
@@ -272,6 +298,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     rollLine(l, k);
     if (!quiet) { clack(1, steps); haptic.select(); }
     kick();
+    return k;
   }
   function mood(p: Cell, m: Mood, ms: number) { paint(p, m); p.moodUntil = performance.now() + ms; }
 
@@ -297,6 +324,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
           // leaving: into its point, shrinking; taken out once it's gone
           tx = p.gone.x - (p.w * step() - gap) / 2; ty = p.gone.y - (p.h * stepY() - gap) / 2; ts = 0; sS = OUT;
           if (p.s.x < 0.04 && !out.includes(p)) out.push(p);
+        } else if (p.fly) {
+          // a Match's merge: carried whole over the warehouse to the cubo it crashes into, a touch bigger, lifted
+          tx = p.fly.x; ty = p.fly.y; ts = 1.12; sS = FLY; sP = FLY;
         } else if (q && q.phase === "out") {
           // out past the end it was pushed off: from its old place, a half-square further on
           tx = q.ox + q.dx * step() * 0.6; ty = q.oy + q.dy * stepY() * 0.6;
@@ -333,12 +363,14 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       if (steps) { x = Math.round(x / u) * u; y = Math.round(y / u) * u; s = Math.round(s * 4) / 4; }
       p.el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
       p.el.style.visibility = s <= 0.03 ? "hidden" : "";
-      p.el.style.zIndex = p.gone ? "3" : p.pop ? "2" : face(p) ? "1" : "";
+      p.el.style.zIndex = p.fly ? "5" : p.gone ? "3" : p.pop ? "2" : face(p) ? "1" : "";
     }
   }
 
   // ---- the game: score, clock, the truck
-  let state: "title" | "play" | "over" = "title";
+  let state: "title" | "play" | "over" | "tour" | "outro" | "match" | "async" = "title";
+  // the warehouse in the hand: the round, the tutorial, a Match or an Async round
+  const playing = () => state === "play" || state === "tour" || state === "match" || state === "async";
   let points = 0, left = TIME, cargoOn = false, flipped = false, occ: Occ = emptyOcc(), placed = 0, shipped = 0;
   let rnd = mulberry(18122026);
 
@@ -388,7 +420,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // flash a glow red when cargo button is on so user knows it won't fit")
   function lit() {
     for (const p of live()) {
-      const on = cargoOn && loadable(p), fit = on && !!placeFor(p), glow = on && fit;
+      // (a Match: my cubos glow, always; the ones shipped to me never: Marcos, 19 Dec, "Opponent cubes don't glow, user
+      // cubes glow")
+      const on = cargoOn && loadable(p), fit = on && !!placeFor(p), glow = (on && fit) || (state === "match" && mine(p));
       p.el.classList.toggle("sc-lit", glow);
       if (!!p.glow !== glow) { p.glow = glow; paint(p); }
       p.el.classList.toggle("sc-nofit", on && !fit);
@@ -419,7 +453,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
         for (let r = r0; ok && r <= r1; r++) for (let c = c0; ok && c <= c1; c++) {
           const p = grid[r][c];
           if (p === into) continue;
-          if (!p || p.kind === "cubo" || (kind && p.kind !== kind)) { ok = false; break; }
+          if (!p || p.kind === "cubo" || p.foreign || (kind && p.kind !== kind)) { ok = false; break; }
           if (p.built && (p.r < r0 || p.c < c0 || p.r + p.h - 1 > r1 || p.c + p.w - 1 > c1)) { ok = false; break; }
           kind = p.kind;
           if (!took.includes(p)) took.push(p);
@@ -432,8 +466,10 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     return out;
   }
   function boxFor(touched: Cell, tx: number, ty: number) {
+    // (a cubo shipped to me is no hand and goes in no box: only a merge takes it)
+    if (touched.foreign) return null;
     const intos = touched.kind === "cubo" || touched.built ? [touched]
-      : live().filter((p) => p.kind === "cubo" || (p.built && p.kind === touched.kind));
+      : live().filter((p) => p.kind === "cubo" || (p.built && !p.foreign && p.kind === touched.kind));
     const all = intos.flatMap((q) => boxesOf(q, touched, tx, ty)).sort((a, b) => a.d - b.d);
     if (!all.length) return null;
     const near = all.filter((b) => b.d - all[0].d < MARGIN * step());
@@ -441,6 +477,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     return all.filter((b) => b.kind === kind).reduce((best, b) => (b.a > best.a || (b.a === best.a && b.d < best.d) ? b : best));
   }
   function merge(touched: Cell, tx: number, ty: number) {
+    if (!allow("cube")) return false;
     const b = boxFor(touched, tx, ty);
     if (!b) {
       if (touched.kind === "cubo") { mood(touched, "sad", 700); haptic.error(); clack(0.6, steps); kick(); }
@@ -459,8 +496,10 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     cubo.pop = { phase: "in", t0: performance.now(), dx: 0, dy: 0, ox: 0, oy: 0 };
     regrid(); lit();
     clack(1.4, steps); haptic.select();
-    addPoints(madePts(b.a) - madePts(old), tx, ty);
+    if (state !== "match") addPoints(madePts(b.a) - madePts(old), tx, ty);
     kick();
+    tourDid("cube");
+    if (state === "match") keys();
     return true;
   }
   // a lit cubo tapped: into the truck; the belts under it roll on, and bring fresh squares into its places
@@ -479,6 +518,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     refill(p.r, p.c, p.w, p.h);
     view.driver.cheer();
     regrid(); truckChanged(); kick();
+    tourDid("load");
   }
   function refill(r0: number, c0: number, w: number, h: number) {
     for (let r = r0; r < r0 + h; r++) { rolled[r] += heading[r]; roll(r); }
@@ -494,6 +534,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     }
   }
   function ship() {
+    if (state === "tour") { tourShip(); return; }
     const f = fill(occ);
     if (state !== "play" || why()) return;
     shipped++;
@@ -526,13 +567,14 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   function tickClock() {
     const now = performance.now(), dt = (now - tickAt) / 1000;
     tickAt = now;
-    music.hold(state === "play" && ui.busy());
-    if (state === "play" && !ui.busy()) {
+    music.hold((state === "play" || state === "async") && ui.busy());
+    if ((state === "play" || state === "async") && !ui.busy()) {
       left -= dt; crateIn -= dt;
-      if (crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
+      if (state === "play" && crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
       ui.time(left);
       mind();
-      if (left <= 0) {
+      if (state === "async" && left <= 0) void endRound();
+      else if (left <= 0) {
         state = "over"; mind(); music.stop();
         const b = Math.max(best(), points);
         try { localStorage.setItem("sr-cubo-best", String(b)); } catch { /* (a private window keeps none) */ }
@@ -547,9 +589,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // from TENSE (when the clock turns honey); asleep too off the round
   const ANXIOUS = 25, TENSE = 10;
   function mind() {
-    view.driver.mind(state !== "play" ? "sleep" : left <= TENSE ? "tense" : left <= ANXIOUS ? "anxious" : cargoOn ? "awake" : "sleep");
+    view.driver.mind(state === "tour" ? (cargoOn ? "awake" : "sleep") : state !== "play" ? "sleep" : left <= TENSE ? "tense" : left <= ANXIOUS ? "anxious" : cargoOn ? "awake" : "sleep");
     // the music with him: calm, anxious from ANXIOUS, frenzy from TENSE (the clock in its red box)
-    if (state === "play") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
+    if (state === "play" || state === "async") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
   }
   function begin(fresh: boolean) {
     if (fresh) build(Math.floor(Math.random() * 1e9));
@@ -606,10 +648,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
     const axis: Axis = edge === fx || edge === 1 - fx ? "row" : "col";
     const side = wide ? sideOf(axis, x, y) : 0;
-    if (edge === fx) move("row", r, -1, false, side);
-    else if (edge === 1 - fx) move("row", r, 1, false, side);
-    else if (edge === fy) move("col", c, -1, false, side);
-    else move("col", c, 1, false, side);
+    const k = edge === fx ? move("row", r, -1, false, side) : edge === 1 - fx ? move("row", r, 1, false, side)
+      : edge === fy ? move("col", c, -1, false, side) : move("col", c, 1, false, side);
+    if (k) tourDid("tap");
   }
   const at = (e: PointerEvent) => { const b = tower.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const cellAt = (x: number, y: number) => ({
@@ -634,9 +675,12 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   }
   // the title's song, from the first touch (iOS plays nothing before one)
   let titleSong = false;
-  frame.addEventListener("pointerdown", () => { if (state === "title" && !titleSong) { titleSong = true; music.start(0); } }, { capture: true });
+  frame.addEventListener("pointerdown", () => { if ((state === "title" || state === "tour") && !titleSong) { titleSong = true; music.start(0); } }, { capture: true });
+  // iOS lets sound out only on a touch's end (a press isn't enough), and the tutorial's first steps are taps and drags
+  // on the board, so the audio wakes on every lift too (Marcos, 19 Dec: "where's the tutorial sound")
+  for (const ev of ["pointerup", "touchend", "click"]) frame.addEventListener(ev, wake, { capture: true, passive: true });
   tower.addEventListener("pointerdown", (e) => {
-    if (down || state !== "play" || flipped) return;
+    if (down || !playing() || flipped || merging) return;
     wake();
     const p = at(e);
     // (a tap waiting for its second: this is it if it's soon and close; if not, the first goes now)
@@ -655,6 +699,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   tower.addEventListener("pointermove", (e) => {
     if (!down || e.pointerId !== down.id || down.used) return;
     const p = at(e), dx = p.x - down.x, dy = p.y - down.y;
+    if (!dragging && !allow("move")) return;            // (the tutorial, on a step that isn't about lines)
     if (!dragging && Math.hypot(dx, dy) > 9) {
       clearTimeout(down.hold);
       const axis: Axis = Math.abs(dy) > Math.abs(dx) ? "col" : "row";
@@ -690,9 +735,10 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     if (!g) {
       const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
       // Cargo on: a tap on a cubo loads it
-      if (cargoOn && under && loadable(under)) { load(under, start.x, start.y); return; }
+      if (cargoOn && under && loadable(under) && allow("load")) { load(under, start.x, start.y); return; }
+      if (!allow("move")) { ui.coach("", "", "nudge"); return; }
       if (start.wide) { tapMove(start.x, start.y, true); return; }
-      const go = window.setTimeout(() => { tapped = null; if (state === "play" && !flipped) tapMove(start.x, start.y, false); }, DOUBLE_MS);
+      const go = window.setTimeout(() => { tapped = null; if (playing() && !flipped && !merging) tapMove(start.x, start.y, false); }, DOUBLE_MS);
       tapped = { x: start.x, y: start.y, t: performance.now(), go };
       return;
     }
@@ -709,6 +755,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       const { to } = shift(g.l, k);
       for (const p of g.l.cells) [p.r, p.c] = to.get(p)!;
       regrid();
+      tourDid("drag");
     }
     if (col) { /* (columns have no belt) */ } else for (const r of g.l.idx) { rolled[r] += k; roll(r); }
     // each piece carries on from where the finger left it, on the springs; one that's further from its place than
@@ -747,13 +794,328 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   };
   let blinking = window.setTimeout(blink, 1600);
 
+  // ---- the tutorial (Marcos, 19 Dec: "first timers start with the tutorial, skip button as slider at the bottom
+  // right (that way we teach them the slider). I want an interactive tutorial in which the player get instructions
+  // easy to follow like you clack, 'this is a clack. nice!' Smaller board, we teach them clacks, merge (we call it to
+  // cube), cargo, and at last we change the skip and light up with a glow that comes and goes for the ship. After that
+  // shipboard crunches itself into pieces until it becomes an horizontal line and a white text on a black screen says
+  // good luck, title screen appears next"). On a four by four warehouse, one thing at a time, each told on the bar on
+  // over it and praised when done: a clack (a tap), a drag, to cube (hold Sr. Cubo), Cargo, and Ship. Then (Marcos, 19
+  // Dec: "Don't show the flip button, just the skip (but as text not a button). After we cubed then pop in and glow
+  // on/off the cargo button, on press glow the cube, teach the player to pack the cubo into the cargo (cargo not
+  // visible) (cargo button gets disabled), and then swap the skip into the ship glowing button"): the truck and its
+  // driver stay hidden all through, Flip too; the foot has only SKIP, in words, a tap away; once cubed, Cargo pops in
+  // and glows, coming and going; on, the cubo glows and a tap packs it; then Cargo goes dim and SKIP turns into the
+  // Ship key, glowing. The rest waits its turn: what isn't the step's does nothing, and the words give a shake.
+  let tour = 0, tourT = 0;                                // the step (1 clack, 2 drag, 3 cube, 4 cargo, 5 ship; 0 between)
+  const TOURED = "sr-cubo-toured";
+  function allow(what: "move" | "cube" | "load") {
+    if (state === "play" || state === "match" || state === "async") return true;
+    if (state !== "tour") return false;
+    return what === "move" ? tour === 1 || tour === 2 : what === "cube" ? tour === 3 : tour === 4;
+  }
+  // a board laid as it's written (Sr. Cubo two entries), at once, or the old one shrinking out and this one growing in
+  function setBoard(rows: Kind[][], grow = false) {
+    if (grow) for (const p of live()) p.gone = { x: slotX(p.c) + (p.w * step() - gap) / 2, y: slotY(p.r) + (p.h * stepY() - gap) / 2 };
+    else { for (const p of cells) p.el.remove(); cells = []; }
+    ROWS = rows.length; COLS = rows[0].length;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const k = rows[r][c], wait = grow ? 260 + (r + c) * 45 : -1;
+      if (k !== "cubo") make(k, r, c, wait);
+      else if (rows[r][c - 1] !== "cubo" || (c > 1 && rows[r][c - 2] === "cubo")) make("cubo", r, c, wait);
+    }
+    regrid(); rolled.fill(0);
+    layout();
+    kick();
+  }
+  function startTour() {
+    clearTimeout(tourT);
+    state = "tour"; tour = 1;
+    setBoard(TOUR_A);
+    points = 0; occ = emptyOcc(); placed = 0; shipped = 0;
+    view.leave(); setLevel(1); truckChanged();
+    cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
+    ui.tour(true); ui.tvOn();
+    ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER");
+    mind();
+  }
+  // what the player just did: praised, and on to the next step once the praise has been read
+  function tourDid(what: "tap" | "drag" | "cube" | "cargo-on" | "cargo-off" | "load") {
+    if (state !== "tour") return;
+    // the drag first, then the tap (Marcos, 19 Dec: "let's start with the drag slide tutorial, then we tell you can also
+    // tap. That way we trigger audio")
+    if (tour === 1 && what === "drag") praise(2, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
+    else if (tour === 2 && what === "tap") praise(3, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
+    else if (tour === 3 && what === "cube") praise(4, "YOU CUBED IT!", "BIGGER CUBOS, MORE POINTS");
+    else if (tour === 4 && what === "cargo-on") { ui.beckon(null); ui.coach("TAP THE LIT CUBO", "PACK IT IN THE TRUCK"); }
+    else if (tour === 4 && what === "cargo-off") { ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
+    else if (tour === 4 && what === "load") {
+      cargoOn = false; ui.lamp("cargo", false); ui.cargoKey("off"); lit(); mind();
+      praise(5, "PACKED. NICE!", "THE TRUCK TAKES IT AWAY");
+    }
+  }
+  function praise(next: number, big: string, small: string) {
+    tour = 0;
+    ui.coach(big, small, "ok");
+    tourT = window.setTimeout(() => {
+      tour = next;
+      if (next === 2) ui.coach("YOU CAN ALSO TAP", "NEAR AN EDGE: A STEP THAT WAY");
+      if (next === 3) { setBoard(TOUR_B, true); ui.coach("HOLD SR. CUBO", "HE CUBES THE COLOUR ROUND HIM"); }
+      if (next === 4) { ui.cargoKey("in"); ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
+      if (next === 5) { ui.shipKey("SHIP"); ui.beckon("ship"); ui.coach("SLIDE SHIP", "SEND THE TRUCK OFF"); }
+    }, 1500);
+  }
+  // Ship (or Skip, before its step): the truck off with its jingle, then the warehouse crunches out
+  function tourShip() {
+    clearTimeout(tourT);
+    const shipping = tour === 5;
+    state = "outro"; tour = 0;
+    ui.beckon(null);
+    if (shipping) {
+      music.shipped(0);
+      view.leave(); occ = emptyOcc(); placed = 0; truckChanged();
+      ui.coach("SHIPPED!", "THAT'S THE GAME", "ok");
+    }
+    tourT = window.setTimeout(() => crunch(), shipping ? 1100 : 150);
+  }
+  // the pieces fall in on the middle line, the outer rows first, and the screen folds down into a line (menu.ts)
+  function crunch(word = "GOOD LUCK") {
+    const mid = slotY(0) + (ROWS * stepY() - gap) / 2, half = ROWS / 2;
+    for (const p of live()) {
+      const d = Math.abs(p.r + p.h / 2 - half);
+      window.setTimeout(() => { p.gone = { x: slotX(p.c) + (p.w * step() - gap) / 2, y: mid }; clack(0.7 + 0.1 * d, steps); kick(); }, 70 * (half - d));
+    }
+    tourT = window.setTimeout(() => ui.outro(() => {
+      try { localStorage.setItem(TOURED, "1"); } catch { /* (a private window keeps none) */ }
+      net = null; ui.mode(null);
+      cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
+      ROWS = FULL_ROWS; COLS = FULL_COLS;
+      build(18122026); layout();
+      occ = emptyOcc(); placed = 0; points = 0; view.leave(); setLevel(1); truckChanged();
+      ui.score(0); ui.time(TIME); ui.tour(false);
+    }, word), 70 * half + 380);
+  }
+
+  // ---- Match and Async (Marcos, 19 Dec), two players whose phones met through their cube codes (menu.ts, qrc.ts);
+  // the other side is the portal's server (net.ts), or, where it can't be reached (eva01, in a chat), a bot.
+  // Match ("Match has two buttons below one says merge the other says ship. Ship sends cubes to your opponent, merge
+  // combines same size cubes on your board with what your opponent sent you to free up space again. Opponent cubes
+  // don't glow, user cubes glow"): no truck, no clock; the cubos I make glow; Ship sends them all to the other side,
+  // where they land in its warehouse as cubos of its own that don't glow and take squares' places; Merge sends each of
+  // mine crashing into one of theirs of the same size, the two gone and the places refilled. The bar at the foot shows
+  // how full each warehouse is, mine from the left, theirs from the right; past meeting it's the share of the two.
+  // Out of ways to cube ("once you lose all potential ways to cubo you lose"), or with no room for what lands, I lose.
+  // Async ("a turn based approach. I try to make the biggest cubos and try to cubo all the board. The board with the
+  // most points wins. First to win three rounds wins. Boards have to be the same for both players"): a round each on
+  // the same warehouse (the game's seed and the round's), no refills, the clock; points as cubos are made.
+  let net: NetGame | null = null, round = 0, mineFill = 0, theirFill = 0, from = 0, vsT = 0, merging = false;
+  let botNext = 0, botMerge = 0, vsAt = 0, seen = 0;
+  const AREA = FULL_ROWS * FULL_COLS;
+  function mine(p: Cell) { return p.built && !p.foreign; }
+  const foreignArea = () => live().filter((p) => p.foreign).reduce((n, p) => n + p.w * p.h, 0);
+  const centre = (p: { r: number; c: number; w: number; h: number }) => ({ x: slotX(p.c) + (p.w * step() - gap) / 2, y: slotY(p.r) + (p.h * stepY() - gap) / 2 });
+  function fresh(seed: number) {
+    ROWS = FULL_ROWS; COLS = FULL_COLS;
+    build(seed); layout();
+    cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
+  }
+  // each cubo of mine with one of theirs the same size (turned is fine), the biggest first
+  function pairsOf() {
+    const own = live().filter(mine).sort((a, b) => b.w * b.h - a.w * a.h), theirs = live().filter((p) => p.foreign), out: [Cell, Cell][] = [];
+    for (const o of own) {
+      const i = theirs.findIndex((f) => (f.w === o.w && f.h === o.h) || (f.w === o.h && f.h === o.w));
+      if (i >= 0) out.push([o, theirs.splice(i, 1)[0]]);
+    }
+    return out;
+  }
+  function keys() { ui.matchKeys(pairsOf().length > 0, live().some(mine)); }
+  function startMatch(g: NetGame) {
+    clearTimeout(vsT);
+    net = g; state = "match";
+    fresh(g.seed);
+    mineFill = theirFill = 0; from = 0; merging = false;
+    botNext = 8; botMerge = 7; vsAt = performance.now(); seen = 0;
+    ui.mode("match", `VS ${rival(g)}`, g.bot ? "THE BOT" : "MATCH");
+    ui.tug(0, 0); keys(); lit();
+    music.start(1 + (g.seed % 90)); music.mood("calm");
+    vsT = window.setTimeout(vsTick, 1000);
+  }
+  // every second: what came in, how full the other side is, how full I am; the bot plays its turn
+  async function vsTick() {
+    if (state !== "match" || !net) return;
+    const g = net;
+    if (g.bot) bot();
+    else {
+      const r = await api.match(g.id, from);
+      if (state !== "match" || net !== g) return;
+      if (r) {
+        if (r.cubos.length) { from += r.cubos.length; receive(r.cubos); }
+        if (r.them) {
+          theirFill = r.them.fill; seen = performance.now();
+          if (r.them.out) { endMatch(true); return; }
+        }
+      }
+      // (gone quiet for half a minute after showing up: they left)
+      if (seen && performance.now() - seen > 30000) { endMatch(true); return; }
+    }
+    if (state !== "match") return;
+    mineFill = foreignArea() / AREA;
+    if (!stuck()) { if (!g.bot) void api.state(g.id, mineFill, false); }
+    else { endMatch(false); return; }
+    if (g.bot && theirFill >= 1) { endMatch(true); return; }
+    ui.tug(mineFill, theirFill); keys();
+    music.mood(mineFill >= 0.7 ? "frenzy" : mineFill >= 0.45 ? "anxious" : "calm");
+    vsT = window.setTimeout(vsTick, 1000);
+  }
+  // the bot: ships a cubo now and then (two, later on, and sooner), and merges some of what it gets
+  function bot() {
+    const t = (performance.now() - vsAt) / 1000;
+    if (--botNext <= 0) {
+      const cs: [number, number, number][] = [];
+      for (let k = t > 90 ? 2 : 1; k > 0; k--) {
+        const x = rnd(), [w, h] = x < 0.6 ? [2, 2] : x < 0.9 ? (rnd() < 0.5 ? [2, 3] : [3, 2]) : [3, 3];
+        cs.push([w, h, Math.floor(rnd() * SQUARES.length)]);
+      }
+      receive(cs);
+      botNext = Math.max(4, 11 - t / 20) + Math.floor(rnd() * 3);
+    }
+    if (--botMerge <= 0) { theirFill = Math.max(0, theirFill - (4 + Math.floor(rnd() * 4)) / AREA); botMerge = 5 + Math.floor(rnd() * 4); }
+  }
+  // out of ways to cube: no cubo of mine to ship or merge, and no Sr. Cubo, or no colour with two squares left to
+  // take in with him
+  function stuck() {
+    if (live().some(mine)) return false;
+    if (!live().some((p) => p.kind === "cubo")) return true;
+    return SQUARES.every((k) => live().filter((p) => p.kind === k && !p.built).length < 2);
+  }
+  // cubos shipped to me: each in a place of loose squares, anywhere it fits, turned if it must; they drop in from above
+  function receive(cs: [number, number, number][]) {
+    if (state !== "match") return;
+    for (const [w0, h0, k] of cs) {
+      const spots: [number, number, number, number][] = [];
+      for (const [w, h] of w0 === h0 ? [[w0, h0]] : [[w0, h0], [h0, w0]]) for (let r = 0; r + h <= ROWS; r++) for (let c = 0; c + w <= COLS; c++) {
+        let ok = true;
+        for (let i = r; ok && i < r + h; i++) for (let j = c; j < c + w; j++) { const p = grid[i][j]; if (!p || p.kind === "cubo" || p.built || p.fly) { ok = false; break; } }
+        if (ok) spots.push([r, c, w, h]);
+      }
+      // (no room for it: the warehouse is over full)
+      if (!spots.length) { endMatch(false); return; }
+      const [r, c, w, h] = spots[Math.floor(rnd() * spots.length)], at = centre({ r, c, w, h });
+      for (let i = r; i < r + h; i++) for (let j = c; j < c + w; j++) grid[i][j]!.gone = at;
+      const p = make(SQUARES[k % SQUARES.length], r, c);
+      Object.assign(p, { built: true, foreign: true, w, h, mood: "smile" as Mood });
+      p.el.classList.add("sc-foreign");
+      shape(p); paint(p);
+      p.y.x = slotY(r) - stepY() * 2; p.s.x = 0.3;
+      regrid();
+    }
+    clack(0.7, steps); haptic.error(); ui.quake(); kick(); keys();
+    mineFill = foreignArea() / AREA; ui.tug(mineFill, theirFill);
+  }
+  // Ship: every cubo of mine off the top and over to them; the belts bring fresh squares in
+  function sendAll() {
+    if (state !== "match" || !net || merging) return;
+    const own = live().filter(mine);
+    if (!own.length) { haptic.error(); clack(0.6, steps); return; }
+    const out: [number, number, number][] = [];
+    for (const p of own) {
+      out.push([p.w, p.h, SQUARES.indexOf(p.kind as Square)]);
+      p.gone = { x: centre(p).x, y: -stepY() * 3 };
+      refill(p.r, p.c, p.w, p.h);
+    }
+    regrid(); lit(); kick(); keys();
+    clack(1.7, steps); haptic.select();
+    if (net.bot) theirFill = Math.min(1, theirFill + out.reduce((n, [w, h]) => n + w * h, 0) / AREA);
+    else void api.ship(net.id, out);
+    ui.tug(mineFill, theirFill);
+  }
+  // Merge: each cubo of mine that has one of theirs its size flies over the rest and crashes into it, one after the
+  // other; the two burst, and the belts bring fresh squares into both places
+  function mergeAll() {
+    if (state !== "match" || merging) return;
+    const ps = pairsOf();
+    if (!ps.length) { haptic.error(); clack(0.6, steps); return; }
+    merging = true;
+    ps.forEach(([o, f], i) => window.setTimeout(() => crash(o, f), i * 320));
+    window.setTimeout(() => { merging = false; if (state === "match") keys(); }, ps.length * 320 + 520);
+  }
+  function crash(o: Cell, f: Cell) {
+    if (state !== "match") return;
+    const at = centre(f);
+    o.fly = { x: at.x - (o.w * step() - gap) / 2, y: at.y - (o.h * stepY() - gap) / 2 };
+    o.pop = null;
+    f.el.classList.remove("sc-brace"); void f.el.offsetWidth; f.el.classList.add("sc-brace");
+    clack(1.2, steps); haptic.drag(); kick();
+    window.setTimeout(() => {
+      if (state !== "match") return;
+      const [a, b] = [{ r: o.r, c: o.c, w: o.w, h: o.h }, { r: f.r, c: f.c, w: f.w, h: f.h }];
+      o.fly = undefined; o.gone = at; f.gone = at;
+      ui.burst(at.x, at.y, f.w * step() - gap, f.h * stepY() - gap, [o.kind as Square, f.kind as Square]);
+      clack(2.2, steps); haptic.select(); ui.quake();
+      refill(a.r, a.c, a.w, a.h); refill(b.r, b.c, b.w, b.h);
+      regrid(); lit(); kick();
+      mineFill = foreignArea() / AREA; ui.tug(mineFill, theirFill);
+    }, 400);
+  }
+  function endMatch(win: boolean) {
+    if (state !== "match" || !net) return;
+    clearTimeout(vsT);
+    if (!net.bot) void api.state(net.id, mineFill, !win);
+    state = "outro"; merging = false;
+    if (win) { music.shipped(0); haptic.select(); } else { haptic.error(); }
+    tourT = window.setTimeout(() => crunch(win ? "YOU WIN" : "YOU LOSE"), 500);
+  }
+  // Async: a round on the game's own warehouse for this round, the clock, points as cubos are made
+  function startRound(g: NetGame, r: number) {
+    clearTimeout(vsT);
+    net = g; round = r; state = "async";
+    fresh(g.seed + r * 7919);
+    points = 0; left = TIME; ui.score(0); ui.time(left); tickAt = performance.now();
+    ui.mode("async", `VS ${rival(g)}`, `ROUND ${r + 1}`);
+    music.start(1 + ((g.seed + r) % 90));
+    mind();
+  }
+  // the round over (the clock, or Done): the points in, the other side's if they've played it, the rounds won
+  async function endRound() {
+    if (state !== "async" || !net) return;
+    const g = net, r = round, pts = points;
+    state = "over"; music.stop(); clack(0.5, steps);
+    let mineL: number[], theirsL: number[];
+    if (g.bot) {
+      const k = games().find((x) => x.game.id === g.id) ?? { game: g, bot: { mine: [], theirs: [] } };
+      k.bot = k.bot ?? { mine: [], theirs: [] };
+      k.bot.mine[r] = pts;
+      // (the bot plays as well as you did, give or take a third)
+      k.bot.theirs[r] = Math.round((pts ? pts * (0.7 + Math.random() * 0.6) : 40 + Math.random() * 120) / 5) * 5;
+      keep(k); mineL = k.bot.mine; theirsL = k.bot.theirs;
+    } else {
+      await api.score(g.id, r, pts);
+      const s = await api.async(g.id);
+      mineL = s?.mine ?? [pts]; theirsL = s?.theirs ?? [];
+      keep({ game: g });
+    }
+    const t = tally(mineL, theirsL);
+    ui.roundOver({ round: r, mine: pts, theirs: theirsL[r] ?? null, me: t.me, they: t.they, done: t.done, next: !t.done && mineL.length <= theirsL.length },
+      () => startRound(g, mineL.length));
+  }
+  // leaving a game for the title: a Match given up tells the other side; the warehouse back to the round's
+  function leaveVersus() {
+    clearTimeout(vsT);
+    if (state === "match" && net && !net.bot) void api.state(net.id, mineFill, true);
+    if (net) { net = null; merging = false; ui.mode(null); fresh(18122026); }
+  }
+
   // the warehouse starts mixed, the same mix every time (a fresh one on Restart)
   build(18122026);
   ui.score(0); ui.time(TIME); truckChanged();
   layout();
   tickClock();
+  // first timers start with the tutorial; eva01, the lab, always does
+  let toured = false;
+  try { toured = !!localStorage.getItem(TOURED); } catch { /* (none kept: a first timer) */ }
+  if (lab.bench || !toured) startTour();
 
   return {
-    stop() { ui.stop(); view.driver.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
+    stop() { clearTimeout(tourT); ui.stop(); view.driver.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
   };
 }

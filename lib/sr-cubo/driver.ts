@@ -6,14 +6,15 @@
 // and moves on springs (Marcos, 19 Dec: "make the sr. Cubo outside the cargo (not the face) squish a little when it
 // makes sense to convey emotion, and the whole sr. Cubo can also jump or sway a little when it makes sense too"): his
 // cube squashes and stretches in whole pixels (redrawn wider and shorter, never scaled; his face keeps its size), all
-// of him hops and sways, and his face slides about his front to look; his cap is gone (Marcos, 19 Dec: "Mmm let's remove the cap"). Every frame is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
+// of him hops and sways, and his face slides about his front to look; he's a honey cubo, orange when anxious, red and
+// blipping lit when tense (./skins.ts); his cap is gone (Marcos, 19 Dec: "Mmm let's remove the cap"). Every frame is pixels of its own (./skins.ts, driverSvg); he stands in the truck's cab (./truck.ts).
 import { el } from "./pix";
-import { driverSvg, type DriverFace } from "./skins";
+import { driverSvg, type DriverFace, type DriverTone } from "./skins";
 
 export type Mind = "sleep" | "awake" | "anxious" | "tense";
 // where he looks when anxious, a beat each: left, ahead, up, ahead, right, ahead; his face goes there (x right, y up)
 const LOOKS: [number, number][] = [[-1, 0], [-1, 0], [-1, 0], [0, 0], [0, 1], [0, 1], [0, 1], [0, 0], [1, 0], [1, 0], [1, 0], [0, 0]];
-const LOOK_X = 4, LOOK_Y = 3;                           // how far his face goes, pixels
+const LOOK_X = 4, LOOK_Y = 1;                           // how far his face goes, pixels
 type Spring = { x: number; v: number; to: number; k: number; c: number };
 const spring = (k: number, c: number): Spring => ({ x: 0, v: 0, to: 0, k, c });
 
@@ -36,8 +37,10 @@ export function mountDriver(cab: HTMLElement) {
   };
   const show = () => {
     const f = face();
+    // honey; orange once anxious; red when tense, lit two beats and out two, a blip as a cubo glows
+    const tone: DriverTone = mind === "tense" ? "red" : mind === "anxious" ? "orange" : "gold";
     const pose = { face: f, squash: Math.round(sq.x), hop: Math.max(0, Math.round(hop.x)), sway: Math.round(sway.x),
-      lean: Math.round(lean.x), rise: Math.round(rise.x) };
+      lean: Math.round(lean.x), rise: Math.round(rise.x), tone, glow: mind === "tense" && beat % 4 < 2 };
     const key = JSON.stringify(pose);
     if (key !== shown) { shown = key; art.innerHTML = driverSvg(pose); }
     cab.classList.toggle("sc-asleep", f === "sleep");

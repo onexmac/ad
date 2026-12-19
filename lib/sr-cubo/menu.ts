@@ -17,20 +17,28 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { DRIVER, glowKey, LOOK, SHADES, type Mood } from "./skins";
+import { DRIVER, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
+import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
+import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
 export type Game = {
   start(): void; restart(): void; quit(): void;
+  tour(): void;                                           // the tutorial, from the top
+  allows(k: "cargo" | "flip"): boolean;                   // (the tutorial: a key that isn't the step's does nothing)
   cargo(on: boolean): void; flip(on: boolean): void;
   ship(): void; canShip(): boolean;
   why(): "" | "empty" | "order" | "stencil";               // what holds the truck from shipping, if anything
   jump(n: number): void; level(): number;                 // (eva01's bench) straight to truck n; the truck on now
   refused(): void;                                        // Ship or Flip tried with nothing in the truck
+  // two players (net.ts): a Match, an Async round; a Match's keys; Async's Done
+  match(g: NetGame): void; asyncRound(g: NetGame, round: number): void;
+  merge(): void; send(): void; done(): void;
 };
+export type RoundOver = { round: number; mine: number; theirs: number | null; me: number; they: number; done: boolean; next: boolean };
 export type Chrome = {
   stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; stand: HTMLElement;
   edge: { u: number; px: number };                        // what the panel adds round the tower on each side
@@ -44,6 +52,23 @@ export type Chrome = {
   float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
   busy(): boolean;                                        // the title or a pop-up is up: the clock stops
   over(score: number, best: number): void;
+  // the tutorial: its bar of words on top in place of the clock, Ship turned Skip, a key glowing to call the finger,
+  // and how it ends (the screen folds into a line, GOOD LUCK, the title; `reset` runs while the screen is black)
+  tour(on: boolean): void;
+  cargoKey(how: "in" | "off"): void;                      // (the tutorial: Cargo popping in, then dimmed once used)
+  coach(big: string, small: string, how?: "ok" | "nudge"): void;
+  beckon(which: "cargo" | "ship" | null): void;
+  shipKey(label: "SKIP" | "SHIP"): void;
+  outro(reset: () => void, word?: string): void;
+  tvOn(): void;
+  // two players: the screen for a Match or an Async round (null: back to the round's), the bar of how full each side
+  // is, Merge and Ship lit when they'd do something, a merge's burst, a jolt when cubos land, an Async round's end
+  mode(m: Mode | null, top?: string, sub?: string): void;
+  tug(mine: number, theirs: number): void;
+  matchKeys(merge: boolean, send: boolean): void;
+  burst(x: number, y: number, w: number, h: number, kinds: Square[]): void;
+  quake(): void;
+  roundOver(r: RoundOver, next: () => void): void;
 };
 /** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
  * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
@@ -64,6 +89,23 @@ function honeyKey(label: string | HTMLElement, aria: string, cls = "") {
   wrap.append(key);
   return { wrap, key };
 }
+
+/** A cubo for a key: Flip (Marcos, 19 Dec: "instead of the flip button a cubo"), the game's own cubo at the game's
+ * pixel, no key round it; it turns upside down while the truck is in front (tower.css, .sc-cubok). */
+function cuboKey(aria: string) {
+  const wrap = el("span", "sc-keyw sc-cubok"), key = el("button", "sc-key"), art = el("span", "sc-cubok-art");
+  art.innerHTML = flipCuboSvg();
+  key.append(art);
+  key.setAttribute("aria-label", aria);
+  wrap.append(key);
+  return { wrap, key };
+}
+// (the pop-in is sc-popin, not sc-pop, which is the panels' own class; it comes off once it's played)
+const pop = (e: HTMLElement) => {
+  e.classList.remove("sc-popin"); void e.offsetWidth; e.classList.add("sc-popin");
+  e.addEventListener("animationend", () => e.classList.remove("sc-popin"), { once: true });
+};
+const nope = (e: HTMLElement) => { e.classList.remove("sc-nope"); void e.offsetWidth; e.classList.add("sc-nope"); };
 
 /** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
 export type Release = { version: string; log: () => Promise<string> };
@@ -101,6 +143,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // the truck's number under the clock: the level
   const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level");
   clockCol.append(timeBox, levelBox);
+  // the tutorial's words, over the bar's middle while it runs (the bar's own pieces hidden under it)
+  const coachBox = el("div", "sc-coach");
   hud.append(menuKey.wrap, clockCol, scoreBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
@@ -108,15 +152,27 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // the driver's stand: outside the truck, at its left on the same floor (Marcos, 18 Dec: "Trucker cubo outside the
   // cargo"); a clear box the truck's size that goes where the truck goes, front or back, the driver hung off its left
   const stand = el("div", "sc-stand");
-  panel.append(tower); stage.append(panel, truck, stand);
+  panel.append(tower); stage.append(panel, truck, stand, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
-  const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
+  const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
   const ship = honeyKey("SHIP", "Ship (slide left)", "sc-lamp sc-ship sc-key-r");
   const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
   track.append(pixText("◀ SLIDE", { cls: "sc-t-mute", bold: true }));
   slot.append(ship.wrap);
-  foot.append(track, cargo.wrap, flip.wrap, slot);
+  // a Match's keys (Marcos, 19 Dec: "two buttons below one says merge the other says ship"), and Async's Done
+  const mergeKey = honeyKey("MERGE", "Merge", "sc-lamp sc-key-l sc-mkey"), sendKey = honeyKey("SHIP", "Ship your cubos", "sc-lamp sc-key-r sc-mkey");
+  const doneKey = honeyKey("DONE", "Done with this round", "sc-key-r sc-akey");
+  foot.append(track, cargo.wrap, flip.wrap, slot, mergeKey.wrap, sendKey.wrap, doneKey.wrap);
+  mergeKey.key.addEventListener("click", () => { wake(); buzz.select(); game.merge(); });
+  sendKey.key.addEventListener("click", () => { wake(); buzz.select(); game.send(); });
+  doneKey.key.addEventListener("click", () => { wake(); buzz.select(); clack(1.3, true); game.done(); });
+  // the bar at a Match's foot (Marcos, 19 Dec: "a horizontal line that from the left shows how filled is your board,
+  // from the right a bar that grows to indicate how much your opponent is; at certain point they will meet … at that
+  // point the bar it's a percentage of comparison, it starts to glow blip if you are about to lose")
+  const tugBar = el("div", "sc-tug sc-box"), tugMine = el("div", "sc-tug-mine"), tugTheirs = el("div", "sc-tug-theirs"), tugPct = el("div", "sc-tug-pct");
+  tugBar.append(tugMine, tugTheirs, tugPct);
+  stage.append(tugBar);
   page.append(hud, stage, foot);
   frame.append(page);
   // a lamp lit, and Ship ready, glow as a cubo does: their light drawn for the key's size, in pixels
@@ -140,10 +196,12 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       stage.classList.toggle("sc-flipped", v);
     }
   };
-  cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
+  const refuse = () => { buzz.error(); clack(0.6, true); coachBox.classList.remove("sc-nudge"); void coachBox.offsetWidth; coachBox.classList.add("sc-nudge"); };
+  cargo.key.addEventListener("click", () => { wake(); if (!game.allows("cargo")) { refuse(); return; } buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
   flip.key.addEventListener("click", () => {
     wake();
-    if (!on.flip && game.why() === "empty") { empty(); return; }
+    if (!game.allows("flip")) { refuse(); return; }
+    if (!on.flip && game.why() === "empty") { nope(flip.wrap); empty(); return; }
     buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
   });
   // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
@@ -198,7 +256,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     };
     const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) foot.classList.remove("sc-armed"); }); };
     ship.key.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || g) return;
+      if (!e.isPrimary || g || ship.wrap.classList.contains("sc-plain")) return;
       wake();
       if (!game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
       e.preventDefault();
@@ -231,7 +289,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     };
     ship.key.addEventListener("pointerup", up);
     ship.key.addEventListener("pointercancel", up);
-    ship.key.addEventListener("click", (e) => { if (e.detail === 0 && game.canShip()) game.ship(); });   // (a keyboard press ships at once)
+    ship.key.addEventListener("click", (e) => {
+      // (SKIP, in words, is a tap: the tutorial's way out; Ship is slid)
+      if (ship.wrap.classList.contains("sc-plain")) { wake(); buzz.select(); clack(1.3, true); game.ship(); return; }
+      if (e.detail === 0 && game.canShip()) game.ship();
+    });   // (a keyboard press ships at once)
   }
 
   // ---- the title screen, over the play
@@ -243,7 +305,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const face = (m: Mood) => { hero.innerHTML = LOOK.cubo(m); };
   face("smile");
   const list = el("nav", "sc-list");
-  const items: [string, (from: HTMLElement) => void][] = [["PLAY", () => play()], ["HOW TO PLAY", (f) => how(f)], ["OPTIONS", (f) => options(f)]];
+  // (Marcos, 19 Dec: "The items in main screen will be: options, match, async, solo (in that order)"; Match and Async
+  // are keys only, for now; Solo is the game)
+  const items: [string, (from: HTMLElement) => void][] = [["OPTIONS", (f) => options(f)], ["MATCH", (f) => pairing("match", f)], ["ASYNC", (f) => pairing("async", f)], ["SOLO", () => play()]];
   const rows = items.map(([label, act], i) => {
     const b = el("button", "sc-item"), ptr = pixText("▶", { cls: "sc-t-white", face: "big" });
     ptr.classList.add("sc-ptr");
@@ -254,7 +318,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     return b;
   });
   const choose = (i: number) => rows.forEach((b, k) => b.classList.toggle("sc-on", k === i));
-  choose(0);
+  choose(3);
   title.append(name, hero, list);
   // the version, quiet at the foot of the title; a tap opens the list of changes
   if (release) {
@@ -271,7 +335,52 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   later(1800, blinkHero);
 
   function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
-  function toTitle() { game.quit(); title.hidden = false; title.style.opacity = "0"; choose(0); fade(title, 0, 1); }
+  // (at once, when the set coming on is what brings it)
+  // the set, pixel by pixel (Marcos, 19 Dec: "it has to grow the pixels of the screen as it grows … Pixel style"):
+  // nothing is squashed. Coming on, a white line a pixel tall runs out from the middle a pixel at a time, then the
+  // screen opens from it in rows of whole pixels, a bright pixel edge on each side of the opening and the picture
+  // settling from bright; going off, the same steps backwards
+  function tv(els: HTMLElement[], on: boolean, done?: () => void) {
+    const W = frame.clientWidth, H = frame.clientHeight, cy = Math.round(H / 2 / u) * u;
+    const LINE = 6, OPEN = 8, T = 48;
+    const line = el("div", "sc-tvline"), top = el("div", "sc-tvedge"), bot = el("div", "sc-tvedge");
+    const halfW = (k: number) => Math.max(u, Math.ceil(((W / 2 - 4 * u) * k) / u) * u);
+    const half = (k: number) => Math.ceil(((cy + u) * (1 - (1 - k) * (1 - k))) / u) * u;
+    const drawLine = (k: number) => { const w = halfW(k); line.style.left = `${W / 2 - w}px`; line.style.width = `${2 * w}px`; line.style.top = `${cy - u / 2}px`; };
+    const drawOpen = (k: number) => {
+      const h = half(k), clip = `inset(${Math.max(0, cy - h)}px 0 ${Math.max(0, H - cy - h)}px 0)`;
+      for (const e of els) { e.style.clipPath = clip; e.style.filter = `brightness(${(1 + 1.4 * (1 - k)).toFixed(2)})`; }
+      top.style.top = `${cy - h - u}px`; bot.style.top = `${cy + h}px`;
+    };
+    const clear = () => { for (const e of els) { e.style.clipPath = ""; e.style.filter = ""; } top.remove(); bot.remove(); };
+    const lineSteps = (from: number, to: number, then: () => void) => {
+      frame.append(line); clack(0.5, true);
+      for (let i = 0; i <= LINE; i++) later(i * T, () => drawLine(from + ((to - from) * i) / LINE));
+      later((LINE + 1) * T, then);
+    };
+    const openSteps = (from: number, to: number, then: () => void) => {
+      frame.append(top, bot);
+      for (let i = 0; i <= OPEN; i++) later(i * T, () => drawOpen(from + ((to - from) * i) / OPEN));
+      later((OPEN + 1) * T, then);
+    };
+    if (on) {
+      for (const e of els) e.style.visibility = "hidden";
+      lineSteps(0, 1, () => {
+        line.remove();
+        for (const e of els) e.style.visibility = "";
+        openSteps(0, 1, () => { clear(); done?.(); });
+      });
+    } else {
+      openSteps(1, 0, () => {
+        clear();
+        for (const e of els) e.style.visibility = "hidden";
+        lineSteps(1, 0, () => { line.remove(); done?.(); });
+      });
+    }
+  }
+  const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
+  const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
+  function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
 
   // ---- pop-ups
   const layer = el("div", "sc-layer");
@@ -391,21 +500,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       body.append(row(label("Score"), pixText(pad5(points), { cls: "sc-t-head", bold: true })));
       body.append(card(
         wide("Resume", () => shut?.()),
-        wide("Restart", () => { shut?.(); later(200, () => game.restart()); }),
-        wide("How to play", () => how(menuKey.key)),
+        ...(versus ? [] : [wide("Restart", () => { shut?.(); later(200, () => game.restart()); })]),
         wide("Options", () => options(menuKey.key)),
         wide("Title screen", () => { shut?.(); later(200, toTitle); }),
       ));
-    }, from);
-  }
-  function how(from: HTMLElement) {
-    openPanel("How to play", (body, w) => {
-      body.append(label("Turning"));
-      body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it. Double tap, or tap and drag, for two lines.", w)));
-      body.append(label("Cubos"));
-      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour, two by two or bigger. Bigger, more points.", w)));
-      body.append(label("Cargo"));
-      body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
   }
   // the list of changes, newest first: each version, and Claude's line on it; a tap on the line unfolds what Marcos
@@ -465,6 +563,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
+      // how to play lives here (Marcos, 19 Dec): the tutorial, from the top
+      body.append(card(wide("How to play", () => { shut?.(); later(220, () => game.tour()); })));
       body.append(label("Sound"));
       body.append(card(
         row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
@@ -490,6 +590,163 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
 
+  // ---- two players (Marcos, 19 Dec): Match and Async start the same way, a pop-up with my cube code on top (a hold on
+  // it saves it as a picture and opens the phone's sharing) and Flip, a cubo, at its foot: a tap turns the cubo upside
+  // down and turns the code over into the camera, looking for theirs; beside the cubo then, the photos cube, to bring
+  // a picture of their code instead. Whoever reads the other's starts the game; the other, their code still up, is
+  // asked into it. Async keeps its games on the phone, listed over the code, a round to play or theirs to wait for.
+  let versus: Mode | null = null;
+  function tug(mineF: number, theirsF: number) {
+    const W = Math.max(0, tugBar.clientWidth - 2 * u), meet = mineF + theirsF > 1;
+    const share = meet ? mineF / (mineF + theirsF) : 0;
+    const a = meet ? share : Math.min(1, mineF), b = meet ? 1 - share : Math.min(1, theirsF);
+    tugMine.style.width = `${snap(a * W)}px`; tugTheirs.style.width = `${snap(b * W)}px`;
+    tugPct.replaceChildren(...(meet ? [pixText(`${Math.round(share * 100)}%`, { cls: "sc-t-white", bold: true })] : []));
+    tugBar.classList.toggle("sc-meet", meet);
+    tugBar.classList.toggle("sc-danger", mineF >= 0.7 || (meet && share >= 0.6));
+  }
+  function pairing(mode: Mode, from: HTMLElement) {
+    const code = encode(me(), mode);
+    let cam = false, stream: MediaStream | null = null, scanT = 0, pollT = 0, found = false, holdT = 0;
+    const say = el("div", "sc-qsay");
+    const tell = (t: string) => say.replaceChildren(pixText(t, { cls: "sc-t-ink", align: "center" }));
+    const qbox = el("div", "sc-qrc"), art = el("div", "sc-qart"), camBox = el("div", "sc-qcam");
+    const video = document.createElement("video");
+    video.muted = true; video.playsInline = true; video.setAttribute("playsinline", "");
+    art.innerHTML = codeSvg(code);
+    camBox.append(video, el("div", "sc-qfinder"));
+    camBox.hidden = true;
+    qbox.append(art, camBox);
+    const turn = cuboKey("Read their code");
+    const photo = el("button", "sc-key sc-photo");
+    photo.innerHTML = photoCubeSvg(); photo.setAttribute("aria-label", "A photo of their code");
+    const file = document.createElement("input");
+    file.type = "file"; file.accept = "image/*"; file.hidden = true;
+    const qfoot = el("div", "sc-qfoot");
+    qfoot.append(photo, turn.wrap, el("span"), file);
+    const stopCam = () => { clearInterval(scanT); stream?.getTracks().forEach((t) => t.stop()); stream = null; video.srcObject = null; };
+    const startCam = () => {
+      tell("POINT AT THEIR CODE");
+      const md = navigator.mediaDevices;
+      if (!md?.getUserMedia) { tell("NO CAMERA HERE: USE A PHOTO"); return; }
+      md.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then((s) => {
+        if (!cam) { s.getTracks().forEach((t) => t.stop()); return; }
+        stream = s; video.srcObject = s; void video.play();
+        scanT = window.setInterval(() => {
+          if (video.readyState < 2 || !video.videoWidth) return;
+          const got = readFrom(video, video.videoWidth, video.videoHeight);
+          if (got) meet(got.player);
+        }, 280);
+      }).catch(() => tell("NO CAMERA HERE: USE A PHOTO"));
+    };
+    turn.key.addEventListener("click", () => {
+      wake(); buzz.select(); clack(cam ? 0.9 : 1.3, true);
+      cam = !cam;
+      turn.wrap.classList.toggle("sc-on", cam);
+      turn.key.setAttribute("aria-label", cam ? "Show my code" : "Read their code");
+      qbox.classList.remove("sc-qturn"); void qbox.offsetWidth; qbox.classList.add("sc-qturn");
+      // the photos cube spins up on a spring as the cubo flips (Marcos, 19 Dec), and spins back down the same way
+      photo.classList.remove("sc-shown", "sc-going"); void photo.offsetWidth;
+      photo.classList.add(cam ? "sc-shown" : "sc-going");
+      later(160, () => {
+        art.hidden = cam; camBox.hidden = !cam;
+        if (cam) startCam(); else { stopCam(); tell(mode === "match" ? "HOLD YOUR CODE TO SHARE IT" : "HOLD YOUR CODE TO SHARE IT"); }
+      });
+    });
+    photo.addEventListener("animationend", () => photo.classList.remove("sc-going"));
+    photo.addEventListener("click", () => { wake(); buzz.select(); file.click(); });
+    file.addEventListener("change", () => {
+      const f = file.files?.[0];
+      file.value = "";
+      if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.src = url;
+      img.decode().then(() => {
+        const got = readFrom(img, img.naturalWidth, img.naturalHeight);
+        if (got) meet(got.player); else { tell("NO CODE IN THAT PHOTO"); buzz.error(); }
+      }).catch(() => tell("NO CODE IN THAT PHOTO")).finally(() => URL.revokeObjectURL(url));
+    });
+    // a hold on my code: saved as a picture, the phone's sharing opened with it
+    const unhold = () => clearTimeout(holdT);
+    qbox.addEventListener("pointerdown", () => {
+      if (cam) return;
+      holdT = window.setTimeout(() => {
+        buzz.select(); clack(1.6, true);
+        pop(qbox);
+        void shareCode(code).then((how) => tell(how === "saved" ? "SAVED AS A PICTURE" : how === "shared" ? "SENT!" : "COULDN'T MAKE THE PICTURE"));
+      }, 550);
+    });
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) qbox.addEventListener(ev, unhold);
+    qbox.addEventListener("contextmenu", (e) => e.preventDefault());
+    // their code read: a game with them (or, with no server to ask, with the bot)
+    const go = (g: NetGame) => {
+      if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
+      shut?.();
+      later(240, () => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); });
+    };
+    function meet(player: number) {
+      if (found) return;
+      if (player === me()) { tell("THAT'S YOUR OWN CODE"); return; }
+      found = true; stopCam();
+      buzz.select(); clack(1.8, true); tell(`FOUND ${tag(player)}!`);
+      void api.pair(player, mode).then((g) => go(g ?? botGame(mode, player)));
+    }
+    // and while my code is up, someone reading it asks me in
+    const poll = () => { void api.invite().then((g) => { if (g && !found && g.mode === mode) { found = true; tell(`${tag(themOf(g))} READ YOUR CODE!`); later(700, () => go(g)); } }); };
+    // Async: my games, the newest first, a round to play or theirs to wait for
+    const list = el("div", "sc-qlist");
+    const games = mode === "async" ? kept().filter((k) => k.game.mode === "async").slice(0, 3) : [];
+    for (const k of games) {
+      const status = el("span", "sc-qstat"), key = el("span", "sc-qkey");
+      status.append(pixText("...", { cls: "sc-t-grey" }));
+      list.append(row(label(`VS ${rival(k.game)}`), status, key));
+      const show = (mineL: number[], theirsL: number[]) => {
+        const t = tally(mineL, theirsL);
+        status.replaceChildren(pixText(`${t.me} - ${t.they}`, { cls: "sc-t-head", bold: true }));
+        if (t.done) key.replaceChildren(pixText(t.me > t.they ? "YOU WON" : "THEY WON", { cls: "sc-t-grey" }));
+        else if (mineL.length > theirsL.length) key.replaceChildren(pixText("THEIR TURN", { cls: "sc-t-grey" }));
+        else {
+          const k2 = honeyKey(`ROUND ${mineL.length + 1}`, `Play round ${mineL.length + 1}`, "sc-tog");
+          box(k2.wrap, all(1), u);
+          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => { title.hidden = true; game.asyncRound(k.game, mineL.length); }); });
+          key.replaceChildren(k2.wrap);
+        }
+      };
+      if (k.game.bot) show(k.bot?.mine ?? [], k.bot?.theirs ?? []);
+      else void api.async(k.game.id).then((r) => show(r?.mine ?? [], r?.theirs ?? []));
+    }
+    openPanel(mode === "match" ? "Match" : "Async", (body, w) => {
+      if (games.length) body.append(label("Your games"), card(list));
+      // the code as big as the card holds, on whole pixels of the display, and kept to the screen's height
+      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u - (lab.bench ? 26 * u : 0)) * dpr;
+      const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
+      qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
+      body.append(label(games.length ? "A new game" : mode === "match" ? "Play someone here" : "Play someone"), card(qbox, say, qfoot));
+      tell("HOLD YOUR CODE TO SHARE IT");
+      // (eva01's bench: no one to read here, so the bot)
+      if (lab.bench) body.append(card(wide("Play the bot", () => { if (!found) { found = true; go(botGame(mode)); } })));
+    }, from, () => { stopCam(); clearInterval(pollT); unhold(); });
+    pollT = window.setInterval(poll, 2500);
+    poll();
+  }
+  // Ship's words: SKIP through the tutorial, SHIP for its last step and the game (one key, its label changing)
+  // SKIP is words, no key round them (Marcos, 19 Dec: "just the skip (but as text not a button)"); SHIP the key, and
+  // the words turning into it pop as it takes its shape
+  function setShip(t: "SKIP" | "SHIP") {
+    if (ship.key.getAttribute("aria-label")?.startsWith(t === "SKIP" ? "Skip" : "Ship")) return;
+    const was = ship.wrap.classList.contains("sc-plain");
+    ship.wrap.classList.toggle("sc-plain", t === "SKIP");
+    ship.key.replaceChildren(pixText(t, t === "SKIP" ? { cls: "sc-t-white", bold: true } : { cls: "sc-t-key", bold: true, shadow: false }));
+    ship.key.setAttribute("aria-label", t === "SKIP" ? "Skip" : "Ship (slide left)");
+    if (was && t === "SHIP") pop(ship.wrap);
+    ship.wrap.style.width = ""; slot.style.width = `${ship.wrap.offsetWidth}px`; light(ship);
+  }
+  // a key calling the finger: its glow coming and going (Marcos: "light up with a glow that comes and goes")
+  function beckon(which: "cargo" | "ship" | null) {
+    cargo.wrap.classList.toggle("sc-beckon", which === "cargo");
+    ship.wrap.classList.toggle("sc-beckon", which === "ship");
+  }
+
   return {
     stage, panel, tower, truck, stand,
     edge: { u: 1, px: 0 },
@@ -499,8 +756,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       // the keys at the foot's ends sit in the frame's bottom corners: that corner's curve drawn in by their distance,
       // in stairs; the others keep their own; the wells hold the cubes' step and a rim
       const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
-      box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
-      cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(flip.wrap, all(1)); cuts.set(ship.wrap, [1, 1, kb, 1]);
+      box(cargo.wrap, [1, 1, 1, kb], u); box(ship.wrap, [1, 1, kb, 1], u);
+      cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(ship.wrap, [1, 1, kb, 1]);
+      box(mergeKey.wrap, [1, 1, 1, kb], u); box(sendKey.wrap, [1, 1, kb, 1], u); box(doneKey.wrap, [1, 1, kb, 1], u);
+      cuts.set(mergeKey.wrap, [1, 1, 1, kb]); cuts.set(sendKey.wrap, [1, 1, kb, 1]);
+      box(tugBar, all(1), u);
       box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
@@ -536,10 +796,55 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       stand.style.setProperty("--bs", String(bs));
       stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
       stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
+      // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
+      const ty = snap(Math.max(0, (S - panel.offsetHeight) / 2));
+      panel.style.setProperty("--ty", `${ty}px`);
+      // (and its words just over it: Marcos, 19 Dec, "On the tutorial, lower the text")
+      coachBox.style.top = `${Math.max(0, ty - 8 * u)}px`;
       // the lamps' light, drawn for their size
-      light(cargo); light(flip); light(ship);
+      light(cargo); light(ship); light(mergeKey); light(sendKey);
     },
     score, time, lamp,
+    mode(m, top, sub) {
+      versus = m;
+      page.classList.toggle("sc-matching", m === "match");
+      page.classList.toggle("sc-asyncing", m === "async");
+      if (m === "match" && top) timeBox.replaceChildren(pixText(top, { cls: "sc-t-white", bold: true }));
+      if (m && sub) levelBox.replaceChildren(pixText(m === "async" && top ? `${top} - ${sub}` : sub, { cls: "sc-t-mute" }));
+      if (!m) tug(0, 0);
+    },
+    tug,
+    matchKeys(m, s) { mergeKey.wrap.classList.toggle("sc-on", m); sendKey.wrap.classList.toggle("sc-on", s); },
+    // a merge's crash: a white flash the cubo's size, a ring running out, and the two cubos' pixels flying apart
+    burst(x, y, w, h, kinds) {
+      const at = (e: HTMLElement, ww: number, hh: number) => { e.style.left = `${snap(x - ww / 2)}px`; e.style.top = `${snap(y - hh / 2)}px`; e.style.width = `${snap(ww)}px`; e.style.height = `${snap(hh)}px`; };
+      const flash = el("div", "sc-flash"), ring = el("div", "sc-ring");
+      at(flash, w, h); at(ring, w, h);
+      tower.append(flash, ring);
+      for (let i = 0; i < 18; i++) {
+        const b = el("div", "sc-shard"), a = (i / 18) * Math.PI * 2 + Math.random() * 0.3, d = (0.6 + Math.random() * 0.7) * Math.max(w, h);
+        const k = SHADES[kinds[i % kinds.length]], n = (2 + (i % 2)) * u;
+        b.style.background = i % 3 ? k.M : k.L;
+        at(b, n, n);
+        b.style.setProperty("--dx", `${snap(Math.cos(a) * d)}px`); b.style.setProperty("--dy", `${snap(Math.sin(a) * d)}px`);
+        tower.append(b);
+        later(620, () => b.remove());
+      }
+      later(620, () => { flash.remove(); ring.remove(); });
+    },
+    quake() { panel.classList.remove("sc-quake"); void panel.offsetWidth; panel.classList.add("sc-quake"); },
+    roundOver(r, next) {
+      let chose = false;
+      openPanel(`Round ${r.round + 1}`, (body, w) => {
+        body.append(row(label("You"), pixText(pad5(r.mine), { cls: "sc-t-head", bold: true })));
+        body.append(row(label("Them"), r.theirs === null ? text("STILL TO PLAY", w / 2) : pixText(pad5(r.theirs), { cls: "sc-t-head", bold: true })));
+        body.append(row(label("Rounds"), pixText(`${r.me} - ${r.they}`, { cls: "sc-t-head", bold: true })));
+        const say = r.done ? (r.me > r.they ? "YOU WIN THE GAME!" : "THEY WIN THE GAME") : r.next ? "THE NEXT ONE'S READY" : "YOUR TURN COMES WHEN THEY'VE PLAYED";
+        body.append(card(text(say, w),
+          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, next); })] : []),
+          wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
+      }, null, () => { if (!chose) later(200, toTitle); });
+    },
     level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
@@ -563,6 +868,51 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       later(50 * STEPS.length, () => f.remove());
     },
     busy: () => !title.hidden || layer.classList.contains("sc-up"),
+    tour(v) {
+      page.classList.toggle("sc-touring", v);
+      cargo.wrap.classList.toggle("sc-gone", v); cargo.wrap.classList.remove("sc-off");
+      setShip(v ? "SKIP" : "SHIP");
+      beckon(null);
+      if (v) { title.hidden = true; title.style.opacity = "0"; } else coachBox.replaceChildren();
+    },
+    cargoKey(how) {
+      if (how === "in") { cargo.wrap.classList.remove("sc-gone"); pop(cargo.wrap); }
+      else { cargo.wrap.classList.add("sc-off"); beckon(null); }
+    },
+    coach(big, small, how) {
+      if (how === "nudge") { refuse(); return; }
+      const say = el("div", "sc-coach-in");
+      say.append(pixText(big, { cls: "sc-t-honey", face: "big", bold: true }));
+      if (small) say.append(pixText(small, { cls: "sc-t-white" }));
+      coachBox.replaceChildren(say);
+      coachBox.classList.toggle("sc-praise", how === "ok");
+      if (how === "ok") { buzz.select(); clack(1.5, true); }
+    },
+    beckon,
+    shipKey: setShip,
+    outro(reset, word = "GOOD LUCK") {
+      shut?.(true);
+      // the page folds down into a line, the line runs in to nothing, and on the black: GOOD LUCK (or, a Match over,
+      // who won)
+      tv([page], false);
+      later(TV_OFF, () => {
+        const luck = el("div", "sc-luck"), big = el("div");
+        big.style.setProperty("--u", `${u * 2}px`);
+        big.append(pixText(word, { cls: "sc-t-white", face: "big", bold: true }));
+        luck.append(big); frame.append(luck);
+        // then the set comes on, the way it went off backwards: a white line runs out from nothing, and the page
+        // unfolds from it onto the title (Marcos, 19 Dec: "The same tv off interaction you did for the tutorial inverse
+        // it to bring up the title screen")
+        later(1700, () => fade(luck, 1, 0, () => {
+          luck.remove();
+          reset();
+          toTitle(true);
+          tvOn([page, title]);
+        }));
+      });
+    },
+    // the tutorial starts the same way: the set comes on (Marcos, 19 Dec: "Tutorial starts with tv on intro")
+    tvOn() { shut?.(true); tvOn([page], 320); },
     over,
     stop() { for (const t of timers) clearTimeout(t); timers.clear(); shut?.(true); },
   };
