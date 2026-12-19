@@ -297,7 +297,10 @@ html:not([data-lab]) #eva{display:none}
 /* the long press (Marcos, 19 Dec): on, it drops from the top to its length with momentum, a fall that stops dead, no
    overshoot; off, it is slowly tucked in from behind for as long as the press lasts, and snaps out of view at the end */
 .tile.marked .mini::before{height:34%;transition:height .26s cubic-bezier(.55,0,.8,.35)}
-.tile.marked.tuck .mini::before{height:8%;transition:height .48s cubic-bezier(.3,0,.7,1)}
+/* (Marcos, 19 Dec: "starts slower like it doesn't want to go up, then threshold time passed and swoosh"): the tuck creeps
+   from a dead start and gives only a little, gathering speed into the threshold, and the swoosh leaves at that speed */
+.tile.marked.tuck .mini::before{height:22%;transition:height .48s cubic-bezier(.8,0,.95,.6)}
+.tile.swoosh .mini::before{transition:height .15s cubic-bezier(.3,.7,.6,1)}
 .tile.mark-tick .mini{animation:mark-tick .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes mark-tick{0%{scale:.92}100%{scale:1}}
 .chap.bm b{color:var(--crimson)}

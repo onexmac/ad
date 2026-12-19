@@ -58,7 +58,12 @@ export const THEMES = [
   // what School was, now Kinder's
   {id: 'clear-the-lane', name: 'Clear the lane', es: 'Carril libre', ch: 0, w: () => pick([['N', 'B'], ['R', 'N'], ['B', 'R']]), b: () => [pick(['r', 'b', 'n'])], stones: [1, 3], file: 2, ok: r => has.helpers(r, 2)},
   {id: 'knights-errand', name: "Knight's errand", es: 'El mandado del caballo', ch: 0, w: () => pick([['N'], ['N', 'B']]), b: () => [pick(['b', 'r', 'n'])], stones: [0, 3], ok: r => has.takesWith(r, 'N')},
-  {id: 'long-way-home', intro: 3, name: 'Long way home', es: 'El camino largo', ch: 0, w: () => pick([[], ['N'], ['B']]), b: none, stones: [3, 6], ok: r => has.queenRoad(r, 2)},
+  // the fourth was a long way home, a knight among stones; now the pawn starts boxed in by its own pieces (Marcos, 19 Dec:
+  // "Change puzzle four for one with more white pieces so user know it has to move pieces around to free room for the
+  // pawn"): two or three of yours in its file, the square in front of it taken, and three of their moves in the best line
+  {id: 'make-room', intro: 3, name: 'Make way', es: 'Abran paso', ch: 0, w: () => pick([['R', 'N', 'B'], ['R', 'N'], ['N', 'B'], ['R', 'B'], ['R', 'R', 'N'], ['N', 'N', 'B']]), b: none, stones: [0, 2], file: 2, F: [7, 9],
+   ok: r => {const b = r.boards[0], h = b.indexOf('*') - 16; return /[RBNQ]/.test(b[12 + h]) && has.helpers(r, 3)}},
+  {id: 'long-way-home', name: 'Long way home', es: 'El camino largo', ch: -1, w: () => pick([[], ['N'], ['B']]), b: none, stones: [3, 6], ok: r => has.queenRoad(r, 2)},
   {id: 'bishops-diagonal', name: "Bishop's diagonal", es: 'La diagonal del alfil', ch: 0, w: () => pick([['B'], ['B', 'N']]), b: () => [pick(['r', 'n', 'b'])], stones: [0, 3], ok: r => has.takesWith(r, 'B')},
   // what University was (with the first hand-made ones), now School
   {id: 'corner-the-knight', name: 'Corner the knight', es: 'Caballo acorralado', ch: 1, w: () => pick([['R'], ['R', 'B']]), b: ['n'], stones: [1, 3], ok: r => r.take >= 1},

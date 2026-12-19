@@ -729,7 +729,7 @@ $('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if
   for(const x of $('box').querySelectorAll('.tile.tuck'))x.classList.remove('tuck');tucking=null;
   held=true;const i=+t.dataset.l,on=!saved.marks[i],home=$('home'),y0=t.getBoundingClientRect().top,bm=t.classList.contains('bm');
   setMark(i,on);haptic(on?[10,40,14]:12);snd.key(on?'on':'off');t.classList.remove('press');
-  for(const x of $('box').querySelectorAll(`.tile[data-l="${i}"]`))x.classList.toggle('marked',on);
+  for(const x of $('box').querySelectorAll(`.tile[data-l="${i}"]`)){if(!on){x.classList.add('swoosh');setTimeout(()=>x.classList.remove('swoosh'),260)}x.classList.toggle('marked',on)}
   // the shelf changes once the ribbon has moved, the pressed tile held at its place on the screen
   setTimeout(()=>{shelf();const n=$('box').querySelector(`.tile${bm&&on?'.bm':':not(.bm)'}[data-l="${i}"]`);if(n){home.scrollTop+=n.getBoundingClientRect().top-y0;n.classList.add('mark-tick')}},on?380:220);
  },480)});

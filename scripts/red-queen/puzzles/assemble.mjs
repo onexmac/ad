@@ -11,6 +11,13 @@ const pool = {};
 for (const f of process.argv.slice(2)) for (const [k, v] of Object.entries(JSON.parse(readFileSync(f, 'utf8')))) (pool[k] ||= []).push(...v);
 // a puzzle stays in its theme only with the theme's pieces (a pool may hold boards from before a theme's rules changed)
 for (const T of THEMES) if (pool[T.id]) {const s = spec(T), seen = new Set(); pool[T.id] = pool[T.id].filter(x => fits(s, x.start) && !seen.has(x.start + JSON.stringify(x.rise || '')) && seen.add(x.start + JSON.stringify(x.rise || '')))}
+// no puzzle opens on a capture (Marcos, 19 Dec: "There are some after that that's just basically eat the black piece on
+// first move, let's remove those and add more of the move around instead"): the best line's first move is a quiet one,
+// and the theme fills its place from the rest of its pool. Kinder and School for now: the chapters above have too few
+// quiet openings in their pools yet (University would keep 15, Gridlock 16, Grandmaster 10) and grow them first. The
+// intro's first steps keep the ones they have (Marcos liked them as they were).
+const quiet = x => !/[nbrq]/.test(x.start[x.line[0][1]]);
+for (const T of THEMES) if (T.ch >= 0 && T.ch <= 1 && T.intro == null && pool[T.id]) pool[T.id] = pool[T.id].filter(quiet);
 // difficulty: the moves forced and how narrow the way is, and in a material theme what the careless win gives away
 const isMat = x => THEMES.find(t => t.id === x.theme)?.material;
 const D = x => x.forced + .4 * x.nar + (isMat(x) ? .6 * Math.min(x.stake || 0, 9) : 0);
@@ -60,9 +67,12 @@ const intro = THEMES.filter(t => t.intro != null).sort((a, b) => a.intro - b.int
   introRow.push({theme: 'first-steps', goal: FIRST.goal, start: FIRST.start, forced: S.forced, nar, only, take: r.take, lose: r.lose, worth: r.worth, par: r.par, fewest: r.fewest, line: r.line});
   for (const T of intro.slice(1)) {
     // a step up each (Marcos: "crank up a bit"): the block puzzle about 7 moves with one block, the enemy about 8
-    const want = {1: 7, 2: 8}[T.intro];
+    const want = {1: 7, 2: 8, 3: 8}[T.intro];
     const s = (pool[T.id] || []).filter(x => !used.has(x.start) && (!T.rise || (x.rise || []).length <= T.rise[1]) && (!want || x.forced === want)).sort((a, b) => D(a) - D(b));
-    const at = T.intro === 3 ? .5 : .3, x = s[Math.round(at * (s.length - 1))]; if (x) {introRow.push(x); used.add(x.start)}
+    // the fourth, Make way: the pawn most boxed in, its whole file yours, then the narrowest way out
+    const inFile = x => {const h = x.start.indexOf('*') - 16; return [12, 8, 4, 0].filter(r => /[RBNQ]/.test(x.start[r + h])).length};
+    if (T.intro === 3) s.sort((a, b) => inFile(b) - inFile(a) || b.nar - a.nar);
+    const at = T.intro === 3 ? 0 : .3, x = s[Math.round(at * (s.length - 1))]; if (x) {introRow.push(x); used.add(x.start)}
   }
 }
 // the secret chapter chooses before Grandmaster, so it gets the hardest; the box lists them in order all the same
