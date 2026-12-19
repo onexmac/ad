@@ -753,7 +753,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       if (games.length) body.append(label("Your games"), card(list));
       // the code as big as the card holds, on whole pixels of the display, and kept to the screen's height
       const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u) * dpr;
-      const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
+      // (about three quarters of the card's width: Marcos, 19 Dec, "Make the cubo code a bit smaller")
+      const k = Math.max(1, Math.min(Math.floor((room * 0.76) / QW), Math.floor(high / QH))) / dpr;
       qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
       // (its black frame round in stairs, a rim of black round the code so no corner of the code is cut)
       box(qbox, all(3), u);
