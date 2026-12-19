@@ -35,6 +35,7 @@ export type Song = {
   n: number; pc: number; scale: number[]; bpm: number; swing: number;
   chords: number[]; tune: Note[][];                       // 16 bars
   lead: number; arpDuty: number; echo: boolean; arp: "up" | "updown" | "broken"; bassWalk: boolean;
+  title?: boolean;                                        // the title's theme: no drums, all of it softer (play)
 };
 const rng = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -47,6 +48,7 @@ const songs = new Map<number, Song>();
 export function song(n: number): Song {
   const hit = songs.get(n);
   if (hit) return hit;
+  if (n === 0) { songs.set(0, TITLE); return TITLE; }
   const r = rng(n * 7919 + 101), pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const u = r(), scale = n === 0 ? MAJOR : u < 0.5 ? MAJOR : u < 0.65 ? MIXO : u < 0.85 ? DORIAN : MINOR;
   const pa = pick(PROG_A), pb = pick(PROG_B);
@@ -94,6 +96,20 @@ export function song(n: number): Song {
   songs.set(n, s);
   return s;
 }
+
+// the title's theme, written by hand (Marcos, 19 Dec: "We need a calm title screen theme"): a lullaby in F, slow, a
+// gentle swing; I vi IV V, then home; its B climbs to the top and walks back down. No drums: a soft tune with its
+// echo, a slow arpeggio under it, the bass in whole bars
+const mb = (...ns: [number, number][]) => { let s = 0; return ns.map(([i, l]) => { const x = { s, i, l }; s += l; return x; }); };
+const T_A = [mb([4, 6], [2, 2], [4, 4], [7, 4]), mb([5, 8], [4, 4], [2, 4]), mb([3, 6], [5, 2], [7, 4], [5, 4]), mb([4, 4], [1, 4], [4, 8])];
+const T_A2 = [T_A[0], T_A[1], T_A[2], mb([2, 4], [1, 4], [0, 8])];
+const T_B = [mb([5, 4], [7, 4], [8, 8]), mb([8, 4], [7, 4], [6, 4], [4, 4]), mb([4, 6], [6, 2], [4, 4], [2, 4]), mb([5, 8], [4, 8])];
+const TITLE: Song = {
+  n: 0, pc: 5, scale: MAJOR, bpm: 76, swing: 0.08,
+  chords: [0, 5, 3, 4, 0, 5, 3, 0, 3, 4, 2, 5, 0, 5, 3, 0],
+  tune: [...T_A, ...T_A2, ...T_B, ...T_A2],
+  lead: 0.5, arpDuty: 0.25, echo: true, arp: "broken", bassWalk: true, title: true,
+};
 
 // ---- the voices -----------------------------------------------------------------------------------------------------
 const mtof = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
@@ -211,7 +227,7 @@ function play(s: number, t: number) {
   for (const x of cur.tune[bar]) if (x.s === s) {
     const m = lt + semis(sc, x.i);
     const len = x.l * d * (now === "frenzy" ? 0.8 : 0.92);
-    note(t, m, len, { wave: pulse(now === "calm" ? cur.lead : now === "anxious" ? 0.25 : 0.125), vol: now === "calm" ? 0.085 : 0.1, to: cur.echo && now === "calm" ? lead! : bus!, vib: 14, decay: now === "calm" ? 0.35 : 0 });
+    note(t, m, len, { wave: pulse(now === "calm" ? cur.lead : now === "anxious" ? 0.25 : 0.125), vol: cur.title ? 0.07 : now === "calm" ? 0.085 : 0.1, to: cur.echo && now === "calm" ? lead! : bus!, vib: cur.title ? 10 : 14, decay: cur.title ? 0.6 : now === "calm" ? 0.35 : 0 });
   }
   // the arpeggio, the second pulse
   const arpSeq = (k: number) => {
@@ -220,10 +236,16 @@ function play(s: number, t: number) {
     if (cur.arp === "updown") return [up[0], up[1], up[2], up[3], up[2], up[1]][k % 6];
     return [up[0], up[2], up[1], up[3]][k % 4];
   };
-  if (now === "calm") { if (s % 4 === 2) note(t, arpSeq(s / 2), d * 1.6, { wave: pulse(cur.arpDuty), vol: 0.03 }); }
+  if (cur.title) { if (s % 2 === 0) note(t, arpSeq(s / 2), d * 1.8, { wave: pulse(cur.arpDuty), vol: 0.02, decay: 0.12 }); }
+  else if (now === "calm") { if (s % 4 === 2) note(t, arpSeq(s / 2), d * 1.6, { wave: pulse(cur.arpDuty), vol: 0.03 }); }
   else if (now === "anxious") note(t, arpSeq(s), d * 0.7, { wave: pulse(cur.arpDuty), vol: 0.028 });
   else note(t, arpSeq(s) + 12, d * 0.6, { wave: pulse(0.125), vol: 0.03 });
   // the bass, the triangle
+  if (cur.title) {
+    if (s === 0) note(t, bass, d * 11.5, { wave: "triangle", vol: 0.16 });
+    if (s === 12) note(t, bass + 7, d * 3.6, { wave: "triangle", vol: 0.1 });
+    return;                                                 // (and no drums)
+  }
   if (now === "calm") {
     if (s === 0) note(t, bass, d * 7.5, { wave: "triangle", vol: 0.2 });
     if (s === 8) note(t, cur.bassWalk ? bass + 7 : bass, d * 7.5, { wave: "triangle", vol: 0.17 });
