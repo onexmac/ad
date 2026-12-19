@@ -94,7 +94,7 @@ function mulberry(seed: number) {
   };
 }
 
-/** lab: what only a lab (eva01) carries, its bench tools (the jukebox in Options). */
+/** lab: what only a lab (eva01) carries, its bench tools (none in Options now: no jukebox, no trucks, no bot; Marcos, 19 Dec). */
 export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: boolean } = {}): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
@@ -113,7 +113,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     // (eva01's bench: straight to a truck, empty, with its song)
     jump: (n) => { if (state !== "play") return; view.leave(); occ = emptyOcc(); placed = 0; shipped = n - 1; setLevel(n); truckChanged(); music.start(n); },
     level: () => lvl,
-  }, release, lab);
+  }, release);
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);

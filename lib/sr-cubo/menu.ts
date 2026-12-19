@@ -19,7 +19,7 @@ import { box, el, RADIUS, ring, stairs } from "./pix";
 import { buzz, feel } from "./prefs";
 import { blockKeySvg, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
-import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
+import { api, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
 import { clack, wake } from "./sound";
 
@@ -128,7 +128,7 @@ export function parseLog(text: string): Entry[] {
   return out;
 }
 
-export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab: { bench?: boolean } = {}): Chrome {
+export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chrome {
   let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
@@ -569,34 +569,6 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       for (const x of saids) x.style.display = "none";
     }).catch(() => {});
   }
-  // eva01's bench: any song, in any of its three moods, to hear them all (never in the app)
-  function jukebox(body: HTMLElement, w: number) {
-    let n = Math.max(1, music.playingNow().n), m: music.Tension = music.playingNow().mood;
-    const name = el("span", "sc-jb-name");
-    const show = () => name.replaceChildren(text(`Song ${String(n).padStart(3, "0")}`, w - 60));
-    const go = () => { show(); music.start(n, m); };
-    const step = (d: number) => { const k = honeyKey(d < 0 ? "◀" : "▶", d < 0 ? "Song before" : "Next song", "sc-tog"); k.key.addEventListener("click", () => { n = Math.max(0, n + d); buzz.select(); go(); }); return k.wrap; };
-    const keys = el("div", "sc-toggle");
-    keys.append(step(-1), step(1));
-    const moods = (["calm", "anxious", "frenzy"] as const).map((x) => {
-      const k = honeyKey(x[0].toUpperCase() + x.slice(1), x, "sc-tog");
-      k.key.addEventListener("click", () => { m = x; buzz.select(); lit(); go(); });
-      return k;
-    });
-    const lit = () => moods.forEach((k, i) => k.wrap.classList.toggle("sc-dim", ["calm", "anxious", "frenzy"][i] !== m));
-    const row3 = el("div", "sc-toggle"); row3.append(...moods.map((k) => k.wrap)); lit();
-    // and straight to a truck, to try the order slips (6 on) and the stencils (21 on)
-    let tn = game.level();
-    const tname = el("span", "sc-jb-name");
-    const tshow = () => tname.replaceChildren(text(`Truck ${tn}`, w - 60));
-    const tstep = (d: number) => { const k = honeyKey(d < 0 ? (d < -1 ? "◀◀" : "◀") : d > 1 ? "▶▶" : "▶", `${d > 0 ? "+" : ""}${d} trucks`, "sc-tog"); k.key.addEventListener("click", () => { tn = Math.max(1, tn + d); buzz.select(); tshow(); }); return k.wrap; };
-    const tkeys = el("div", "sc-toggle"); tkeys.append(tstep(-5), tstep(-1), tstep(1), tstep(5));
-    const goT = honeyKey("Go", "Go to this truck", "sc-tog");
-    goT.key.addEventListener("click", () => { buzz.select(); game.jump(tn); });
-    const trow = el("div", "sc-toggle"); trow.append(goT.wrap);
-    body.append(label("Jukebox"), card(row(name, keys), row3), label("Trucks"), card(row(tname, tkeys), trow));
-    show(); tshow();
-  }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
       // how to play lives here (Marcos, 19 Dec): the tutorial, from the top
@@ -606,7 +578,6 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }, "Clacks")),
         row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); }, "Music")),
       ));
-      if (lab.bench) jukebox(body, w);
       body.append(label("Haptics"));
       body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }, "Taps"))));
     }, from);
@@ -714,7 +685,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     });
     for (const ev of ["pointerup", "pointercancel", "pointerleave"]) qbox.addEventListener(ev, unhold);
     qbox.addEventListener("contextmenu", (e) => e.preventDefault());
-    // their code read: a game with them (or, with no server to ask, with the bot)
+    // their code read: a game with them; no bots, ever (Marcos, 19 Dec: "No bots"): with no server to ask, it says so
     const go = (g: NetGame) => {
       if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
       shut?.();
@@ -725,7 +696,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       if (player === me()) { tell("THAT'S YOUR OWN CODE"); return; }
       found = true; stopCam();
       buzz.select(); clack(1.8, true); tell(`FOUND ${tag(player)}!`);
-      void api.pair(player, mode).then((g) => go(g ?? botGame(mode, player)));
+      void api.pair(player, mode).then((g) => { if (g) go(g); else { found = false; tell("CAN'T REACH THEM. TRY AGAIN"); } });
     }
     // and while my code is up, someone reading it asks me in
     const poll = () => { void api.invite().then((g) => { if (g && !found && g.mode === mode) { found = true; tell(`${tag(themOf(g))} READ YOUR CODE!`); later(700, () => go(g)); } }); };
@@ -754,15 +725,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     openPanel(mode === "match" ? "Match" : "Async", (body, w) => {
       if (games.length) body.append(label("Your games"), card(list));
       // the code as big as the card holds, on whole pixels of the display, and kept to the screen's height
-      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u - (lab.bench ? 26 * u : 0)) * dpr;
+      const dpr = window.devicePixelRatio || 1, room = (w * u) * dpr, high = (frame.clientHeight - (games.length ? 150 : 90) * u) * dpr;
       const k = Math.max(1, Math.min(Math.floor(room / QW), Math.floor(high / QH))) / dpr;
       qbox.style.width = `${QW * k}px`; qbox.style.height = `${QH * k}px`;
       // (its black frame round in stairs, a rim of black round the code so no corner of the code is cut)
       box(qbox, all(3), u);
       body.append(label(games.length ? "A new game" : mode === "match" ? "Play someone here" : "Play someone"), card(qbox, say, qfoot));
       tell("HOLD YOUR CODE TO SHARE IT");
-      // (eva01's bench: no one to read here, so the bot)
-      if (lab.bench) body.append(card(wide("Play the bot", () => { if (!found) { found = true; go(botGame(mode)); } })));
     }, from, () => { stopCam(); clearInterval(pollT); unhold(); });
     pollT = window.setInterval(poll, 2500);
     poll();
