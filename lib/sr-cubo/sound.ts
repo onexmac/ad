@@ -63,3 +63,32 @@ export function clack(pitch = 1, chip = false) {
   o.connect(g).connect(out);
   o.start(t); o.stop(t + 0.07);
 }
+
+/** A set changing channel, cartoon style: a chip voice sliding down and back up, "bwip", over the snow's crackle. */
+export function bwip() {
+  if (!feel.sound) return;
+  const a = audio();
+  if (!a || a.state !== "running") return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = "square";
+  o.frequency.setValueAtTime(880, t);
+  o.frequency.exponentialRampToValueAtTime(220, t + 0.17);
+  o.frequency.exponentialRampToValueAtTime(990, t + 0.36);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.06, t + 0.015);
+  g.gain.setValueAtTime(0.06, t + 0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+  o.connect(g).connect(a.destination);
+  o.start(t); o.stop(t + 0.42);
+  // under it, the snow's crackle: noise, loud at once, gone with the picture settling
+  const len = Math.floor(a.sampleRate * 0.4), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.3 ? 1 : 0.35);
+  const n = a.createBufferSource(), hp = a.createBiquadFilter(), ng = a.createGain();
+  n.buffer = buf; hp.type = "highpass"; hp.frequency.value = 900;
+  ng.gain.setValueAtTime(0.0001, t);
+  ng.gain.linearRampToValueAtTime(0.12, t + 0.01);
+  ng.gain.setValueAtTime(0.12, t + 0.24);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+  n.connect(hp).connect(ng).connect(a.destination);
+  n.start(t); n.stop(t + 0.4);
+}

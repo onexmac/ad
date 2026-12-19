@@ -48,8 +48,31 @@ From the lab, before the first push:
   is going to the other way"). And an animation class comes off once it has played.
 - **0.5.1** iOS lets sound out only on a touch's end, never on a press: wake the audio on every lift, and teach the
   drag first ("where's the tutorial sound").
+- **0.6.1** Never swap out the element under a finger: iOS cancels a touch whose target leaves. A slider's key
+  keeps its words untouchable, so the finger's target is always the key ("Skip is getting pressed there's a bug, not
+  allowing me to slide").
 - **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
   follows the curve ("The cube icon looks ragged").
+
+## 0.6.3 · 2026-12-19 11:01
+
+**Claude:** Changing channel the way cartoons do it: the old screen wobbles and rolls up out of the set, the new one rolls in, and in between the picture itself breaks up into snow and zigzags. The black stays black; only the picture crackles.
+
+Asked by Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when user press solo or when a mode starts", then "more cartoony … only distort the leaving elements into the upcoming ones", "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv", and "noise pixel breakup only between changing elements not in the black".
+
+- On SOLO, when a Match or an Async game starts, and on Async's Next round.
+- What leaves wobbles side to side and rolls up out of the frame; what comes rolls up in from below, wobbling the other way less and less till it settles. Every step in whole game pixels, about half a second in all.
+- The pieces on screen (the name, Sr. Cubo, the menu, then the board, the keys, the clock) break up in snow of three game pixels, black, two greys and white, with white zigzags rolling down it: thickening as the old screen goes, whole at the swap, thinning off the new one. Nothing falls on the black between them.
+- A chip "bwip", down and back up, over the snow's crackle.
+
+## 0.6.1 · 2026-12-19 11:01
+
+**Claude:** SKIP is a slider now, like Ship and like Red Queen's reset. Touch the word and it turns into the key, the track under it; slide it left to skip, or let go and it nudges and folds back into the word.
+
+Marcos, 19 Dec: "Skip on tap hints at a slide, skip has to slide left to skip", "we need to swap a button from it on tap like the tap to reset from red queen", and, trying it in the lab: "Skip is getting pressed there's a bug, not allowing me to slide".
+
+- Cause of the stuck press: the touch turned the word into the key by replacing the word's own element, the very one under the finger, and iOS cancels a touch whose target leaves. Don't swap out what's under a finger. Now the key's words can't be touched, so the finger always lands on the key, and the key takes every touch so no pan claims the slide.
+- A keyboard press still skips at once.
 
 ## 0.6.0 · 2026-12-19 10:44
 

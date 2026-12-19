@@ -21,7 +21,7 @@ import { DRIVER, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, ty
 import * as music from "./music";
 import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
-import { clack, wake } from "./sound";
+import { bwip, clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
 /** What the interface asks of the game. */
@@ -244,24 +244,40 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   // way, where letting go ships; short of that it folds back. One element: the key itself grows.
   {
     const TAP = 4, NUDGE = 10, ARMED = 1600, TAPPED = 1100;
-    let g: null | { id: number; x: number; s: number; tick: number } = null, K = 0, foldT = 0;
+    let g: null | { id: number; x: number; s: number; tick: number } = null, K = 0, keyW = 0, foldT = 0;
     // it slides as far as Flip, Cargo kept clear (Marcos, 18 Dec: "Ship slider only goes as far as the flip button")
     const reach = () => Math.max(0, slot.getBoundingClientRect().right - flip.wrap.getBoundingClientRect().left - K);
+    // SKIP slides too (Marcos, 19 Dec: "Skip on tap hints at a slide, skip has to slide left to skip"), and as Red
+    // Queen's reset does it, a touch turns its words into the key ("we need to swap a button from it on tap like the
+    // tap to reset from red queen"): the same element popping into its key, the track under it; the key slides as
+    // Ship's does, and folded back it turns back into words
+    const plain = () => ship.wrap.classList.contains("sc-plain");
+    const isSkip = () => ship.key.getAttribute("aria-label") === "Skip";
+    let skipW = 0;
+    const words = (on: boolean) => {
+      ship.wrap.classList.toggle("sc-plain", on);
+      ship.key.replaceChildren(pixText("SKIP", on ? { cls: "sc-t-white", bold: true } : { cls: "sc-t-key", bold: true, shadow: false }));
+      ship.wrap.style.width = "";
+      if (!on) { pop(ship.wrap); light(ship); }
+    };
+    const unskip = () => { if (isSkip() && !plain() && !g) words(true); };
     const knob = (s: number, how: "drag" | "back" | "slam") => {
       const m = reach(), w = snap(K + Math.min(s, m));
-      ship.wrap.style.transition = how === "drag" ? "none" : `width ${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
+      const ease = how === "drag" ? "none" : `${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
+      ship.wrap.style.transition = ease === "none" ? "none" : `width ${ease}`;
       ship.wrap.style.width = `${w}px`;
       if (s >= m * 0.5) light(ship, w);
       foot.classList.toggle("sc-ready", s >= m * 0.5);
     };
-    const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) foot.classList.remove("sc-armed"); }); };
+    const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) { foot.classList.remove("sc-armed"); unskip(); } }); };
     ship.key.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || g || ship.wrap.classList.contains("sc-plain")) return;
+      if (!e.isPrimary || g) return;
       wake();
-      if (!game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
+      if (plain()) { words(false); skipW = ship.wrap.offsetWidth; }
+      if (!isSkip() && !game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
       e.preventDefault();
       clearTimeout(foldT);
-      K = K || ship.wrap.offsetWidth;
+      K = isSkip() ? skipW : (keyW ||= ship.wrap.offsetWidth);
       ship.key.setPointerCapture(e.pointerId);
       g = { id: e.pointerId, x: e.clientX, s: 0, tick: 0 };
       foot.classList.add("sc-armed");
@@ -290,9 +306,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     ship.key.addEventListener("pointerup", up);
     ship.key.addEventListener("pointercancel", up);
     ship.key.addEventListener("click", (e) => {
-      // (SKIP, in words, is a tap: the tutorial's way out; Ship is slid)
-      if (ship.wrap.classList.contains("sc-plain")) { wake(); buzz.select(); clack(1.3, true); game.ship(); return; }
-      if (e.detail === 0 && game.canShip()) game.ship();
+      // (SKIP and Ship are both slid; a keyboard press does it at once)
+      if (e.detail === 0 && (isSkip() || game.canShip())) game.ship();
     });   // (a keyboard press ships at once)
   }
 
@@ -334,7 +349,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const blinkHero = () => { face("blink"); later(150, () => face("smile")); later(1600 + Math.random() * 2400, blinkHero); };
   later(1800, blinkHero);
 
-  function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
+  function play() { channel([title], [page], () => { game.start(); title.hidden = true; }); }
   // (at once, when the set coming on is what brings it)
   // the set, pixel by pixel (Marcos, 19 Dec: "it has to grow the pixels of the screen as it grows … Pixel style"):
   // nothing is squashed. Coming on, a white line a pixel tall runs out from the middle a pixel at a time, then the
@@ -377,6 +392,86 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         lineSteps(1, 0, () => { line.remove(); done?.(); });
       });
     }
+  }
+  // an old set changing channel, cartoon style (Marcos, 19 Dec: "Can we try a pixelated old tv channel switch when
+  // user press solo or when a mode starts"; "more cartoony … only distort the leaving elements into the upcoming
+  // ones"; then "it needs to heavy pixel noise and zigzag lines as a cartoon channel switch tv"): what's leaving wobbles
+  // sideways and rolls up out of the frame, what's coming rolls up in from below wobbling the other way and settles;
+  // the pieces themselves break up in heavy snow, blocks of three game pixels with white zigzags rolling down it,
+  // thickening as the old screen goes, whole at the swap, breaking up off the new one, and only on the pieces: the
+  // black between them stays black ("noise pixel breakup only between changing elements not in the black"); a chip
+  // "bwip" over its crackle. What leaves and what comes can be the same element (a new round's board)
+  function channel(leaving: HTMLElement[], coming: HTMLElement[], swap: () => void) {
+    const W = frame.clientWidth, H = frame.clientHeight, T = 45;
+    const OUT: [number, number][] = [[0, 6], [0.06, -8], [0.16, 11], [0.32, -13], [0.55, 9]];      // (rise, skew)
+    const IN: [number, number][] = [[-0.5, -12], [-0.28, 10], [-0.12, -6], [-0.04, 3], [0, -1], [0, 0]];
+    const SNOW = [0.35, 0.6, 0.85, 1, 1, 1, 0.85, 0.6, 0.35, 0.12, 0];                               // per step, out then in
+    const put = (els: HTMLElement[], [rise, skew]: [number, number]) => {
+      for (const e of els) e.style.transform = rise || skew ? `translateY(${snap(-rise * H)}px) skewX(${skew}deg)` : "";
+    };
+    // the snow
+    const px = 3 * u, cw = Math.ceil(W / px), ch = Math.ceil(H / px);
+    const cv = el("canvas", "sc-static") as HTMLCanvasElement;
+    cv.width = cw; cv.height = ch; cv.style.width = `${cw * px}px`; cv.style.height = `${ch * px}px`;
+    const cx = cv.getContext("2d");
+    const css = getComputedStyle(frame);
+    const rgb = [0, 1, 2, 3].map((i) => { const h = css.getPropertyValue(`--snow-${i}`).trim(); return [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); });
+    const img = cx?.createImageData(cw, ch);
+    const lines = [0.12, 0.38, 0.61, 0.86].map((y) => ({ y: y * ch, amp: 1 + Math.floor(Math.random() * 2), per: 3 + Math.floor(Math.random() * 3) }));
+    // where the snow may fall: the boxes of the drawn pieces (pictures, words, keys) of what's on screen now, measured
+    // each step so they follow the wobble; anything as big as the screen is a backdrop, left out
+    const fr = frame.getBoundingClientRect(), mask = new Uint8Array(cw * ch);
+    const measure = (els: HTMLElement[]) => {
+      mask.fill(0);
+      for (const root of els) for (const e of root.querySelectorAll<Element>("svg, canvas, img, .sc-tx, .sc-key")) {
+        if (e.parentElement?.closest("svg, .sc-tx")) continue;
+        const r = e.getBoundingClientRect();
+        if (!r.width || !r.height || r.width * r.height > W * H * 0.5) continue;
+        const x0 = Math.max(0, Math.floor((r.left - fr.left) / px)), x1 = Math.min(cw, Math.ceil((r.right - fr.left) / px));
+        const y0 = Math.max(0, Math.floor((r.top - fr.top) / px)), y1 = Math.min(ch, Math.ceil((r.bottom - fr.top) / px));
+        for (let y = y0; y < y1; y++) mask.fill(1, y * cw + x0, y * cw + x1);
+      }
+    };
+    let showing = leaving;
+    const snow = (keep: number, step: number) => {
+      if (!cx || !img) return;
+      measure(showing);
+      const d = img.data;
+      const set = (x: number, y: number, k: number) => {
+        if (x < 0 || y < 0 || x >= cw || y >= ch || !mask[y * cw + x]) return;
+        const i = (y * cw + x) * 4, c = rgb[k];
+        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+      };
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        d[(y * cw + x) * 4 + 3] = 0;
+        if (Math.random() > keep) continue;
+        const r = Math.random();
+        set(x, y, r < 0.42 ? 0 : r < 0.66 ? 1 : r < 0.86 ? 2 : 3);
+      }
+      // the zigzags: white, two blocks thick, a grey edge under them, rolling down a step at a time
+      if (keep > 0.2) for (const l of lines) {
+        const y0 = Math.floor((l.y + step * ch * 0.09) % ch);
+        for (let x = 0; x < cw; x++) {
+          const ph = (x + step) % (2 * l.per), tri = ph < l.per ? ph : 2 * l.per - ph;
+          const y = y0 + Math.round((tri / l.per) * 2 * l.amp) - l.amp;
+          set(x, y, 3); set(x, y + 1, 3); set(x, y + 2, 2);
+        }
+      }
+      cx.putImageData(img, 0, 0);
+    };
+    const coming0 = coming.filter((e) => !leaving.includes(e));
+    for (const e of coming0) e.style.visibility = "hidden";
+    frame.append(cv); bwip();
+    SNOW.forEach((k, i) => later(i * T + 5, () => snow(k, i)));   // (just after that step's move, to measure it)
+    later(SNOW.length * T, () => cv.remove());
+    OUT.forEach((f, i) => later(i * T, () => put(leaving, f)));
+    later(OUT.length * T, () => {
+      put(leaving, [0, 0]);
+      swap();
+      showing = coming;
+      for (const e of coming0) e.style.visibility = "";
+      IN.forEach((f, i) => later(i * T, () => put(coming, f)));
+    });
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
   const TV_OFF = 48 * (8 + 1 + 6 + 1);   // the screen closing to its line, and the line running in: tv()'s steps
@@ -682,7 +777,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     const go = (g: NetGame) => {
       if (g.mode === "async") keep({ game: g, ...(g.bot ? { bot: { mine: [], theirs: [] } } : {}) });
       shut?.();
-      later(240, () => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); });
+      later(240, () => channel([title], [page], () => { title.hidden = true; if (g.mode === "match") game.match(g); else game.asyncRound(g, 0); }));
     };
     function meet(player: number) {
       if (found) return;
@@ -708,7 +803,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         else {
           const k2 = honeyKey(`ROUND ${mineL.length + 1}`, `Play round ${mineL.length + 1}`, "sc-tog");
           box(k2.wrap, all(1), u);
-          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => { title.hidden = true; game.asyncRound(k.game, mineL.length); }); });
+          k2.key.addEventListener("click", () => { buzz.select(); shut?.(); later(240, () => channel([title], [page], () => { title.hidden = true; game.asyncRound(k.game, mineL.length); })); });
           key.replaceChildren(k2.wrap);
         }
       };
@@ -841,7 +936,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
         body.append(row(label("Rounds"), pixText(`${r.me} - ${r.they}`, { cls: "sc-t-head", bold: true })));
         const say = r.done ? (r.me > r.they ? "YOU WIN THE GAME!" : "THEY WIN THE GAME") : r.next ? "THE NEXT ONE'S READY" : "YOUR TURN COMES WHEN THEY'VE PLAYED";
         body.append(card(text(say, w),
-          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, next); })] : []),
+          ...(r.next ? [wide("Next round", () => { chose = true; shut?.(); later(200, () => channel([page], [page], next)); })] : []),
           wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
       }, null, () => { if (!chose) later(200, toTitle); });
     },
