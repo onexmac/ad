@@ -269,36 +269,26 @@ export const LOOK = cubes;
  * drawn in by that gap (harmonics: the same centre, R − P), its rows running out to that curve, its stairs the
  * outline, its bevels following them in.
  */
-export function iconSvg() {
+export function iconSvg(round = false) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
-  const N = 60, P = 4, R = N * 0.2237 - P + 0.6, k = SHADES.gold, tone = tones(k) as Record<string, string>;
-  const inMask = (x: number, y: number) => {
-    if (x < P || y < P || x >= N - P || y >= N - P) return false;
-    const cx = Math.min(Math.max(x + 0.5, P + R), N - P - R), cy = Math.min(Math.max(y + 0.5, P + R), N - P - R);
-    return Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= R - 0.5;
-  };
-  // each row as a cube's (the readout's, its flat front stretched to the height), laid between that row's ends on the
-  // curve: its edge pixels at the ends, without the cube's own little cut corners, which the curve takes over
-  const ROWS = [...ROWS_B.slice(0, 7), ...Array.from({ length: N - 2 * P - 18 + 9 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
-  const pad = Array.from({ length: P }, () => ["", "", ""]);
-  const grid = [...pad, ...ROWS, ...pad].map(([l, m, r], y) => {
-    if (y < P || y >= N - P) return ".".repeat(N);
-    let xl = 0; while (xl < N && !inMask(xl, y)) xl++;
-    // (along the curve, only the outline: the bevels' little lights there left stray pixels in the stairs)
-    const curved = xl > P, xr = N - 1 - xl, L = curved ? "D" : l.replace(/^\.+/, ""), Rr = curved ? "D" : r.replace(/\.+$/, "");
-    return ".".repeat(xl) + L + m.repeat(Math.max(0, xr - xl + 1 - L.length - Rr.length)) + Rr + ".".repeat(xl);
-  });
-  // a pixel with the outside next to it (past the curve or the icon's edge) is the outline, so the stairs are drawn
-  const out = (x: number, y: number) => !inMask(x, y) || grid[y][x] === ".";
-  let body = `<rect width="${N}" height="${N}" fill="#15161c"/>`;
-  for (let y = 0; y < N; y++) body += runs(N, y, (x) => {
-    if (out(x, y)) return "";
-    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => out(x + dx, y + dy));
-    return tone[edge ? "D" : grid[y][x]];
-  });
-  body += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P);
-  return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
+  // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
+  // (Marcos, 19 Dec: "remove the outer pixel border of the iOS icon. Let's do that part vector"). Inside, pixels: its
+  // top in light, the line where the top meets the front, the front, his face. round: the same curve drawn here, for
+  // the icons no one masks (icon.png).
+  const N = 60, P = 4, k = SHADES.gold;
+  const band = (y: number) => (y < 4 ? k.L : y === 4 ? k.H : k.M);
+  let pix = "";
+  for (let y = 0; y < N; y++) if (y === 0 || band(y) !== band(y - 1)) {
+    let h = 1; while (y + h < N && band(y + h) === band(y)) h++;
+    pix += `<rect y="${y}" width="${N}" height="${h}" fill="${band(y)}"/>`;
+  }
+  pix += rects(lowFace("happy", N - 2 * P, N - 2 * P, 2), { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H }, P, P);
+  const R = +(N * 0.2237).toFixed(3);
+  const body = round
+    ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${R}"/></clipPath><g clip-path="url(#sc-icon-r)" shape-rendering="crispEdges">${pix}</g>`
+    : `<g shape-rendering="crispEdges">${pix}</g>`;
+  return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
 
 /** Flip, as a cubo (Marcos, 19 Dec: "instead of the flip button a cubo, on tap the boards flip and the cubo gets upside

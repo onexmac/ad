@@ -17,19 +17,21 @@ const OUT = path.resolve(process.argv[2] ?? ".labs/sr-cubo");
 const require = createRequire(import.meta.url);
 const bundled = await build({ entryPoints: [path.join(ROOT, "lib/sr-cubo/skins.ts")], bundle: true, format: "esm", write: false, platform: "node" });
 const { iconSvg } = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
-const svg = iconSvg();
+// (apple-icon goes to iOS square, to its own mask; icon.png, which no one masks, has the curve drawn in, in vector)
+const svg = iconSvg(), round = iconSvg(true);
 await fs.mkdir(OUT, { recursive: true });
 await fs.writeFile(path.join(OUT, "icon.svg"), svg);
+await fs.writeFile(path.join(OUT, "icon-round.svg"), round);
 
 const { chromium } = require("playwright");
 const b = await chromium.launch();
 const p = await b.newPage();
 const ROUTE = path.join(ROOT, "app/(sr-cubo)/kit/sr-cubo");
-for (const [file, size] of [[path.join(OUT, "icon-1020.png"), 1020], [path.join(OUT, "apple-icon.png"), 180],
-  [path.join(ROUTE, "icon.png"), 480], [path.join(ROUTE, "apple-icon.png"), 180]]) {
+for (const [file, size, art] of [[path.join(OUT, "icon-1020.png"), 1020, svg], [path.join(OUT, "apple-icon.png"), 180, svg],
+  [path.join(ROUTE, "icon.png"), 480, round], [path.join(ROUTE, "apple-icon.png"), 180, svg]]) {
   await p.setViewportSize({ width: size, height: size });
-  await p.setContent(`<style>html,body{margin:0}svg{display:block;width:${size}px;height:${size}px;image-rendering:pixelated}</style>${svg}`);
-  await p.screenshot({ path: file });
+  await p.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${art}`);
+  await p.screenshot({ path: file, omitBackground: true });
 }
 await b.close();
 

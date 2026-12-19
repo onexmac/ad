@@ -54,6 +54,18 @@ From the lab, before the first push:
   allowing me to slide").
 - **0.4.6** The icon is drawn on a grid that divides the phone's pixels exactly (60 for 180), and only its outline
   follows the curve ("The cube icon looks ragged").
+- **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
+  rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.7.0 · 2026-12-19 11:30
+
+**Claude:** The icon took off its pixel belt. The cubo now fills the whole tile and iOS rounds the corners with its own smooth curve; only the face and the top's light stay in pixels.
+
+Asked by Marcos, 19 Dec: "Let's remove the outer pixel border of the iOS icon. Let's do that part vector".
+
+- No dark outline and no pixel stairs round the cubo, and no dark margin: the honey runs to the icon's edges, so the curve you see is iOS's own mask, in vector.
+- Inside, pixels as before: the top in light honey, the white line where the top meets the front, the front, his happy face, where it was.
+- icon.png (for the places that don't mask an icon) has the same curve drawn in, in vector, its corners clear.
 
 ## 0.6.9 · 2026-12-19 11:18
 
