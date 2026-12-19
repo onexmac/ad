@@ -366,7 +366,7 @@ export function merge(b0: Book, keep: string, who: string): Book {
   const kept = versionOf(b, keep);
   const others = b.versions.filter((v) => !v.archived && v.id !== keep);
   const versions = b.versions.map((v) => (others.includes(v) ? { ...v, archived: { t: Date.now(), why: "merged" as const } } : v));
-  let chain = append(b.chain, { t: Date.now(), who, why: "merged", src: "Cal35", note: `${others.map((v) => v.tag).join(", ") || "nada"} → ${kept.tag}` });
+  let chain = append(b.chain, { t: Date.now(), who, why: "merged", src: "Cal35", note: `${others.map((v) => v.tag).join(", ") || "nada"} unidas en ${kept.tag}` });
   chain = append(chain, { t: Date.now(), who, why: "defaulted", src: "Cal35", note: kept.tag });
   return { ...b, versions, current: keep, chain };
 }

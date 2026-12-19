@@ -43,7 +43,7 @@ export function Versions({ st, done }: { st: BookState; done?: () => void }) {
               {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, true)}</div>}
               <div className="cal-entry-meta">{e.who} · {e.src}{e.ref ? ` · ${e.ref}` : ""}</div>
               {e.note && <div className="cal-entry-q">{e.note}</div>}
-              <div className="cal-entry-seal">#{e.seal.slice(0, 8)} ← #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
+              <div className="cal-entry-seal">#{e.seal.slice(0, 8)} <To back /> #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
             </div>
           ))}
         </div>
@@ -167,8 +167,8 @@ export function Tools({ st, compact }: { st: BookState; compact?: boolean }) {
       <section>
         <h4>Orden y categorías{s ? ` · columna ${colName(s.c)}` : ""}</h4>
         <div className="sh-seg">
-          <button disabled={!s} onClick={() => st.sort(1)}>A → Z</button>
-          <button disabled={!s} onClick={() => st.sort(-1)}>Z → A</button>
+          <button disabled={!s} onClick={() => st.sort(1)}>A <To /> Z</button>
+          <button disabled={!s} onClick={() => st.sort(-1)}>Z <To /> A</button>
           <button className={t.cat !== undefined && t.cat === s?.c ? "on" : ""} disabled={!s} onClick={() => st.group(!(t.cat !== undefined && t.cat === s?.c))}>Agrupar</button>
         </div>
       </section>
@@ -213,5 +213,14 @@ export function Instant({ st }: { st: BookState }) {
     <div className="sh-instant">
       {items.map(([k, v]) => <span key={k}><small>{k}</small>{v}</span>)}
     </div>
+  );
+}
+
+/** An arrow drawn, never the character: iOS turns ← and → into emoji. Square caps, mitred joins. */
+function To({ back }: { back?: boolean }) {
+  return (
+    <svg className="sh-to" width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" strokeLinejoin="miter" aria-hidden style={back ? { transform: "scaleX(-1)" } : undefined}>
+      <path d="M1 5h9M6.5 1.5 10 5l-3.5 3.5" />
+    </svg>
   );
 }

@@ -195,3 +195,4 @@
 
 /* the canvas under the sheet: laid out still (its lines keep their measured widths, its scroll its place), unseen */
 .cal-scroll.away { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.sh-to { display: inline-block; vertical-align: -1px; margin: 0 2px; }
