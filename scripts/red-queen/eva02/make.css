@@ -1,6 +1,7 @@
 /* eva02, the puzzle maker: the tall tray (8×4 and its ledge) over the game's own felt, the picker in the game's bar.
    Everything not here is the game's (style.css): tokens, the tray, the sprites and how they hang from their foot. */
-.mk .stage{padding:10px 0 var(--pad-b,150px);place-items:start center}
+.mk #play{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mk .stage{padding:10px 0 24px;place-items:start center;flex:none}
 .mk .board-shell{width:var(--s,300px)}
 .mk-board{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr))}
 .mk .cell{cursor:pointer;background:none;border:0}

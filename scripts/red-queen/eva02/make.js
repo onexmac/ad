@@ -10,17 +10,17 @@ import tall from './tall/tall.js';
 import {haptic} from './haptic.js';
 
 const $ = (id) => document.getElementById(id);
-const rs = $('rs'), board = $('board'), shell = $('shell'), stage = $('stage'), bar = $('bar'), picks = $('picks');
+const rs = $('rs'), board = $('board'), shell = $('shell'), stage = $('stage'), picks = $('picks');   // the picker is out for now (Marcos, 19 Dec: "Remove the picker"): its code stays for when it comes back
 for (const [k, v] of Object.entries({...sprite.css, ...tall.css})) rs.style.setProperty('--' + k, v);
 $('trayLight').src = 'tall/light.webp'; $('trayDark').srcset = 'tall/dark.webp';
 
 const W = 4, H = 9, N = W * H, LEDGE = W * (H - 1);   // eight rows of the field, then the ledge (rank 1)
 const sq = (i) => 'abcd'[i % W] + (H - Math.floor(i / W));
 // a piece's letter, as the game writes its boards, and its picture. Two players, a crowned queen each, on par (Marcos,
-// 19 Dec: "Let's try our og red queen and just swap the crown from white to black on each"): the game's red queen for
-// white (@), the same with an ebony bead for black (&); and black has pawns (p)
+// 19 Dec: "let's do the darker red queen and lighter red queen approach", after trying the game's crimson for both with
+// only the bead swapped): scarlet for white (@), garnet for black (&), the bead boxwood or ebony; and black has pawns (p)
 const P = {
-  '*': ['p', 'pawn', 'white'], '@': ['red-q', 'red queen', 'white'], R: ['r', 'rook', 'white'], B: ['b', 'bishop', 'white'],
+  '*': ['p', 'pawn', 'white'], '@': ['red-q-light', 'red queen', 'white'], R: ['r', 'rook', 'white'], B: ['b', 'bishop', 'white'],
   N: ['n', 'knight', 'white'], Q: ['q', 'queen', 'white'],
   p: ['black-p', 'pawn', 'black'], '&': ['black-red-q', 'red queen', 'black'], r: ['black-r', 'rook', 'black'], b: ['black-b', 'bishop', 'black'],
   n: ['black-n', 'knight', 'black'], q: ['black-q', 'queen', 'black'], '#': ['block', 'stone', 'stone'],
@@ -35,8 +35,8 @@ const KEY = 'rq-eva02';
 const blank = () => ({id: 's' + Date.now().toString(36), n: 1, cells: Array(N).fill('.'), goal: -1, updatedAt: 0});
 // the first look: Marcos's own first sketch (19 Dec), a short game's opening, his stand-in pawns on b8–d8 made black's
 // ("I didn't have options for a black pawn, so the ones above are the black pawns"). Only shown; nothing is saved until
-// something is placed.
-const first = () => {const s = blank(); ['rn&b', 'bppp', '....', '....', '....', '....', '....', 'B***', 'RN@B'].forEach((row, r) => [...row].forEach((t, c) => {s.cells[r * W + c] = t})); s.goal = sq2i('b1'); return s};
+// something is placed. No red square (Marcos, 19 Dec: "No red square").
+const first = () => {const s = blank(); ['rn&b', 'bppp', '....', '....', '....', '....', '....', 'B***', 'RN@B'].forEach((row, r) => [...row].forEach((t, c) => {s.cells[r * W + c] = t})); return s};
 function sq2i(s) {return (H - +s.slice(1)) * W + 'abcd'.indexOf(s[0])}
 let cur = load() || first(), dirty = false, list = [];
 function load() {try {const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s?.cells?.length === N ? s : null} catch {return null}}
@@ -50,7 +50,7 @@ function doc(s) {
   return {n: s.n, title: 'Sketch ' + s.n, cols: W, rows: H, ranks: 'a9..d2 the field (8 rows), a1..d1 the ledge',
     board: rows, goal: s.goal >= 0 ? sq(s.goal) : null, pieces,
     text: `White: ${by('white')}. Black: ${by('black')}. Stones: ${by('stone')}. Red square: ${s.goal >= 0 ? sq(s.goal) : 'none'}.`,
-    legend: '* white pawn, p black pawn, @ white red queen, & black red queen (ebony bead), RBNQ white, rbnq black, # stone, _ red square, . empty',
+    legend: '* white pawn, p black pawn, @ white red queen (scarlet), & black red queen (garnet), RBNQ white, rbnq black, # stone, _ red square, . empty',
     updatedAt: s.updatedAt};
 }
 
@@ -120,9 +120,9 @@ function put(i, t) {
 }
 
 // ---------- the picker ----------
-let tool = '*';
+let tool = picks ? '*' : null;
 const keys = {};
-for (const t of [...ROW1, ...ROW2]) {
+for (const t of picks ? [...ROW1, ...ROW2] : []) {
   const k = document.createElement('button'); k.type = 'button'; k.className = 'pick'; k.dataset.t = t;
   k.setAttribute('aria-label', t === 'goal' ? 'Red square' : t === 'erase' ? 'Erase' : `${P[t][2]} ${P[t][1]}`);
   k.innerHTML = (t === 'erase' ? '<svg class="ic" viewBox="0 0 24 24"><path d="M9 20h10"/><path d="M15.5 4.5l4 4-9.5 9.5H6l-2-2L15.5 4.5z"/><path d="M10 10l4 4"/></svg>'
@@ -130,7 +130,7 @@ for (const t of [...ROW1, ...ROW2]) {
   picks.append(k); keys[t] = k;
 }
 const choose = (t) => {tool = t; for (const [x, k] of Object.entries(keys)) k.setAttribute('aria-pressed', x === t)};
-choose(tool);
+if (picks) choose(tool);
 
 // ---------- touch: a tap, or a piece carried ----------
 let g = null;
@@ -164,7 +164,7 @@ function end(e) {
   const s = g; g = null;
   if (s.over >= 0) cellsEl[s.over]?.classList.remove('over');
   if (!s.held) {   // a tap
-    if (s.src === 'pick') {choose(s.t); haptic(6)} else put(s.from, tool);
+    if (s.src === 'pick') {choose(s.t); haptic(6)} else if (tool) put(s.from, tool);
     return;
   }
   s.held.remove();
@@ -181,7 +181,7 @@ function end(e) {
   paint(); if (to >= 0 && s.t !== 'goal') land(to); tock(to >= 0 ? 1 : 0); haptic(8); changed();
 }
 addEventListener('pointerup', end); addEventListener('pointercancel', end);
-board.addEventListener('contextmenu', (e) => e.preventDefault()); picks.addEventListener('contextmenu', (e) => e.preventDefault());
+board.addEventListener('contextmenu', (e) => e.preventDefault()); picks?.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ---------- a wooden tock, quiet ----------
 let ac = null;
@@ -228,11 +228,13 @@ sheet.addEventListener('click', (e) => {if (e.target === sheet) closeList()});
   inner.addEventListener('pointerup', up); inner.addEventListener('pointercancel', up);
 }
 
-// ---------- the tray fills what the header and the picker leave ----------
+// ---------- the tray at the puzzle board's zoom (Marcos, 19 Dec: "can we make the board the same zoom size as the puzzle
+// board?"): the game sizes its tray as style.css's .board-shell does, so a square here is the size a square is there;
+// the tall tray is the same squares, twice as many rows. Taller than the screen, the view scrolls ----------
 function fit() {
-  const st = stage.getBoundingClientRect(), b = bar.getBoundingClientRect(), ar = +tall.css['tray-ar'];
-  const h = b.top - st.top - 18, w = st.width;
-  shell.style.setProperty('--s', Math.max(160, Math.min(w, h * ar, 520)) + 'px');
+  const v = innerWidth, h = document.documentElement.clientHeight, game = {ar: .97543, fw: .83721};   // the 4×4 tray (sprites.js)
+  const gameS = Math.min(v - 24, (h - 300) * game.ar, 460), square = gameS * game.fw / 4;
+  shell.style.setProperty('--s', square * 4 / (parseFloat(tall.css.fw) / 100) + 'px');
 }
 new ResizeObserver(fit).observe(stage); addEventListener('resize', fit);
 paint(true); fit();
