@@ -17,7 +17,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS, ring, stairs } from "./pix";
 import { buzz, feel } from "./prefs";
-import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
+import { blockKeySvg, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
 import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
@@ -513,16 +513,22 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const text = (t: string, maxW: number) => pixText(t, { cls: "sc-t-ink", maxW });
   const row = (...kids: HTMLElement[]) => { const r = el("div", "sc-row"); r.append(...kids); return r; };
   const wide = (t: string, act: () => void) => { const k = honeyKey(pixText(t, { cls: "sc-t-key", face: "big", bold: true, shadow: false }), t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
-  // two keys, one lit: On and Off
-  function toggle(get: () => boolean, set: (on: boolean) => void) {
-    const keys = el("div", "sc-toggle");
-    const on = honeyKey("On", "On", "sc-tog"), off = honeyKey("Off", "Off", "sc-tog");
-    const show = () => { on.wrap.classList.toggle("sc-dim", !get()); off.wrap.classList.toggle("sc-dim", get()); };
-    on.key.addEventListener("click", () => { set(true); show(); buzz.select(); clack(1.2, true); });
-    off.key.addEventListener("click", () => { set(false); show(); buzz.select(); });
+  // one key, a block: honey and ON when on, dark and OFF when off; a tap turns it (Marcos, 19 Dec: "On/off is a single
+  // button in the ui, use our block visual approach but for the buttons, on lighter, off dark")
+  function toggle(get: () => boolean, set: (on: boolean) => void, aria: string) {
+    const wrap = el("span", "sc-keyw sc-blk"), key = el("button", "sc-key"), art = el("span", "sc-blk-art"), word = el("span", "sc-blk-word");
+    key.append(art, word); wrap.append(key);
+    const show = () => {
+      const v = get();
+      wrap.classList.toggle("sc-on", v);
+      art.innerHTML = blockKeySvg(28, v);
+      word.replaceChildren(pixText(v ? "ON" : "OFF", { cls: "sc-t-key", bold: true, shadow: false }));
+      key.setAttribute("aria-pressed", String(v));
+    };
+    key.setAttribute("aria-label", aria);
+    key.addEventListener("click", () => { const v = !get(); set(v); show(); buzz.select(); if (v) clack(1.2, true); });
     show();
-    keys.append(on.wrap, off.wrap);
-    return keys;
+    return wrap;
   }
 
   function pause(from: HTMLElement) {
@@ -597,12 +603,12 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       body.append(card(wide("How to play", () => { shut?.(); later(220, () => game.tour()); })));
       body.append(label("Sound"));
       body.append(card(
-        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
-        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); })),
+        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }, "Clacks")),
+        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); }, "Music")),
       ));
       if (lab.bench) jukebox(body, w);
       body.append(label("Haptics"));
-      body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }))));
+      body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }, "Taps"))));
     }, from);
   }
   // time's up: the score and the best, again or back to the title (closing it is the title too)

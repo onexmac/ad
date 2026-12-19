@@ -286,6 +286,15 @@ html, body { margin: 0; background: #000; }
 .sc-toggle { display: flex; flex: none; gap: calc(var(--u) * 2); }
 .sc-card > .sc-toggle { justify-content: flex-end; }
 .sc-b .sc-tog .sc-key { padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 3); }
+/* On/Off: one key, one of the game's blocks, its word on its front; pressed, it sinks a pixel as a key does */
+.sc-blk { flex: none; }
+.sc-blk::before { display: none; }
+.sc-b .sc-blk .sc-key { position: relative; padding: 0; background: none; }
+.sc-blk-art { display: block; width: calc(var(--u) * 28); height: calc(var(--u) * 18); }
+.sc-blk-art svg { display: block; width: 100%; height: 100%; }
+.sc-blk-word { position: absolute; left: 0; right: 0; top: calc(var(--u) * 5); bottom: calc(var(--u) * 2); display: flex; align-items: center; justify-content: center; }
+.sc-pop .sc-blk .sc-tx { --tf: var(--pp-ink); --ts: transparent; }
+.sc-pop .sc-blk:not(.sc-on) .sc-tx { --tf: var(--pp-grey); }
 .sc-wide, .sc-wide .sc-key { display: flex; width: 100%; }
 /* the menus' keys blown up (Marcos, 18 Dec: "the height bigger buttons … same design but a bit more margin, and blown up
    the buttons"): tall, their words in the big letters */
