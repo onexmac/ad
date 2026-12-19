@@ -57,8 +57,23 @@ From the lab, before the first push:
 - **0.7.3** Flip swaps the boards; "keep their size" never meant keep their places. And whatever scales a panel
   scales it about its own middle, with its place set apart from the scale, or a shrink drifts to one side ("flip flips
   the truck with the warehouse, what happened here?", "Why the trucks shrinks into one side? Center dude").
+- **0.7.5** A drag is never a tap to iOS: sound opens only on a tap, so a screen that starts with a drag (the
+  tutorial, its Skip slider) must ask for a tap first, and play something silent inside it ("There's no sound in the
+  tutorial, everywhere else yes").
 - **0.7.0** The icon's outer curve is vector, never pixel stairs: the cubo runs to the icon's edges and iOS's own mask
   rounds it; only what's inside is pixels ("remove the outer pixel border of the iOS icon. Let's do that part vector").
+
+## 0.7.5 · 2026-12-19 13:16
+
+**Claude:** The tutorial now knocks before it talks. iPhones keep the speaker shut until you tap, and our lesson opened with a drag, which iOS doesn't count. So it opens on TAP TO START, and the first clack rings out on that tap.
+
+Bug reported by Marcos, 19 Dec: "There's no sound in the tutorial, everywhere else yes".
+
+- Cause: iOS opens web audio only on a tap. The tutorial opened with drags and the Skip slider, so the audio stayed shut the whole lesson; everywhere else something is tapped first (SOLO, a key), so the sound was already on.
+- On a first visit with the sound still shut, the tutorial opens on "TAP TO START / AND THE SOUND COMES ON". One tap opens the audio, a clack answers, and the lesson goes on to "DRAG A LINE" as before. A drag doesn't pass it. If the sound is already on, the step is skipped.
+- That tap also plays a moment of silence through the speaker: some iOS builds open the audio only once something has played inside a touch.
+- Don't: count on a drag or a slider to wake the sound; any screen that starts with one asks for a tap first.
+- If it is still quiet, the phone's silent switch is on: web audio follows it.
 
 ## 0.7.4 · 2026-12-19 12:51
 
