@@ -78,10 +78,24 @@ export interface Proof {
   siblings: Fingerprint[];
   block: Block;
   /**
-   * For a routine event: the events after it in its stream, up to the key moment that signed for it, and that
-   * signer's public key. Absent while no key moment has come after it.
+   * For a routine event: the events after it in its stream, up to the key moment that signed for it, that signer's
+   * public key, and where that key moment sits (its block, checked against the door's seal like the event's own).
+   * Absent while no key moment has come after it.
    */
-  vouch?: { events: Proof["event"][]; key: Uint8Array };
+  vouch?: { events: Proof["event"][]; key: Uint8Array; placed: Placement };
+  /**
+   * When a device signed (the event, or the key moment that vouches for it): the door's enrolment of that key and
+   * where it sits, sealed before the signature it backs. Absent when the door signed, or nothing was signed yet.
+   */
+  enrolled?: { event: Proof["event"]; placed: Placement };
+}
+
+/** Where an event sits: its block, its place among the block's leaves, and the path up to the block's root. */
+export interface Placement {
+  index: number;
+  size: number;
+  siblings: Fingerprint[];
+  block: Block;
 }
 
 export interface Break {
@@ -172,6 +186,8 @@ export class Babychain {
 
   /** Enrolls a device's key, so events it signs are accepted. The enrolment is an event the door signs. */
   async enroll(device: Signer, label: string): Promise<Receipt> {
+    const held = this.keys.get(device.id);
+    if (held && !equal(held, device.publicKey)) throw new Error(`babychain: key id ${device.id} is already another key's`);
     const r = await this.writeDoor({ stream: "keys", kind: "key.enrolled", body: { key: device.publicKey, label } });
     this.keys.set(device.id, device.publicKey);
     return r;
@@ -180,6 +196,8 @@ export class Babychain {
   /** Appends an event from `device`, signed by it if the draft is a key moment. */
   append(device: Signer, draft: Draft): Promise<Receipt> {
     if (!this.keys.has(device.id)) return Promise.reject(new Error(`babychain: key ${device.id} is not enrolled`));
+    // the chain's own streams and kinds are the door's: a device can't write a genesis or enroll a key
+    if (RESERVED_STREAMS.has(draft.stream) || RESERVED_KINDS.has(draft.kind)) return Promise.reject(new Error(`babychain: ${draft.stream} / ${draft.kind} is written by the door only`));
     return this.write(device, draft);
   }
 
@@ -204,6 +222,7 @@ export class Babychain {
     const draft = { stream: d.stream, seq, at: this.clock(), actor: signer.id, kind: d.kind, v: 1, body, links, prev: seq ? stream[seq - 1].fp : ZERO };
     const fp = eventFingerprint(draft);
     const sig = sign ? await signer.sign(fp) : new Uint8Array(0);
+    if (sign && sig.length !== 64) throw new Error(`babychain: a signature is 64 bytes (P-256, r ‖ s), got ${sig.length}`);
     const event: Event = { ...draft, fp, sig, block: -1, index: this.open.length };
     stream.push(event);
     this.streams.set(d.stream, stream);
@@ -229,7 +248,9 @@ export class Babychain {
     const height = this.blocks.length;
     const header: BlockHeader = { height, at: this.clock(), prev: height ? this.blocks[height - 1].fp : ZERO, root: merkle.root(this.open.map(leafOf)), count: this.open.length, state: EMPTY_STATE };
     const fp = blockFingerprint(header);
-    const block: Block = { ...header, fp, seal: await this.door.sign(fp) };
+    const seal = await this.door.sign(fp);
+    if (seal.length !== 64) throw new Error(`babychain: a seal is 64 bytes (P-256, r ‖ s), got ${seal.length}`);
+    const block: Block = { ...header, fp, seal };
     this.open.forEach((e, i) => {
       e.block = height;
       e.index = i;
@@ -303,12 +324,26 @@ export class Babychain {
     const e = this.get(fp);
     if (!e) throw new Error("babychain: no such event");
     if (e.block < 0) throw new Error("babychain: its block is still open");
-    const members = this.byBlock().get(e.block)!;
-    const proof: Proof = { event: bare(e), key: this.keys.get(e.actor)!, index: e.index, size: members.length, siblings: merkle.path(members.map(leafOf), e.index), block: this.blocks[e.block] };
-    if (!isKeyMoment(e)) {
+    const groups = this.byBlock();
+    const place = (x: Event): Placement => {
+      const members = groups.get(x.block)!;
+      return { index: x.index, size: members.length, siblings: merkle.path(members.map(leafOf), x.index), block: this.blocks[x.block] };
+    };
+    const proof: Proof = { event: bare(e), key: this.keys.get(e.actor)!, ...place(e) };
+    let signer: Event | undefined = isKeyMoment(e) ? e : undefined;
+    if (!signer) {
       const after = this.streams.get(e.stream)!.slice(e.seq + 1);
       const at = after.findIndex(isKeyMoment);
-      if (at >= 0) proof.vouch = { events: after.slice(0, at + 1).map(bare), key: this.keys.get(after[at].actor)! };
+      // a key moment still in the open block can't vouch yet: it has no seal to show
+      if (at >= 0 && after[at].block >= 0) {
+        signer = after[at];
+        proof.vouch = { events: after.slice(0, at + 1).map(bare), key: this.keys.get(signer.actor)!, placed: place(signer) };
+      }
+    }
+    if (signer && signer.actor !== this.door.id) {
+      const key = this.keys.get(signer.actor)!;
+      const enrolment = this.streams.get("keys")?.find((k) => k.kind === "key.enrolled" && k.actor === this.door.id && k.body.key instanceof Uint8Array && equal(k.body.key, key));
+      if (enrolment && enrolment.block >= 0) proof.enrolled = { event: bare(enrolment), placed: place(enrolment) };
     }
     return proof;
   }
@@ -348,7 +383,7 @@ export class Babychain {
    * block fingerprint, kept somewhere the operators don't control), it also says whether this is the Babychain
    * those anchors name.
    */
-  async verify(anchors: Map<number, string> = new Map()): Promise<Report> {
+  async verify(anchors: Map<number, string> = new Map(), expectDoor?: Uint8Array): Promise<Report> {
     const breaks: Break[] = [];
     const keys = new Map<string, Uint8Array>();
     const last = new Map<string, Event>();
@@ -374,22 +409,39 @@ export class Babychain {
         if (e.seq !== (before ? before.seq + 1 : 0)) breaks.push({ where: "event", height: h, ref, what: "its place in its stream is out of order" });
         if (!equal(e.prev, before ? before.fp : ZERO)) breaks.push({ where: "event", height: h, ref, what: "it doesn't link to the event before it" });
         for (const l of e.links) if (!seen.has(hex(l))) breaks.push({ where: "event", height: h, ref, what: "it links to something that isn't earlier in the chain" });
-        if (e.kind === "genesis" && h === 0 && e.body.door instanceof Uint8Array) {
-          doorKey = e.body.door;
-          keys.set(idOf(doorKey), doorKey);
-        }
+        // the genesis is the chain's first event and nowhere else: it names the door
+        const first = h === 0 && e === members[0];
+        if (first) {
+          if (e.kind === "genesis" && e.stream === "babychain" && e.body.door instanceof Uint8Array) {
+            doorKey = e.body.door;
+            keys.set(idOf(doorKey), doorKey);
+            if (expectDoor && !equal(doorKey, expectDoor)) breaks.push({ where: "event", height: h, ref, what: "its door isn't the one expected: this is a different Babychain" });
+          } else breaks.push({ where: "event", height: h, ref, what: "the chain doesn't open with its genesis" });
+        } else if (e.kind === "genesis") breaks.push({ where: "event", height: h, ref, what: "a second genesis" });
         const key = keys.get(e.actor);
+        let signed = false;
         if (isKeyMoment(e)) {
           signatures++;
           keyMoments++;
           tail.set(e.stream, 0);
           // a key moment's fingerprint covers everything before it in its stream: an edit back there breaks this
-          if (!key || !(await verifySignature(key, fp, e.sig))) breaks.push({ where: "event", height: h, ref, what: key ? "its signature doesn't match" : "it's signed by a key that wasn't enrolled" });
+          signed = !!key && (await verifySignature(key, fp, e.sig));
+          if (!signed) breaks.push({ where: "event", height: h, ref, what: key ? "its signature doesn't match" : "it's signed by a key that wasn't enrolled" });
         } else {
           tail.set(e.stream, (tail.get(e.stream) ?? 0) + 1);
           if (!key) breaks.push({ where: "event", height: h, ref, what: "it names a key that wasn't enrolled" });
         }
-        if (e.kind === "key.enrolled" && doorKey && e.actor === idOf(doorKey) && e.body.key instanceof Uint8Array) keys.set(idOf(e.body.key), e.body.key);
+        // only the door enrolls, and only with its signature; a key whose id another key already holds is refused
+        const door = doorKey ? idOf(doorKey) : "";
+        if (RESERVED_STREAMS.has(e.stream) || RESERVED_KINDS.has(e.kind)) {
+          if (e.actor !== door) breaks.push({ where: "event", height: h, ref, what: "a device wrote where only the door writes" });
+        }
+        if (e.kind === "key.enrolled" && e.actor === door) {
+          const k = e.body.key;
+          if (!signed || e.stream !== "keys" || !(k instanceof Uint8Array)) breaks.push({ where: "event", height: h, ref, what: "an enrolment the door didn't sign" });
+          else if (keys.has(idOf(k)) && !equal(keys.get(idOf(k))!, k)) breaks.push({ where: "event", height: h, ref, what: "it enrolls a key whose id another key already holds" });
+          else keys.set(idOf(k), k);
+        }
         last.set(e.stream, e);
         seen.add(hex(e.fp));
       }
@@ -409,40 +461,78 @@ export class Babychain {
   }
 }
 
+/** The chain's own streams and kinds: only the door writes them. */
+const RESERVED_STREAMS = new Set(["babychain", "keys"]);
+const RESERVED_KINDS = new Set(["genesis", "key.enrolled"]);
+
 const bare = (e: Event): Proof["event"] => ({ stream: e.stream, seq: e.seq, at: e.at, actor: e.actor, kind: e.kind, v: e.v, body: e.body, links: e.links, prev: e.prev, fp: e.fp, sig: e.sig });
 
-/** Step 2 of a proof: who stands behind the event. */
-async function vouched(p: Proof, fp: Fingerprint): Promise<{ step: string; ok: boolean }> {
-  if (isKeyMoment(p.event)) return { step: "the device that signed it is the one it names", ok: idOf(p.key) === p.event.actor && (await verifySignature(p.key, fp, p.event.sig)) };
-  if (!p.vouch?.events.length) return { step: "no key moment after it yet: until one comes, the door's seal stands for it", ok: true };
-  // walk forward: each event names the one before it, up to the key moment, whose signature covers them all
-  let prev = fp;
-  let ok = true;
-  for (const v of p.vouch.events) {
-    const vf = eventFingerprint(v);
-    ok &&= v.stream === p.event.stream && equal(v.prev, prev) && equal(vf, v.fp);
-    prev = vf;
-  }
-  const last = p.vouch.events[p.vouch.events.length - 1];
-  ok &&= isKeyMoment(last) && idOf(p.vouch.key) === last.actor && (await verifySignature(p.vouch.key, prev, last.sig));
-  return { step: `the key moment after it (#${last.seq}, ${last.kind}) signed for it and everything before it`, ok };
+/** Whether a leaf climbs to its block's root from where `at` puts it. */
+function climbs(fp: Fingerprint, sig: Uint8Array, at: Placement): boolean {
+  // the tree's shape comes from the sealed header, not from the proof: a size the block didn't commit to could move
+  // a real leaf to another place and still reach the root
+  const placed = at.size === at.block.count && Number.isInteger(at.index) && at.index >= 0 && at.index < at.size;
+  return placed && merkle.verifyPath(leafOf({ fp, sig }), at.index, at.size, at.siblings, at.block.root);
 }
+/** Whether a leaf sits where `at` says: on the path to its block's root, in a block the door sealed. */
+async function sealedIn(fp: Fingerprint, sig: Uint8Array, at: Placement, doorKey: Uint8Array): Promise<boolean> {
+  return climbs(fp, sig, at) && equal(blockFingerprint(at.block), at.block.fp) && (await verifySignature(doorKey, at.block.fp, at.block.seal));
+}
+const before = (a: Placement, b: Placement) => a.block.height < b.block.height || (a.block.height === b.block.height && a.index < b.index);
 
 /**
  * Checks a proof offline: the event's fingerprint from its contents, who stands behind it (its own signature on a
- * key moment, or the key moment after it), the path up to the block's root, the block's fingerprint from its header, and the door's seal on it.
+ * key moment, or the key moment after it, itself sealed), that the door enrolled that signer's key before it
+ * signed, its leaf, the path up to the block's root, the block's fingerprint from its header, and the door's seal
+ * on it. `doorKey` is the door's public key, known from the chain's genesis or from wherever the anchors are kept.
  */
 export async function verifyProof(p: Proof, doorKey: Uint8Array): Promise<{ ok: boolean; steps: { step: string; ok: boolean }[] }> {
   const fp = eventFingerprint(p.event);
-  // the tree's shape comes from the sealed header, not from the proof
-  const placed = p.size === p.block.count && Number.isInteger(p.index) && p.index >= 0 && p.index < p.size;
-  const steps = [
-    { step: "the event's contents give its fingerprint", ok: equal(fp, p.event.fp) },
-    await vouched(p, fp),
-    { step: "its leaf climbs to the block's root", ok: placed && merkle.verifyPath(leafOf({ fp, sig: p.event.sig }), p.index, p.size, p.siblings, p.block.root) },
+  const here: Placement = { index: p.index, size: p.size, siblings: p.siblings, block: p.block };
+  const steps = [{ step: "the event's contents give its fingerprint", ok: equal(fp, p.event.fp) }];
+  // who signed for it, and where that signature sits
+  let signer: { actor: string; key: Uint8Array; at: Placement } | null = null;
+  if (isKeyMoment(p.event)) {
+    steps.push({ step: "the device that signed it is the one it names", ok: idOf(p.key) === p.event.actor && (await verifySignature(p.key, fp, p.event.sig)) });
+    signer = { actor: p.event.actor, key: p.key, at: here };
+  } else if (!p.vouch?.events.length) {
+    steps.push({ step: "no key moment after it yet: until one comes, the door's seal stands for it", ok: true });
+  } else {
+    // walk forward: each event names the one before it, up to the key moment, whose signature covers them all
+    let prev = fp;
+    let ok = true;
+    for (const v of p.vouch.events) {
+      const vf = eventFingerprint(v);
+      ok &&= v.stream === p.event.stream && equal(v.prev, prev) && equal(vf, v.fp);
+      prev = vf;
+    }
+    const last = p.vouch.events[p.vouch.events.length - 1];
+    ok &&= isKeyMoment(last) && idOf(p.vouch.key) === last.actor && (await verifySignature(p.vouch.key, prev, last.sig));
+    // and that key moment is in the chain: sealed by the door, after the event it vouches for
+    ok &&= !!p.vouch.placed && before(here, p.vouch.placed) && (await sealedIn(prev, last.sig, p.vouch.placed, doorKey));
+    steps.push({ step: `the key moment after it (#${last.seq}, ${last.kind}) signed for it and everything before it, and is sealed`, ok });
+    signer = { actor: last.actor, key: p.vouch.key, at: p.vouch.placed };
+  }
+  // a device's signature counts only if the door enrolled its key, sealed before it signed
+  if (signer && signer.actor === idOf(doorKey)) {
+    steps.push({ step: "the door signed it itself", ok: equal(signer.key, doorKey) });
+  } else if (signer) {
+    const en = p.enrolled;
+    let ok = !!en && !!signer.at;
+    if (en && signer.at) {
+      const ef = eventFingerprint(en.event);
+      ok = equal(ef, en.event.fp) && en.event.stream === "keys" && en.event.kind === "key.enrolled" && en.event.actor === idOf(doorKey)
+        && en.event.body.key instanceof Uint8Array && equal(en.event.body.key, signer.key)
+        && isKeyMoment(en.event) && (await verifySignature(doorKey, ef, en.event.sig))
+        && before(en.placed, signer.at) && (await sealedIn(ef, en.event.sig, en.placed, doorKey));
+    }
+    steps.push({ step: "the door enrolled that device's key before it signed", ok });
+  }
+  steps.push(
+    { step: "its leaf climbs to the block's root", ok: climbs(fp, p.event.sig, here) },
     { step: "the block's header gives its fingerprint", ok: equal(blockFingerprint(p.block), p.block.fp) },
     { step: "the door sealed that block", ok: await verifySignature(doorKey, p.block.fp, p.block.seal) },
-  ];
+  );
   return { ok: steps.every((s) => s.ok), steps };
 }
 

@@ -65,7 +65,7 @@ export function mountDemo(root: HTMLElement): () => void {
       <div class="bc-read wide"><p class="bc-label">Most built on · what would break if it changed</p><p class="bc-read-v" data-r="strong">…</p></div>
     </div>
     <div class="bc-box bc-insp" hidden></div>
-    <h2 class="bc-h2" style="margin-top:26px">Try to fool it</h2>
+    <h2 class="bc-h2 bc-h2-gap">Try to fool it</h2>
     <p class="bc-p">Both attacks work on a copy, the way anyone with database access would get one. The original keeps running.</p>
     <div class="bc-keys">
       <button class="bc-key warn" type="button" data-k="edit" disabled>Edit a row</button>

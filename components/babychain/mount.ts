@@ -27,6 +27,16 @@ const FEATURES: [string, string][] = [
   ["The mesh: records name what they were built from", "Trace any number to its sources; old records get harder to change over time"],
   ["Missing records show: gaps in a stream's numbering", "A deleted event can't hide"],
 ];
+/** [where, what it gets from Babychain at its core] */
+const STACK: [string, string][] = [
+  ["Redis · hot", "Holds only each stream's head and the open block. A write checks one key, so thousands of streams append at once with no locks and little memory"],
+  ["Postgres · cold", "Takes whole sealed blocks, one transaction each: one disk sync for a hundred writes, into tables that only ever grow"],
+  ["Confirmed means kept", "A write is confirmed once its block is in Postgres, about 100 ms later. Redis is never the only copy of something a person was told is saved"],
+  ["Hand edits show", "An UPDATE in Postgres or a key changed in Redis no longer matches its fingerprint, and verify() names the block"],
+  ["Copies prove themselves", "A backup, a replica or a restore checks itself: replay its blocks, compare its head with the anchor. No need to trust where it came from"],
+  ["Redis can be lost", "It rebuilds from Postgres: each stream's head is its last event there. Nothing confirmed lived only in memory"],
+  ["Apps read plain SQL", "The tables apps read stay ordinary Postgres, with the tools and queries they already use. The chain sits under them, not in their way"],
+];
 const THREATS: [string, string, boolean?][] = [
   ["A row edited by hand in the database", "Fingerprints: verify() breaks at that block"],
   ["The chain rebuilt after an edit", "The key moments after it, the door's seals, the anchor"],
@@ -104,6 +114,15 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
     </section>
 
     <section class="bc-panel">
+      <p class="bc-label"><b>The stack</b> · Postgres and Redis</p>
+      <h2 class="bc-h2">Two ordinary databases, one rule at the core</h2>
+      <p class="bc-p">Babychain isn't a third database. It's the rule the two stores follow: Redis holds what's moving, Postgres holds what's settled, and Babychain decides what counts as written. Each gets something it can't give itself:</p>
+      <div class="bc-rows">
+        ${STACK.map(([a, b]) => `<div class="bc-row"><span>${a}</span><span>${b}</span></div>`).join("")}
+      </div>
+    </section>
+
+    <section class="bc-panel">
       <p class="bc-label"><b>Why</b> · not a blockchain</p>
       <h2 class="bc-h2">The useful half, made cheap</h2>
       <p class="bc-p">A blockchain's one real job is letting parties who don't trust each other agree on one history with no referee. Consensus is what makes rewriting the past impossible rather than merely visible, and it's where almost all the cost lives. With one owner, consensus is theatre: the owner could still rewrite everything, and you'd have a slow database.</p>
@@ -126,8 +145,8 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
 
     <section class="bc-panel">
       <p class="bc-label"><b>Numbers</b> · measured, not promised</p>
-      <div class="bc-reads" style="margin-top:12px">
-        ${NUMBERS.map(([v, u, what]) => `<div class="bc-read"><p class="bc-read-v">${v} <span class="bc-label">${u}</span></p><p class="bc-p" style="font-size:12px;margin-top:6px">${what}</p></div>`).join("")}
+      <div class="bc-reads bc-nums">
+        ${NUMBERS.map(([v, u, what]) => `<div class="bc-read"><p class="bc-big"><b>${v}</b><span>${u}</span></p><p class="bc-note">${what}</p></div>`).join("")}
       </div>
       <div class="bc-foot"><p class="bc-label">magi0s · ad/babychain</p><button class="bc-ver" type="button" aria-label="Changes">${opts.version ? `v${opts.version}` : ""}</button></div>
     </section>`;
@@ -138,7 +157,8 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
   const dia = page.querySelector(".bc-dia") as HTMLElement;
   const hint = page.querySelector(".bc-hint span") as HTMLElement;
   const ups = [...dia.querySelectorAll<HTMLElement>(".bc-up")];
-  const cubo = makeCubo(document, { u: 4 });
+  // a few of his blocks in signal green (Marcos, 18 Dec): the blocks that seal, among his blues
+  const cubo = makeCubo(document, { u: 4, tones: { "0,1": "leaf", "2,2": "leaf-pale" } });
   btn.appendChild(cubo.el);
   cubo.idle(true);
   let open = false;

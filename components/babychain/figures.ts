@@ -223,7 +223,7 @@ function proof(): Figure {
     n: "04",
     title: "Proof",
     svg: svg(214, "One event proves it belongs to its block with one sibling per level of the tree, then the header and the door's seal", body),
-    text: `<p class="bc-p">One event proves itself with a <b>sibling per level</b> of the tree (black), not the whole chain: ten fingerprints for a 1,000-event block. The check runs offline, anywhere, in five steps: the fingerprint, the device's signature, the climb to the root, the header, the door's seal.</p>`,
+    text: `<p class="bc-p">One event proves itself with a <b>sibling per level</b> of the tree (black), not the whole chain: ten fingerprints for a 1,000-event block. The check runs offline, anywhere: the fingerprint, who signed for it (its own signature, or the key moment after it, itself sealed), that the door enrolled that device's key before it signed, the climb to the root, the header, the door's seal.</p>`,
   };
 }
 
