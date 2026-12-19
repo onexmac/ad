@@ -434,7 +434,13 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   }
   const tvOn = (els: HTMLElement[], wait = 0) => { for (const e of els) e.style.visibility = "hidden"; later(wait, () => tv(els, true)); };
   const TV_OFF = TV_MS;
-  function toTitle(now = false) { game.quit(); title.hidden = false; title.style.opacity = now ? "1" : "0"; choose(3); if (!now) fade(title, 0, 1); }
+  // back to the title: the set goes off on the game and comes on with the title, its theme starting as it does. (The
+  // TV going off leaves what it turned off hidden: the title fading back in stayed hidden under it, so "Title screen"
+  // seemed to do nothing: Marcos, 19 Dec, "Tapping title screen in the menu doesn't take me there")
+  function toTitle(now = false) {
+    const show = () => { game.quit(); title.hidden = false; title.style.visibility = ""; title.style.opacity = "1"; choose(3); };
+    if (now) show(); else channel([page], [title], show);
+  }
 
   // ---- pop-ups
   const layer = el("div", "sc-layer");
