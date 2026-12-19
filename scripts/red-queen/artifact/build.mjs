@@ -24,6 +24,7 @@ let html = fs.readFileSync(path.join(src, "index.html"), "utf8");
 }
 if (kind !== "app") {
   html = html.replace("<title>Red Queen</title>", `<title>Red Queen · ${kind}</title>`);
+  html = html.replace('<html lang="en"', '<html lang="en" data-lab');   // Eva's key shows only in a lab (style.css)
   if (start) html = html.replace("<head>", `<head><script>window.RQ_START=${(+start - 1) | 0}</script>`);
 }
 fs.writeFileSync(path.join(out, "index.html"), html);

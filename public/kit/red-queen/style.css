@@ -48,6 +48,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .eva.busy svg{animation:eva-spin 1s linear infinite}
 @keyframes eva-spin{to{rotate:90deg}}
 .eva:disabled{opacity:.35}
+/* Eva lives only in the labs (Marcos, 19 Dec: "Remove the Eva button! That one lives only on eva01. Never on magi0s"):
+   a lab's build marks the page data-lab (scripts/red-queen/artifact/build.mjs); the app has no such mark, so no Eva */
+html:not([data-lab]) #eva{display:none}
 .cell.hint-from{box-shadow:inset 0 0 0 2px var(--gold)}
 .cell.hint-to{animation:hint-to 1.1s ease-in-out 3}
 @keyframes hint-to{0%,100%{box-shadow:inset 0 0 0 2px #e2b04a00}50%{box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 18px 2px #e2b04a66}}
