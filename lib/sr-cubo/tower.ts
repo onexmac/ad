@@ -28,7 +28,7 @@ import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
 import * as music from "./music";
-import { clack, wake } from "./sound";
+import { audio, clack, wake } from "./sound";
 import { mountTruck } from "./truck";
 import { api, keep, kept as games, rival, tally, type Game as NetGame } from "./net";
 
@@ -851,7 +851,22 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
     ui.tour(true); ui.tvOn();
-    ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER");
+    // with the sound still shut (the first visit), a tap first: iOS opens the sound on a tap, never on a drag, and the
+    // tutorial opens with drags (Marcos, 19 Dec: "There's no sound in the tutorial, everywhere else yes")
+    const a = audio();
+    if (a && a.state !== "running") {
+      tour = 0;
+      ui.coach("TAP TO START", "AND THE SOUND COMES ON");
+      let x = 0, y = 0;
+      const down = (e: PointerEvent) => { x = e.clientX; y = e.clientY; };
+      const up = (e: PointerEvent) => {
+        if (Math.hypot(e.clientX - x, e.clientY - y) > 12) return;
+        wake();
+        frame.removeEventListener("pointerdown", down, true); frame.removeEventListener("pointerup", up, true);
+        if (state === "tour" && tour === 0) { tour = 1; clack(1.3, steps); ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER"); }
+      };
+      frame.addEventListener("pointerdown", down, true); frame.addEventListener("pointerup", up, true);
+    } else ui.coach("DRAG A LINE", "IT FOLLOWS YOUR FINGER");
     mind();
   }
   // what the player just did: praised, and on to the next step once the praise has been read
