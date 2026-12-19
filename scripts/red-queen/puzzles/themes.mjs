@@ -4,7 +4,7 @@
 // themes of four puzzles and a mix of four, each chapter harder than the last (forced: the moves white needs against
 // black's best defence). A theme is a set of pieces and a thing the best line must do.
 // Pieces: white R B N Q, black r b n q, '#' stones, and rising blocks (rise: how many; a puzzle with blocks has no black).
-import {attackLines} from '../../../public/kit/red-queen/engine.js';
+import {attackLines, attacked, apply} from '../../../public/kit/red-queen/engine.js';
 const P = {n: 4, rows: 5, hero: 'P', forward: [0, -1]};
 // The ramp, moved up a step (Marcos, 19 Dec: "The first puzzle is perfect. After that in kinder let's crank up a bit the
 // difficulty ... second one adds white pieces and a jumping block, third white pieces and an enemy. Then the real kinder
@@ -41,6 +41,16 @@ export const has = {
   // one of your pieces stands where black can take it from the start, and the win leaves it there or uses it anyway
   // what the careless win (a fastest move every turn) gives away against the best one, in points
   stake: (r, k) => r.stake >= k,
+  // the motifs of the Bobby Fischer chapter (Marcos, 19 Dec: "add some where it feels or arranges like chess puzzles ...
+  // snippets of grand master games"): each theme carries the idea of the game it is named for
+  // the queen given up on the way to the win (Byrne–Fischer, New York 1956: 17...Be6!!, the queen left to be taken)
+  queenGiven: r => r.boards[0].includes('Q') && !r.boards.at(-1).includes('Q'),
+  // a piece put where black can take it, not a capture (Fischer–Benko, 1963: 19.Rf6!!)
+  offer: r => by(r, (t, v, a, b, k) => /[RBNQ]/.test(t) && v === '.' && attacked(apply(r.boards[k], a, b, P), P, b)).length > 0,
+  // a pawn given so another crowns (Reykjavík, 1972: the pawns that decided the match)
+  pawnGiven: r => {const c = b => [...b].filter(t => t === '*' || t === '@').length; return c(r.boards[0]) - c(r.boards.at(-1)) >= 2},
+  // squeezed: black can only wait, twice or more, while white closes in (the 1971 Candidates, 6–0 and 6–0)
+  squeeze: r => r.line.filter(([a, b], k) => r.boards[k + 1] === apply(r.boards[k], a, b, P)).length >= 2,
   hanging: r => attackLines(r.boards[0], P).some(l => /[RBNQ]/.test(r.boards[0][l.squares.at(-1)])),
 };
 const W = (...a) => a, none = [];
@@ -51,17 +61,17 @@ export const THEMES = [
   // closes on a long way home, and the chapter goes on with what School was
   {id: 'first-steps', name: 'First steps', es: 'Primeros pasos', ch: 0, intro: 0, w: none, b: none, stones: [1, 4], ok: r => r.forced >= 5},
   {id: 'first-block', name: 'First steps', es: 'Primeros pasos', ch: 0, intro: 1, w: () => pick([['N'], ['B'], ['R'], ['N', 'B'], ['R', 'N'], ['R', 'B']]), b: none, stones: [0, 2], rise: [1, 1], needRise: true, F: [6, 9], ok: r => has.helpers(r)},
-  {id: 'first-enemy', name: 'First steps', es: 'Primeros pasos', ch: 0, intro: 2, w: () => pick([['N'], ['B'], ['R'], ['N', 'B'], ['R', 'N'], ['R', 'B']]), b: () => [pick(['b', 'r', 'n'])], stones: [0, 2], F: [6, 10], ok: r => has.helpers(r)},
+  {id: 'first-enemy', food: true, bite: true, name: 'First steps', es: 'Primeros pasos', ch: 0, intro: 2, w: () => pick([['N'], ['B'], ['R'], ['N', 'B'], ['R', 'N'], ['R', 'B']]), b: () => [pick(['b', 'r', 'n'])], stones: [0, 2], F: [6, 10], ok: r => has.helpers(r)},
   {id: 'double-step', name: 'Double step', es: 'Doble paso', ch: -1, w: () => pick([[], [], ['R'], ['B'], ['N']]), b: () => [pick(['b', 'r', 'n'])], stones: [0, 2], ok: r => has.dbl(r)},
   {id: 'make-way', name: 'Make way', es: 'Abran paso', ch: -1, w: () => pick([['N'], ['B'], ['R'], ['N', 'B']]), b: none, stones: [0, 3], file: 1, ok: r => has.helpers(r)},
-  {id: 'first-bite', name: 'First bite', es: 'Primer bocado', ch: -1, w: none, b: () => [pick(['b', 'r', 'n'])], stones: [0, 3], ok: r => has.pawnTakes(r)},
+  {id: 'first-bite', name: 'First bite', es: 'Primer bocado', ch: 0, intro: 4, food: true, bite: true, w: none, b: () => [pick(['b', 'r', 'n'])], stones: [0, 3], ok: r => has.pawnTakes(r)},
   // what School was, now Kinder's
   {id: 'clear-the-lane', name: 'Clear the lane', es: 'Carril libre', ch: 0, w: () => pick([['N', 'B'], ['R', 'N'], ['B', 'R']]), b: () => [pick(['r', 'b', 'n'])], stones: [1, 3], file: 2, ok: r => has.helpers(r, 2)},
   {id: 'knights-errand', name: "Knight's errand", es: 'El mandado del caballo', ch: 0, w: () => pick([['N'], ['N', 'B']]), b: () => [pick(['b', 'r', 'n'])], stones: [0, 3], ok: r => has.takesWith(r, 'N')},
   // the fourth was a long way home, a knight among stones; now the pawn starts boxed in by its own pieces (Marcos, 19 Dec:
   // "Change puzzle four for one with more white pieces so user know it has to move pieces around to free room for the
   // pawn"): two or three of yours in its file, the square in front of it taken, and three of their moves in the best line
-  {id: 'make-room', intro: 3, name: 'Make way', es: 'Abran paso', ch: 0, w: () => pick([['R', 'N', 'B'], ['R', 'N'], ['N', 'B'], ['R', 'B'], ['R', 'R', 'N'], ['N', 'N', 'B']]), b: none, stones: [0, 2], file: 2, F: [7, 9],
+  {id: 'make-room', intro: 3, clever: true, name: 'Make way', es: 'Abran paso', ch: 0, w: () => pick([['R', 'N', 'B'], ['R', 'N'], ['N', 'B'], ['R', 'B'], ['R', 'R', 'N'], ['N', 'N', 'B']]), b: none, stones: [0, 2], file: 2, F: [7, 9],
    ok: r => {const b = r.boards[0], h = b.indexOf('*') - 16; return /[RBNQ]/.test(b[12 + h]) && has.helpers(r, 3)}},
   {id: 'long-way-home', name: 'Long way home', es: 'El camino largo', ch: -1, w: () => pick([[], ['N'], ['B']]), b: none, stones: [3, 6], ok: r => has.queenRoad(r, 2)},
   {id: 'bishops-diagonal', name: "Bishop's diagonal", es: 'La diagonal del alfil', ch: 0, w: () => pick([['B'], ['B', 'N']]), b: () => [pick(['r', 'n', 'b'])], stones: [0, 3], ok: r => has.takesWith(r, 'B')},
@@ -96,7 +106,9 @@ export const THEMES = [
   {id: 'rook-hunt', name: 'Rook hunt', es: 'Caza de torres', ch: 7, w: () => pick([['N', 'B'], ['B', 'B'], ['N', 'N'], ['N']]), b: () => pick([['r'], ['r', 'r']]), stones: [2, 4], fixed: true, ok: r => has.takeAll(r, 1)},
   {id: 'clean-sweep', name: 'Clean sweep', es: 'Barrida', ch: 7, w: () => pick([['R', 'N'], ['Q'], ['R', 'B'], ['N', 'B']]), b: () => pick([['r', 'b'], ['n', 'b'], ['n', 'r'], ['n', 'n']]), stones: [3, 5], fixed: true, ok: r => has.takeAll(r, 2)},
   // Gridlock (with the hand-made rush hours)
-  {id: 'rush-hour', name: 'Rush hour', es: 'Hora pico', ch: 8, w: () => Array.from({length: 6 + (Math.random() * 5 | 0)}, () => pick(['R', 'N', 'B', 'R', 'N'])), b: none, stones: [2, 5], ok: r => true},
+  // a sliding-block puzzle with chess moves, grown for cleverness (Marcos, 19 Dec: "How good/clever can we make gridlock
+  // move around puzzles?"): one right order, moves that look wrong, a loop two pieces turn through, and no spare piece
+  {id: 'rush-hour', name: 'Rush hour', es: 'Hora pico', ch: 8, clever: true, w: () => Array.from({length: 4 + (Math.random() * 5 | 0)}, () => pick(['R', 'N', 'B', 'R', 'N', 'B'])), b: none, stones: [1, 5], ok: r => true},
   {id: 'cavalry', name: 'Cavalry', es: 'Caballería', ch: 8, w: () => pick([['N', 'N'], ['N', 'N', 'N'], ['N', 'N', 'B']]), b: () => pick([['r'], ['b'], ['r', 'b'], ['b', 'b'], ['r', 'n']]), stones: [2, 4], fixed: true, ok: r => true},
   {id: 'fortress', name: 'Fortress', es: 'Fortaleza', ch: 8, w: () => pick([['R', 'N'], ['B', 'N'], ['R', 'B'], ['N', 'N']]), b: () => pick([['r', 'b'], ['r', 'n'], ['q']]), stones: [4, 6], ok: r => true},
   {id: 'gauntlet', name: 'Gauntlet', es: 'Fuego cruzado', ch: 8, w: () => pick([['R', 'N'], ['R', 'B'], ['N', 'N'], ['N', 'B']]), b: () => pick([['r', 'b'], ['q'], ['r', 'n'], ['b', 'n']]), stones: [3, 5], fixed: true, ok: r => true},
@@ -117,10 +129,10 @@ export const THEMES = [
   // Bobby Fischer: the secret chapter, open once every puzzle before it has three stars. Grandmaster's boards, more of
   // them at stake and fewer ways through; each also draws on the Grandmaster theme it grows from (from), and
   // chooses before Grandmaster does, so the secret twenty are the hardest in the box.
-  {id: 'game-of-the-century', from: 'royal-guard', name: 'Game of the century', es: 'La partida del siglo', ch: 10, material: true, w: () => pick([['Q', 'R', 'N'], ['Q', 'N', 'B'], ['Q', 'R', 'B'], ['R', 'R', 'N', 'B']]), b: () => pick([['q', 'r'], ['q', 'n'], ['r', 'b', 'n'], ['q', 'b']]), stones: [1, 3], ok: r => has.stake(r, 5)},
-  {id: 'reykjavik', from: 'three-heirs', name: 'Reykjavík', es: 'Reikiavik', ch: 10, material: true, ledges: 3, w: () => pick([['R', 'N'], ['N', 'B'], ['R', 'B'], ['Q']]), b: () => pick([['r', 'n'], ['q'], ['b', 'n'], ['r', 'b']]), stones: [1, 3], ok: r => has.stake(r, 3)},
-  {id: 'brilliancy', from: 'crowded-court', name: 'Brilliancy', es: 'Brillantez', ch: 10, material: true, w: () => pick([['R', 'N', 'B'], ['Q', 'N'], ['R', 'N', 'N'], ['Q', 'R']]), b: () => pick([['q', 'n'], ['q', 'b'], ['r', 'b', 'n'], ['q', 'r']]), stones: [1, 3], ok: r => has.stake(r, 3) && r.only >= r.forced * .6},
-  {id: 'candidates', from: 'two-heirs', name: 'Candidates', es: 'Candidatos', ch: 10, material: true, ledges: 2, w: () => pick([['R', 'N'], ['Q'], ['N', 'B'], ['R', 'B'], ['R', 'N', 'B']]), b: () => pick([['q'], ['r', 'n'], ['b', 'n'], ['q', 'n'], ['r', 'b']]), stones: [1, 3], ok: r => has.stake(r, 3)},
+  {id: 'game-of-the-century', from: 'royal-guard', name: 'Game of the century', es: 'La partida del siglo', ch: 10, material: true, w: () => pick([['Q', 'R', 'N'], ['Q', 'N', 'B'], ['Q', 'R', 'B'], ['R', 'R', 'N', 'B']]), b: () => pick([['q', 'r'], ['q', 'n'], ['r', 'b', 'n'], ['q', 'b']]), stones: [1, 3], ok: r => has.stake(r, 5) && has.queenGiven(r)},
+  {id: 'reykjavik', from: 'three-heirs', name: 'Reykjavík', es: 'Reikiavik', ch: 10, material: true, ledges: 3, w: () => pick([['R', 'N'], ['N', 'B'], ['R', 'B'], ['Q']]), b: () => pick([['r', 'n'], ['q'], ['b', 'n'], ['r', 'b']]), stones: [1, 3], ok: r => has.stake(r, 3) && has.pawnGiven(r)},
+  {id: 'brilliancy', from: 'crowded-court', name: 'Brilliancy', es: 'Brillantez', ch: 10, material: true, w: () => pick([['R', 'N', 'B'], ['Q', 'N'], ['R', 'N', 'N'], ['Q', 'R']]), b: () => pick([['q', 'n'], ['q', 'b'], ['r', 'b', 'n'], ['q', 'r']]), stones: [1, 3], ok: r => has.stake(r, 3) && has.offer(r) && r.only >= r.forced * .6},
+  {id: 'candidates', from: 'two-heirs', name: 'Candidates', es: 'Candidatos', ch: 10, material: true, ledges: 2, w: () => pick([['R', 'N'], ['Q'], ['N', 'B'], ['R', 'B'], ['R', 'N', 'B']]), b: () => pick([['q'], ['r', 'n'], ['b', 'n'], ['q', 'n'], ['r', 'b']]), stones: [1, 3], ok: r => has.stake(r, 3) && has.squeeze(r)},
 ];
 export function pick(a) {return a[Math.random() * a.length | 0]}
 // From the fourth chapter on, black's games get big fast: every puzzle's whole game is solved on the phone as it opens

@@ -1,4 +1,4 @@
-import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,turn,rise,useTable} from './engine.js';
+import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,turn,rise} from './engine.js';
 import * as log from './log.js';
 import {puzzles,chapters,themes} from './levels.js';
 import {landing,liftFor,squareAt,setTouch} from './drop.js';
@@ -76,7 +76,7 @@ const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
 const trayKey=q=>[...q.start.slice(q.n*(q.rows-1))].map((t,k)=>t==='*'?k:'').join('')+q.goal%q.n;
 function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
- if(gest)cancelDrag(false);waiting=null;unflood();
+ if(gest)cancelDrag(false);unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];lastAct=null;index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
@@ -288,7 +288,7 @@ function deadEnd(){
  eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
 }
 function reload(){
- if(gest)cancelDrag(false);waiting=null;unflood();
+ if(gest)cancelDrag(false);unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('reset');state=p.start;count=0;took=gave=0;history=[];selected=-1;crowned=false;taken='';ending=false;
  render();
  gather();
@@ -805,36 +805,10 @@ $('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.con
 // Eva (Marcos, 17 Dec: "shows me the next step in the puzzle from the current one"): the first move of your best line
 // from here (the most material, then the fewest moves), worked out off the page's thread and shown on the board.
 let evaWorker=null,evaText='',evaTimer;
-// black's best defence: each puzzle's whole game, solved once off the page's thread as it opens (table-worker.js); until
-// it arrives (a second or two on a phone) black plays on its own reading
-// two builders (18 Dec, with the 200: the biggest take seconds on a phone): one for the puzzle on the board, and one that
-// builds the next puzzle's while this one is played, so opening it rarely waits. A builder still on a puzzle you left is
-// stopped, and only the tables of this puzzle and the next are kept
-const tables=[],asked=new Set(),builders=[];
-const black=i=>!!puzzles[i]&&/[nbrq]/.test(puzzles[i].start);
-function build(i,slot){
- const w=builders[slot];if(w?.i===i)return;
- if(w?.i!=null){w.worker.terminate();asked.delete(w.i);builders[slot]=null}
- asked.add(i);
- try{const worker=builders[slot]?.worker||new Worker(new URL('./table-worker.js',import.meta.url),{type:'module'});
-  const me=builders[slot]={worker,i};worker.onmessage=m=>{me.i=null;tookTable(m.data.i,m.data.t)};worker.postMessage({i,start:puzzles[i].start,p:puzzles[i]})}
- catch{import('./forced.js').then(({table})=>setTimeout(()=>tookTable(i,table(puzzles[i].start,puzzles[i],600000)),0))}
-}
-function ahead(i){const j=i+1;if(black(j)&&tables[j]===undefined&&!asked.has(j))build(j,1)}
-function tookTable(i,t){asked.delete(i);if(i!==index&&i!==index+1)return;tables[i]=t||false;if(index!==i)return;ahead(i);if(t)useTable(puzzles[i].goal,t);const go=waiting;waiting=null;go?.()}
-// black answers only once it knows its best defence (the table, built while the puzzle before was played, or as it opens): a move
-// made before then waits for it, so a quick first move never meets a weaker black
-let waiting=null;
-const ready=()=>!/[nbrq]/.test(p.start)||tables[index]!==undefined;
-function whenReady(fn){if(ready())fn();else waiting=fn}
-function defend(i){
- const q=puzzles[i];useTable(-1,null);
- tables.forEach((_,k)=>{if(k!==i&&k!==i+1)delete tables[k]});
- builders.forEach((w,slot)=>{if(w?.i!=null&&w.i!==i&&w.i!==i+1){w.worker.terminate();asked.delete(w.i);builders[slot]=null}});
- if(!black(i)){ahead(i);return}
- if(tables[i]!==undefined){if(tables[i])useTable(q.goal,tables[i]);ahead(i);return}
- if(!asked.has(i))build(i,0);
-}
+// black answers at once: it plays as a chess player (black.js), with no solved table to build first (Marcos, 19 Dec)
+const ready=()=>true;
+function whenReady(fn){fn()}
+function defend(){}
 function onLine(at){
  if(!p.line)return null;let b=p.start;
  for(let k=0;k<p.line.length;k++){if(b===at&&k===count)return {move:p.line[k],left:p.line.length-k};b=turn(b,p.line[k][0],p.line[k][1],p,k+1)}
@@ -846,7 +820,7 @@ $('eva').onclick=async()=>{
  // on the puzzle's own best line the answer is already known: no waiting
  const known=onLine(at);
  const answer=known||await new Promise(res=>{
-  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p:{...p,count0:count},table:tables[index]||null})}
+  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p:{...p,count0:count},table:null})}
   catch{import('./solve.js').then(({material})=>{const r=material(at,{...p,count0:count},900000);res(r&&r.path.length?{move:r.path[0],left:r.moves}:{move:null})})}
  });
  $('eva').classList.remove('busy');

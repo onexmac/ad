@@ -11,13 +11,10 @@ const pool = {};
 for (const f of process.argv.slice(2)) for (const [k, v] of Object.entries(JSON.parse(readFileSync(f, 'utf8')))) (pool[k] ||= []).push(...v);
 // a puzzle stays in its theme only with the theme's pieces (a pool may hold boards from before a theme's rules changed)
 for (const T of THEMES) if (pool[T.id]) {const s = spec(T), seen = new Set(); pool[T.id] = pool[T.id].filter(x => fits(s, x.start) && !seen.has(x.start + JSON.stringify(x.rise || '')) && seen.add(x.start + JSON.stringify(x.rise || '')))}
-// no puzzle opens on a capture (Marcos, 19 Dec: "There are some after that that's just basically eat the black piece on
-// first move, let's remove those and add more of the move around instead"): the best line's first move is a quiet one,
-// and the theme fills its place from the rest of its pool. Kinder and School for now: the chapters above have too few
-// quiet openings in their pools yet (University would keep 15, Gridlock 16, Grandmaster 10) and grow them first. The
-// intro's first steps keep the ones they have (Marcos liked them as they were).
-const quiet = x => !/[nbrq]/.test(x.start[x.line[0][1]]);
-for (const T of THEMES) if (T.ch >= 0 && T.ch <= 1 && T.intro == null && pool[T.id]) pool[T.id] = pool[T.id].filter(quiet);
+// a move-around theme keeps its cleverest sixteen for its four and the mix
+for (const T of THEMES) if (T.clever && pool[T.id]) pool[T.id] = pool[T.id].filter(x => x.clever != null).sort((a, b) => b.clever - a.clever).slice(0, 16);
+// no puzzle opens on a capture and every black piece matters (Marcos, 19 Dec): the pools grown since (evolve.mjs) only
+// keep puzzles that pass both, against black as it plays (black.js), save Kinder's two first bites
 // difficulty: the moves forced and how narrow the way is, and in a material theme what the careless win gives away
 const isMat = x => THEMES.find(t => t.id === x.theme)?.material;
 const D = x => x.forced + .4 * x.nar + (isMat(x) ? .6 * Math.min(x.stake || 0, 9) : 0);
@@ -25,7 +22,9 @@ const D = x => x.forced + .4 * x.nar + (isMat(x) ? .6 * Math.min(x.stake || 0, 9
 const FIRST = {n: 4, rows: 5, hero: 'P', forward: [0, -1], goal: 17, start: '...#.##......#..*.__'};
 // black defends from the whole game's table, built on the phone as the puzzle opens: a puzzle with black keeps that
 // game small enough to build in a couple of seconds where the theme has enough of them
-const light = x => !/[nbrq]/.test(x.start) || !x.N || x.N <= (THEMES.find(t => t.id === x.theme)?.cap || 13e4);
+// (black once defended off the whole game's table, built on the phone, which kept these games small; it plays on its own
+// reading now, black.js, and any size will do)
+const light = x => true;
 const handBy = {};
 for (const p of hand) {
   const T = THEMES.find(t => t.name === p.name); if (!T) continue;
@@ -67,11 +66,12 @@ const intro = THEMES.filter(t => t.intro != null).sort((a, b) => a.intro - b.int
   introRow.push({theme: 'first-steps', goal: FIRST.goal, start: FIRST.start, forced: S.forced, nar, only, take: r.take, lose: r.lose, worth: r.worth, par: r.par, fewest: r.fewest, line: r.line});
   for (const T of intro.slice(1)) {
     // a step up each (Marcos: "crank up a bit"): the block puzzle about 7 moves with one block, the enemy about 8
-    const want = {1: 7, 2: 8, 3: 8}[T.intro];
+    const want = {1: 7, 2: 8, 3: 8, 4: 7}[T.intro];
     const s = (pool[T.id] || []).filter(x => !used.has(x.start) && (!T.rise || (x.rise || []).length <= T.rise[1]) && (!want || x.forced === want)).sort((a, b) => D(a) - D(b));
     // the fourth, Make way: the pawn most boxed in, its whole file yours, then the narrowest way out
     const inFile = x => {const h = x.start.indexOf('*') - 16; return [12, 8, 4, 0].filter(r => /[RBNQ]/.test(x.start[r + h])).length};
-    if (T.intro === 3) s.sort((a, b) => inFile(b) - inFile(a) || b.nar - a.nar);
+    // and the cleverest of those (solve.mjs clever: one right order, moves that look wrong, no spare piece)
+    if (T.intro === 3) s.sort((a, b) => Math.min(inFile(b), 2) - Math.min(inFile(a), 2) || (b.clever ?? 0) - (a.clever ?? 0) || b.nar - a.nar);
     const at = T.intro === 3 ? 0 : .3, x = s[Math.round(at * (s.length - 1))]; if (x) {introRow.push(x); used.add(x.start)}
   }
 }
@@ -81,7 +81,9 @@ for (const ci of order) {const C = CHAPTERS[ci];
   const ts = THEMES.filter(t => t.ch === ci && (t.intro == null || t.intro === 3)), floor = C.F[0] - (ci >= 3 ? 3 : 0), rows = [];
   if (ci === 0) rows.push({T: intro[0], row: introRow});
   for (const T of ts.filter(t => t.intro == null)) {
-    const all = (pool[T.id] || []).filter(x => x.forced >= floor && (ci < 1 || x.nar >= 4) && light(x));
+    let all = (pool[T.id] || []).filter(x => x.forced >= floor && (ci < 1 || x.nar >= 4) && light(x));
+    // a move-around theme takes its cleverest dozen, then spreads them over the chapter's band as any theme does
+    if (T.clever) all = all.filter(x => x.clever != null).sort((a, b) => b.clever - a.clever).slice(0, 12);
     const hands = (handBy[T.id] || []); for (const h of hands) used.add(h.start);
     const picks = choose(all, 4 - hands.length, ci);
     // a thin theme loosens its bar before it comes up short: first the narrowness, then two moves off the floor
@@ -106,6 +108,17 @@ for (const ci of order) {const C = CHAPTERS[ci];
   report.push(`${C.name.padEnd(12)} ${'mix'.padEnd(18)} forced ${mix.map(m => m.x.forced).join(' ')}  · chapter ${all.length} puzzles, median D ${all[all.length >> 1]?.toFixed(1)}`);
 }
 out.sort((a, b) => a.ci - b.ci);
+// the last of Grandmaster, the door to the secret chapter, is the hardest left in its themes (Marcos, 19 Dec: "the last
+// of the grand master before Bobby, that last one has to be really hard"): the most moves forced, the narrowest way and
+// the most at stake, against black as it plays
+{
+  const gm = THEMES.filter(t => t.ch === 9), H = x => D(x) + .6 * Math.min(x.stake || 0, 9) + 3 * (x.only || 0) / Math.max(1, x.forced);
+  let best = null, bt = null;
+  for (const T of gm) for (const x of pool[T.id] || []) if (!used.has(x.start) && !twin(x) && (!best || H(x) > H(best))) {best = x; bt = T}
+  const at = out.map(o => o.ci).lastIndexOf(9);
+  if (best && at >= 0 && H(best) > H(out[at].x)) {out[at] = {...out[at], x: best, T: bt}; used.add(best.start)}
+  if (at >= 0) report.push(`Grandmaster  last (puzzle ${at + 1}): ${out[at].T.id} forced ${out[at].x.forced} D ${D(out[at].x).toFixed(1)} stake ${out[at].x.stake ?? '-'}`);
+}
 const head = `// Red Queen's puzzles, written by scripts/red-queen/puzzles/assemble.mjs: do not edit by hand, change the themes or the
 // generator and run it again. A 4×4 tray with a ledge beneath it: the pawn starts in one of the ledge's pockets and the
 // red square is the other (Marcos, 16 Dec: they "start always away ... below the 4x4"). '#' stone, '_' ledge wood,

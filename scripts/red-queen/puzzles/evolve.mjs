@@ -6,11 +6,11 @@
 // node evolve.mjs <seconds> <out.json> <theme id> [seed pool.json ...]
 import {writeFileSync, existsSync, readFileSync} from 'node:fs';
 import {THEMES, CHAPTERS, pick, spec as themeSpec, fits} from './themes.mjs';
-import {solve, narrowness, record} from './solve.mjs';
+import {solve, narrowness, record, clever, opensOnCapture, blackMatters} from './solve.mjs';
 const [, , secs, out, id, ...seedFiles] = process.argv;
 const T = THEMES.find(t => t.id === id); if (!T) throw new Error('no theme ' + id);
 // black defends off the whole game's table, built on the phone as the puzzle opens: a puzzle with black stays small
-const CAP_B = +(process.env.CAP_B || T.cap || 13e4), CAP_W = +(process.env.CAP_W || 3e5);
+const CAP_B = +(process.env.CAP_B || 3e5), CAP_W = +(process.env.CAP_W || 3e5);
 // ledges with a tray rendered for them: one pawn in a pocket and the red square in another, or two or three pawns
 // (keys 021 and 0231) and the red square always free between them
 const LEDGES = {1: [['*.__', [16], 17], ['.*__', [17], 16], ['*_._', [16], 18]], 2: [['*.*_', [16, 18], 17]], 3: [['*.**', [16, 18, 19], 17]]};
@@ -71,7 +71,8 @@ const why = {};
 const no = k => {why[k] = (why[k] || 0) + 1; return null};
 const D = x => x.forced + .4 * x.nar;
 // how good a puzzle is for this theme: its difficulty, and for a material theme what it has at stake
-const score = x => D(x) + (T.material ? .6 * Math.min(x.stake, 9) : 0);
+// a move-around theme climbs on how clever it is (solve.mjs clever), not how long
+const score = x => T.clever ? (x.clever ?? -99) : D(x) + (T.material ? .6 * Math.min(x.stake, 9) : 0);
 const strip = (p, i) => ({...p, start: p.start.slice(0, i) + '.' + p.start.slice(i + 1)});
 // a quick look (is it a win, how hard) and, only for a board worth keeping, the full look
 function look(p, floor = -Infinity) {
@@ -81,14 +82,18 @@ function look(p, floor = -Infinity) {
   if (S.overflow) return no('overflow'); if (S.forced == null) return no('unwinnable');
   if (S.forced < Math.max(5, F[0] - 3)) return no('short'); if (T.intro && S.forced > F[1]) return no('long');
   const {nar, only} = narrowness(S), x0 = {forced: S.forced, nar, stake: 9};
-  if (score(x0) < floor) return no('easier');
+  if (!T.clever && score(x0) < floor) return no('easier');
   const r = record(p, S, +(process.env.MCAP || 4e5)); if (!r) return no('norecord');
   const x = {theme: T.id, goal: p.goal, start: p.start, ...(p.rise ? {rise: p.rise} : {}), forced: S.forced, nar, only, N: S.N, take: r.take, lose: r.lose, worth: r.worth, stake: r.stake, par: r.par, fewest: r.fewest, line: r.line};
+  if (T.clever && !black) {const c = clever(S, p); x.clever = c.score; x.cl = c; if (c.spare) return {...x, off: true}}
   if (score(x) < floor) return no('easier');
   if (!T.ok({...r, forced: S.forced, nar, only})) return {...x, off: true};
+  // against black as it plays (Marcos, 19 Dec): no opening on a free bite, and every black piece in the game
+  if (black && !T.bite && opensOnCapture(r)) return no('opens on capture');
   // every white piece matters (a material theme's pieces may be there only to be kept: they matter by what they're worth)
-  if (!T.material) for (let i = 0; i < 16; i++) if (/[RBNQ]/.test(p.start[i])) {const q = strip(p, i), S2 = solve(q.start, q, black ? CAP_B : CAP_W); if (!S2.overflow && S2.forced === S.forced) return no('idle piece')}
+  if (!T.material && !T.clever) for (let i = 0; i < 16; i++) if (/[RBNQ]/.test(p.start[i])) {const q = strip(p, i), S2 = solve(q.start, q, black ? CAP_B : CAP_W); if (!S2.overflow && S2.forced === S.forced) return no('idle piece')}
   if (T.needRise) {const S2 = solve(p.start, {...p, rise: undefined}, CAP_W); if (S2.forced === S.forced) return no('idle block')}
+  if (black && !T.food && !blackMatters(p, r)) return no('idle black');
   return x;
 }
 const pool = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : {};
