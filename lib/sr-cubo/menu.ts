@@ -17,7 +17,7 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { DRIVER, flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
+import { flipCuboSvg, glowKey, LOOK, photoCubeSvg, SHADES, type Mood, type Square } from "./skins";
 import * as music from "./music";
 import { api, botGame, keep, kept, me, rival, tag, tally, them as themOf, type Game as NetGame, type Mode } from "./net";
 import { codeSvg, encode, QH, QW, readFrom, shareCode } from "./qrc";
@@ -40,7 +40,7 @@ export type Game = {
 };
 export type RoundOver = { round: number; mine: number; theirs: number | null; me: number; they: number; done: boolean; next: boolean };
 export type Chrome = {
-  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; stand: HTMLElement;
+  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; orderBox: HTMLElement;
   edge: { u: number; px: number };                        // what the panel adds round the tower on each side
   uiW: number;                                            // how many pixels across the interface needs
   fit(u: number, pad: number): void;                      // corners, once the pixel is known
@@ -70,12 +70,12 @@ export type Chrome = {
   quake(): void;
   roundOver(r: RoundOver, next: () => void): void;
 };
-/** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
- * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
-// the size of whichever panel stands behind; the truck behind the warehouse is drawn bigger when the stage has the
-// room, the warehouse going lower for it (Marcos, 19 Dec: "lower the warehouse a little bit that way the cargo (not
-// sr. Cubo) be a bit bigger visually"); its driver keeps BACK
-export const BACK = 0.6, TRUCK_BACK = 0.75, GAP = 4;
+/** The truck stands whole above the warehouse at this size, a gap of GAP pixels between them (Marcos, 18 Dec: "The
+ * whole cargo should be visible from above"), drawn bigger when the stage has the room, the warehouse going lower for
+ * it (Marcos, 19 Dec: "lower the warehouse a little bit that way the cargo (not sr. Cubo) be a bit bigger visually").
+ * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
+ * their size"). */
+export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -139,19 +139,18 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
   const timeBox = el("div", "sc-time sc-box"), scoreBox = el("div", "sc-score");
-  // the truck's number under the clock: the level
-  const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level");
+  // the truck's number under the clock: the level, and by it the order slip's colours (./truck.ts)
+  const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level"), levelText = el("span", "sc-level-t"), orderBox = el("span", "sc-order");
+  levelBox.append(levelText, orderBox);
   clockCol.append(timeBox, levelBox);
   // the tutorial's words, over the bar's middle while it runs (the bar's own pieces hidden under it)
   const coachBox = el("div", "sc-coach");
   hud.append(menuKey.wrap, clockCol, scoreBox);
-  // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
+  // the warehouse in its well, the truck over it (Flip lights one and dims the other); the driver who stood by the
+  // truck is gone (Marcos, 19 Dec: "remove the cubo next to the truck")
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
-  // the driver's stand: outside the truck, at its left on the same floor (Marcos, 18 Dec: "Trucker cubo outside the
-  // cargo"); a clear box the truck's size that goes where the truck goes, front or back, the driver hung off its left
-  const stand = el("div", "sc-stand");
-  panel.append(tower); stage.append(panel, truck, stand, coachBox);
+  panel.append(tower); stage.append(panel, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
@@ -189,11 +188,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const lamp = (which: "cargo" | "flip", v: boolean) => {
     on[which] = v;
     (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
-    if (which === "flip" && stage.classList.contains("sc-flipped") !== v) {
-      // the one in front fades as it goes to the back, and comes back dim behind the other ("Do fade for front")
-      for (const back of v ? [panel] : [truck, stand]) { back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede"); }
-      stage.classList.toggle("sc-flipped", v);
-    }
+    // (both stay put at their size: the one in hand lit, the other dimmed, in steps)
+    if (which === "flip") stage.classList.toggle("sc-flipped", v);
   };
   const refuse = () => { buzz.error(); clack(0.6, true); coachBox.classList.remove("sc-nudge"); void coachBox.offsetWidth; coachBox.classList.add("sc-nudge"); };
   cargo.key.addEventListener("click", () => { wake(); if (!game.allows("cargo")) { refuse(); return; } buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
@@ -220,7 +216,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     say.append(pixText(SAY[why][0], { cls: "sc-t-honey", face: "big" }), pixText(SAY[why][1], { cls: "sc-t-white" }));
     box(say, all(1), u);
     frame.append(say);
-    // (just over the truck, so the truck and its driver stay in sight; kept inside the frame)
+    // (just over the truck, so the truck stays in sight; kept inside the frame)
     const fr = frame.getBoundingClientRect(), tr = truck.getBoundingClientRect(), hh = say.offsetHeight / 2;
     say.style.left = `${snap(tr.left - fr.left + tr.width / 2)}px`;
     say.style.top = `${snap(Math.max(hh + 2 * u, tr.top - fr.top - hh - 3 * u))}px`;
@@ -840,7 +836,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
 
   return {
-    stage, panel, tower, truck, stand,
+    stage, panel, tower, truck, orderBox,
     edge: { u: 1, px: 0 },
     uiW: 70,
     fit(nu, pad) {
@@ -859,35 +855,17 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
       track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
-      // the two panels' places: the one behind smaller, on a whole pixel, dimmed, whole above the one in front, the
-      // pair in the middle of the stage
+      // the two panels' places: the truck over the warehouse, smaller, on a whole pixel, the pair in the middle of the
+      // stage; Flip moves neither (as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
       const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
       const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
-      // (the truck in front, with its driver beside it, no wider than the stage: smaller if it must, on a whole pixel)
-      const pair = truck.offsetWidth + DRIVER.w * u, room = stage.clientWidth - 8 * u;
-      const fs = pair <= room ? 1 : Math.max(1, Math.floor(u * (room / pair) * dpr)) / dpr / u;
-      const fh = (e: HTMLElement) => e.offsetHeight * (e === truck ? fs : 1);
-      // (the truck behind: as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
-      const TW = truck.offsetWidth, TH = truck.offsetHeight, roomT = (S - fh(panel) - G) / TH;
+      const TH = truck.offsetHeight, PH = panel.offsetHeight, roomT = (S - PH - G) / TH;
       const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
-      const back = (e: HTMLElement) => (e === truck ? bt : bs);
-      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - fh(f) - G - b.offsetHeight * back(b)) / 2);
-      for (const [e, o] of [[panel, truck], [truck, panel]]) {
-        e.style.setProperty("--fs", String(e === truck ? fs : 1));
-        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * back(o) + G)}px`);
-        e.style.setProperty("--by", `${snap(top(o, e))}px`);
-        e.style.setProperty("--bs", String(back(e)));
-      }
-      // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver.
-      // Behind, the stand keeps the driver's size and moves so its foot and left side are the truck's.
-      const gx = snap((DRIVER.w * u) / 2), by = parseFloat(truck.style.getPropertyValue("--by"));
-      stand.style.width = `${TW}px`; stand.style.height = `${TH}px`;
-      for (const k of ["--fy", "--fs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
-      for (const e of [truck, stand]) e.style.setProperty("--gx", `${gx}px`);
-      truck.style.setProperty("--bx", `${gx * bt}px`);
-      stand.style.setProperty("--bs", String(bs));
-      stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
-      stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
+      const top = snap(Math.max(0, (S - PH - G - TH * bt) / 2));
+      truck.style.setProperty("--by", `${top}px`); truck.style.setProperty("--bs", String(bt));
+      // (its bed over the warehouse, edge to edge at the same pixel; the gauge out to the right)
+      truck.style.setProperty("--bl", `${-snap((panel.offsetWidth * bt) / 2)}px`);
+      panel.style.setProperty("--fy", `${snap(top + TH * bt + G)}px`);
       // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
       const ty = snap(Math.max(0, (S - panel.offsetHeight) / 2));
       panel.style.setProperty("--ty", `${ty}px`);
@@ -902,7 +880,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       page.classList.toggle("sc-matching", m === "match");
       page.classList.toggle("sc-asyncing", m === "async");
       if (m === "match" && top) timeBox.replaceChildren(pixText(top, { cls: "sc-t-white", bold: true }));
-      if (m && sub) levelBox.replaceChildren(pixText(m === "async" && top ? `${top} - ${sub}` : sub, { cls: "sc-t-mute" }));
+      if (m && sub) levelText.replaceChildren(pixText(m === "async" && top ? `${top} - ${sub}` : sub, { cls: "sc-t-mute" }));
       if (!m) tug(0, 0);
     },
     tug,
@@ -937,7 +915,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
           wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); })));
       }, null, () => { if (!chose) later(200, toTitle); });
     },
-    level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
+    level(n) { levelText.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
     // rise, and fade as they go (Marcos, 18 Dec: "Points should be flashier and above the touchpoint going up fading

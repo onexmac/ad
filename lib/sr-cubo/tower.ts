@@ -22,7 +22,7 @@
 // Cubo's own element becomes the cubo. Every piece rides springs (position, size). Pixel art: it moves in steps,
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
-import { best as bestSpot, crates, emptyOcc, fill, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
+import { best as bestSpot, copy, crates, emptyOcc, fill, free, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
 import { BACK, cubeDesk, GAP, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
@@ -109,7 +109,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
     ship, canShip: () => state === "tour" || (state === "play" && why() === ""),
     why: () => (state === "tour" ? "" : state === "play" ? why() : "empty"),
-    refused: () => view.driver.nope(),
+    refused: () => {},
     // (eva01's bench: straight to a truck, empty, with its song)
     jump: (n) => { if (state !== "play") return; view.leave(); occ = emptyOcc(); placed = 0; shipped = n - 1; setLevel(n); truckChanged(); music.start(n); },
     level: () => lvl,
@@ -117,7 +117,26 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);
-  const view = mountTruck(ui.truck, ui.stand);
+  const view = mountTruck(ui.truck, ui.orderBox);
+  // a cubo moved in the truck (truck.ts): onto free places, off the open stencils but into one of its colour and size;
+  // moved out of the stencil it filled, that stencil is open again
+  view.movable((from, to, kind, commit) => {
+    if (state !== "play" || !flipped) return false;
+    const same = (a: Spot, b: Spot) => a.r === b.r && a.c === b.c && a.w === b.w && a.h === b.h;
+    if (same(from, to)) { if (!commit) { haptic.error(); clack(0.6, steps); } return false; }
+    const n = copy(occ); take(n, from, false);
+    const was = sten.findIndex((s) => s.done && s.kind === kind && same(s, from));
+    const st = sten.map((s, i) => (i === was ? { ...s, done: false } : s));
+    const into = st.findIndex((s) => !s.done && s.kind === kind && same(s, to));
+    if (into < 0 && !free(kept(n, st), to)) return false;
+    if (!commit) return true;
+    take(n, to); occ = n;
+    if (was >= 0) { sten[was].done = false; view.stencilOpen(was); }
+    if (into >= 0) { sten[into].done = true; view.stencilDone(into); }
+    clack(1.5, steps); haptic.select();
+    truckChanged();
+    return true;
+  });
 
   // ---- the pieces
   let cells: Cell[] = [];
@@ -192,7 +211,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     frame.style.setProperty("--u", `${v}px`);
     const w = Math.min(stage.clientWidth, 460) - 16, h = stage.clientHeight - 12;
     if (w <= 0 || h <= 0) return 0;
-    // (as wide as the warehouse: the truck, with its driver, shrinks to the stage when it comes forward, menu.ts)
+    // (as wide as the warehouse; the truck keeps its back size, Flip or not: menu.ts)
     // (the full warehouse's, whatever the one on now: the tutorial's smaller one keeps the game's pixel)
     const W = FULL_COLS * look.px + (FULL_COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
@@ -375,7 +394,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   let rnd = mulberry(18122026);
 
   // ---- the levels (Marcos, 19 Dec): each truck is one; trucks 1 to 5 take anything, 6 to 20 come with an order slip
-  // (colours over the driver's head: "No order slip just count colors", at least a cubo of each, any size), and from
+  // (colours by the truck's number: "No order slip just count colors", at least a cubo of each, any size), and from
   // 21 they come with stencils drawn in the bed, a cubo of that colour and that size in each (turned is fine), ten
   // stencil trucks, then a slip truck, then ten more ("On stencils every 10 levels it does one order slip and then 10
   // again")
@@ -516,7 +535,6 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     addPoints(loadPts(p.w * p.h), tx, ty);
     clack(1.7, steps); haptic.select();
     refill(p.r, p.c, p.w, p.h);
-    view.driver.cheer();
     regrid(); truckChanged(); kick();
     tourDid("load");
   }
@@ -585,12 +603,9 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     clockT = window.setTimeout(tickClock, 200);
   }
   // a round: a fresh warehouse when asked (Restart, Play again), the score at nought, the full clock, an empty truck
-  // the driver's mind: asleep while all goes well, awake with Cargo on, anxious from ANXIOUS seconds left and tense
-  // from TENSE (when the clock turns honey); asleep too off the round
+  // the music's mood: calm, anxious from ANXIOUS seconds left, frenzy from TENSE (the clock in its red box)
   const ANXIOUS = 25, TENSE = 10;
   function mind() {
-    view.driver.mind(state === "tour" ? (cargoOn ? "awake" : "sleep") : state !== "play" ? "sleep" : left <= TENSE ? "tense" : left <= ANXIOUS ? "anxious" : cargoOn ? "awake" : "sleep");
-    // the music with him: calm, anxious from ANXIOUS, frenzy from TENSE (the clock in its red box)
     if (state === "play" || state === "async") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
   }
   function begin(fresh: boolean) {
@@ -803,8 +818,8 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // over it and praised when done: a clack (a tap), a drag, to cube (hold Sr. Cubo), Cargo, and Ship. Then (Marcos, 19
   // Dec: "Don't show the flip button, just the skip (but as text not a button). After we cubed then pop in and glow
   // on/off the cargo button, on press glow the cube, teach the player to pack the cubo into the cargo (cargo not
-  // visible) (cargo button gets disabled), and then swap the skip into the ship glowing button"): the truck and its
-  // driver stay hidden all through, Flip too; the foot has only SKIP, in words, a tap away; once cubed, Cargo pops in
+  // visible) (cargo button gets disabled), and then swap the skip into the ship glowing button"): the truck stays
+  // hidden all through, Flip too; the foot has only SKIP, in words, a tap away; once cubed, Cargo pops in
   // and glows, coming and going; on, the cubo glows and a tap packs it; then Cargo goes dim and SKIP turns into the
   // Ship key, glowing. The rest waits its turn: what isn't the step's does nothing, and the words give a shake.
   let tour = 0, tourT = 0;                                // the step (1 clack, 2 drag, 3 cube, 4 cargo, 5 ship; 0 between)
@@ -1116,6 +1131,6 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   if (lab.bench || !toured) startTour();
 
   return {
-    stop() { clearTimeout(tourT); ui.stop(); view.driver.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
+    stop() { clearTimeout(tourT); ui.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
   };
 }
