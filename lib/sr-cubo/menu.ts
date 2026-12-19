@@ -77,9 +77,9 @@ export type Chrome = {
  * Flip keeps both where they are, at their size, and lights the one in hand (Marcos, 19 Dec: "on flip the boards keep
  * their size"). */
 export const BACK = 0.6, TRUCK_BACK = 1, GAP = 4;
-/** The order slip's room on the truck's left, in the look's pixels (tower.css: its tray 26 and the 3 of its posts that
+/** The order slip's room on the truck's left, in the look's pixels (tower.css: its tray 28 and the 3 of its posts that
  * show, and 1 to spare). */
-export const SIDE = 30;
+export const SIDE = 32;
 // the boards' frame, rim to well: the rim, the steel band (2), the double line (2) (tower.css)
 const EDGE = 5;
 /** How long the set takes to go off, or to come on (tv()'s steps: the line, then the rows). */
@@ -165,7 +165,9 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // (Marcos, 19 Dec: "The color quota is not clear. When it is needed make ui gear grow here", then "Do the checklist
   // package but on the left side, vertical"). Not the truck's child: the truck clips to its own outline.
   const slip = el("div", "sc-slip"), gear = el("div", "sc-gear");
-  gear.append(el("i", "sc-post sc-post-t"), el("i", "sc-post sc-post-b"), orderBox, el("i", "sc-gclamp sc-gclamp-t"), el("i", "sc-gclamp sc-gclamp-b"));
+  const tray = el("div", "sc-tray");
+  tray.append(orderBox);
+  gear.append(el("i", "sc-post sc-post-t"), el("i", "sc-post sc-post-b"), tray, el("i", "sc-gclamp sc-gclamp-t"), el("i", "sc-gclamp sc-gclamp-b"));
   slip.append(gear);
   panel.append(tower); framed(panel); framed(truck); stage.append(panel, slip, truck, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
@@ -246,7 +248,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   function wants(n: number, now = false) {
     clearTimeout(folding);
     if (n > 0 || now) asks(n > 0);
-    else if (asking) folding = window.setTimeout(() => asks(false), 450);
+    else if (asking) folding = window.setTimeout(() => asks(false), 900);   // (after the belt's last roll)
   }
   function asks(v: boolean) {
     v = v && !versus;

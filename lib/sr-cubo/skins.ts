@@ -271,7 +271,7 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
-export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean; border?: number } = {}) {
+export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean; border?: number; shine?: boolean } = {}) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
@@ -300,6 +300,22 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   // shadow; with one colour all round the edge it finds nothing to lift and draws the icon as it is. Its own mask hides
   // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
   // the shadow to be gone")
+  // shine (eva01, trying): the light on his edges, as his pixel cube catches it. In its rows 1 to 6 the pixel just
+  // inside his outline is white at each top corner, stays white down the side through the line where top meets front,
+  // then goes to light and back into the front, while the top's own edge stays light: the corners are where the slab's
+  // rounded edge turns toward the light. Drawn here as one white line hugging the inside of his curve, from where the
+  // curve starts on top, round it and down each side, fading out below the line, so he reads as a tablet, a slab with
+  // rounded edges (Marcos, 19 Dec: "it has to look like a tablet, also the pixel version has like some growing white
+  // highlight at the corners")
+  if (look.shine) {
+    const b = look.border ?? 0, w = 1.6, d = b + w / 2, r = C - d, end = C + 9;
+    const sh = glow ? "#ffffff" : k.H;
+    pix += `<linearGradient id="sc-icon-s" gradientUnits="userSpaceOnUse" x1="0" y1="${d}" x2="0" y2="${end}">`
+      + `<stop offset="0" stop-color="${sh}"/><stop offset="${((C - d) / (end - d)).toFixed(3)}" stop-color="${sh}"/>`
+      + `<stop offset="1" stop-color="${sh}" stop-opacity="0"/></linearGradient>`
+      + `<path d="M${C + 1} ${d}H${C}A${r} ${r} 0 0 0 ${d} ${C}V${end}M${N - C - 1} ${d}H${N - C}A${r} ${r} 0 0 1 ${N - d} ${C}V${end}"`
+      + ` fill="none" stroke="url(#sc-icon-s)" stroke-width="${w}" stroke-linecap="round"/>`;
+  }
   if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${glow ? glow.top : k.M}" stroke-width="${rim}"/>`;
   // border (eva01, trying): his outline round him, as the title screen draws him, in his dark, following the icon's
   // curve: the dark all the way to the edge, and him inside it, his corners the icon's drawn in by the border's width
