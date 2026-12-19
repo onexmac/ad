@@ -271,7 +271,7 @@ export const LOOK = cubes;
  */
 /** How far the icon's highlight line drops at its ends, in the icon's pixels. */
 export const ICON_DROP = 3;
-export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean } = {}) {
+export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Shades; lit?: boolean; border?: number } = {}) {
   // (60 across: iOS shows the icon at 180, three of its pixels to one of ours, every one the same size; 64 made them
   // 2.8 wide, some two and some three, and the stairs ragged: Marcos, 19 Dec, "The cube icon looks ragged")
   // The cubo runs to the icon's edges, with no outline and no stairs: its outer curve is vector, iOS's own mask
@@ -301,6 +301,15 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   // most of the line. (Marcos, 19 Dec: "Why did you put a shadow on the icon face?", "Don't change the face. I just need
   // the shadow to be gone")
   if (rim) pix += `<rect x="${rim / 2}" y="${rim / 2}" width="${N - rim}" height="${N - rim}" fill="none" stroke="${glow ? glow.top : k.M}" stroke-width="${rim}"/>`;
+  // border (eva01, trying): his outline round him, as the title screen draws him, in his dark, following the icon's
+  // curve: the dark all the way to the edge, and him inside it, his corners the icon's drawn in by the border's width
+  // (harmonics). One colour all round the edge, as iOS 26 needs (rim, above). (Marcos, 19 Dec: "Also can we have the
+  // border?")
+  if (look.border) {
+    const b = look.border;
+    pix = `<rect width="${N}" height="${N}" fill="${k.D}"/><clipPath id="sc-icon-b"><rect x="${b}" y="${b}" width="${N - 2 * b}" height="${N - 2 * b}" rx="${+(C - b).toFixed(3)}"/></clipPath>`
+      + `<g clip-path="url(#sc-icon-b)">${pix}</g>`;
+  }
   const body = round ? `<clipPath id="sc-icon-r"><rect width="${N}" height="${N}" rx="${C}"/></clipPath><g clip-path="url(#sc-icon-r)">${pix}</g>` : pix;
   return svg(N, N, body, false).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
