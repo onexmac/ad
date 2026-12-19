@@ -22,11 +22,12 @@
 // Cubo's own element becomes the cubo. Every piece rides springs (position, size). Pixel art: it moves in steps,
 // snapped to its pixels, the picture changing every 33 ms, as Cubo moves in The Cubes.
 import { mountVvv } from "../../components/vvv/plain";
-import { best as bestSpot, crate, emptyOcc, fill, fits, take, TRUCK, type Occ } from "./cargo";
+import { best as bestSpot, crates, emptyOcc, fill, kept, stencils, take, TRUCK, type Occ, type Spot, type Stencil } from "./cargo";
 import { BACK, cubeDesk, GAP, type Release } from "./menu";
 import { box, el, RADIUS } from "./pix";
 import { buzz as haptic } from "./prefs";
 import { LOOK, type Kind, type Mood, type Square } from "./skins";
+import * as music from "./music";
 import { clack, wake } from "./sound";
 import { mountTruck } from "./truck";
 
@@ -74,29 +75,36 @@ function mulberry(seed: number) {
   };
 }
 
-export function mountTower(host: HTMLElement, release?: Release): { stop(): void } {
+/** lab: what only a lab (eva01) carries, its bench tools (the jukebox in Options). */
+export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: boolean } = {}): { stop(): void } {
   const look = LOOK;
   const { frame, stop: unframe } = mountVvv(host, { fit: "tall", radius: RADIUS, gutter: 6, className: "sc sc-b" });
   const steps = true;                                     // pixel art: it moves in steps
   const ui = cubeDesk(frame, {
-    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; },
-    cargo: (v) => { cargoOn = v; lit(); },
+    start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; mind(); music.start(0); },
+    cargo: (v) => { cargoOn = v; lit(); mind(); },
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
-    ship, canShip: () => state === "play" && fill(occ) > 0,
-  }, release);
+    ship, canShip: () => state === "play" && why() === "", why: () => (state === "play" ? why() : "empty"),
+    refused: () => view.driver.nope(),
+    // (eva01's bench: straight to a truck, empty, with its song)
+    jump: (n) => { if (state !== "play") return; view.leave(); occ = emptyOcc(); placed = 0; shipped = n - 1; setLevel(n); truckChanged(); music.start(n); },
+    level: () => lvl,
+  }, release, lab);
   const { stage, tower } = ui;
   const ground = el("div", "sc-ground");
   tower.append(ground);
-  const view = mountTruck(ui.truck);
+  const view = mountTruck(ui.truck, ui.stand);
 
   // ---- the pieces
   let cells: Cell[] = [];
   let grid: (Cell | undefined)[][] = [];
   const spring = (x = 0): Spring => ({ x, v: 0 });
   const face = (p: Cell) => p.kind === "cubo" || p.built;
+  // what Cargo can load: a cubo he made (Sr. Cubo alone is no cubo: Marcos, 18 Dec, "Player cannot cargo single cubos")
+  const loadable = (p: Cell) => !!p.built;
   function paint(p: Cell, m?: Mood) {
     if (m) p.mood = m;
-    if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!);
+    if (p.kind === "cubo") p.el.innerHTML = look.cubo(p.mood!, !!p.glow);
     else if (p.built) p.el.innerHTML = look.block(p.kind as Square, p.w, p.h, p.mood!, !!p.glow);
     else p.el.innerHTML = look.square(p.kind as Square);
   }
@@ -158,8 +166,9 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   const dpr = window.devicePixelRatio || 1;
   function fitsAt(v: number) {
     frame.style.setProperty("--u", `${v}px`);
-    const w = Math.min(stage.clientWidth, 460) - 32, h = stage.clientHeight - 24;
+    const w = Math.min(stage.clientWidth, 460) - 16, h = stage.clientHeight - 12;
     if (w <= 0 || h <= 0) return 0;
+    // (as wide as the warehouse: the truck, with its driver, shrinks to the stage when it comes forward, menu.ts)
     const W = COLS * look.px + (COLS - 1) * look.gap + 2 * look.pad + 2 * ui.edge.u;
     // (the warehouse, and the truck standing whole above it at its back size, a gap between)
     const truckH = TRUCK.rows * py + (TRUCK.rows - 1) * look.gap + 2 * look.pad + 2;
@@ -324,6 +333,38 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   let state: "title" | "play" | "over" = "title";
   let points = 0, left = TIME, cargoOn = false, flipped = false, occ: Occ = emptyOcc(), placed = 0, shipped = 0;
   let rnd = mulberry(18122026);
+
+  // ---- the levels (Marcos, 19 Dec): each truck is one; trucks 1 to 5 take anything, 6 to 20 come with an order slip
+  // (colours over the driver's head: "No order slip just count colors", at least a cubo of each, any size), and from
+  // 21 they come with stencils drawn in the bed, a cubo of that colour and that size in each (turned is fine), ten
+  // stencil trucks, then a slip truck, then ten more ("On stencils every 10 levels it does one order slip and then 10
+  // again")
+  type LevelKind = "free" | "slip" | "stencil";
+  const levelKind = (n: number): LevelKind => (n <= 5 ? "free" : n <= 20 ? "slip" : (n - 21) % 11 === 10 ? "slip" : "stencil");
+  let lvl = 1, lkind: LevelKind = "free", order: Square[] = [], got = new Set<string>(), sten: Stencil[] = [];
+  const someColours = (n: number) => { const pool = SQUARES.slice(); const out: Square[] = []; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return out; };
+  function setLevel(n: number) {
+    lvl = n; lkind = levelKind(n); got = new Set();
+    order = lkind === "slip" ? someColours(n <= 10 ? 1 : n <= 15 ? 2 : 3) : [];
+    sten = lkind === "stencil" ? stencils(Math.min(3, 1 + Math.floor((n - 21) / 4) % 3 + (n > 50 ? 1 : 0)), someColours(3), rnd) : [];
+    view.order(order, got); view.stencils(sten); ui.level(n, lkind);
+  }
+  // what holds a truck from shipping: nothing in it, the slip's colours not all in, a stencil not filled
+  function why(): "" | "empty" | "order" | "stencil" {
+    if (fill(occ) <= 0) return "empty";
+    if (order.some((k) => !got.has(k))) return "order";
+    if (sten.some((s) => !s.done)) return "stencil";
+    return "";
+  }
+  // where a cubo goes: on a stencil truck, an open stencil of its colour and its size (as it is or turned) first; else
+  // the best free place that keeps off the open stencils
+  function placeFor(p: Cell): { spot: Spot; si: number } | null {
+    if (!p.built) return null;
+    const si = sten.findIndex((s) => !s.done && s.kind === p.kind && ((s.w === p.w && s.h === p.h) || (s.w === p.h && s.h === p.w)));
+    if (si >= 0) return { spot: sten[si], si };
+    const spot = bestSpot(kept(occ, sten), p.w, p.h);
+    return spot ? { spot, si: -1 } : null;
+  }
   const best = () => Number(localStorage.getItem("sr-cubo-best") || 0);
   function addPoints(n: number, x: number, y: number) {
     points += n; ui.score(points);
@@ -339,10 +380,10 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   // flash a glow red when cargo button is on so user knows it won't fit")
   function lit() {
     for (const p of live()) {
-      const on = cargoOn && p.built, glow = on && fits(occ, p.w, p.h);
+      const on = cargoOn && loadable(p), fit = on && !!placeFor(p), glow = on && fit;
       p.el.classList.toggle("sc-lit", glow);
       if (!!p.glow !== glow) { p.glow = glow; paint(p); }
-      p.el.classList.toggle("sc-nofit", on && !fits(occ, p.w, p.h));
+      p.el.classList.toggle("sc-nofit", on && !fit);
     }
   }
 
@@ -359,7 +400,8 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     for (let r0 = 0; r0 <= cubo.r; r0++) for (let r1 = cubo.r; r1 < ROWS; r1++) {
       for (let c0 = 0; c0 <= cubo.c; c0++) for (let c1 = cubo.c + 1; c1 < COLS; c1++) {
         const w = c1 - c0 + 1, h = r1 - r0 + 1;
-        if (!((w <= TRUCK.cols && h <= TRUCK.rows) || (h <= TRUCK.cols && w <= TRUCK.rows))) continue;
+        // (two by two at the least: "2x2 is the smaller possible match")
+        if (w < 2 || h < 2 || !((w <= TRUCK.cols && h <= TRUCK.rows) || (h <= TRUCK.cols && w <= TRUCK.rows))) continue;
         let kind: Kind | null = null, ok = true;
         const squares: Cell[] = [];
         for (let r = r0; ok && r <= r1; r++) for (let c = c0; ok && c <= c1; c++) {
@@ -403,22 +445,28 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   }
   // a lit cubo tapped: into the truck; the belts under it roll on, and bring fresh squares into its places
   function load(p: Cell, tx: number, ty: number) {
-    const spot = bestSpot(occ, p.w, p.h);
-    if (!spot) { haptic.error(); clack(0.6, steps); p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope"); return; }
+    const at = placeFor(p);
+    if (!at) { haptic.error(); clack(0.6, steps); p.el.classList.remove("sc-nope"); void p.el.offsetWidth; p.el.classList.add("sc-nope"); return; }
+    const { spot, si } = at;
     take(occ, spot); placed += spot.w * spot.h;
-    view.add(spot, p.kind as Square);
+    if (si >= 0) { sten[si].done = true; view.stencilDone(si); }
+    got.add(p.kind); view.order(order, got);
+    view.add(spot, p.kind === "cubo" ? "cubo" : (p.kind as Square));
     const cx = slotX(p.c) + (p.w * step() - gap) / 2, cy = slotY(p.r) + (p.h * stepY() - gap) / 2;
     p.gone = { x: cx, y: cy - stepY() };
     addPoints(loadPts(p.w * p.h), tx, ty);
     clack(1.7, steps); haptic.select();
     refill(p.r, p.c, p.w, p.h);
+    view.driver.cheer();
     regrid(); truckChanged(); kick();
   }
   function refill(r0: number, c0: number, w: number, h: number) {
     for (let r = r0; r < r0 + h; r++) { rolled[r] += heading[r]; roll(r); }
     const cubos = live().filter((p) => p.kind === "cubo").length;
+    // a fresh Sr. Cubo now and then, a happy accident (Marcos, 18 Dec: "have them pop not as often"); always when none
+    // is left, so the warehouse never runs out of hands
     let cr = -1;
-    if (cubos < 3 && w >= 2) cr = r0 + Math.floor(rnd() * h);
+    if (w >= 2 && (cubos === 0 || (cubos < 3 && rnd() < 0.3))) cr = r0 + Math.floor(rnd() * h);
     for (let r = r0; r < r0 + h; r++) for (let c = c0; c < c0 + w; c++) {
       const wait = 240 + (c - c0) * 40 + (r - r0) * 30;
       if (r === cr && c === c0) { make("cubo", r, c, wait); c++; continue; }
@@ -427,41 +475,45 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   }
   function ship() {
     const f = fill(occ);
-    if (state !== "play" || f <= 0) return;
+    if (state !== "play" || why()) return;
     shipped++;
+    // the cargo-sent jingle, then the next truck's own song (one a truck: truck n plays song n)
+    music.shipped(shipped + 1);
     const pts = shipPts(placed, f), more = shipTime(f);
     left += more;
     points += pts; ui.score(points);
     const fr = frame.getBoundingClientRect(), tr = ui.truck.getBoundingClientRect();
     ui.float([`+${pts}`, `+${more}s`], tr.left - fr.left + tr.width / 2, tr.top - fr.top + tr.height / 2);
     ui.time(left);
-    view.leave(() => newTruck());
+    view.leave(() => { setLevel(shipped + 1); newTruck(); });
     occ = emptyOcc(); placed = 0;
     clack(0.8, steps); haptic.select();
     truckChanged();
   }
-  // a fresh truck, now and then with a crate or two already in it, never where the rest can't be filled
+  // a fresh truck, now and then with two crates or four already in it, never where the rest can't be filled
   function newTruck() {
-    const n = shipped && rnd() < 0.6 ? 1 + (rnd() < 0.35 ? 1 : 0) : 0;
+    const n = shipped && rnd() < 0.6 ? 1 + (rnd() < 0.2 ? 1 : 0) : 0;
     for (let k = 0; k < n; k++) dropCrate();
   }
   function dropCrate() {
-    const s = crate(occ, rnd);
-    if (!s) return;
-    take(occ, s); view.add(s, "crate");
+    const two = crates(kept(occ, sten), rnd);
+    if (!two.length) return;
+    for (const s of two) { take(occ, s); view.add(s, "crate"); }
     clack(0.7, steps); truckChanged();
   }
-  // the clock, only while the round is in play and nothing is up over it; a crate drops in now and then
+  // the clock, only while the round is in play and nothing is up over it; two crates drop in now and then
   let clockT = 0, tickAt = performance.now(), crateIn = 20 + rnd() * 12;
   function tickClock() {
     const now = performance.now(), dt = (now - tickAt) / 1000;
     tickAt = now;
+    music.hold(state === "play" && ui.busy());
     if (state === "play" && !ui.busy()) {
       left -= dt; crateIn -= dt;
       if (crateIn <= 0) { crateIn = 18 + rnd() * 14; if (fill(occ) < 0.8) dropCrate(); }
       ui.time(left);
+      mind();
       if (left <= 0) {
-        state = "over";
+        state = "over"; mind(); music.stop();
         const b = Math.max(best(), points);
         try { localStorage.setItem("sr-cubo-best", String(b)); } catch { /* (a private window keeps none) */ }
         haptic.error(); clack(0.5, steps);
@@ -471,14 +523,24 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     clockT = window.setTimeout(tickClock, 200);
   }
   // a round: a fresh warehouse when asked (Restart, Play again), the score at nought, the full clock, an empty truck
+  // the driver's mind: asleep while all goes well, awake with Cargo on, anxious from ANXIOUS seconds left and tense
+  // from TENSE (when the clock turns honey); asleep too off the round
+  const ANXIOUS = 25, TENSE = 10;
+  function mind() {
+    view.driver.mind(state !== "play" ? "sleep" : left <= TENSE ? "tense" : left <= ANXIOUS ? "anxious" : cargoOn ? "awake" : "sleep");
+    // the music with him: calm, anxious from ANXIOUS, frenzy from TENSE (the clock in its red box)
+    if (state === "play") music.mood(left <= TENSE ? "frenzy" : left <= ANXIOUS ? "anxious" : "calm");
+  }
   function begin(fresh: boolean) {
     if (fresh) build(Math.floor(Math.random() * 1e9));
     points = 0; left = TIME; occ = emptyOcc(); placed = 0; shipped = 0; crateIn = 20 + rnd() * 12;
-    view.leave(); truckChanged();
+    view.leave(); setLevel(1); truckChanged();
     cargoOn = false; flipped = false; ui.lamp("cargo", false); ui.lamp("flip", false);
     ui.score(0); ui.time(left);
     tickAt = performance.now();
     state = "play";
+    music.start(1);
+    mind();
   }
   // the warehouse made and mixed: sixty moves from the bands, the same mix for the same seed
   function build(seed: number) {
@@ -529,6 +591,9 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     }
     if (!col) for (const r of l.idx) roll(r, off, true);
   }
+  // the title's song, from the first touch (iOS plays nothing before one)
+  let titleSong = false;
+  frame.addEventListener("pointerdown", () => { if (state === "title" && !titleSong) { titleSong = true; music.start(0); } }, { capture: true });
   tower.addEventListener("pointerdown", (e) => {
     if (down || state !== "play" || flipped) return;
     wake();
@@ -580,7 +645,7 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
     if (!g) {
       const { r, c } = cellAt(start.x, start.y), under = grid[r][c];
       // Cargo on: a tap on a cubo loads it
-      if (cargoOn && under?.built) { load(under, start.x, start.y); return; }
+      if (cargoOn && under && loadable(under)) { load(under, start.x, start.y); return; }
       // a tap: its line one step toward the nearest edge
       const b = tower.getBoundingClientRect(), fx = start.x / b.width, fy = start.y / b.height;
       const edge = Math.min(fx, 1 - fx, fy, 1 - fy);
@@ -648,6 +713,6 @@ export function mountTower(host: HTMLElement, release?: Release): { stop(): void
   tickClock();
 
   return {
-    stop() { ui.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
+    stop() { ui.stop(); view.driver.stop(); sizes.disconnect(); cancelAnimationFrame(raf); raf = 0; clearTimeout(blinking); clearTimeout(clockT); unframe(); },
   };
 }

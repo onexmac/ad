@@ -6,7 +6,8 @@ import { feel } from "./prefs";
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 
-function audio(): AudioContext | null {
+/** The one audio context, the clacks' and the music's (./music.ts). */
+export function audio(): AudioContext | null {
   if (ctx) return ctx;
   try {
     const A = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;

@@ -17,7 +17,8 @@ import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
 import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
-import { glowKey, LOOK, SHADES, type Mood } from "./skins";
+import { DRIVER, glowKey, LOOK, SHADES, type Mood } from "./skins";
+import * as music from "./music";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
@@ -26,14 +27,18 @@ export type Game = {
   start(): void; restart(): void; quit(): void;
   cargo(on: boolean): void; flip(on: boolean): void;
   ship(): void; canShip(): boolean;
+  why(): "" | "empty" | "order" | "stencil";               // what holds the truck from shipping, if anything
+  jump(n: number): void; level(): number;                 // (eva01's bench) straight to truck n; the truck on now
+  refused(): void;                                        // Ship or Flip tried with nothing in the truck
 };
 export type Chrome = {
-  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement;
+  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement; stand: HTMLElement;
   edge: { u: number; px: number };                        // what the panel adds round the tower on each side
   uiW: number;                                            // how many pixels across the interface needs
   fit(u: number, pad: number): void;                      // corners, once the pixel is known
   stop(): void;
   score(n: number): void; time(s: number): void;
+  level(n: number, kind: "free" | "slip" | "stencil"): void;   // the truck's number under the clock
   lamp(which: "cargo" | "flip", on: boolean): void;       // (the game turning one off: Cargo, when the truck flips)
   full(on: boolean): void;                                // the truck full: Ship shines
   float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
@@ -42,7 +47,10 @@ export type Chrome = {
 };
 /** The panel behind, the truck or the warehouse, stands whole above the one in front at this size, a gap of GAP pixels
  * between them (Marcos, 18 Dec: "The whole cargo should be visible from above"). */
-export const BACK = 0.6, GAP = 4;
+// the size of whichever panel stands behind; the truck behind the warehouse is drawn bigger when the stage has the
+// room, the warehouse going lower for it (Marcos, 19 Dec: "lower the warehouse a little bit that way the cargo (not
+// sr. Cubo) be a bit bigger visually"); its driver keeps BACK
+export const BACK = 0.6, TRUCK_BACK = 0.75, GAP = 4;
 const pad5 = (n: number) => String(n).padStart(5, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -75,7 +83,7 @@ export function parseLog(text: string): Entry[] {
   return out;
 }
 
-export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chrome {
+export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab: { bench?: boolean } = {}): Chrome {
   let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
@@ -89,18 +97,24 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   // ---- play, on black: the menu key, the time, the score
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
-  const timeBox = el("div", "sc-time"), scoreBox = el("div", "sc-score");
-  hud.append(menuKey.wrap, timeBox, scoreBox);
+  const timeBox = el("div", "sc-time sc-box"), scoreBox = el("div", "sc-score");
+  // the truck's number under the clock: the level
+  const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level");
+  clockCol.append(timeBox, levelBox);
+  hud.append(menuKey.wrap, clockCol, scoreBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
-  panel.append(tower); stage.append(panel, truck);
+  // the driver's stand: outside the truck, at its left on the same floor (Marcos, 18 Dec: "Trucker cubo outside the
+  // cargo"); a clear box the truck's size that goes where the truck goes, front or back, the driver hung off its left
+  const stand = el("div", "sc-stand");
+  panel.append(tower); stage.append(panel, truck, stand);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
   const ship = honeyKey("SHIP", "Ship (slide left)", "sc-lamp sc-ship sc-key-r");
   const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
-  track.append(pixText("◀ SLIDE TO SHIP", { cls: "sc-t-mute", bold: true }));
+  track.append(pixText("◀ SLIDE", { cls: "sc-t-mute", bold: true }));
   slot.append(ship.wrap);
   foot.append(track, cargo.wrap, flip.wrap, slot);
   page.append(hud, stage, foot);
@@ -122,19 +136,47 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
     if (which === "flip" && stage.classList.contains("sc-flipped") !== v) {
       // the one in front fades as it goes to the back, and comes back dim behind the other ("Do fade for front")
-      const back = v ? panel : truck;
-      back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede");
+      for (const back of v ? [panel] : [truck, stand]) { back.classList.remove("sc-recede"); void back.offsetWidth; back.classList.add("sc-recede"); }
       stage.classList.toggle("sc-flipped", v);
     }
   };
   cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
-  flip.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip); });
+  flip.key.addEventListener("click", () => {
+    wake();
+    if (!on.flip && game.why() === "empty") { empty(); return; }
+    buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
+  });
+  // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
+  // is empty and user tries to flip it should indicate on the cargo frame and [say a] message"); Ship held back by an
+  // order slip or a stencil says that instead
+  let sayT = 0;
+  const SAY = {
+    empty: ["NOTHING TO SEE YET", "LOAD A CUBO FIRST"],
+    order: ["THE ORDER ISN'T IN", "A CUBO OF EACH COLOUR UP THERE"],
+    stencil: ["THE SHAPES AREN'T FILLED", "EACH ITS COLOUR, EACH ITS SIZE"],
+  };
+  function empty(why: "empty" | "order" | "stencil" = "empty") {
+    buzz.error(); clack(0.6, true); game.refused();
+    truck.classList.remove("sc-want"); void truck.offsetWidth; truck.classList.add("sc-want");
+    frame.querySelector(".sc-say")?.remove(); clearTimeout(sayT);
+    const say = el("div", "sc-say sc-box");
+    say.append(pixText(SAY[why][0], { cls: "sc-t-honey", face: "big" }), pixText(SAY[why][1], { cls: "sc-t-white" }));
+    box(say, all(1), u);
+    frame.append(say);
+    // (just over the truck, so the truck and its driver stay in sight; kept inside the frame)
+    const fr = frame.getBoundingClientRect(), tr = truck.getBoundingClientRect(), hh = say.offsetHeight / 2;
+    say.style.left = `${snap(tr.left - fr.left + tr.width / 2)}px`;
+    say.style.top = `${snap(Math.max(hh + 2 * u, tr.top - fr.top - hh - 3 * u))}px`;
+    sayT = later(1500, () => { say.classList.add("sc-out"); later(200, () => say.remove()); });
+  }
   const score = (n: number) => {
     points = n;
     scoreBox.replaceChildren(pixText("SCORE", { cls: "sc-t-mute" }), pixText(pad5(n), { cls: "sc-t-white", bold: true }));
   };
   const time = (secs: number) => {
-    timeBox.replaceChildren(pixText(clock(Math.max(0, Math.ceil(secs))), { cls: secs <= 10 ? "sc-t-honey" : "sc-t-white", bold: true }));
+    // the last ten seconds: the clock in a red box, its figures white (Marcos, 19 Dec: "clock goes into a red box with
+    // white text")
+    timeBox.replaceChildren(pixText(clock(Math.max(0, Math.ceil(secs))), { cls: secs <= 10 ? "sc-t-onred" : "sc-t-white", bold: true }));
     timeBox.classList.toggle("sc-low", secs <= 10 && secs > 0);
   };
 
@@ -145,7 +187,8 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   {
     const TAP = 4, NUDGE = 10, ARMED = 1600, TAPPED = 1100;
     let g: null | { id: number; x: number; s: number; tick: number } = null, K = 0, foldT = 0;
-    const reach = () => Math.max(0, slot.getBoundingClientRect().right - track.getBoundingClientRect().left - K);
+    // it slides as far as Flip, Cargo kept clear (Marcos, 18 Dec: "Ship slider only goes as far as the flip button")
+    const reach = () => Math.max(0, slot.getBoundingClientRect().right - flip.wrap.getBoundingClientRect().left - K);
     const knob = (s: number, how: "drag" | "back" | "slam") => {
       const m = reach(), w = snap(K + Math.min(s, m));
       ship.wrap.style.transition = how === "drag" ? "none" : `width ${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
@@ -157,7 +200,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     ship.key.addEventListener("pointerdown", (e) => {
       if (!e.isPrimary || g) return;
       wake();
-      if (!game.canShip()) { buzz.error(); clack(0.6, true); return; }
+      if (!game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
       e.preventDefault();
       clearTimeout(foldT);
       K = K || ship.wrap.offsetWidth;
@@ -279,15 +322,16 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
     const x = honeyKey(pixText("×", { cls: "sc-t-key", face: "big", shadow: false }), "Close", "sc-x");
     head.append(pixText(label, { cls: "sc-t-head", face: "big", bold: true }), x.wrap);
     const fw = frame.clientWidth, fh = frame.clientHeight;
-    // (wide as the screen allows, to 128 pixels: at a small pixel 92 left the cards a narrow column)
-    const W = Math.floor(Math.min(fw - 12 * u, 128 * u) / u) * u;
+    // (almost the screen's width, a little of the black either side; Marcos, 18 Dec: "menus are too small. More
+    // padding for its elements and almost screen wide"; then the room went to the keys, blown up, tower.css)
+    const W = Math.floor((fw - 10 * u) / u) * u;
     // the text inside a card: the box less its outline and padding, the card's outline and padding
-    fill(body, Math.round(W / u) - 2 * (1 + 4) - 2 * (1 + 3));
+    fill(body, Math.round(W / u) - 2 * (1 + 5) - 2 * (1 + 5));
     inner.append(head, body); pop.append(inner); layer.append(back, pop);
     inner.style.width = `${W}px`;
     box(pop, all(2), u); box(x.wrap, all(1), u);
-    // the cards inside: a corner of their own, as harmonics has it for one 4 pixels in from a corner of 2
-    const ck = Math.max(1, Math.round(harmonics(2 * u, 4 * u, u) / u));
+    // the cards inside: a corner of their own, as harmonics has it for one 6 pixels in from a corner of 2
+    const ck = Math.max(1, Math.round(harmonics(2 * u, 6 * u, u) / u));
     for (const c of body.querySelectorAll<HTMLElement>(".sc-card")) box(c, all(ck), u);
     for (const k of body.querySelectorAll<HTMLElement>(".sc-keyw")) box(k, all(1), u);
     const H = Math.ceil(inner.offsetHeight / u) * u;
@@ -329,7 +373,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   const card = (...kids: HTMLElement[]) => { const c = el("div", "sc-card sc-box"); c.append(...kids); return c; };
   const text = (t: string, maxW: number) => pixText(t, { cls: "sc-t-ink", maxW });
   const row = (...kids: HTMLElement[]) => { const r = el("div", "sc-row"); r.append(...kids); return r; };
-  const wide = (t: string, act: () => void) => { const k = honeyKey(t, t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
+  const wide = (t: string, act: () => void) => { const k = honeyKey(pixText(t, { cls: "sc-t-key", face: "big", bold: true, shadow: false }), t, "sc-wide"); k.key.addEventListener("click", () => { buzz.select(); act(); }); return k.wrap; };
   // two keys, one lit: On and Off
   function toggle(get: () => boolean, set: (on: boolean) => void) {
     const keys = el("div", "sc-toggle");
@@ -359,7 +403,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       body.append(label("Turning"));
       body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it.", w)));
       body.append(label("Cubos"));
-      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour. Bigger, more points.", w)));
+      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour, two by two or bigger. Bigger, more points.", w)));
       body.append(label("Cargo"));
       body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
@@ -391,10 +435,42 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       for (const x of saids) x.style.display = "none";
     }).catch(() => {});
   }
+  // eva01's bench: any song, in any of its three moods, to hear them all (never in the app)
+  function jukebox(body: HTMLElement, w: number) {
+    let n = Math.max(1, music.playingNow().n), m: music.Tension = music.playingNow().mood;
+    const name = el("span", "sc-jb-name");
+    const show = () => name.replaceChildren(text(`Song ${String(n).padStart(3, "0")}`, w - 60));
+    const go = () => { show(); music.start(n, m); };
+    const step = (d: number) => { const k = honeyKey(d < 0 ? "◀" : "▶", d < 0 ? "Song before" : "Next song", "sc-tog"); k.key.addEventListener("click", () => { n = Math.max(0, n + d); buzz.select(); go(); }); return k.wrap; };
+    const keys = el("div", "sc-toggle");
+    keys.append(step(-1), step(1));
+    const moods = (["calm", "anxious", "frenzy"] as const).map((x) => {
+      const k = honeyKey(x[0].toUpperCase() + x.slice(1), x, "sc-tog");
+      k.key.addEventListener("click", () => { m = x; buzz.select(); lit(); go(); });
+      return k;
+    });
+    const lit = () => moods.forEach((k, i) => k.wrap.classList.toggle("sc-dim", ["calm", "anxious", "frenzy"][i] !== m));
+    const row3 = el("div", "sc-toggle"); row3.append(...moods.map((k) => k.wrap)); lit();
+    // and straight to a truck, to try the order slips (6 on) and the stencils (21 on)
+    let tn = game.level();
+    const tname = el("span", "sc-jb-name");
+    const tshow = () => tname.replaceChildren(text(`Truck ${tn}`, w - 60));
+    const tstep = (d: number) => { const k = honeyKey(d < 0 ? (d < -1 ? "◀◀" : "◀") : d > 1 ? "▶▶" : "▶", `${d > 0 ? "+" : ""}${d} trucks`, "sc-tog"); k.key.addEventListener("click", () => { tn = Math.max(1, tn + d); buzz.select(); tshow(); }); return k.wrap; };
+    const tkeys = el("div", "sc-toggle"); tkeys.append(tstep(-5), tstep(-1), tstep(1), tstep(5));
+    const goT = honeyKey("Go", "Go to this truck", "sc-tog");
+    goT.key.addEventListener("click", () => { buzz.select(); game.jump(tn); });
+    const trow = el("div", "sc-toggle"); trow.append(goT.wrap);
+    body.append(label("Jukebox"), card(row(name, keys), row3), label("Trucks"), card(row(tname, tkeys), trow));
+    show(); tshow();
+  }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
       body.append(label("Sound"));
-      body.append(card(row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }))));
+      body.append(card(
+        row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; })),
+        row(text("Music", w - 30), toggle(() => feel.music, (v) => { feel.music = v; music.setOn(); })),
+      ));
+      if (lab.bench) jukebox(body, w);
       body.append(label("Haptics"));
       body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }))));
     }, from);
@@ -415,7 +491,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
 
   return {
-    stage, panel, tower, truck,
+    stage, panel, tower, truck, stand,
     edge: { u: 1, px: 0 },
     uiW: 70,
     fit(nu, pad) {
@@ -426,24 +502,45 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release): Chr
       box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
       cuts.set(cargo.wrap, [1, 1, 1, kb]); cuts.set(flip.wrap, all(1)); cuts.set(ship.wrap, [1, 1, kb, 1]);
       box(track, [1, 1, kb, kb], u);
-      box(menuKey.wrap, all(1), u);
+      box(menuKey.wrap, all(1), u); box(timeBox, all(1), u);
       box(panel, all(w), u); box(truck, all(w), u);
       ship.wrap.style.width = "";
       slot.style.width = `${ship.wrap.offsetWidth}px`;
+      track.style.left = `${snap(flip.wrap.getBoundingClientRect().left - foot.getBoundingClientRect().left)}px`;
       // the two panels' places: the one behind smaller, on a whole pixel, dimmed, whole above the one in front, the
       // pair in the middle of the stage
       const dpr = window.devicePixelRatio || 1, S = stage.clientHeight, G = GAP * u;
       const bs = Math.max(1, Math.floor(u * BACK * dpr)) / dpr / u;
-      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - f.offsetHeight - G - b.offsetHeight * bs) / 2);
+      // (the truck in front, with its driver beside it, no wider than the stage: smaller if it must, on a whole pixel)
+      const pair = truck.offsetWidth + DRIVER.w * u, room = stage.clientWidth - 8 * u;
+      const fs = pair <= room ? 1 : Math.max(1, Math.floor(u * (room / pair) * dpr)) / dpr / u;
+      const fh = (e: HTMLElement) => e.offsetHeight * (e === truck ? fs : 1);
+      // (the truck behind: as big as TRUCK_BACK if the stage holds it, never smaller than BACK)
+      const TW = truck.offsetWidth, TH = truck.offsetHeight, roomT = (S - fh(panel) - G) / TH;
+      const bt = Math.max(bs, Math.floor(u * Math.min(TRUCK_BACK, roomT) * dpr) / dpr / u);
+      const back = (e: HTMLElement) => (e === truck ? bt : bs);
+      const top = (f: HTMLElement, b: HTMLElement) => Math.max(0, (S - fh(f) - G - b.offsetHeight * back(b)) / 2);
       for (const [e, o] of [[panel, truck], [truck, panel]]) {
-        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * bs + G)}px`);
+        e.style.setProperty("--fs", String(e === truck ? fs : 1));
+        e.style.setProperty("--fy", `${snap(top(e, o) + o.offsetHeight * back(o) + G)}px`);
         e.style.setProperty("--by", `${snap(top(o, e))}px`);
-        e.style.setProperty("--bs", String(bs));
+        e.style.setProperty("--bs", String(back(e)));
       }
+      // the stand on the truck, the pair (driver and truck) in the middle: the truck moved right by half the driver.
+      // Behind, the stand keeps the driver's size and moves so its foot and left side are the truck's.
+      const gx = snap((DRIVER.w * u) / 2), by = parseFloat(truck.style.getPropertyValue("--by"));
+      stand.style.width = `${TW}px`; stand.style.height = `${TH}px`;
+      for (const k of ["--fy", "--fs"]) stand.style.setProperty(k, truck.style.getPropertyValue(k));
+      for (const e of [truck, stand]) e.style.setProperty("--gx", `${gx}px`);
+      truck.style.setProperty("--bx", `${gx * bt}px`);
+      stand.style.setProperty("--bs", String(bs));
+      stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
+      stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
       // the lamps' light, drawn for their size
       light(cargo); light(flip); light(ship);
     },
     score, time, lamp,
+    level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
     // rise, and fade as they go (Marcos, 18 Dec: "Points should be flashier and above the touchpoint going up fading

@@ -17,9 +17,9 @@ export type Skin = {
   py?: number;                                           // a place's height, when it isn't square
   belt?: boolean;                                        // each row on a belt that rolls with it
   square(kind: Square): string;
-  cubo(m: Mood): string;
+  cubo(m: Mood, glow?: boolean): string;
   // a cubo Sr. Cubo made: w × h places of one colour, his face on it
-  block(kind: Square, w: number, h: number, m: Mood, glow?: boolean): string;
+  block(kind: Square | "cubo", w: number, h: number, m: Mood, glow?: boolean): string;
   // a crate the truck comes with: a place nothing fills
   crate(): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
@@ -118,10 +118,14 @@ const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cub
 // like to sit at 2/3 always lower from it's container cube"); the middle is the smile's (its ink on rows 3 to 7 of
 // its block), so a blink or a grin doesn't move it
 const FACE_MID = 5.5;
-const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => {
-  const dy = Math.round((h * 2) / 3 - FACE_MID * k);
-  return pixFace(m).filter(([, , , , c]) => c !== "face")
-    .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + dy, fw * k, fh * k, c] as R);
+// (on a cube one place across, standing, 21 is wider than its 16: the eyes come in three each side, over the mouth's
+// ends, and the blush goes)
+const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] => placeFace(pixFace(m), w, h, k);
+const placeFace = (face: R[], w: number, h = 18, k = 1): R[] => {
+  const dy = Math.round((h * 2) / 3 - FACE_MID * k), narrow = w < 21;
+  return face.filter(([, , , , c]) => c !== "face" && !(narrow && c === "blush"))
+    .map(([x, y, fw, fh, c]) => [narrow && y < 6 ? (x + fw / 2 < 10.5 ? x + 3 : x - 3) : x, y, fw, fh, c] as R)
+    .map(([x, y, fw, fh, c]) => [x * k + Math.floor((w - 21 * k) / 2), y * k + dy, fw * k, fh * k, c] as R);
 };
 // a cubo glowing (Cargo on, it fits; Marcos, 18 Dec, on an electric blue cube: "a bit of pixel glow outside to make it
 // glow, colors become brighter pixel gradient inside from almost white to the og color but brighter, it gotta feel like
@@ -236,8 +240,9 @@ const span = (n: number, px: number) => n * px + (n - 1) * 2;
 const cubes: Skin = {
   px: 16, py: 18, gap: 2, pad: 2, belt: true,      // (two apart, so the belts show between them)
   square(kind) { return svg(16, 18, cube(16, SHADES[kind], true), true); },
-  cubo(m) {
-    return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
+  cubo(m, glow = false) {
+    // (glowing, Cargo on: he is a cubo too, the smallest, one by two, and loads as one)
+    return svg(33, 18, (glow ? glowCube(33, 18, SHADES.cubo) : cube(33, SHADES.cubo)) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
   block(kind, w, h, m, glow = false) {
     // his face on the colour, in its own dark and light; twice the size on a cubo three across and two down or more
@@ -313,3 +318,57 @@ export function iconSvg() {
   body += rects(lowFace("happy", 33), CUBO_FACE, M, 23);
   return svg(N, N, body, true).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" `);
 }
+
+// ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat"; the cap went on 19 Dec: "Mmm let's remove the
+// cap"): a cube two places by two in Sr. Cubo's white, seen as every cube is, a little from above, its top a face of
+// its own; every pose is its own pixels, never a blurred scale. His faces are redrawn from the Weave sheet (18 Dec);
+// looking about, his eyes stay the plain squares and the whole face goes where he looks (Marcos, 19 Dec: "it has to
+// be just the standard square eyes but face moving to the sides as implying to look around").
+export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
+// his picture: room round the cube for his squash and hop, and his z's over him; the cube's foot on the bottom row
+export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38 };
+// his faces, on a box 24 across centred on his front (Weave, 18 Dec, redrawn): ink is his dark, as Sr. Cubo's
+const BLUSH = "#ffb3cf";
+const ringEye = (x: number, y: number): R[] => [ink(x + 1, y, 3, 1), ink(x + 1, y + 4, 3, 1), ink(x, y + 1, 1, 3), ink(x + 4, y + 1, 1, 3)];
+const SWEAT: R[] = [[22, 0, 1, 1, "sweat"], [21, 1, 2, 2, "sweat"], [22, 3, 1, 1, "sweat"]];
+const driverFace = (f: DriverFace): R[] => {
+  switch (f) {
+    case "sleep": return [ink(3, 4), ink(4, 5, 2, 1), ink(6, 4), ink(17, 4), ink(18, 5, 2, 1), ink(20, 4), ink(11, 7, 2, 1), ink(10, 8, 4, 1)];
+    case "smile": return [ink(4, 3, 2, 2), ink(18, 3, 2, 2), ink(9, 6), ink(14, 6), ink(10, 7, 4, 1)];
+    case "blink": return [ink(4, 4, 2, 1), ink(18, 4, 2, 1), ink(9, 6), ink(14, 6), ink(10, 7, 4, 1)];
+    case "happy": return [ink(3, 4), ink(4, 3, 2, 1), ink(6, 4), ink(17, 4), ink(18, 3, 2, 1), ink(20, 4),
+      ink(9, 6, 6, 1), ink(10, 7, 4, 1), [11, 7, 2, 1, "tongue"], [0, 6, 2, 1, "blush"], [22, 6, 2, 1, "blush"]];
+    case "confused": return [ink(3, 1), ink(4, 0, 2, 1), ink(6, 1), ink(4, 3, 2, 3), ink(17, 2, 2, 1), ink(19, 3, 2, 1), ink(17, 4, 4, 1),
+      ink(8, 9), ink(9, 8), ink(10, 9), ink(11, 8), ink(12, 9), ink(13, 8), ink(14, 9), ink(15, 8)];
+    case "anxious": return [ink(4, 3, 2, 2), ink(18, 3, 2, 2), ink(10, 7, 4, 1), ...SWEAT];
+    case "tense": return [ink(3, 0, 4, 1), ink(17, 0, 4, 1), ...ringEye(3, 2), ...ringEye(17, 2), ink(5, 4), ink(19, 4),
+      ink(6, 8, 12, 1), ink(6, 12, 12, 1), ink(5, 9, 1, 3), ink(18, 9, 1, 3), [6, 9, 12, 1, "tooth"], [6, 11, 12, 1, "tooth"], ink(6, 10, 12, 1),
+      ink(9, 9), ink(12, 9), ink(15, 9), ink(9, 11), ink(12, 11), ink(15, 11), ...SWEAT];
+  }
+};
+export type DriverPose = {
+  face: DriverFace;
+  squash?: number;                                      // his cube (never his face) + wider and shorter, − taller and narrower, pixels a side
+  hop?: number;                                         // all of him up off the floor, pixels
+  sway?: number;                                        // all of him over to a side, pixels
+  lean?: number; rise?: number;                         // his face over to a side, and up, on his front, pixels
+};
+/** The driver in a pose, as one picture of DRIVER.w × DRIVER.h. */
+export function driverSvg(p: DriverPose) {
+  const { w: W, h: H } = DRIVER, sq = Math.round(p.squash ?? 0), cw = DRIVER.cube + 2 * sq, ch = DRIVER.cubeH - 2 * sq;
+  const hop = Math.round(p.hop ?? 0), lean = Math.round(p.lean ?? 0), rise = Math.round(p.rise ?? 0);
+  const left = Math.round((W - cw) / 2) + Math.round(p.sway ?? 0), top = H - ch - hop;
+  const grid: string[] = new Array(W * H).fill("");
+  const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < W && y < H) grid[y * W + x] = c; };
+  const tone = tones(SHADES.cubo) as Record<string, string>;
+  cubeChars(cw, ch, false).forEach((row, y) => { for (let x = 0; x < cw; x++) if (row[x] !== ".") { put(left + x, top + y, tone[row[x]]); } });
+  // his face: its box 24 across in the middle of his front, its middle two thirds of the way down, moved where he
+  // looks, never off his front
+  const pal: Record<string, string> = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: BLUSH, blush: BLUSH, tooth: "#ffffff", sweat: SWEAT_C };
+  const fx = left + Math.max(3, Math.min(cw - 27, Math.floor((cw - 24) / 2) + lean)), fy = top + Math.round((ch * 2) / 3) - 5 - rise;
+  for (const [x, y, w, h, c] of driverFace(p.face)) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(fx + x + i, fy + y + j, pal[c] ?? c);
+  let body = "";
+  for (let y = 0; y < H; y++) body += runs(W, y, (x) => grid[y * W + x]);
+  return svg(W, H, body, true);
+}
+const SWEAT_C = "#93caff";
