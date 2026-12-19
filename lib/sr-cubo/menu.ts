@@ -27,6 +27,8 @@ export type Game = {
   start(): void; restart(): void; quit(): void;
   cargo(on: boolean): void; flip(on: boolean): void;
   ship(): void; canShip(): boolean;
+  why(): "" | "empty" | "order" | "stencil";               // what holds the truck from shipping, if anything
+  jump(n: number): void; level(): number;                 // (eva01's bench) straight to truck n; the truck on now
   refused(): void;                                        // Ship or Flip tried with nothing in the truck
 };
 export type Chrome = {
@@ -36,6 +38,7 @@ export type Chrome = {
   fit(u: number, pad: number): void;                      // corners, once the pixel is known
   stop(): void;
   score(n: number): void; time(s: number): void;
+  level(n: number, kind: "free" | "slip" | "stencil"): void;   // the truck's number under the clock
   lamp(which: "cargo" | "flip", on: boolean): void;       // (the game turning one off: Cargo, when the truck flips)
   full(on: boolean): void;                                // the truck full: Ship shines
   float(lines: string[], x: number, y: number): void;     // points, popping up over a place in the frame and rising
@@ -95,7 +98,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
   const timeBox = el("div", "sc-time sc-box"), scoreBox = el("div", "sc-score");
-  hud.append(menuKey.wrap, timeBox, scoreBox);
+  // the truck's number under the clock: the level
+  const clockCol = el("div", "sc-clockcol"), levelBox = el("div", "sc-level");
+  clockCol.append(timeBox, levelBox);
+  hud.append(menuKey.wrap, clockCol, scoreBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
@@ -137,18 +143,24 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
   flip.key.addEventListener("click", () => {
     wake();
-    if (!on.flip && !game.canShip()) { empty(); return; }
+    if (!on.flip && game.why() === "empty") { empty(); return; }
     buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip);
   });
   // Flip with nothing in the truck: it stays put, the truck's frame blinks and says why (Marcos, 18 Dec: "when cargo
-  // is empty and user tries to flip it should indicate on the cargo frame and [say a] message")
+  // is empty and user tries to flip it should indicate on the cargo frame and [say a] message"); Ship held back by an
+  // order slip or a stencil says that instead
   let sayT = 0;
-  function empty() {
+  const SAY = {
+    empty: ["NOTHING TO SEE YET", "LOAD A CUBO FIRST"],
+    order: ["THE ORDER ISN'T IN", "A CUBO OF EACH COLOUR UP THERE"],
+    stencil: ["THE SHAPES AREN'T FILLED", "EACH ITS COLOUR, EACH ITS SIZE"],
+  };
+  function empty(why: "empty" | "order" | "stencil" = "empty") {
     buzz.error(); clack(0.6, true); game.refused();
     truck.classList.remove("sc-want"); void truck.offsetWidth; truck.classList.add("sc-want");
     frame.querySelector(".sc-say")?.remove(); clearTimeout(sayT);
     const say = el("div", "sc-say sc-box");
-    say.append(pixText("NOTHING TO SEE YET", { cls: "sc-t-honey", face: "big" }), pixText("LOAD A CUBO FIRST", { cls: "sc-t-white" }));
+    say.append(pixText(SAY[why][0], { cls: "sc-t-honey", face: "big" }), pixText(SAY[why][1], { cls: "sc-t-white" }));
     box(say, all(1), u);
     frame.append(say);
     // (just over the truck, so the truck and its driver stay in sight; kept inside the frame)
@@ -188,7 +200,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     ship.key.addEventListener("pointerdown", (e) => {
       if (!e.isPrimary || g) return;
       wake();
-      if (!game.canShip()) { buzz.error(); clack(0.6, true); game.refused(); return; }
+      if (!game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
       e.preventDefault();
       clearTimeout(foldT);
       K = K || ship.wrap.offsetWidth;
@@ -439,8 +451,17 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     });
     const lit = () => moods.forEach((k, i) => k.wrap.classList.toggle("sc-dim", ["calm", "anxious", "frenzy"][i] !== m));
     const row3 = el("div", "sc-toggle"); row3.append(...moods.map((k) => k.wrap)); lit();
-    body.append(label("Jukebox"), card(row(name, keys), row3));
-    show();
+    // and straight to a truck, to try the order slips (6 on) and the stencils (21 on)
+    let tn = game.level();
+    const tname = el("span", "sc-jb-name");
+    const tshow = () => tname.replaceChildren(text(`Truck ${tn}`, w - 60));
+    const tstep = (d: number) => { const k = honeyKey(d < 0 ? (d < -1 ? "◀◀" : "◀") : d > 1 ? "▶▶" : "▶", `${d > 0 ? "+" : ""}${d} trucks`, "sc-tog"); k.key.addEventListener("click", () => { tn = Math.max(1, tn + d); buzz.select(); tshow(); }); return k.wrap; };
+    const tkeys = el("div", "sc-toggle"); tkeys.append(tstep(-5), tstep(-1), tstep(1), tstep(5));
+    const goT = honeyKey("Go", "Go to this truck", "sc-tog");
+    goT.key.addEventListener("click", () => { buzz.select(); game.jump(tn); });
+    const trow = el("div", "sc-toggle"); trow.append(goT.wrap);
+    body.append(label("Jukebox"), card(row(name, keys), row3), label("Trucks"), card(row(tname, tkeys), trow));
+    show(); tshow();
   }
   function options(from: HTMLElement) {
     openPanel("Options", (body, w) => {
@@ -519,6 +540,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       light(cargo); light(flip); light(ship);
     },
     score, time, lamp,
+    level(n) { levelBox.replaceChildren(pixText(`TRUCK ${n}`, { cls: "sc-t-mute" })); },
     full(v) { ship.wrap.classList.toggle("sc-shine", v); },
     // points: in gold letters built as the cubes are, over the finger; they pop in past their size with a flash,
     // rise, and fade as they go (Marcos, 18 Dec: "Points should be flashier and above the touchpoint going up fading

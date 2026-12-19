@@ -90,3 +90,31 @@ export function crates(o: Occ, rnd: () => number): Spot[] {
 }
 
 export const fill = (o: Occ) => o.flat().filter(Boolean).length / (TRUCK.rows * TRUCK.cols);
+
+// ---- the levels' trucks (Marcos, 19 Dec): a stencil truck shows boxes of a colour and a size drawn in its bed ("hue
+// overlays in the cargo itself (there it actually has to match in size)"); a cubo of that colour and that size, as it
+// is or turned, goes into one, and nowhere else does a cubo go over one. The truck ships once every stencil is filled.
+export type Stencil = Spot & { kind: string; done: boolean };
+/** The places as they stand with the open stencils kept: where a cubo that isn't for one may go. */
+export function kept(o: Occ, st: Stencil[]): Occ {
+  const n = copy(o);
+  for (const s of st) if (!s.done) take(n, s);
+  return n;
+}
+/** n stencils, each two or three places a side (three by three now and then), apart, in the colours given, with the
+ *  rest of the bed still fillable around them; fewer if the bed can't hold n. */
+export function stencils(n: number, kinds: string[], rnd: () => number): Stencil[] {
+  for (let tries = 0; tries < 300; tries++) {
+    const out: Stencil[] = [], o = emptyOcc();
+    for (let k = 0; k < n; k++) {
+      const big = rnd() < 0.15, w = big ? 3 : 2 + (rnd() < 0.4 ? 1 : 0), h = big ? 3 : w === 3 ? 2 : 2 + (rnd() < 0.3 ? 1 : 0);
+      const at = spots(o, w, h).filter((s) => s.w === w);
+      if (!at.length) break;
+      const s = at[Math.floor(rnd() * at.length)];
+      take(o, s); out.push({ ...s, kind: kinds[k % kinds.length], done: false });
+    }
+    if (out.length === n && fillable(o)) return out;
+    if (tries > 200 && n > 1) n--;
+  }
+  return [];
+}

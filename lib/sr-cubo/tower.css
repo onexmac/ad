@@ -66,6 +66,7 @@ html, body { margin: 0; background: #000; }
 /* the clock: in a box that shows only for the last ten seconds, red with the figures white (no blink: the box says it) */
 .sc-time { display: flex; padding: calc(var(--u) * 2) calc(var(--u) * 3); --box-line: transparent; --box-fill: transparent; }
 .sc-time.sc-low { --box-line: var(--red-lo); --box-fill: var(--red); }
+.sc-clockcol { display: flex; flex-direction: column; align-items: center; gap: var(--u); }
 .sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
 .sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
@@ -97,7 +98,20 @@ html, body { margin: 0; background: #000; }
 .sc-asleep .sc-z:nth-child(3) { animation-delay: 1.6s; }
 @keyframes sc-z { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; translate: calc(var(--u) * 6) calc(var(--u) * -10); } }
 .sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
-.sc-load { position: absolute; transform-origin: 50% 100%; }
+.sc-load { position: absolute; z-index: 2; transform-origin: 50% 100%; }
+/* a stencil: a box of a colour drawn in the bed, a cubo of that colour and size to go in it; its edge in the colour,
+   its inside a wash of it; filled, it hides under its cubo */
+.sc-sten { position: absolute; z-index: 1; box-sizing: border-box; background: color-mix(in srgb, var(--sten) 28%, transparent);
+  box-shadow: inset 0 0 0 var(--u) var(--sten); animation: sc-sten 1.2s steps(1, end) infinite; }
+@keyframes sc-sten { 50% { background: color-mix(in srgb, var(--sten) 40%, transparent); } }
+.sc-sten.sc-done { visibility: hidden; animation: none; }
+/* the order slip: little squares over the driver's head, dim until a cubo of their colour is in */
+.sc-order { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: calc(var(--k) * 2); pointer-events: none; }
+.sc-chip { display: block; width: calc(var(--k) * 12); height: calc(var(--k) * 12); opacity: 0.45; }
+.sc-chip svg { display: block; width: 100%; height: 100%; }
+.sc-chip.sc-got { opacity: 1; }
+.sc-chip-pop { animation: sc-chip-pop 0.3s steps(4, end); }
+@keyframes sc-chip-pop { 0% { scale: 0.6; } 50% { scale: 1.25; } 100% { scale: 1; } }
 .sc-load svg { display: block; width: 100%; height: 100%; }
 .sc-pop-in { animation: sc-pop-in 0.36s steps(6, end); }
 .sc-drop { animation: sc-drop 0.42s steps(7, end); }

@@ -2,10 +2,10 @@
 // cubos loaded in it and the crates it came with; on its right a gauge of how full it is, ten segments, lit from the
 // foot up, the empty ones dotted (Marcos, 18 Dec, showing a pixel bar: "the cargo should have on the right side a bar
 // like this. When it's at max it shines like a button"). The model is ./cargo.ts; this only draws.
-import { TRUCK, type Spot } from "./cargo";
+import { TRUCK, type Spot, type Stencil } from "./cargo";
 import { mountDriver } from "./driver";
 import { el } from "./pix";
-import { DRIVER, LOOK, type Square } from "./skins";
+import { DRIVER, LOOK, SHADES, type Square } from "./skins";
 
 type Piece = { el: HTMLElement; spot: Spot };
 
@@ -16,6 +16,10 @@ export function mountTruck(panel: HTMLElement, stand: HTMLElement) {
   gauge.append(...segs.slice().reverse());
   panel.append(bed, gauge); stand.append(cab);
   const driver = mountDriver(cab);
+  // the order slip: the colours the truck wants, as little squares over the driver's head, lit as each comes in
+  const order = el("div", "sc-order");
+  cab.append(order);
+  let stens: { el: HTMLElement; spot: Spot }[] = [];
   const socks = Array.from({ length: TRUCK.rows * TRUCK.cols }, () => { const k = el("i", "sc-sock"); bed.append(k); return k; });
   let pieces: Piece[] = [];
   let size = 48, sizeY = 54, gap = 6, pad = 6;
@@ -38,13 +42,40 @@ export function mountTruck(panel: HTMLElement, stand: HTMLElement) {
       // (his picture a pixel to the warehouse's: a place is 16 of its pixels, the gap 2)
       const k = (size + gap) / 18;
       cab.style.width = `${DRIVER.w * k}px`; cab.style.height = `${DRIVER.h * k}px`;
+      cab.style.setProperty("--k", `${k}px`);
+      order.style.bottom = `${(DRIVER.cubeH + 4) * k}px`;
       socks.forEach((k, i) => {
         const r = Math.floor(i / TRUCK.cols), c = i % TRUCK.cols;
         k.style.left = `${pad + c * (size + gap)}px`; k.style.top = `${pad + r * (sizeY + gap)}px`;
         k.style.width = `${size}px`; k.style.height = `${sizeY}px`;
       });
       for (const p of pieces) place(p);
+      for (const p of stens) place(p as Piece);
     },
+    /** The order slip: these colours wanted, the ones in got already in. */
+    order(kinds: Square[], got: Set<string>) {
+      if (order.childElementCount !== kinds.length || [...order.children].some((c, i) => (c as HTMLElement).dataset.kind !== kinds[i])) {
+        order.replaceChildren(...kinds.map((k) => { const c = el("i", "sc-chip"); c.dataset.kind = k; c.innerHTML = LOOK.square(k); return c; }));
+      }
+      [...order.children].forEach((c) => {
+        const on = got.has((c as HTMLElement).dataset.kind!), was = c.classList.contains("sc-got");
+        c.classList.toggle("sc-got", on);
+        if (on && !was) { c.classList.remove("sc-chip-pop"); void (c as HTMLElement).offsetWidth; c.classList.add("sc-chip-pop"); }
+      });
+    },
+    /** The stencils drawn in the bed (none to clear them); done ones filled by their cubo. */
+    stencils(list: Stencil[]) {
+      for (const s of stens) s.el.remove();
+      stens = list.map((s) => {
+        const e = el("div", "sc-sten");
+        e.style.setProperty("--sten", SHADES[s.kind as Square].M);
+        const p = { el: e, spot: s };
+        place(p as Piece); bed.insertBefore(e, bed.querySelector(".sc-load"));
+        return p;
+      });
+    },
+    /** A stencil filled: it goes under its cubo. */
+    stencilDone(i: number) { stens[i]?.el.classList.add("sc-done"); },
     /** A cubo loaded (or a crate dropped) at spot: it pops in where it lies. */
     add(spot: Spot, kind: Square | "cubo" | "crate") {
       const e = el("div", "sc-load");
