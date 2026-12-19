@@ -230,10 +230,15 @@ html, body { margin: 0; background: #000; }
 /* ---- the tutorial (tower.ts, menu.ts): its words over the bar's middle, the bar's own pieces hidden under them; a key
    that isn't the step's dimmed; the key that calls the finger glowing, coming and going */
 .sc-b .sc-hud { position: relative; }
-.sc-coach { position: absolute; left: 0; right: 0; top: calc(var(--u) * 3); bottom: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.sc-coach { position: absolute; z-index: 3; left: 0; right: 0; transform: translateY(-100%); display: none; justify-content: center; pointer-events: none; }
 .sc-touring .sc-coach { display: flex; }
 .sc-touring .sc-hud > :not(.sc-coach) { visibility: hidden; }
-.sc-touring .sc-truck, .sc-touring .sc-stand { visibility: hidden; }
+.sc-touring .sc-truck, .sc-touring .sc-stand, .sc-touring .sc-cubok, .sc-touring .sc-gone { visibility: hidden; }
+/* the tutorial's foot: SKIP in words, no key round them; a key arriving pops in */
+.sc-ship.sc-plain::before, .sc-ship.sc-plain .sc-key::before { display: none; }
+.sc-b .sc-slot .sc-ship.sc-plain .sc-key { background: none; clip-path: none; justify-content: flex-end; }
+.sc-pop { animation: sc-pop 0.3s steps(5, end); }
+@keyframes sc-pop { 0% { scale: 0.4; } 60% { scale: 1.12; } 100% { scale: 1; } }
 .sc-touring .sc-wh { transform: translate(-50%, var(--ty, var(--fy, 0))); }
 .sc-coach-in { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); animation: sc-say-in 0.2s steps(3, end); }
 .sc-coach.sc-nudge { animation: sc-nope 0.12s steps(2, end) 3; }

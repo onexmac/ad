@@ -49,6 +49,7 @@ export type Chrome = {
   // the tutorial: its bar of words on top in place of the clock, Ship turned Skip, a key glowing to call the finger,
   // and how it ends (the screen folds into a line, GOOD LUCK, the title; `reset` runs while the screen is black)
   tour(on: boolean): void;
+  cargoKey(how: "in" | "off"): void;                      // (the tutorial: Cargo popping in, then dimmed once used)
   coach(big: string, small: string, how?: "ok" | "nudge"): void;
   beckon(which: "cargo" | "ship" | null): void;
   shipKey(label: "SKIP" | "SHIP"): void;
@@ -84,6 +85,7 @@ function cuboKey(aria: string) {
   wrap.append(key);
   return { wrap, key };
 }
+const pop = (e: HTMLElement) => { e.classList.remove("sc-pop"); void e.offsetWidth; e.classList.add("sc-pop"); };
 const nope = (e: HTMLElement) => { e.classList.remove("sc-nope"); void e.offsetWidth; e.classList.add("sc-nope"); };
 
 /** The app's version, and how to get its list of changes (CHANGELOG.md: the portal serves it, an artifact carries it). */
@@ -124,14 +126,14 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   clockCol.append(timeBox, levelBox);
   // the tutorial's words, over the bar's middle while it runs (the bar's own pieces hidden under it)
   const coachBox = el("div", "sc-coach");
-  hud.append(menuKey.wrap, clockCol, scoreBox, coachBox);
+  hud.append(menuKey.wrap, clockCol, scoreBox);
   // the warehouse in its well in front, the truck behind it, its top seen over it (Flip swaps them)
   const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
   const truck = el("div", "sc-panel sc-truck sc-box");
   // the driver's stand: outside the truck, at its left on the same floor (Marcos, 18 Dec: "Trucker cubo outside the
   // cargo"); a clear box the truck's size that goes where the truck goes, front or back, the driver hung off its left
   const stand = el("div", "sc-stand");
-  panel.append(tower); stage.append(panel, truck, stand);
+  panel.append(tower); stage.append(panel, truck, stand, coachBox);
   // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
   const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = cuboKey("Flip");
@@ -223,7 +225,7 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     };
     const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) foot.classList.remove("sc-armed"); }); };
     ship.key.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || g) return;
+      if (!e.isPrimary || g || ship.wrap.classList.contains("sc-plain")) return;
       wake();
       if (!game.canShip()) { const w = game.why(); if (w === "order" || w === "stencil") empty(w); else { buzz.error(); clack(0.6, true); game.refused(); } return; }
       e.preventDefault();
@@ -256,7 +258,11 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     };
     ship.key.addEventListener("pointerup", up);
     ship.key.addEventListener("pointercancel", up);
-    ship.key.addEventListener("click", (e) => { if (e.detail === 0 && game.canShip()) game.ship(); });   // (a keyboard press ships at once)
+    ship.key.addEventListener("click", (e) => {
+      // (SKIP, in words, is a tap: the tutorial's way out; Ship is slid)
+      if (ship.wrap.classList.contains("sc-plain")) { wake(); buzz.select(); clack(1.3, true); game.ship(); return; }
+      if (e.detail === 0 && game.canShip()) game.ship();
+    });   // (a keyboard press ships at once)
   }
 
   // ---- the title screen, over the play
@@ -509,10 +515,15 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
   }
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
   // Ship's words: SKIP through the tutorial, SHIP for its last step and the game (one key, its label changing)
+  // SKIP is words, no key round them (Marcos, 19 Dec: "just the skip (but as text not a button)"); SHIP the key, and
+  // the words turning into it pop as it takes its shape
   function setShip(t: "SKIP" | "SHIP") {
     if (ship.key.getAttribute("aria-label")?.startsWith(t === "SKIP" ? "Skip" : "Ship")) return;
-    ship.key.replaceChildren(pixText(t, { cls: "sc-t-key", bold: true, shadow: false }));
-    ship.key.setAttribute("aria-label", `${t === "SKIP" ? "Skip" : "Ship"} (slide left)`);
+    const was = ship.wrap.classList.contains("sc-plain");
+    ship.wrap.classList.toggle("sc-plain", t === "SKIP");
+    ship.key.replaceChildren(pixText(t, t === "SKIP" ? { cls: "sc-t-white", bold: true } : { cls: "sc-t-key", bold: true, shadow: false }));
+    ship.key.setAttribute("aria-label", t === "SKIP" ? "Skip" : "Ship (slide left)");
+    if (was && t === "SHIP") pop(ship.wrap);
     ship.wrap.style.width = ""; slot.style.width = `${ship.wrap.offsetWidth}px`; light(ship);
   }
   // a key calling the finger: its glow coming and going (Marcos: "light up with a glow that comes and goes")
@@ -568,7 +579,10 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
       stand.style.setProperty("--bx", `${snap(gx * bt - (TW * (bt - bs)) / 2)}px`);
       stand.style.setProperty("--by", `${snap(by + TH * (bt - bs))}px`);
       // (in the tutorial, with no truck, the warehouse alone in the middle of the stage)
-      panel.style.setProperty("--ty", `${snap(Math.max(0, (S - panel.offsetHeight) / 2))}px`);
+      const ty = snap(Math.max(0, (S - panel.offsetHeight) / 2));
+      panel.style.setProperty("--ty", `${ty}px`);
+      // (and its words just over it: Marcos, 19 Dec, "On the tutorial, lower the text")
+      coachBox.style.top = `${Math.max(0, ty - 8 * u)}px`;
       // the lamps' light, drawn for their size
       light(cargo); light(ship);
     },
@@ -598,11 +612,14 @@ export function cubeDesk(frame: HTMLElement, game: Game, release?: Release, lab:
     busy: () => !title.hidden || layer.classList.contains("sc-up"),
     tour(v) {
       page.classList.toggle("sc-touring", v);
-      flip.wrap.classList.toggle("sc-off", v);
-      cargo.wrap.classList.toggle("sc-off", v);
+      cargo.wrap.classList.toggle("sc-gone", v); cargo.wrap.classList.remove("sc-off");
       setShip(v ? "SKIP" : "SHIP");
       beckon(null);
       if (v) { title.hidden = true; title.style.opacity = "0"; } else coachBox.replaceChildren();
+    },
+    cargoKey(how) {
+      if (how === "in") { cargo.wrap.classList.remove("sc-gone"); pop(cargo.wrap); }
+      else { cargo.wrap.classList.add("sc-off"); beckon(null); }
     },
     coach(big, small, how) {
       if (how === "nudge") { refuse(); return; }

@@ -99,8 +99,8 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   const ui = cubeDesk(frame, {
     start: () => begin(false), restart: () => begin(true), quit: () => { state = "title"; mind(); music.start(0); },
     tour: () => startTour(),
-    allows: () => state !== "tour",
-    cargo: (v) => { cargoOn = v; lit(); mind(); },
+    allows: (k) => state !== "tour" || (k === "cargo" && tour === 4),
+    cargo: (v) => { cargoOn = v; lit(); mind(); tourDid(v ? "cargo-on" : "cargo-off"); },
     flip: (v) => { flipped = v; if (v && cargoOn) { cargoOn = false; ui.lamp("cargo", false); lit(); } },
     ship, canShip: () => state === "tour" || (state === "play" && why() === ""),
     why: () => (state === "tour" ? "" : state === "play" ? why() : "empty"),
@@ -503,6 +503,7 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     refill(p.r, p.c, p.w, p.h);
     view.driver.cheer();
     regrid(); truckChanged(); kick();
+    tourDid("load");
   }
   function refill(r0: number, c0: number, w: number, h: number) {
     for (let r = r0; r < r0 + h; r++) { rolled[r] += heading[r]; roll(r); }
@@ -780,16 +781,19 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
   // cube), cargo, and at last we change the skip and light up with a glow that comes and goes for the ship. After that
   // shipboard crunches itself into pieces until it becomes an horizontal line and a white text on a black screen says
   // good luck, title screen appears next"). On a four by four warehouse, one thing at a time, each told on the bar on
-  // top and praised when done: a clack (a tap), a drag, to cube (hold Sr. Cubo), and Ship, which was Skip all along
-  // and now glows, coming and going. No Cargo (Marcos, 19 Dec: "No cargo in the tutorial"): the truck and its driver
-  // stay hidden and the Cargo key dimmed. The rest waits its turn: what isn't the step's does nothing, and the words
-  // give a shake. Skip, slid, ends it at any step, the same way it ends.
-  let tour = 0, tourT = 0;                                // the step (1 clack, 2 drag, 3 cube, 4 ship; 0 between)
+  // over it and praised when done: a clack (a tap), a drag, to cube (hold Sr. Cubo), Cargo, and Ship. Then (Marcos, 19
+  // Dec: "Don't show the flip button, just the skip (but as text not a button). After we cubed then pop in and glow
+  // on/off the cargo button, on press glow the cube, teach the player to pack the cubo into the cargo (cargo not
+  // visible) (cargo button gets disabled), and then swap the skip into the ship glowing button"): the truck and its
+  // driver stay hidden all through, Flip too; the foot has only SKIP, in words, a tap away; once cubed, Cargo pops in
+  // and glows, coming and going; on, the cubo glows and a tap packs it; then Cargo goes dim and SKIP turns into the
+  // Ship key, glowing. The rest waits its turn: what isn't the step's does nothing, and the words give a shake.
+  let tour = 0, tourT = 0;                                // the step (1 clack, 2 drag, 3 cube, 4 cargo, 5 ship; 0 between)
   const TOURED = "sr-cubo-toured";
   function allow(what: "move" | "cube" | "load") {
     if (state === "play") return true;
     if (state !== "tour") return false;
-    return what === "move" ? tour === 1 || tour === 2 : what === "cube" && tour === 3;
+    return what === "move" ? tour === 1 || tour === 2 : what === "cube" ? tour === 3 : tour === 4;
   }
   // a board laid as it's written (Sr. Cubo two entries), at once, or the old one shrinking out and this one growing in
   function setBoard(rows: Kind[][], grow = false) {
@@ -817,11 +821,17 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
     mind();
   }
   // what the player just did: praised, and on to the next step once the praise has been read
-  function tourDid(what: "tap" | "drag" | "cube") {
+  function tourDid(what: "tap" | "drag" | "cube" | "cargo-on" | "cargo-off" | "load") {
     if (state !== "tour") return;
     if (tour === 1 && (what === "tap" || what === "drag")) praise(2, "THIS IS A CLACK", "NICE! A STEP, A CLACK");
     else if (tour === 2 && what === "drag") praise(3, "SMOOTH. NICE!", "DRAG IT AS FAR AS YOU LIKE");
     else if (tour === 3 && what === "cube") praise(4, "YOU CUBED IT!", "BIGGER CUBOS, MORE POINTS");
+    else if (tour === 4 && what === "cargo-on") { ui.beckon(null); ui.coach("TAP THE LIT CUBO", "PACK IT IN THE TRUCK"); }
+    else if (tour === 4 && what === "cargo-off") { ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
+    else if (tour === 4 && what === "load") {
+      cargoOn = false; ui.lamp("cargo", false); ui.cargoKey("off"); lit(); mind();
+      praise(5, "PACKED. NICE!", "THE TRUCK TAKES IT AWAY");
+    }
   }
   function praise(next: number, big: string, small: string) {
     tour = 0;
@@ -830,17 +840,19 @@ export function mountTower(host: HTMLElement, release?: Release, lab: { bench?: 
       tour = next;
       if (next === 2) ui.coach("NOW DRAG A LINE", "IT FOLLOWS YOUR FINGER");
       if (next === 3) { setBoard(TOUR_B, true); ui.coach("HOLD SR. CUBO", "HE CUBES THE COLOUR ROUND HIM"); }
-      if (next === 4) { ui.shipKey("SHIP"); ui.beckon("ship"); ui.coach("SLIDE SHIP", "AND YOU'RE OFF"); }
+      if (next === 4) { ui.cargoKey("in"); ui.beckon("cargo"); ui.coach("TURN CARGO ON", "THE KEY DOWN LEFT"); }
+      if (next === 5) { ui.shipKey("SHIP"); ui.beckon("ship"); ui.coach("SLIDE SHIP", "SEND THE TRUCK OFF"); }
     }, 1500);
   }
   // Ship (or Skip, before its step): the truck off with its jingle, then the warehouse crunches out
   function tourShip() {
     clearTimeout(tourT);
-    const shipping = tour === 4;
+    const shipping = tour === 5;
     state = "outro"; tour = 0;
     ui.beckon(null);
     if (shipping) {
       music.shipped(0);
+      view.leave(); occ = emptyOcc(); placed = 0; truckChanged();
       ui.coach("SHIPPED!", "THAT'S THE GAME", "ok");
     }
     tourT = window.setTimeout(crunch, shipping ? 1100 : 150);
