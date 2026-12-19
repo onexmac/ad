@@ -325,12 +325,8 @@ export function iconSvg(round = false, drop = ICON_DROP, rim = 0, look: { k?: Sh
   }
   // (his face flat: the ink alone, no light cheeks under his eyes that read as shading: Marcos, 19 Dec, "Still has the
   // app icon with the face with shadows")
-  // (with his own top, his face sits on his front, not on the whole tile: its core, a touch above the middle, on the
-  // front's middle, from under the line to his foot, in whole pixels; the face as drawn spans 34 to 46. Marcos, 19
-  // Dec: "Is his face where he ought to be after the front face measure?")
-  const fy = look.top === undefined ? 0 : 2 * Math.round(((Y + 0.5 + N - o) / 2 - 1 - 40) / 2);
   pix += '<g shape-rendering="crispEdges">'
-    + rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P + fy) + "</g>";
+    + rects(lowFace("happy", N - 2 * P, N - 2 * P, 2).filter(([, , , , c]) => c !== "blush" && c !== "tear"), { ink: k.D, mouth: k.D, tongue: k.D }, P, P) + "</g>";
   // rim: a hairline of his honey at the very edge, all round, for the icon iOS puts on a home screen. iOS 26 takes the
   // colour at a web icon's edge for its background and lifts every other shape off it as glass, with a bevel and a
   // shadow; with one colour all round the edge it finds nothing to lift and draws the icon as it is. Its own mask hides
