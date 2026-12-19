@@ -191,7 +191,7 @@ const drag = {on: false, v: 0, dir: 0, m: 83};
 // ---- the room -----------------------------------------------------------------------------------------------------
 let ctx = null, out = null, musBus = null, fxBus = null, verb = null, nbuf = null, timer = 0;
 let stepT = 0, step = 0, bar = 0, prev = 0, barT = 0, jump = -1, scene = 'home', gk = 0;
-function wake() {
+function wake(gesture) {
   if (!sfxOn && !musOn) return null;
   try {
     if (!ctx) {
@@ -210,11 +210,20 @@ function wake() {
       stepT = last = ctx.currentTime + .08; step = 0; barT = stepT; bpm = song.bpm0; S16 = 60 / bpm / 4;
       timer = setInterval(pump, 25);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    // iOS keeps a context 'suspended' until a gesture, and 'interrupted' after a call or another app's sound: either way
+    // it is asked to run again on every touch until it does
+    if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume()?.catch?.(() => {});
+    // and some iOS versions open the speaker only once a sound starts inside the gesture itself: a silent sample, until
+    // the room is running
+    if (gesture && ctx.state !== 'running') {const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); s.connect(ctx.destination); s.start(0)}
   } catch {return null}
   return ctx;
 }
-for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, () => wake(), {capture: true, passive: true});
+// the first touch anywhere starts the sound, a puzzle's included (Marcos, 19 Dec: "First touch or press and hold from a
+// puzzle should start the audio on iOS"). iOS lets audio start only from certain events: a finger lifted, a tap's
+// click, a key. A finger set down is not one of them, so a touch that becomes a hold or a drag starts it as it ends. Every
+// one of those events is listened for, before the page's own handlers can stop it, so whichever comes first starts it.
+for (const ev of ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'keydown']) addEventListener(ev, () => wake(true), {capture: true, passive: true});
 document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
   if (document.hidden) ctx.suspend(); else {ctx.resume(); if (stepT < ctx.currentTime) {const k = Math.ceil((ctx.currentTime + .05 - stepT) / S16); step += k; stepT += k * S16; last = ctx.currentTime}}
